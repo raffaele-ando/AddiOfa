@@ -12,7 +12,7 @@ export default function MisuratoreEsito({ giuste, totale, soglia, superata }: { 
       <Misuratore percento={totale > 0 ? (giuste / totale) * 100 : 0} livello={superata ? 'alto' : vicino ? 'medio' : 'basso'}
         testo={`${giuste}/${totale}`} etichetta={superata ? 'Superata' : 'Sotto la soglia'} sotto="risposte esatte"
         soglia={{ percento: (soglia / totale) * 100, etichetta: `Soglia ${soglia}` }}
-        ariaLabel={`${giuste} risposte esatte su ${totale}. Soglia: ${soglia}. ${superata ? 'Soglia raggiunta.' : 'Soglia non raggiunta.'}`} />
+        ariaLabel={`${giuste} ${giuste === 1 ? 'risposta esatta' : 'risposte esatte'} su ${totale}. Soglia: ${soglia}. ${superata ? 'Soglia raggiunta.' : 'Soglia non raggiunta.'}`} />
     </div>
   );
 }

@@ -45,3 +45,63 @@ Prova: 10 viste a 768x1024 e 1280x800, chiaro e scuro: colonna 720 px a 768 e 96
 ### R11 (G2-68, G2-78) pulsanti in basso non fissi su schermi alti — chiusa
 Prova: «Modifica i tuoi dati»: Salva a 1348 px (390) e 1313 px (1280), dopo i campi, nel flusso della pagina, non fisso.
 
+### R4 (G2-36, G2-37) esito e dettaglio con la stessa struttura; quota per livello — chiusa
+Prova (4 combinazioni): stessi blocchi nello stesso ordine (titolo → «Vedi le correzioni» → «Fai un'altra simulazione» → «Come sei andato» → «Mostra tutti…» → «Correzioni»); livelli dell'esito «A1 su 9, A2 su 7, B1 su 14»; fuoco su «Risultato» dopo la consegna.
+
+### R5 bis foglio delle domande nella finestra — chiusa
+Prova: foglio a 390x844, 768x1024, 1280x800, 1280x720: nessuno scorrimento interno (scrollHeight 493 = clientHeight 493), ultimo pulsante 32 px sopra il bordo.
+
+### R12 (G1-37, G2-73) una sola regola di sfondo — chiusa
+Prova: `w-r9-percorso-1280-light.png` (fondo grigio-azzurro, carte bianche col filo), `w-r9-lezione-dettaglio-768-dark.png` (blu notte, carte col filo), Sfide uguale.
+
+### R14 (G1-61) spiegazioni che citano suggerimenti tolti — chiusa
+Prova: q253 («next to me»), q258, q259, q261 («over there») coerenti con il testo della domanda in `app/src/data/questions.ts`; 0 «suggeriment»; `npm run contenuti:valida`: 0 errori, 4 avvisi noti (duplicate).
+
+### R17 (G2-26/66, G1-50) spazio da completare disegnato allo stesso modo — chiusa
+Prova (390 chiaro): tratti disegnati e 0 «___» in dettaglio (30/30), allenamento, sfida, Segnala.
+
+### R18 (G2-86/87/88, G1-75) fuoco sul titolo dopo il cambio di schermata — chiusa
+Prova (4 combinazioni): fine allenamento → fuoco su H2 «Sessione completata»; consegna simulazione → «Risultato».
+
+### R19 (G2-67/101) un Invio sull'email — chiusa
+Prova: un solo Invio → «Domanda 3 di 10», il passo email sparisce (390 chiaro e scuro).
+
+### R20 (G2-25) contatore dei passi d'iscrizione — chiusa
+Prova: «Su di te · 1 di 7» … «Su di te · 7 di 7» (`w-r28-consenso-390-light.png`).
+
+### R21 (G2-53) «In attesa di collegamento» — chiusa
+Prova: in Project ID non c'è più (stato invio: False/True come al passo 1).
+
+### R22 (G2-55) badge con unità — chiusa
+Prova: «0/100 risposte», «0/300 min».
+
+### R23 (G2-70) carte «Cos'è l'OFA» senza freccia — chiusa
+Prova: `w-r23-ofa-1024-light.png` (e 1280, scuro): cinque carte affiancate senza freccia.
+
+### R24 (G1-89) selettore alto 37 px nella teoria — chiusa (non riproducibile)
+Prova: teoria aperta dalla lezione a 390: 0 controlli visibili con lato < 44 px.
+
+### R25 (G1-14/43, G2-F6) nome non precompilato nella sfida — chiusa (motivo vero)
+Prova: campo vuoto con segnaposto «Anche un soprannome»; l'Informativa chiede un nome di fantasia nei link.
+
+### R27 (G1-47) pagina Iscrizioni — chiusa (decisione dell'autore)
+Prova: `?vista=admin` mostra «Iscrizioni», password, «Scarica tutte le iscrizioni»: resta com'è.
+
+### R28 (G1-79) consenso unico — chiusa
+Prova: `w-r28-consenso-390-light.png`: una casella, non preselezionata, testo «…include le email con le novità all'indirizzo che indichi»; Continua spento con la riga d'aiuto.
+
+### R29 (G1-65) «Verifica con un link» — chiusa
+Prova: 0 pulsanti «Verifica», 0 richieste a identitytoolkit.
+
+### R11 bis «Da dove parti» — chiusa
+Prova: Continua a 742/918/694 px (390/768/1280), nessun antenato fisso.
+
+## Controlli generali
+- Scorrimento orizzontale: giro delle viste a 360, 390, 768, 1280, chiaro e scuro: nessuna con `scrollWidth > clientWidth`; a 360 e 768 nessun elemento oltre il bordo.
+- Console: zero errori in tutte le prove, tranne una volta «The script has an unsupported MIME type ('text/html')» (×2) all'avvio di una simulazione a 390 chiaro; ripetuto lo stesso percorso 7 volte con registrazione delle risposte: non si ripresenta, nessun .js servito come HTML. Probabile registrazione del service worker in un contesto appena aperto; da tenere d'occhio, non riprodotto.
+- Nessuna animazione decorativa né parola vietata trovata nei `.tsx` (`animate-bounce/pulse/ping`, «beta», «In arrivo», «Sblocca»).
+- `npm run lint`: passa. `npm test`: 318, 314 superate, 0 fallite, 4 saltate. `npm run contenuti:valida`: 0 errori, 4 avvisi. Build: passa.
+- Non provato: dispositivi reali, lettori di schermo, PWA installata, ATLAS/Google collegati, `npm run check` completo dalla radice.
+
+## Esito
+Chiuse tutte le voci: R1–R29 (R10 ora chiusa dopo il passo 2; R24 non riproducibile, R25 e R27 con motivo/decisione). Nessuna voce aperta. Server di prova chiuso alla fine.
