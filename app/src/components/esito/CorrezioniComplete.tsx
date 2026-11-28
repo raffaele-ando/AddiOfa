@@ -7,7 +7,7 @@ import { Illustrazione } from '../../brand/Illustrazione';
 import type { ExamQuestionResult, PublicQuestion } from '../../access/provider';
 import { cn } from '../../lib/utils';
 import { playTapSound } from '../../lib/audio';
-import { tipografiche } from '../../screens/extra/studio/comune';
+import { TestoDomanda, tipografiche } from '../../screens/extra/studio/comune';
 import { nomeArgomento } from '../../lib/studio/nomiArgomenti';
 
 type Stato = 'giusta' | 'sbagliata' | 'vuota';
@@ -32,6 +32,8 @@ interface Props {
   perQuestion: Map<string, ExamQuestionResult>;
   answers: Record<string, number>;
   onOpenTheory?: (id: string) => void;
+  /** Apre «Segnala un problema» con la domanda già scelta. Senza, il collegamento non compare. */
+  onSegnala?: (idDomanda: string) => void;
   /** Per le simulazioni già svolte: l'ordine delle opzioni visto durante la prova non è salvato, quindi le lettere A, B, C, D non si mostrano. */
   senzaLettere?: boolean;
 }
@@ -41,7 +43,7 @@ function statoDi(r: ExamQuestionResult | undefined, dato: number | undefined): S
   return r?.correct === true ? 'giusta' : 'sbagliata';
 }
 
-export default function CorrezioniComplete({ questions, perQuestion, answers, onOpenTheory, senzaLettere }: Props) {
+export default function CorrezioniComplete({ questions, perQuestion, answers, onOpenTheory, onSegnala, senzaLettere }: Props) {
   const [filtro, setFiltro] = useState<Filtro>('tutte');
   const [aperte, setAperte] = useState<Set<string>>(new Set());
   const idBase = useId();
@@ -104,13 +106,13 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
           return (
             <article key={`${filtro}-${q.id}`}
               aria-label={`Domanda ${n}: ${s.parola.toLowerCase()}`}
-              className="rounded-xl bg-superficie-2 p-3.5 sm:p-4">
+              className="rounded-xl border border-linea bg-superficie p-3.5 sm:p-4">
               <div className="flex items-center gap-2.5 mb-2">
-                <span className="w-7 h-7 rounded-full bg-superficie text-s1 font-bold tabular-nums text-testo-tenue flex items-center justify-center shrink-0">{n}</span>
+                <span className="w-7 h-7 rounded-full bg-superficie-2 text-s1 font-bold tabular-nums text-testo-tenue flex items-center justify-center shrink-0">{n}</span>
                 <span role="img" aria-label={s.parola} className={cn('grid h-7 w-7 shrink-0 place-items-center rounded-full', s.badge)}><Icona nome={s.nome} size={16} /></span>
                 <span data-testo-ok className="ml-auto min-w-0 truncate text-right text-s1 font-semibold text-testo-tenue">{nomeArgomento(q.grammarTopic || q.category)}</span>
               </div>
-              <p data-testo-ok className="font-bold text-s2 sm:text-s2 text-testo leading-snug mb-2.5">{q.prompt}</p>
+              <p data-testo-ok className="font-bold text-s2 sm:text-s2 text-testo leading-snug mb-2.5"><TestoDomanda testo={q.prompt} /></p>
 
               {stato === 'giusta' ? (
                 <div className="flex items-start gap-2 rounded-xl border border-alto/30 bg-alto-tinta p-2.5 text-s2">
@@ -152,7 +154,7 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
               {apertaSpieg && (r?.explanation || (r?.theoryId && onOpenTheory)) && (
                 <div id={idSpieg} className="mt-2.5">
                   {r?.explanation && (
-                    <p data-testo-ok className="rounded-xl bg-superficie p-3 text-s2 font-normal leading-[22px] text-testo">{tipografiche(r.explanation)}</p>
+                    <p data-testo-ok className="rounded-xl bg-superficie-2 p-3 text-s2 font-normal leading-[22px] text-testo">{tipografiche(r.explanation)}</p>
                   )}
                   {r?.theoryId && onOpenTheory && (
                     <button type="button" onClick={() => { playTapSound(); onOpenTheory(r.theoryId!); }} aria-label={`Rivedi la teoria: ${nomeArgomento(q.grammarTopic || q.category)}`}
@@ -161,6 +163,12 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
                     </button>
                   )}
                 </div>
+              )}
+              {onSegnala && (
+                <button type="button" onClick={() => { playTapSound(); onSegnala(q.id); }} aria-label={`Segnala un errore nella domanda ${n}`}
+                  className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-s1 font-semibold text-testo-tenue hover:text-testo">
+                  <Icona nome="segnala" size={16} />Segnala un errore in questa domanda
+                </button>
               )}
             </article>
           );

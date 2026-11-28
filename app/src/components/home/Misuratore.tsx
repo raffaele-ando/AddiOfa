@@ -4,7 +4,7 @@ import { formatProbabilita } from '../../lib/diagnostic';
 
 // Geometria del concept 14 (390 x 858): semicerchio con centro a (195.5, 281.2), raggio 141, arco spesso 25.7.
 // Tutto fermo: il valore è già quello finale. I testi sono veri (non tracciati) e scalano con la larghezza (unità cqw).
-const CX = 195.5, CY = 281.21, R = 141.12, SPESSORE = 25.66;
+const CX = 195.5, CY = 281.21, R = 141.12, SPESSORE = 25.66, ANELLO = 17.45; // ANELLO: raggio dell'anello del pallino
 const VB_Y = 104, VB_H = 204; // porzione del foglio 390 x 858 che contiene il misuratore
 const pt = (gradi: number, r: number) => [CX + r * Math.cos((gradi * Math.PI) / 180), CY - r * Math.sin((gradi * Math.PI) / 180)] as const;
 const cq = (px: number) => `${((px / 390) * 100).toFixed(3)}cqw`;
@@ -14,15 +14,24 @@ interface Props {
   /** 0-100. null = nessuna stima: arco vuoto. */
   percento: number | null;
   livello: Livello;
-  /** Parole colorate in grassetto sotto la percentuale */
+  /** Parole colorate in grassetto sotto il numero */
   etichetta: string;
   /** Riga grigia sotto l'etichetta */
   sotto: string;
   onInfo?: () => void;
+  /** Il numero grande al posto della percentuale (es. «21/30» nell'esito di una simulazione). */
+  testo?: string;
+  /** Segno della soglia sull'arco (0-100) con la sua parola accanto (es. «Soglia 25»). */
+  soglia?: { percento: number; etichetta: string };
+  /** Nome accessibile al posto di quello della probabilità. */
+  ariaLabel?: string;
 }
 
-/** Misuratore a tutta larghezza: arco con estremità tonde, tacche, pallino con anello e alone sul valore, (i), percentuale gigante. */
-export default function Misuratore({ percento, livello, etichetta, sotto, onInfo }: Props) {
+/**
+ * L'unico indicatore a semicerchio dell'app (Home, risultato del test di livello, esito e dettaglio di una simulazione):
+ * arco con estremità tonde, tacche, pallino con anello sul valore, (i), numero grande, etichetta colorata e riga grigia; con `soglia` il segno della soglia.
+ */
+export default function Misuratore({ percento, livello, etichetta, sotto, onInfo, testo: testoFisso, soglia, ariaLabel }: Props) {
   const vuoto = percento === null;
   const frazione = vuoto ? 0 : Math.max(0, Math.min(1, percento / 100));
   const gradiValore = 180 * frazione; // angolo dal lato sinistro
@@ -38,21 +47,27 @@ export default function Misuratore({ percento, livello, etichetta, sotto, onInfo
   const esterne = Array.from({ length: 13 }, (_, i) => i);
   const interne = Array.from({ length: 11 }, (_, i) => i + 1);
   const accesa = (i: number) => !vuoto && 15 * i <= gradiValore + 3;
-  const testo = vuoto ? '' : formatProbabilita(frazione).replace(/\s+%/, '%');
+  const testo = vuoto ? '' : testoFisso ?? formatProbabilita(frazione).replace(/\s+%/, '%');
+  // segno della soglia: attraversa l'arco; la parola sta appena fuori dall'arco, sopra il segno (la tacca esterna lì non si disegna)
+  const gSoglia = soglia ? 180 - 180 * Math.max(0, Math.min(1, soglia.percento / 100)) : 0;
+  const [s0x, s0y] = pt(gSoglia, R - SPESSORE / 2 - 5);
+  const [s1x, s1y] = pt(gSoglia, R + SPESSORE / 2 + 5);
+  const [lx, ly] = pt(gSoglia, R + SPESSORE / 2 + 9);
 
   return (
     <div className="relative w-full select-none" style={{ containerType: 'inline-size', aspectRatio: `390 / ${VB_H}` }}>
       <svg viewBox={`0 ${VB_Y} 390 ${VB_H}`} className="absolute inset-0 w-full h-full overflow-visible" role="img"
-        aria-label={vuoto ? 'Probabilità stimata di superare il test: ancora nessuna stima' : `Probabilità stimata di superare il test: ${testo}`}>
+        aria-label={ariaLabel ?? (vuoto ? 'Probabilità stimata di superare il test: ancora nessuna stima' : `Probabilità stimata di superare il test: ${testo}`)}>
         {/* tacche esterne: più lunghe ogni tre, colorate fino al valore */}
         {esterne.map(i => {
           const g = 180 - 15 * i;
+          if (soglia && Math.abs(g - gSoglia) < 9) return null;
           const [a, b] = pt(g, 161.1); const [c, d] = pt(g, i % 3 === 0 ? 171.4 : 167.3);
           return <line key={`e${i}`} x1={a} y1={b} x2={c} y2={d} strokeWidth="1.33" strokeLinecap="round" opacity="0.55"
             style={{ stroke: accesa(i) ? col : 'var(--color-tacca)' }} />;
         })}
         {/* tacche interne, sottili */}
-        {interne.map(i => {
+        {!soglia && interne.map(i => {
           const g = 180 - 15 * i;
           const [a, b] = pt(g, 112.4); const [c, d] = pt(g, 105.2);
           const on = accesa(i);
@@ -62,15 +77,22 @@ export default function Misuratore({ percento, livello, etichetta, sotto, onInfo
 
         {/* traccia: nel tema scuro un gradino più chiara (tacca), così si vede sul fondo */}
         <path d={arcoFondo} fill="none" strokeWidth={SPESSORE} strokeLinecap="round" className="stroke-linea dark:stroke-tacca" />
-        {!vuoto && frazione > 0 && <path d={arcoValore} fill="none" stroke={fine} strokeWidth={SPESSORE} strokeLinecap="round" />}
+        {/* finché l'arco colorato è più corto del pallino (valori bassi, es. 4 % o 1/30) non si disegna: la sua estremità tonda
+            sporgerebbe sotto l'anello come un «8». Il valore lo porta il pallino, che resta colorato. */}
+        {!vuoto && R * (gradiValore * Math.PI) / 180 >= ANELLO * 2 && <path d={arcoValore} fill="none" stroke={fine} strokeWidth={SPESSORE} strokeLinecap="round" />}
         {!vuoto && (
           <>
             {/* anello del marcatore: bianco in chiaro, chiaro in scuro (come una maniglia); piatto, senza alone né ombra */}
-            <circle cx={px} cy={py} r="17.45" className="fill-superficie dark:fill-testo" />
+            <circle cx={px} cy={py} r={ANELLO} className="fill-superficie dark:fill-testo" />
             <circle cx={px} cy={py} r="10.26" style={{ fill: fine }} />
           </>
         )}
+        {soglia && <line x1={s0x} y1={s0y} x2={s1x} y2={s1y} strokeWidth="4" strokeLinecap="round" className="stroke-testo" />}
       </svg>
+      {soglia && (
+        <span aria-hidden="true" className="pointer-events-none absolute -translate-x-1/2 -translate-y-full whitespace-nowrap font-bold text-testo"
+          style={{ left: `${(lx / 390) * 100}%`, top: pct(ly), fontSize: `max(var(--text-s1), ${cq(13)})`, lineHeight: 1 }}>{soglia.etichetta}</span>
+      )}
 
       {/* (i): apre il foglio che spiega la stima */}
       {onInfo && !vuoto && (

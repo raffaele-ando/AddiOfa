@@ -19,7 +19,7 @@ test('legali: nessun «bozza» e nessun «contatto: indicato nel sito»', () => 
 
 test('privacy: elenca i dati raccolti, i destinatari, la base giuridica, la conservazione e i diritti', () => {
   const t = testo('privacy');
-  for (const parola of ['email del Politecnico', 'nome', 'percorso di studi', 'scuola, sede, livello, corso, anno', 'come ci hai conosciuto', 'consensi', 'Cloudflare', 'Google', 'Firebase', 'art. 6.1.a', 'art. 6.1.b', 'Garante', 'Esporta', 'Cancella dal dispositivo', 'Elimina', 'non verificata', 'Verifica con un link', 'cookie di tracciamento', 'profilazione commerciale']) {
+  for (const parola of ['email del Politecnico', 'nome', 'percorso di studi', 'scuola, sede, livello, corso, anno', 'come ci hai conosciuto', 'consensi', 'Cloudflare', 'Google', 'Firebase', 'art. 6.1.a', 'art. 6.1.b', 'Garante', 'Esporta i tuoi dati', 'Cancella i dati di questo dispositivo', 'Elimina', 'non verificata', 'Verifica con un link', 'cookie di tracciamento', 'profilazione commerciale']) {
     assert.ok(t.toLowerCase().includes(parola.toLowerCase()), `manca: ${parola}`);
   }
   const titoli = LEGAL_DOCS.privacy.sezioni.map(s => s.titolo);

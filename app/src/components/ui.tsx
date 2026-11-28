@@ -3,6 +3,7 @@ import { Icona, type NomeIcona } from '../brand/icone/Icona';
 import { Illustrazione } from '../brand/Illustrazione';
 import { cn } from '../lib/utils';
 import { playTapSound } from '../lib/audio';
+import { useSchermoAlto } from '../hooks/useSchermoAlto';
 
 // Mattoncini condivisi dalle schermate del funnel (onboarding, piani, prontuario), nello stile del Brand Kit.
 //
@@ -12,28 +13,33 @@ import { playTapSound } from '../lib/audio';
 // Quattro modelli: Storia (Eroe + titolo + righe), Domanda (etichetta + domanda + opzioni), Lista (titolo + ricerca + elenco), Modulo (titolo + campi).
 // Le schermate che non passano `testata` né `piede` (Legal, esercizi) restano come prima, con il solo limite di larghezza su desktop.
 
-export function Screen({ children, className, testata, piede }: {
+export function Screen({ children, className, testata, piede, piedeFisso }: {
   children: ReactNode;
   className?: string;
   /** Testata fissa (di solito `<TopBar … />`): non scorre e non cambia mai posto né altezza. */
   testata?: ReactNode;
-  /** Piè di pagina fisso: il pulsante principale (e, sopra o sotto, una riga di micro-testo o un secondo pulsante). */
+  /** Piè di pagina: il pulsante principale (e, sopra o sotto, una riga di micro-testo o un secondo pulsante). Fisso sul telefono, dopo il contenuto su schermi alti. */
   piede?: ReactNode;
+  /** Il piè di pagina resta fisso anche su schermi alti (es. l'anno sotto un elenco lungo di corsi: deve restare in vista). */
+  piedeFisso?: boolean;
 }) {
   const nuovo = testata !== undefined || piede !== undefined;
+  const alto = useSchermoAlto() && !piedeFisso;
   return (
-    // Su desktop una sola colonna da 480 px, la stessa del telefono: si progetta una volta sola.
-    <div className="h-full w-full sm:max-w-[480px] sm:mx-auto bg-superficie sm:rounded-2xl sm:border sm:border-linea overflow-hidden shadow-sm dark:shadow-none transition-colors duration-100 flex flex-col">
-      {testata !== undefined && <div className="shrink-0 px-5 sm:px-6 pt-1 sm:pt-4">{testata}</div>}
+    // Su tablet e computer i passi a tutto schermo stanno in una colonna da 640 px al centro della colonna dell'app (px-centrato, index.css)
+    <div className="h-full w-full bg-superficie overflow-hidden transition-colors duration-100 flex flex-col">
+      {testata !== undefined && <div className="shrink-0 px-centrato pt-1 sm:pt-4">{testata}</div>}
       <div className={cn(
-        'flex flex-col flex-1 min-h-0 gap-4 overflow-y-auto scrollbar-hide',
-        nuovo ? cn('px-5 sm:px-6', testata !== undefined ? 'pt-1' : 'pt-5 sm:pt-6', piede !== undefined ? 'pb-3' : 'pb-5 sm:pb-6') : 'p-5 sm:p-8',
+        'flex flex-col flex-1 min-h-0 gap-4 overflow-y-auto scrollbar-hide px-centrato',
+        nuovo ? cn(testata !== undefined ? 'pt-1' : 'pt-5 sm:pt-6', piede !== undefined && !alto ? 'pb-3' : 'pb-5 sm:pb-6') : 'py-5 sm:py-8',
         className,
       )}>
         {children}
+        {/* su tablet e computer alti il pulsante segue il contenuto; sul telefono resta fisso in fondo */}
+        {piede !== undefined && alto && <div className="flex flex-col gap-2 pt-2">{piede}</div>}
       </div>
-      {piede !== undefined && (
-        <div className="relative shrink-0 flex flex-col gap-2 px-5 sm:px-6 pt-3 pb-5 sm:pb-6 before:pointer-events-none before:absolute before:inset-x-0 before:-top-4 before:h-4 before:bg-[linear-gradient(in_oklch_to_top,var(--color-superficie),transparent)]">
+      {piede !== undefined && !alto && (
+        <div className="relative shrink-0 flex flex-col gap-2 px-centrato pt-3 pb-5 sm:pb-6 before:pointer-events-none before:absolute before:inset-x-0 before:-top-4 before:h-4 before:bg-[linear-gradient(in_oklch_to_top,var(--color-superficie),transparent)]">
           {piede}
         </div>
       )}
@@ -157,7 +163,7 @@ export function ChoiceCard({ selected, onClick, title, subtitle, avanza }: {
 }
 
 /** Scelta fra poche voci corte in una riga (Sì / No / Non so, livello, anno): pillole larghe uguali, altezza 56 px. */
-export function Segmenti<T extends string | number>({ voci, valore, onChange, etichetta, className, compatto }: {
+export function Segmenti<T extends string | number>({ voci, valore, onChange, etichetta, className, compatto, disabled }: {
   voci: { id: T; nome: string }[];
   valore: T | null | undefined;
   onChange: (id: T) => void;
@@ -165,6 +171,8 @@ export function Segmenti<T extends string | number>({ voci, valore, onChange, et
   className?: string;
   /** Altezza 48 px (livello, anno) invece di 56. */
   compatto?: boolean;
+  /** Tutte spente (si spiega accanto perché). */
+  disabled?: boolean;
 }) {
   return (
     // pulsanti con aria-pressed (non radio): ognuno è una fermata di Tab e la scelta porta avanti da sola, quindi niente frecce che sceglierebbero
@@ -172,9 +180,9 @@ export function Segmenti<T extends string | number>({ voci, valore, onChange, et
       {voci.map(v => {
         const sel = valore === v.id;
         return (
-          <button key={String(v.id)} type="button" aria-pressed={sel} onClick={() => { playTapSound(); onChange(v.id); }}
+          <button key={String(v.id)} type="button" aria-pressed={sel} disabled={disabled} onClick={() => { playTapSound(); onChange(v.id); }}
             className={cn(
-              'rounded-2xl border px-2 text-s2 leading-[22px] font-semibold transition-colors duration-100',
+              'rounded-2xl border px-2 text-s2 leading-[22px] font-semibold transition-colors duration-100 disabled:border-dashed disabled:bg-transparent disabled:text-testo-tenue disabled:hover:bg-transparent',
               compatto ? 'min-h-12' : 'min-h-14',
               sel ? 'border-azione ring-1 ring-azione bg-azione-tinta text-azione-testo' : 'border-tacca bg-superficie-2 text-testo hover:bg-linea',
             )}>

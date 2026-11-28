@@ -129,3 +129,15 @@ test('il formato è uno solo: 30 domande, 15 minuti, soglia 25, 4 opzioni', () =
   assert.deepEqual(EXAM, { questions: 30, minutes: 15, passMark: 25, options: 4 });
   assert.ok(questions.every(q => q.options.length === 4), 'tutte le domande del banco hanno 4 opzioni');
 });
+
+test('simulazione: quota fissa per livello, nelle proporzioni del banco', async () => {
+  const { questions } = await import('../../src/data/questions');
+  const { quotePerLivello } = await import('../../src/lib/exam');
+  const quote = quotePerLivello(questions, 30);
+  assert.equal([...quote.values()].reduce((a, b) => a + b, 0), 30);
+  for (let i = 0; i < 5; i++) {
+    const scelte = selectExamQuestions(questions, EXAM);
+    assert.equal(scelte.length, 30);
+    for (const [lv, n] of quote) assert.equal(scelte.filter(q => (q.level ?? '') === lv).length, n, `livello ${lv}`);
+  }
+});

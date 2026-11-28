@@ -47,14 +47,14 @@ const MODI: ModoCard[] = [
   { id: 'recall', tono: 'azione', icona: 'modo-richiamo', nome: 'Richiamo', riga: 'Componi la frase da zero' },
 ];
 
-const TESSERA = 'brand-premibile flex min-h-[132px] flex-col items-start gap-1 rounded-xl bg-superficie-2 border border-linea p-3.5 text-left';
+const TESSERA = 'brand-premibile flex min-h-[132px] flex-col items-start gap-1 rounded-xl border border-linea bg-superficie p-3.5 text-left';
 
 /** Riga con la sua icona in una tessera da 48 px (Frasi utili, Riepilogo di grammatica): stesso trattamento per tutte e due. */
 function RigaTesto({ icona, tono, nome, riga, onClick }: { icona: NomeIcona; tono: Tono; nome: string; riga: string; onClick?: () => void }) {
   if (!onClick) return null;
   return (
     <button type="button" onClick={() => { playTapSound(); onClick(); }}
-      className="brand-premibile flex w-full items-center gap-3.5 rounded-xl border border-linea bg-superficie-2 p-3 pr-4 text-left">
+      className="brand-premibile flex w-full items-center gap-3.5 rounded-xl border border-linea bg-superficie p-3 pr-4 text-left">
       <IconaTono tono={tono} lato={48} className="rounded-xl"><Icona nome={icona} size={26} /></IconaTono>
       <span className="flex-1 min-w-0">
         <span className="block text-s2 leading-[22px] font-bold text-testo">{nome}</span>
@@ -91,9 +91,9 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
   };
 
   return (
-    <div className="h-full w-full bg-superficie text-testo overflow-hidden flex flex-col" style={{ fontFamily: FONT }}>
+    <div className="h-full w-full bg-fondo text-testo overflow-hidden flex flex-col" style={{ fontFamily: FONT }}>
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
-        <div className="mx-auto w-full max-w-[480px] px-6 pt-[max(16px,env(safe-area-inset-top))] pb-6">
+        <div className="contenuto px-6 lg:px-8 pt-[max(14px,env(safe-area-inset-top))] pb-8">
           <TestataScheda titolo="Esercizi" onProfilo={() => (onOpenProfilo ? onOpenProfilo() : onOpenExtra?.('profilo'))} />
 
           {/* L'unica azione primaria: titolo, che cosa fa, ▶ Inizia. L'illustrazione sta a destra, piccola */}

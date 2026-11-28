@@ -379,7 +379,7 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
   return (
     <div className="h-full w-full bg-superficie sm:rounded-2xl sm:border sm:border-linea overflow-hidden shadow-sm dark:shadow-none transition-colors duration-100">
       <div className="h-full overflow-y-auto scrollbar-hide">
-        <div className="mx-auto w-full max-w-[440px] px-6 pt-[max(14px,env(safe-area-inset-top))] pb-8 flex flex-col gap-6">
+        <div className="mx-auto w-full max-w-[var(--contenuto)] px-6 lg:px-8 pt-[max(14px,env(safe-area-inset-top))] pb-8 flex flex-col gap-6">
           <Intestazione onExit={onExit} />
           {corpo}
         </div>

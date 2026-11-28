@@ -4,7 +4,7 @@ import { DISCLAIMER, OFA_CONSEQUENCES, OFA_RULES_NOTE, EXAM, REAL_TEST_PASS_MARK
 import { pickDiagnosticQuestions, estimatePassProbability, intervalloStima, DIAGNOSTIC_LENGTH } from '../lib/diagnostic';
 import { updateStats } from '../lib/spacedRepetition';
 import { Screen, TopBar, PrimaryButton, SecondaryButton, Segmenti, TastoTesto, Titolo, Eroe, EroeIcona, RigaStoria } from './ui';
-import { Misuratore } from '../brand/componenti';
+import Misuratore from './home/Misuratore';
 import { Icona, type NomeIcona } from '../brand/icone/Icona';
 import Marchio from '../brand/Marchio';
 import FoglioStima from './FoglioStima';
@@ -21,28 +21,32 @@ import { controllaDatiMinimi } from '../lib/progetto/validazione';
 import { inviaLinkVerifica } from '../lib/firebase';
 import type { LegalSection } from '../types';
 import { questions as BANCO } from '../data/questions';
+import { theoryTopics } from '../data/theory';
 import Legal from '../screens/Legal';
 import { CONSENSI_VUOTI } from '../lib/progetto/profilo';
 import { nomeArgomento } from '../lib/studio/nomiArgomenti';
 import { EVENTO_INDIETRO } from '../lib/utils';
-import { OpzioneRisposta } from '../screens/extra/studio/comune';
+import { OpzioneRisposta, TestoDomanda } from '../screens/extra/studio/comune';
 
 interface OnboardingProps {
   appState: AppState;
   onUpdateAppState: (state: AppState) => void;
-  onFinish: (result: OnboardingResult) => void;
+  /** Fine del percorso; `lezione` = id della lezione da aprire subito (un argomento toccato nel risultato). */
+  onFinish: (result: OnboardingResult, lezione?: string) => void;
   /** Solo la registrazione («Completa il profilo»): email, corso, come ci hai conosciuto, consensi. Chi ha già usato l'app non rifà il test di livello. */
   soloRegistrazione?: boolean;
   /** Apre una pagina legale (per il link all'informativa nel passo dei consensi). Senza, il link non compare. */
   onOpenLegal?: (s: LegalSection) => void;
   /** Prima schermata del percorso: la freccia indietro torna da dove si è arrivati (la landing). */
   onEsci?: () => void;
+  /** Si arriva dalla landing, che ha già spiegato «Se non superi…»: il percorso parte da «Arrivi al test…». */
+  daLanding?: boolean;
 }
 
 // Il percorso in corso (passo, risposte, scelte) si tiene in sessionStorage: una ricarica a metà riprende dallo stesso punto,
 // chiudere la scheda lo dimentica. Il consenso non si conserva: dopo una ricarica si spunta di nuovo.
 const CHIAVE_IN_CORSO = 'addiofa_percorso_in_corso';
-interface InCorso { pos: number; answers: Record<string, number>; quiz: string[]; hasOfa: OnboardingResult['hasOfa'] | null; hasCertification: boolean | null; reg: FormRegistrazione }
+interface InCorso { daLanding?: boolean; pos: number; answers: Record<string, number>; quiz: string[]; hasOfa: OnboardingResult['hasOfa'] | null; hasCertification: boolean | null; reg: FormRegistrazione }
 function leggiInCorso(): InCorso | null {
   try {
     const v = JSON.parse(sessionStorage.getItem(CHIAVE_IN_CORSO) ?? 'null') as InCorso | null;
@@ -80,20 +84,15 @@ const MESSAGGI: Record<Livello, { titolo: string; testo: string; icona: NomeIcon
 // su 3-5 domande, non si scrivono percentuali: il risultato mostra il punteggio probabile (fascia) contro la soglia e gli argomenti da ripassare con i loro errori.
 const TESTO_FASCIA: Record<Livello, string> = { alto: 'text-alto-numero', medio: 'text-medio-numero', basso: 'text-basso-numero' };
 
-/** Un testo con «___» (la parola mancante): il vuoto si disegna come un tratto, non come trattini di battitura. */
-function ConVuoto({ testo }: { testo: string }) {
-  const pezzi = testo.split(/(_{2,})/);
-  return <>{pezzi.map((p, i) => /^_{2,}$/.test(p)
-    ? <span key={i} role="img" aria-label="spazio da completare" className="mx-1 inline-block h-[3px] w-12 translate-y-[-0.2em] rounded-full bg-azione align-middle" />
-    : <span key={i}>{p}</span>)}</>;
-}
 
 /** Messaggio di una riga sotto un pulsante o nel piè di pagina. */
 const Micro = ({ children }: { children: ReactNode }) => <p data-testo-ok className="text-center text-s1 leading-[18px] text-testo-tenue">{children}</p>;
 
-export default function Onboarding({ appState, onUpdateAppState, onFinish, soloRegistrazione = false, onOpenLegal, onEsci }: OnboardingProps) {
+export default function Onboarding({ appState, onUpdateAppState, onFinish, soloRegistrazione = false, onOpenLegal, onEsci, daLanding = false }: OnboardingProps) {
   const ripreso = useRef(soloRegistrazione ? null : leggiInCorso());
   const r0 = ripreso.current;
+  // dopo una ricarica vale quello che valeva all'inizio (la sequenza dei passi deve restare la stessa)
+  const senzaPain = useRef(r0 ? !!r0.daLanding : daLanding).current;
   // l'informativa e i termini si aprono sopra il percorso, così chiudendoli si torna allo stesso passo con tutto quello che si è scritto
   const [legale, setLegale] = useState<LegalSection | null>(null);
   // Chi ha già una registrazione completa non la rifà (apre il test dalla Home); gli altri la fanno nel funnel, con i dati già inseriti se c'erano.
@@ -134,8 +133,8 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
     const percorso = chiavePercorso ? chiavePercorso.split(',') as Richiesta[] : [];
     if (soloRegistrazione) return ['email', ...percorso, 'prov', 'consensi'];
     const richieste: Richiesta[] = giaRegistrato.current ? [] : ['email', 'prov', ...percorso, 'consensi'];
-    return cammino({ domande, richieste, racconto: !giaRegistrato.current, avvio: giaRegistrato.current, certOfa: !giaDetto });
-  }, [soloRegistrazione, domande, giaDetto, chiavePercorso]);
+    return cammino({ domande, richieste, racconto: !giaRegistrato.current, senzaPain, avvio: giaRegistrato.current, certOfa: !giaDetto });
+  }, [soloRegistrazione, domande, giaDetto, chiavePercorso, senzaPain]);
   const [pos, setPos] = useState(() => r0?.pos ?? 0);
   const k = passi[Math.min(pos, passi.length - 1)];
   const avanti = () => setPos(p => Math.min(p + 1, passi.length - 1));
@@ -154,6 +153,14 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
     const f = () => indietroBrowser.current();
     window.addEventListener(EVENTO_INDIETRO, f);
     return () => window.removeEventListener(EVENTO_INDIETRO, f);
+  }, []);
+  // Esc sulla prima schermata fa come la freccia: esce (alla Home per chi rifà il test, alla landing per chi arriva da lì); con un foglio aperto lo chiude il foglio
+  const escRef = useRef<() => void>(() => {});
+  escRef.current = () => { if (pos === 0 && !legale && onEsci && !document.querySelector('[role=dialog][aria-modal=true]')) onEsci(); };
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => { if (e.key === 'Escape' && !e.defaultPrevented) escRef.current(); };
+    window.addEventListener('keydown', f);
+    return () => window.removeEventListener('keydown', f);
   }, []);
 
   // il tocco su una scelta evidenzia la voce per un attimo e poi porta avanti da solo (col tasto indietro si corregge)
@@ -190,8 +197,8 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
   useEffect(() => {
     if (soloRegistrazione) return;
     if (k === 'result' || pos === 0) { scriviInCorso(null); return; }
-    scriviInCorso({ pos, answers, quiz: quiz.map(q => q.id), hasOfa, hasCertification, reg: { ...reg, consensi: { ...CONSENSI_VUOTI } } });
-  }, [soloRegistrazione, k, pos, answers, quiz, hasOfa, hasCertification, reg]);
+    scriviInCorso({ daLanding: senzaPain, pos, answers, quiz: quiz.map(q => q.id), hasOfa, hasCertification, reg: { ...reg, consensi: { ...CONSENSI_VUOTI } } });
+  }, [soloRegistrazione, k, pos, answers, quiz, hasOfa, hasCertification, reg, senzaPain]);
 
   const result = (): OnboardingResult => ({
     completedAt: Date.now(),
@@ -200,6 +207,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
     diagnosticCorrect: answered ? correct : undefined,
     diagnosticTotal: answered ? quiz.length : undefined,
     passProbability: answered ? passProb : undefined,
+    argomentiDeboli: answered ? argomentiDaRipassare(quiz, answers).map(x => x.nome) : undefined,
   });
 
   const errori = controllaDatiMinimi({ nome: reg.nome, email: reg.email });
@@ -236,6 +244,9 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
   };
 
   const indiceQ = indiceDomanda(k);
+  // le richieste «Su di te» hanno il loro contatore (fra una domanda e l'altra si sa quante ne mancano): «Su di te · 2 di 7»
+  const richiesteFatte = passi.filter(p => indiceDomanda(p) === null && ['email', 'prov', 'scuola', 'sede', 'livello', 'corso', 'consensi'].includes(p));
+  const suDiTe = richiesteFatte.includes(k) ? `Su di te · ${richiesteFatte.indexOf(k) + 1} di ${richiesteFatte.length}` : 'Su di te';
 
   // ---- La schermata di una domanda di profilo: titolo + campi + piè di pagina
   const barraTesta = (destra?: ReactNode) => <TopBar {...barra} onBack={daIndietro} destra={destra} />;
@@ -274,9 +285,9 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
         <Titolo titolo="Il tuo punto di partenza" sotto={`Hai risposto bene a ${correct} ${correct === 1 ? 'domanda' : 'domande'} su ${quiz.length}.`} />
 
         {/* 1. L'arco: la probabilità di superare il test, con la sua didascalia */}
-        <div className="flex flex-col items-center">
-          <Misuratore valore={passProb * 100} larghezza={264} etichetta={`Probabilità di superare il test: ${Math.round(passProb * 100)} %`} />
-          <p data-testo-ok className="mt-0 text-center text-s2 leading-[22px] font-semibold text-testo">probabilità di superare il test</p>
+        {/* lo stesso indicatore della Home: stessa forma, stessi colori, stessa (i) che spiega la stima */}
+        <div className="mx-auto w-full max-w-[300px] shrink-0">
+          <Misuratore percento={passProb * 100} livello={livello} etichetta="Probabilità stimata" sotto="di superare il test" onInfo={() => setFoglio(true)} />
         </div>
 
         {/* 2. Il punteggio probabile contro la soglia, e che cosa vuol dire */}
@@ -305,15 +316,30 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
         {/* 3. Da dove cominciare */}
         <section aria-label="Da dove cominciare" className="flex flex-col gap-2">
           <h3 data-testo-ok className="text-s3 leading-[24px] font-semibold text-testo">Da dove cominciare</h3>
+          {argomenti.length > 0 && <p data-testo-ok className="-mt-1 text-s1 leading-[18px] text-testo-tenue">Tocca un argomento per aprire la sua lezione. Li ritrovi anche nella Home.</p>}
           {argomenti.length > 0 ? (
             <>
               <ul className="flex flex-col gap-2">
-                {argomenti.slice(0, tuttiArgomenti ? argomenti.length : 3).map(x => (
-                  <li key={x.nome} className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-tacca bg-superficie-2 px-4 py-2">
-                    <span data-testo-ok className="min-w-0 text-s2 leading-[22px] font-semibold text-testo">{nomeArgomento(x.nome)}</span>
+                {argomenti.slice(0, tuttiArgomenti ? argomenti.length : 3).map(x => {
+                  const lezione = theoryTopics.find(t => t.grammarTopic === x.nome && t.pronta)?.id;
+                  const dentro = <>
+                    <span data-testo-ok className="min-w-0 flex-1 text-s2 leading-[22px] font-semibold text-testo">{nomeArgomento(x.nome)}</span>
                     <span className="shrink-0 text-s2 leading-[20px] tabular-nums text-testo-tenue">{testoErrori(x.errori)}</span>
-                  </li>
-                ))}
+                  </>;
+                  // toccare un argomento salva il risultato e apre la sua lezione
+                  return (
+                    <li key={x.nome}>
+                      {lezione ? (
+                        <button type="button" onClick={() => onFinish(result(), lezione)} aria-label={`${nomeArgomento(x.nome)}, ${testoErrori(x.errori)}: apri la lezione`}
+                          className="brand-premibile flex w-full min-h-12 items-center gap-3 rounded-2xl border border-tacca bg-superficie-2 px-4 py-2 text-left">
+                          {dentro}<Icona nome="avanti" size={18} className="shrink-0 text-testo-tenue" />
+                        </button>
+                      ) : (
+                        <div className="flex min-h-12 items-center gap-3 rounded-2xl border border-tacca bg-superficie-2 px-4 py-2">{dentro}</div>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
               {argomenti.length > 3 && !tuttiArgomenti && (
                 <button type="button" onClick={() => setTuttiArgomenti(true)}
@@ -349,7 +375,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
         <div className="flex flex-col gap-2">
           <p className="text-s1 leading-[18px] font-medium text-testo-tenue tabular-nums" aria-label={`Domanda ${indiceQ + 1} di ${n}`}>Domanda {indiceQ + 1} di {n}{tappa}</p>
           {/* la domanda e le opzioni sono contenuto del test */}
-          <h2 ref={titoloDomanda} tabIndex={-1} data-testo-ok className="text-s4 leading-[32px] font-semibold text-testo outline-none"><ConVuoto testo={q.prompt} /></h2>
+          <h2 ref={titoloDomanda} tabIndex={-1} data-testo-ok className="text-s4 leading-[32px] font-semibold text-testo outline-none"><TestoDomanda testo={q.prompt} /></h2>
         </div>
         {/* la stessa opzione dell'allenamento e della simulazione: cerchio con la lettera, riga da 56 px */}
         <div data-testo-ok className="flex flex-col gap-3">
@@ -401,7 +427,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
     case 'gain':
       return (
         <Screen
-          testata={<TopBar {...barra} onBack={daIndietro} />}
+          testata={<TopBar {...barra} onBack={pos === 0 ? onEsci : daIndietro} />}
           piede={<PrimaryButton onClick={avanti} disabled={quiz.length === 0}>Inizia il test di livello</PrimaryButton>}
         >
           <Eroe nome="piano-superamento" min={112} />
@@ -477,26 +503,32 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
     }
 
     // ---- Email PoliMi: un solo campo; il nome si ricava
-    case 'email':
+    case 'email': {
+      // «Continua» e Invio nel campo fanno la stessa cosa (prima il primo Invio mostrava solo «Ciao …» e ne serviva un secondo)
+      const continuaEmail = () => {
+        if (!emailOk) { setProvato(true); document.querySelector<HTMLInputElement>('input[type=email]')?.focus(); return; }
+        salva(false);
+        avanti();
+      };
       return (
         <Screen
           testata={<TopBar {...barra} onBack={soloRegistrazione ? (pos === 0 ? onEsci : daIndietro) : daIndietro} />}
-          piede={<PrimaryButton onClick={() => {
-            if (!emailOk) { setProvato(true); document.querySelector<HTMLInputElement>('input[type=email]')?.focus(); return; }
-            salva(false);
-            avanti();
-          }}>Continua</PrimaryButton>}
+          piede={<PrimaryButton onClick={continuaEmail}>Continua</PrimaryButton>}
         >
           <Eroe nome="verifica-utente" max={240} />
-          <Titolo etichetta="Su di te" titolo="La tua email PoliMi" sotto={soloRegistrazione && pos === 0 ? `Manca solo la tua iscrizione: ${passi.length} passi brevi, poi torni all'app.` : 'Ci serve per creare la tua iscrizione.'} />
-          <CampoEmail form={reg} onChange={setReg} provato={provato}
-            verificata={leggiProgetto(appState).profilo?.emailVerificata && leggiProgetto(appState).profilo?.email === reg.email.trim().toLowerCase()}
-            onInviaVerifica={async () => {
-              if (!emailOk || !salva(false)) return { ok: false as const, messaggio: 'Scrivi prima il tuo nome.' };
-              return inviaLinkVerifica(reg.email);
-            }} />
+          <Titolo etichetta={suDiTe} titolo="La tua email PoliMi" sotto={soloRegistrazione && pos === 0 ? `Manca solo la tua iscrizione: ${passi.length} passi brevi, poi torni all'app.` : 'Ci serve per creare la tua iscrizione.'} />
+          <form noValidate onSubmit={e => { e.preventDefault(); continuaEmail(); }}>
+            <CampoEmail form={reg} onChange={setReg} provato={provato}
+              verificata={leggiProgetto(appState).profilo?.emailVerificata && leggiProgetto(appState).profilo?.email === reg.email.trim().toLowerCase()}
+              onInviaVerifica={async () => {
+                if (!emailOk || !salva(false)) return { ok: false as const, messaggio: 'Scrivi prima il tuo nome.' };
+                return inviaLinkVerifica(reg.email);
+              }} />
+            <button type="submit" hidden aria-hidden="true" tabIndex={-1} />
+          </form>
         </Screen>
       );
+    }
 
     // ---- «Come ci hai conosciuto?»: una domanda come le altre, ma non conta nel punteggio né nel x/10. Il tocco avanza da solo; «Salta» in alto.
     case 'prov':
@@ -507,7 +539,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           piede={<Micro>Tocca una voce per continuare.</Micro>}
         >
           <EroeIcona icona="provenienza" max={112} />
-          <Titolo etichetta="Su di te" titolo="Come ci hai conosciuto?" sotto="Ci aiuta a capire dove farci trovare." />
+          <Titolo etichetta={suDiTe} titolo="Come ci hai conosciuto?" sotto="Ci aiuta a capire dove farci trovare." />
           <ScelteProvenienza valore={reg.provenienza} onChange={id => {
             setReg({ ...reg, provenienza: id });
             salva(false);
@@ -529,7 +561,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           piede={<Micro>Tocca una voce per continuare.</Micro>}
         >
           {eroe ? <Eroe nome={eroe} max={200} /> : <EroeIcona icona="percorso-livello" max={112} />}
-          <Titolo etichetta="Su di te" titolo={TITOLO_RICHIESTA[k]} />
+          <Titolo etichetta={suDiTe} titolo={TITOLO_RICHIESTA[k]} />
           <SceltePasso passo={k} scelte={reg.percorso} onScelto={id => {
             // riscegliere la stessa voce non cancella le scelte dopo; sceglierne un'altra sì
             if (reg.percorso[k] !== id) setReg(r => ({ ...r, percorso: scegli(r.percorso, k, id) }));
@@ -540,24 +572,23 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
       );
     }
 
-    // ---- Il corso e l'anno: l'elenco dei corsi di quella scuola, sede e livello; scelto il corso compaiono gli anni e il tocco su un anno avanza da solo
+    // ---- Il corso e l'anno nello stesso passo: l'elenco scorre con la pagina (con la ricerca attaccata in alto), l'anno sta fermo nel piè di pagina
+    // e si accende quando c'è il corso; il tocco su un anno porta avanti. La schermata non cambia forma quando si sceglie.
     case 'corso':
       return (
-        <Screen
+        <Screen piedeFisso
           testata={<TopBar {...barra} onBack={daIndietro} />}
           piede={
-            // la domanda sull'anno c'è fin dall'inizio, nello stesso posto: la schermata non cambia forma quando si sceglie il corso
-            <div className="flex flex-col gap-2">
-              <p id="dom-anno" data-testo-ok className="text-s2 leading-[20px] font-semibold text-testo">In che anno sei?</p>
-              {reg.percorso.corso
-                ? <PilloleAnno scelte={reg.percorso} onScelto={anno => { setReg(r => ({ ...r, percorso: { ...r.percorso, anno } })); salva(false); poi(avanti); }} />
-                : <p data-testo-ok className="flex min-h-12 items-center justify-center rounded-2xl border border-dashed border-tacca px-3 text-center text-s2 leading-[20px] text-testo-tenue">Prima tocca il tuo corso qui sopra.</p>}
+            <div role="group" aria-labelledby="dom-anno" className="flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-3">
+                <p id="dom-anno" data-testo-ok className="text-s2 leading-[20px] font-semibold text-testo">In che anno sei?</p>
+                {!reg.percorso.corso && <p data-testo-ok className="text-s1 leading-[18px] text-testo-tenue">Prima scegli il corso</p>}
+              </div>
+              <PilloleAnno disabled={!reg.percorso.corso} scelte={reg.percorso} onScelto={anno => { setReg(r => ({ ...r, percorso: { ...r.percorso, anno } })); salva(false); poi(avanti); }} />
             </div>}
         >
-          <Eroe nome="ricerca" max={160} />
-          <Titolo etichetta="Su di te" titolo={TITOLO_RICHIESTA.corso} />
-          {/* l'elenco ha una quota fissa dello spazio (3 a 1 con il disegno): cercando, il campo non si sposta */}
-          <ElencoCorsi className="flex-[3_1_0%]" scelte={reg.percorso} onScelto={id => { if (reg.percorso.corso !== id) setReg(r => ({ ...r, percorso: { ...r.percorso, corso: id, anno: undefined } })); }} />
+          <Titolo etichetta={suDiTe} titolo={TITOLO_RICHIESTA.corso} />
+          <ElencoCorsi scelte={reg.percorso} onScelto={id => { if (reg.percorso.corso !== id) setReg(r => ({ ...r, percorso: { ...r.percorso, corso: id, anno: undefined } })); }} />
         </Screen>
       );
 
@@ -578,7 +609,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           </>}
         >
           <EroeIcona icona="consensi" max={112} />
-          <Titolo etichetta="Su di te" titolo="Termini e privacy" sotto="Serve per usare l'app: prove, sfide e classifica. Leggi prima di accettare." />
+          <Titolo etichetta={suDiTe} titolo="Termini e privacy" sotto="Serve per usare l'app: prove, sfide e classifica. Leggi prima di accettare." />
           <CampiConsensi consensi={reg.consensi} onChange={c => setReg({ ...reg, consensi: c })} onOpenLegal={onOpenLegal ? setLegale : undefined} />
         </Screen>
       );

@@ -1,50 +1,97 @@
-// Campo data in italiano: tre menu «Giorno · Mese · Anno». Il campo nativo `type=date` mostra mm/dd/yyyy nei browser impostati in inglese
-// (la lingua della pagina non basta, la sceglie il browser): qui l'ordine e i nomi dei mesi sono sempre quelli italiani, in ogni browser, e il tocco è da 44 px.
-// Il valore è «2026-11-20» (come prima) oppure null.
-import { useId } from 'react';
-import { cn } from '../../../lib/utils';
-import { NOMI_MESI, leggiData } from '../../../lib/profilo/giorni';
+// Campo data dell'app (al posto dei tre menu nativi «Giorno · Mese · Anno», che usavano il menu del sistema anche in tema scuro):
+// un pulsante con la data scritta in italiano che apre un foglio con il calendario del mese (lunedì per primo, nomi dei mesi italiani,
+// giorni da 44 px, oggi segnato, il giorno scelto pieno). Le frecce cambiano mese; con la tastiera le frecce si muovono fra i giorni.
+// Il valore è «2026-11-20» (come prima) oppure null. Gli anni possibili sono quelli di `anni` (più quello della data salvata, se è fuori).
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { Icona } from '../../../brand/icone/Icona';
+import { playTapSound } from '../../../lib/audio';
+import { chiaveGiorno, cn } from '../../../lib/utils';
+import { INTESTAZIONE_SETTIMANA, NOMI_MESI, leggiData, meseCalendario, spostaMese } from '../../../lib/profilo/giorni';
+import { FoglioInfo } from '../ui';
 
-const SELECT = 'h-11 w-full min-w-0 rounded-xl border border-bordo-campo bg-superficie px-2.5 text-s2 text-testo focus:border-azione focus:outline-none focus:ring-2 focus:ring-azione/30';
-
-const giorniDelMese = (anno: number, mese: number) => new Date(anno, mese + 1, 0).getDate();
-const due = (n: number) => String(n).padStart(2, '0');
+const NOMI_GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+const dataLunga = (d: Date) => `${NOMI_GIORNI[d.getDay()]} ${d.getDate()} ${NOMI_MESI[d.getMonth()]} ${d.getFullYear()}`;
+const maiuscola = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export default function CampoData({ valore, onCambia, anni, className }: { valore: string | null; onCambia: (v: string | null) => void; anni: number[]; className?: string }) {
-  const id = useId();
-  const d = valore ? leggiData(valore) : null;
-  const g = d ? d.getDate() : 0, m = d ? d.getMonth() : -1, a = d ? d.getFullYear() : 0;
-  // ogni scelta ricompone la data; il giorno si riporta alla fine del mese se non esiste (31 → 30 in novembre)
-  const compone = (gg: number, mm: number, aa: number) => {
-    if (!gg || mm < 0 || !aa) return; // finché mancano pezzi non c'è una data
-    const ok = Math.min(gg, giorniDelMese(aa, mm));
-    onCambia(`${aa}-${due(mm + 1)}-${due(ok)}`);
+  const scelta = valore ? leggiData(valore) : null;
+  const oggi = new Date();
+  const elencoAnni = scelta && !anni.includes(scelta.getFullYear()) ? [...anni, scelta.getFullYear()].sort((x, y) => x - y) : anni;
+  const primoAnno = elencoAnni[0], ultimoAnno = elencoAnni[elencoAnni.length - 1];
+  const [aperto, setAperto] = useState(false);
+  const partenza = scelta ?? oggi;
+  const [vista, setVista] = useState({ anno: partenza.getFullYear(), mese: partenza.getMonth() });
+  // il giorno con il fuoco (per le frecce della tastiera)
+  const [fuoco, setFuoco] = useState(chiaveGiorno(partenza));
+  const griglia = useRef<HTMLDivElement>(null);
+
+  const apri = () => {
+    const d = scelta ?? oggi;
+    setVista({ anno: d.getFullYear(), mese: d.getMonth() });
+    setFuoco(chiaveGiorno(d));
+    setAperto(true);
   };
-  // se la data salvata è di un anno fuori elenco, l'anno resta scelto
-  const elencoAnni = a && !anni.includes(a) ? [...anni, a].sort((x, y) => x - y) : anni;
+  // il fuoco va sul giorno scelto (o su oggi) quando il foglio si apre e quando si cambia giorno con le frecce
+  useEffect(() => {
+    if (!aperto) return;
+    const t = setTimeout(() => griglia.current?.querySelector<HTMLButtonElement>(`[data-giorno="${fuoco}"]`)?.focus(), 30);
+    return () => clearTimeout(t);
+  }, [aperto, fuoco, vista]);
+
+  const mese = meseCalendario(vista.anno, vista.mese, new Map(), oggi, valore);
+  const prec = spostaMese(vista.anno, vista.mese, -1), succ = spostaMese(vista.anno, vista.mese, 1);
+  const puoPrec = prec.anno >= primoAnno, puoSucc = succ.anno <= ultimoAnno;
+  const vai = (delta: number) => { const m = spostaMese(vista.anno, vista.mese, delta); setVista(m); setFuoco(chiaveGiorno(new Date(m.anno, m.mese, 1))); };
+
+  const scegli = (data: string) => { playTapSound(); onCambia(data); setAperto(false); };
+  const tasto = (e: KeyboardEvent<HTMLDivElement>) => {
+    const passo = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (!passo) return;
+    e.preventDefault();
+    const d = leggiData(fuoco) ?? oggi;
+    const n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + passo);
+    if (n.getFullYear() < primoAnno || n.getFullYear() > ultimoAnno) return;
+    if (n.getMonth() !== vista.mese || n.getFullYear() !== vista.anno) setVista({ anno: n.getFullYear(), mese: n.getMonth() });
+    setFuoco(chiaveGiorno(n));
+  };
+
   return (
-    <div lang="it" role="group" aria-label="Data del test" className={cn('grid grid-cols-[72px_minmax(0,1fr)_92px] gap-2', className)}>
-      <div>
-        <label htmlFor={`${id}-g`} className="mb-1 block text-s1 leading-[16px] font-semibold text-testo-tenue">Giorno</label>
-        <select id={`${id}-g`} className={SELECT} value={g || ''} onChange={e => compone(Number(e.target.value), m < 0 ? new Date().getMonth() : m, a || elencoAnni[0])}>
-          <option value="">–</option>
-          {Array.from({ length: m >= 0 && a ? giorniDelMese(a, m) : 31 }, (_, i) => i + 1).map(n => <option key={n} value={n}>{n}</option>)}
-        </select>
-      </div>
-      <div>
-        <label htmlFor={`${id}-m`} className="mb-1 block text-s1 leading-[16px] font-semibold text-testo-tenue">Mese</label>
-        <select id={`${id}-m`} className={SELECT} value={m < 0 ? '' : m} onChange={e => compone(g || 1, Number(e.target.value), a || elencoAnni[0])}>
-          <option value="">–</option>
-          {NOMI_MESI.map((n, i) => <option key={n} value={i}>{n[0].toUpperCase() + n.slice(1)}</option>)}
-        </select>
-      </div>
-      <div>
-        <label htmlFor={`${id}-a`} className="mb-1 block text-s1 leading-[16px] font-semibold text-testo-tenue">Anno</label>
-        <select id={`${id}-a`} className={SELECT} value={a || ''} onChange={e => compone(g || 1, m < 0 ? new Date().getMonth() : m, Number(e.target.value))}>
-          <option value="">–</option>
-          {elencoAnni.map(n => <option key={n} value={n}>{n}</option>)}
-        </select>
-      </div>
-    </div>
+    <>
+      <button type="button" onClick={() => { playTapSound(); apri(); }} aria-haspopup="dialog" aria-label={scelta ? `Data del test: ${dataLunga(scelta)}. Cambia` : 'Scegli la data del test'}
+        className={cn('brand-premibile flex min-h-12 w-full items-center gap-3 rounded-xl border border-bordo-campo bg-superficie px-3.5 text-left text-s2 text-testo', className)}>
+        <Icona nome="calendario" size={20} className="shrink-0 text-azione-testo" />
+        <span className={cn('min-w-0 flex-1', scelta ? 'font-semibold' : 'text-testo-tenue')}>{scelta ? maiuscola(dataLunga(scelta)) : 'Scegli la data'}</span>
+        <Icona nome="espandi" size={18} className="shrink-0 text-testo-tenue" />
+      </button>
+
+      <FoglioInfo aperto={aperto} onChiudi={() => setAperto(false)} titolo="Data del test">
+        <div className="flex items-center justify-between gap-2">
+          <button type="button" onClick={() => vai(-1)} disabled={!puoPrec} aria-label="Mese precedente"
+            className="grid h-11 w-11 place-items-center rounded-xl text-testo hover:bg-linea disabled:opacity-30"><Icona nome="indietro" size={24} /></button>
+          <p aria-live="polite" className="text-s3 leading-[24px] font-bold text-testo">{mese.etichetta}</p>
+          <button type="button" onClick={() => vai(1)} disabled={!puoSucc} aria-label="Mese successivo"
+            className="grid h-11 w-11 place-items-center rounded-xl text-testo hover:bg-linea disabled:opacity-30"><Icona nome="avanti" size={24} /></button>
+        </div>
+        <div aria-hidden="true" className="mt-2 grid grid-cols-7 text-center text-s1 leading-[16px] font-semibold text-testo-tenue">
+          {INTESTAZIONE_SETTIMANA.map((g, i) => <span key={i} className="py-1">{g}</span>)}
+        </div>
+        <div ref={griglia} role="group" aria-label={mese.etichetta} onKeyDown={tasto} className="grid grid-cols-7 gap-1">
+          {mese.settimane.flat().map(c => {
+            const sel = c.data === valore;
+            const d = leggiData(c.data)!;
+            return (
+              <button key={c.data} type="button" data-giorno={c.data} tabIndex={c.data === fuoco ? 0 : -1} onClick={() => scegli(c.data)}
+                aria-label={`${maiuscola(dataLunga(d))}${c.oggi ? ', oggi' : ''}`} aria-pressed={sel}
+                className={cn('grid h-11 place-items-center rounded-xl text-s2 tabular-nums transition-colors duration-100',
+                  sel ? 'bg-azione font-bold text-azione-su' : c.delMese ? 'font-semibold text-testo hover:bg-linea' : 'text-testo-tenue hover:bg-linea',
+                  c.oggi && !sel && 'ring-2 ring-inset ring-azione/50')}>
+                {c.giorno}
+              </button>
+            );
+          })}
+        </div>
+        <p data-testo-ok className="mt-3 text-s1 leading-[18px] text-testo-tenue">Il giorno con il cerchio è oggi.</p>
+      </FoglioInfo>
+    </>
   );
 }

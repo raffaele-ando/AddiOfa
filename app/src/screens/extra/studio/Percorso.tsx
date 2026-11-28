@@ -62,7 +62,7 @@ export default function Percorso() {
           <Bottone variante="secondario" onClick={indietro} icona={<Icona nome="indietro" size={18} />}>Indietro</Bottone>
         </StatoVuoto></div>
       ) : (
-        <div className="mt-4 rounded-xl bg-superficie-2 p-4">
+        <div className="mt-4 rounded-xl border border-linea bg-superficie p-4">
           <div className="flex items-center gap-4">
             <Arte nome="piano-superamento" lato={72} />
             <div className="flex-1 min-w-0">

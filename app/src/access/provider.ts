@@ -52,4 +52,12 @@ export interface DataProvider {
   /** Prepara una simulazione: 30 domande diverse tra loro, opzioni rimescolate. */
   startExam(): Promise<ExamSession>;
   submitExam(sessionId: string, answers: Record<string, number | null>, elapsedSeconds: number): Promise<ExamResult>;
+
+  /** Fotografia di una simulazione in corso (id, inizio, domande con l'ordine delle opzioni), da salvare: una ricarica la riprende. */
+  fotografaExam?(sessionId: string): FotoSimulazione | null;
+  /** Riapre una simulazione da una fotografia (dopo una ricarica); null se le domande non ci sono più. */
+  riprendiExam?(foto: FotoSimulazione): ExamSession | null;
 }
+
+/** Simulazione in corso, serializzabile: per ogni domanda l'ordine delle opzioni mostrato (indici delle opzioni originali). */
+export interface FotoSimulazione { id: string; startedAt: number; domande: { id: string; ordine: number[] }[] }

@@ -59,7 +59,7 @@ export default function Simulazioni() {
           )}
         </div>
         {elenco.length === 0 ? (
-          <p data-testo-ok className="rounded-xl bg-superficie-2 px-4 py-5 text-center text-s2 leading-[22px] text-testo-tenue">Non hai ancora svolto simulazioni.</p>
+          <p data-testo-ok className="rounded-xl border border-linea bg-superficie px-4 py-5 text-center text-s2 leading-[22px] text-testo-tenue">Non hai ancora svolto simulazioni.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {elenco.map(s => {
@@ -68,7 +68,7 @@ export default function Simulazioni() {
                 <li key={s.id}>
                   <button type="button" onClick={() => { playTapSound(); vai('simulazione-dettaglio', { id: s.id }); }}
                     aria-label={`Simulazione ${s.numero}, ${dataBreve(s.data)}: ${s.esatte} su ${s.totale}, ${s.superata ? 'superata' : 'sotto la soglia'}`}
-                    className="brand-premibile flex w-full items-center gap-3 rounded-xl bg-superficie-2 p-3 pr-2.5 text-left">
+                    className="brand-premibile flex w-full items-center gap-3 rounded-xl border border-linea bg-superficie p-3 pr-2.5 text-left">
                     <span className="min-w-[58px] text-center" aria-hidden="true">
                       <span className={cn('block text-s4 leading-[28px] font-extrabold tabular-nums', v.numero)}>{s.esatte}</span>
                       <span className="block text-s1 leading-[14px] font-semibold tabular-nums text-testo-tenue">/{s.totale}</span>

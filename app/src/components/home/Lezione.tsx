@@ -44,7 +44,7 @@ export default function Lezioni({ lezioni, onApri, onTutte }: {
   return (
     <section aria-labelledby="titolo-lezioni" className="flex flex-col gap-3">
       <TitoloSezione id="titolo-lezioni" destra={onTutte ? <LinkTutte onClick={onTutte} aria="Tutte le lezioni" testo="Tutte le lezioni" /> : undefined}>Prossima lezione</TitoloSezione>
-      {lezioni.length > 0 && <p data-testo-ok className="-mt-1.5 text-s1 leading-[18px] text-testo-tenue">Il percorso va in ordine, dalla prima lezione non imparata. Gli argomenti da ripassare sono in «Le tue aree».</p>}
+      {lezioni.length > 0 && <p data-testo-ok className="-mt-1.5 text-s1 leading-[18px] text-testo-tenue">Il percorso va in ordine, dalla prima lezione non imparata.</p>}
       {lezioni.length === 0 ? (
         <div role="status" className="flex items-center gap-3 rounded-xl border border-linea dark:border-tacca bg-superficie px-3 py-3">
           <Icona nome="stato-imparata" size={22} className="shrink-0 text-alto-numero" />
@@ -55,6 +55,22 @@ export default function Lezioni({ lezioni, onApri, onTutte }: {
           {lezioni.map(l => <li key={l.topic.id}><RigaLezione lezione={l} onApri={() => onApri(l.topic.id)} /></li>)}
         </ul>
       )}
+    </section>
+  );
+}
+
+/**
+ * «Dal test di livello»: gli argomenti sbagliati nel test (al massimo tre, non ancora imparati), come righe di lezione. Sparisce quando sono imparati.
+ */
+export function DalTest({ lezioni, onApri }: { lezioni: LezionePercorso[]; onApri: (id: string) => void }) {
+  if (lezioni.length === 0) return null;
+  return (
+    <section aria-labelledby="titolo-dal-test" className="flex flex-col gap-3">
+      <TitoloSezione id="titolo-dal-test">Dal test di livello</TitoloSezione>
+      <p data-testo-ok className="-mt-1.5 text-s1 leading-[18px] text-testo-tenue">Gli argomenti che hai sbagliato nel test: riprendili quando vuoi, prima del percorso.</p>
+      <ul className="flex flex-col gap-2">
+        {lezioni.map(l => <li key={l.topic.id}><RigaLezione lezione={l} onApri={() => onApri(l.topic.id)} /></li>)}
+      </ul>
     </section>
   );
 }

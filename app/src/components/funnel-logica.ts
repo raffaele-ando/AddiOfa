@@ -23,6 +23,8 @@ export interface OpzioniCammino {
   richieste: readonly Richiesta[];
   /** Schermata iniziale «Perché farlo» (pain e gain): chi apre il test dalla Home non la rivede. */
   racconto: boolean;
+  /** Chi arriva dalla landing ha già letto «Se non superi…»: il racconto parte da «Arrivi al test…». */
+  senzaPain?: boolean;
   /** Schermata di avvio del test (chi ha già la registrazione e lo rifà). */
   avvio: boolean;
   /** Serve chiedere certificazione e OFA prima del test. */
@@ -37,7 +39,7 @@ export interface OpzioniCammino {
  */
 export function cammino(o: OpzioniCammino): string[] {
   const out: string[] = [];
-  if (o.racconto) out.push('pain', 'gain');
+  if (o.racconto) out.push(...(o.senzaPain ? ['gain'] : ['pain', 'gain']));
   if (o.avvio) out.push('avvio');
   if (o.certOfa) out.push('certOfa');
   const da = ORDINE_RICHIESTE.filter(r => o.richieste.includes(r));

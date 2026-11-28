@@ -1,17 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
 import { ExamHistory, ExamQuestionLog, QuestionClickEvent } from '../types';
-import { cn, EVENTO_INDIETRO, ignoraClicBrevemente } from '../lib/utils';
+import { EVENTO_INDIETRO, ignoraClicBrevemente } from '../lib/utils';
 import { playTapSound, playVictorySound } from '../lib/audio';
 import { Icona } from '../brand/icone/Icona';
 import { IllustrazioneAnimata } from '../brand/IllustrazioneAnimata';
 import { Illustrazione } from '../brand/Illustrazione';
 import { Screen, TopBar } from './ui';
-import { FoglioInfo } from '../screens/extra/ui';
-import { Bottone, OpzioneRisposta, StatoVuoto } from '../screens/extra/studio/comune';
+import { Bottone, StatoVuoto } from '../screens/extra/studio/comune';
 import ConfirmDialog from './ConfirmDialog';
 import EsitoSimulazione from './esito/EsitoSimulazione';
 import { provider } from '../access';
-import type { ExamResult, ExamSession, PublicQuestion } from '../access/provider';
+import type { ExamResult, ExamSession, FotoSimulazione, PublicQuestion } from '../access/provider';
+import QuizInCorso from './quiz/QuizInCorso';
 import { EXAM } from '../config/offer';
 import { loadState } from '../lib/storage';
 import { elencoSimulazioni } from '../lib/studio/simulazioni';
@@ -27,6 +27,8 @@ interface ExamModeProps {
   onExit: () => void;
   /** Se c'è, sotto una domanda sbagliata compare "Studia la regola". */
   onOpenTheory?: (id: string) => void;
+  /** Apre «Segnala un problema» con una domanda delle correzioni (sopra l'esito, che resta com'è). */
+  onSegnala?: (idDomanda: string) => void;
   /** Quante risposte entrano nella stima (diagnostico + simulazioni): serve al foglio "Come viene calcolata la stima" dell'esito. Facoltativa. */
   risposteStima?: number;
   /** Le simulazioni già svolte, per il confronto prima/dopo dell'esito. Facoltativa: se manca si leggono dal salvataggio del dispositivo. */
@@ -35,10 +37,26 @@ interface ExamModeProps {
 
 type Phase = 'select' | 'starting' | 'running' | 'submitting' | 'submitError' | 'done';
 
+// La simulazione in corso si salva nel dispositivo a ogni risposta: una ricarica (o la scheda chiusa per sbaglio) la riprende dallo stesso punto,
+// con le stesse domande, le stesse opzioni, le risposte date e la stessa scadenza. Si toglie alla consegna e uscendo.
+const CHIAVE_IN_CORSO = 'addiofa_simulazione_in_corso';
+interface SimulazioneSalvata { foto: FotoSimulazione; scadenza: number; risposte: Record<string, number>; indice: number; viste: number[]; tempi: Record<string, number> }
+function leggiSalvata(): SimulazioneSalvata | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(CHIAVE_IN_CORSO) ?? 'null') as SimulazioneSalvata | null;
+    return v && v.foto && typeof v.scadenza === 'number' && v.risposte && typeof v.risposte === 'object' ? v : null;
+  } catch { return null; }
+}
+function scriviSalvata(v: SimulazioneSalvata | null) {
+  try { if (v) localStorage.setItem(CHIAVE_IN_CORSO, JSON.stringify(v)); else localStorage.removeItem(CHIAVE_IN_CORSO); } catch { /* memoria non disponibile */ }
+}
+/** C'è una simulazione lasciata a metà da una ricarica (App.tsx la riapre). */
+export function simulazioneInCorso(): boolean { return leggiSalvata() !== null; }
+
 // Un solo formato (EXAM: 30 domande, 15 minuti, soglia 25): non c'è nulla da scegliere e la prova parte da sola
 // (la fase «select» resta solo come stato di attesa dell'avvio, con l'errore se non parte).
 
-export default function ExamMode({ onComplete, onExit, onOpenTheory, risposteStima, storico }: ExamModeProps) {
+export default function ExamMode({ onComplete, onExit, onOpenTheory, onSegnala, risposteStima, storico }: ExamModeProps) {
   const [phase, setPhase] = useState<Phase>('select');
   const [error, setError] = useState<boolean>(false);
   const [session, setSession] = useState<ExamSession | null>(null);
@@ -48,8 +66,7 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, risposteSti
   const [timeLeft, setTimeLeft] = useState(0);
   const [elapsedFinal, setElapsedFinal] = useState(0);
   const [confirm, setConfirm] = useState<null | 'exit' | 'submit'>(null);
-  // Il foglio con la griglia delle 30 domande e le domande già viste (per distinguere «saltata» da «ancora da vedere»)
-  const [griglia, setGriglia] = useState(false);
+  // Le domande già viste (per distinguere «saltata» da «ancora da vedere» nella griglia del quiz)
   const [viste, setViste] = useState<Set<number>>(new Set([0]));
   // La simulazione svolta prima di questa (per il confronto prima/dopo) e se la prova si è chiusa perché il tempo è finito.
   const [precedente, setPrecedente] = useState<PuntiConfronto | null>(null);
@@ -75,17 +92,47 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, risposteSti
     return () => { aliveRef.current = false; };
   }, []);
 
-  // La prova parte da sola.
+  // La prova parte da sola; se ce n'è una lasciata a metà da una ricarica, riprende quella.
   const partito = useRef(false);
   useEffect(() => {
     if (partito.current) return;
     partito.current = true;
+    if (riprendi()) return;
     void avvia();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const format = session ? EXAM : null;
   const questions: PublicQuestion[] = session?.questions ?? [];
+
+  // ---- Ripresa dopo una ricarica
+  const riprendi = (): boolean => {
+    const v = leggiSalvata();
+    const s = v && provider.riprendiExam ? provider.riprendiExam(v.foto) : null;
+    if (!v || !s) { scriviSalvata(null); return false; }
+    const ultima = elencoSimulazioni(storico ?? loadState().history)[0];
+    setPrecedente(ultima ? { esatte: ultima.esatte, totale: ultima.totale } : null);
+    const ids = new Set(s.questions.map(q => q.id));
+    const risposte = Object.fromEntries(Object.entries(v.risposte).filter(([id, i]) => ids.has(id) && Number.isInteger(i)));
+    const indice = Math.max(0, Math.min(s.questions.length - 1, Number.isInteger(v.indice) ? v.indice : 0));
+    startedAtRef.current = s.startedAt;
+    deadlineRef.current = v.scadenza;
+    qStartRef.current = Date.now();
+    indexRef.current = indice;
+    answersRef.current = risposte;
+    timeSpentRef.current = { ...(v.tempi ?? {}) };
+    clicksRef.current = {};
+    submittingRef.current = false;
+    completedRef.current = false;
+    pendingRef.current = null;
+    setAnswers(risposte);
+    setCurrentIndex(indice);
+    setViste(new Set([...(Array.isArray(v.viste) ? v.viste : []), indice]));
+    setTimeLeft(Math.max(0, Math.ceil((v.scadenza - Date.now()) / 1000)));
+    setSession(s);
+    setPhase('running');
+    return true;
+  };
 
   // ---- Avvio
   const avvia = async (rifai = false) => {
@@ -128,6 +175,14 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, risposteSti
       setPhase('select');
     }
   };
+
+  // la prova in corso si salva a ogni risposta e a ogni cambio di domanda
+  useEffect(() => {
+    if (phase !== 'running' || !session) return;
+    const foto = provider.fotografaExam?.(session.id);
+    if (!foto) return;
+    scriviSalvata({ foto, scadenza: deadlineRef.current, risposte: answers, indice: currentIndex, viste: [...viste], tempi: timeSpentRef.current });
+  }, [phase, session, answers, currentIndex, viste]);
 
   // ---- Tempo: si calcola dalla scadenza, non contando i secondi, così non si sfasa se la scheda va in secondo piano
   useEffect(() => {
@@ -219,6 +274,7 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, risposteSti
       });
     }
 
+    scriviSalvata(null);
     if (res.passed) playVictorySound();
     setResult(res);
     setPhase('done');
@@ -260,17 +316,11 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, risposteSti
     setViste(prev => (prev.has(next) ? prev : new Set(prev).add(next)));
   };
 
-  // Una ricarica o la chiusura della scheda a prova iniziata perde risposte e tempo: il browser chiede conferma prima
-  useEffect(() => {
-    if (phase !== 'running') return;
-    const avvisa = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; };
-    window.addEventListener('beforeunload', avvisa);
-    return () => window.removeEventListener('beforeunload', avvisa);
-  }, [phase]);
-
+  // Una ricarica non perde nulla: la prova è salvata e riprende (vedi CHIAVE_IN_CORSO). Uscire con la X la chiude davvero.
+  const esci = () => { scriviSalvata(null); onExit(); };
   const requestExit = () => {
     if (phase === 'running' && Object.keys(answers).length > 0) setConfirm('exit');
-    else onExit();
+    else esci();
   };
   // l'indietro del browser apre lo stesso dialogo della X («Uscire dalla simulazione?»)
   const requestExitRef = useRef(requestExit);
@@ -302,7 +352,7 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, risposteSti
       onConfirm={() => {
         const c = confirm;
         setConfirm(null);
-        if (c === 'exit') onExit();
+        if (c === 'exit') esci();
         else void finish();
       }}
     />
@@ -314,14 +364,14 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, risposteSti
     const mostraStato = phase === 'select' && error;
     return (
       <Screen>
-        <TopBar onBack={onExit} />
+        <TopBar onBack={esci} />
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           {!mostraStato ? (
             <div role="status" aria-label="Preparo le domande"><IllustrazioneAnimata nome="attesa-caricamento" lato={110} /></div>
           ) : (
             <StatoVuoto pagina illustrazione={{ nome: 'documento-errore', lato: 96 }} titolo="La simulazione non parte" testo="Le domande non si sono caricate.">
               <Bottone onClick={() => void avvia()} icona={<Icona nome="riprova" size={20} />}>Riprova</Bottone>
-              <Bottone variante="secondario" onClick={onExit} icona={<Icona nome="indietro" size={18} />}>Indietro</Bottone>
+              <Bottone variante="secondario" onClick={esci} icona={<Icona nome="indietro" size={18} />}>Indietro</Bottone>
             </StatoVuoto>
           )}
         </div>
@@ -349,7 +399,7 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, risposteSti
         ) : (
           <StatoVuoto pagina illustrazione={{ nome: 'documento-errore', lato: 96 }} titolo="Consegna non riuscita" testo="Le tue risposte sono ancora qui.">
             <Bottone onClick={() => void finish()} icona={<Icona nome="riprova" size={20} />}>Riprova a consegnare</Bottone>
-            <Bottone variante="secondario" onClick={onExit} icona={<Icona nome="chiudi" size={18} />}>Esci senza salvare</Bottone>
+            <Bottone variante="secondario" onClick={esci} icona={<Icona nome="chiudi" size={18} />}>Esci senza salvare</Bottone>
           </StatoVuoto>
         )}
       </Screen>
@@ -368,6 +418,7 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, risposteSti
           elapsedSeconds={elapsedFinal}
           onExit={onExit}
           onOpenTheory={onOpenTheory}
+          onSegnala={onSegnala}
           risposteStima={risposteStima ?? risposteCalcolate}
           onRetry={() => void avvia(true)}
           precedente={precedente}
@@ -378,110 +429,13 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, risposteSti
     );
   }
 
-  // ================== Prova in corso ==================
-  const question = questions[currentIndex];
-  const answeredCount = Object.keys(answers).length;
-  const progress = (answeredCount / questions.length) * 100;
-  const m = Math.floor(timeLeft / 60);
-  const s = timeLeft % 60;
-  const timeStr = `${m}:${s.toString().padStart(2, '0')}`;
-  // Il tempo è neutro finché c'è margine, ambra negli ultimi 5 minuti, corallo nell'ultimo
-  const tempoAmbra = timeLeft <= 300;
-  const tempoCorallo = timeLeft <= 60;
-  const statoDomanda = (i: number): 'risposta' | 'saltata' | 'da-vedere' =>
-    answers[questions[i].id] !== undefined ? 'risposta' : (viste.has(i) && i !== currentIndex ? 'saltata' : 'da-vedere');
-  const nSaltate = questions.filter((_, i) => statoDomanda(i) === 'saltata').length;
-  const nDaVedere = questions.length - answeredCount - nSaltate;
-  const vaiA = (i: number) => { setGriglia(false); goTo(i); };
-
+  // ================== Prova in corso: lo stesso quiz delle sfide ==================
   return (
-    <div className="relative flex flex-col h-full w-full bg-superficie overflow-hidden transition-colors duration-100">
-      <header className="shrink-0 border-b border-linea">
-        <div className="mx-auto flex w-full max-w-[520px] flex-col gap-2 px-2 pb-3 pt-2 sm:px-4">
-          <div className="flex items-center justify-between">
-            <button onClick={requestExit} aria-label="Esci dalla simulazione" className="grid h-11 w-11 place-items-center rounded-full text-testo-tenue hover:text-testo transition-colors duration-100">
-              <Icona nome="chiudi" size={24} />
-            </button>
-            <div role="timer" aria-label="Tempo rimasto"
-              className={cn('flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-s2 font-bold tabular-nums transition-colors duration-100',
-                tempoCorallo ? 'bg-basso-tinta text-basso-testo' : tempoAmbra ? 'bg-medio-tinta text-medio-testo' : 'bg-superficie-2 text-testo')}>
-              <Icona nome="tempo" size={18} /> {timeStr}
-            </div>
-            <button onClick={requestSubmit}
-              className="inline-flex h-11 items-center rounded-xl border border-azione/60 px-4 text-s1 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
-              Consegna
-            </button>
-          </div>
-          <div className="flex items-center gap-3 px-1">
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-tacca" role="presentation">
-              <div className="h-full rounded-full bg-azione" style={{ width: `${progress}%` }} />
-            </div>
-            <span className="shrink-0 text-s1 font-semibold tabular-nums text-testo-tenue">{answeredCount === 1 ? '1 risposta' : `${answeredCount} risposte`} su {questions.length}</span>
-          </div>
-        </div>
-      </header>
-
-      <main className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
-        <div className="mx-auto flex w-full max-w-[520px] flex-col px-5 pb-4 pt-5">
-          <h2 data-testo-ok aria-label={`Domanda ${currentIndex + 1} di ${questions.length}: ${question.prompt}`} className="mb-5 text-s3 sm:text-s4 font-bold leading-snug text-testo">
-            {question.prompt}
-          </h2>
-          <div className="grid grid-cols-1 gap-2.5">
-            {question.options.map((opt, idx) => (
-              <OpzioneRisposta key={idx} lettera={String.fromCharCode(65 + idx)} testo={opt}
-                stato={answers[question.id] === idx ? 'scelta' : 'neutra'} onClick={() => handleOptionSelect(question.id, idx)} />
-            ))}
-          </div>
-        </div>
-      </main>
-
-      <div className="shrink-0 border-t border-linea bg-superficie">
-        <div className="mx-auto flex w-full max-w-[520px] items-center justify-between gap-2 px-3 py-3 sm:px-4">
-          <button onClick={() => goTo(currentIndex - 1)} disabled={currentIndex === 0} aria-label="Domanda precedente"
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-testo hover:bg-linea disabled:opacity-30 transition-colors duration-100">
-            <Icona nome="indietro" size={28} />
-          </button>
-          <button onClick={() => { playTapSound(); setGriglia(true); }} aria-haspopup="dialog"
-            className="inline-flex h-12 min-w-0 flex-1 max-w-[240px] items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie-2 px-3 text-s2 font-bold tabular-nums text-testo transition-colors duration-100 hover:bg-linea">
-            Domanda {currentIndex + 1} di {questions.length}<Icona nome="espandi" size={18} className="text-testo-tenue" />
-          </button>
-          <button onClick={() => goTo(currentIndex + 1)} disabled={currentIndex === questions.length - 1} aria-label="Domanda successiva"
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-testo hover:bg-linea disabled:opacity-30 transition-colors duration-100">
-            <Icona nome="avanti" size={28} />
-          </button>
-        </div>
-      </div>
-
-      {/* Griglia delle domande: tessere da 48 px, con stato (risposta, saltata, da vedere) detto anche a parole */}
-      <FoglioInfo aperto={griglia} onChiudi={() => setGriglia(false)} titolo="Vai a una domanda">
-        <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-s1 font-semibold text-testo">
-          <li className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="h-4 w-4 rounded-xl border-2 border-azione bg-azione" />Risposte <span className="tabular-nums">{answeredCount}</span></li>
-          <li className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="h-4 w-4 rounded-xl border-2 border-dashed border-medio-numero bg-medio-tinta" />Saltate <span className="tabular-nums">{nSaltate}</span></li>
-          <li className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="h-4 w-4 rounded-xl border-2 border-tacca bg-superficie-2" />Da vedere <span className="tabular-nums">{Math.max(0, nDaVedere)}</span></li>
-        </ul>
-        <div role="group" aria-label="Domande" className="grid grid-cols-6 gap-2">
-          {questions.map((q, i) => {
-            const st = statoDomanda(i);
-            const corrente = i === currentIndex;
-            return (
-              <button key={q.id} type="button" onClick={() => vaiA(i)} aria-current={corrente ? 'true' : undefined}
-                aria-label={`Domanda ${i + 1}: ${st === 'risposta' ? 'risposta data' : st === 'saltata' ? 'saltata' : corrente ? 'quella di ora' : 'da vedere'}`}
-                className={cn('grid h-12 w-full place-items-center rounded-xl border-2 text-s2 font-bold tabular-nums transition-colors duration-100',
-                  st === 'risposta' && 'border-azione bg-azione text-azione-su',
-                  st === 'saltata' && 'border-dashed border-medio-numero bg-medio-tinta text-medio-testo',
-                  st === 'da-vedere' && 'border-tacca bg-superficie-2 text-testo',
-                  corrente && 'outline outline-2 outline-offset-2 outline-testo')}>
-                {i + 1}
-              </button>
-            );
-          })}
-        </div>
-        <button type="button" onClick={() => { setGriglia(false); requestSubmit(); }}
-          className="mt-5 flex h-[52px] w-full items-center justify-center rounded-xl border border-azione/60 text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
-          Consegna
-        </button>
-      </FoglioInfo>
+    <>
+      <QuizInCorso domande={questions} risposte={answers} indice={currentIndex} viste={viste} restano={timeLeft}
+        avviso={{ ambra: 300, corallo: 60 }} // neutro finché c'è margine, ambra negli ultimi 5 minuti, corallo nell'ultimo
+        onScegli={handleOptionSelect} onVai={goTo} onEsci={requestExit} onConsegna={requestSubmit} etichettaEsci="Esci dalla simulazione" />
       {dialog}
-    </div>
+    </>
   );
 }

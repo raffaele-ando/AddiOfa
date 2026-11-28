@@ -10,7 +10,7 @@ import { Screen } from './ui';
 import ConfirmDialog from './ConfirmDialog';
 import { IllustrazioneAnimata } from '../brand/IllustrazioneAnimata';
 import { Illustrazione } from '../brand/Illustrazione';
-import { Bottone, OpzioneRisposta, StatoVuoto, tipografiche, type StatoOpzione } from '../screens/extra/studio/comune';
+import { Bottone, OpzioneRisposta, StatoVuoto, TestoDomanda, tipografiche, type StatoOpzione } from '../screens/extra/studio/comune';
 import { nomeArgomento } from '../lib/studio/nomiArgomenti';
 
 interface LearnModeProps {
@@ -21,6 +21,8 @@ interface LearnModeProps {
   onExit: () => void;
   /** Se c'è, dopo la risposta compare "Studia la regola" (quando la domanda ha una scheda di teoria). */
   onOpenTheory?: (id: string) => void;
+  /** Apre «Segnala un problema» con questa domanda (sopra la sessione, che resta com'è). */
+  onSegnala?: (idDomanda: string) => void;
 }
 
 // Una domanda come la vede l'utente: le opzioni sono rimescolate qui, `order[i]` dice quale opzione originale sta in posizione i.
@@ -31,7 +33,30 @@ const words = (t: string) => t.split(' ').filter(w => w.trim() !== '');
 
 const QUANTE = 10;
 
-export default function LearnMode({ appState, mode: modoIniziale, category, onUpdateAppState, onExit, onOpenTheory }: LearnModeProps) {
+// La sessione in corso si salva a ogni domanda: una ricarica la riprende dalla stessa domanda (stesse domande, stesso ordine delle opzioni,
+// stesso riepilogo fin qui). Si toglie a fine sessione e uscendo.
+const CHIAVE_IN_CORSO = 'addiofa_allenamento_in_corso';
+type Modo = LearnModeProps['mode'];
+interface Esito { id: string; prompt: string; argomento: string; theoryId?: string; giusta: boolean }
+interface AllenamentoSalvato { mode: Modo; category?: string; items: { id: string; order: number[] }[]; indice: number; esiti: Esito[]; inizio: number; imparatePrima: number }
+function leggiSalvato(): AllenamentoSalvato | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(CHIAVE_IN_CORSO) ?? 'null') as AllenamentoSalvato | null;
+    return v && typeof v.mode === 'string' && Array.isArray(v.items) && v.items.length > 0 && Array.isArray(v.esiti) ? v : null;
+  } catch { return null; }
+}
+function scriviSalvato(v: AllenamentoSalvato | null) {
+  try { if (v) localStorage.setItem(CHIAVE_IN_CORSO, JSON.stringify(v)); else localStorage.removeItem(CHIAVE_IN_CORSO); } catch { /* memoria non disponibile */ }
+}
+/** Un allenamento lasciato a metà da una ricarica: modalità e filtro con cui riaprirlo (App.tsx). */
+export function allenamentoInCorso(): { mode: Modo; category?: string } | null {
+  const v = leggiSalvato();
+  return v ? { mode: v.mode, category: v.category } : null;
+}
+
+export default function LearnMode({ appState, mode: modoIniziale, category, onUpdateAppState, onExit: esciDalla, onOpenTheory, onSegnala }: LearnModeProps) {
+  // uscire chiude davvero la sessione: quella salvata per la ricarica si dimentica
+  const onExit = () => { scriviSalvato(null); esciDalla(); };
   // La modalità può cambiare dentro la sessione: da «Punti deboli» senza errori si passa all'«Allenamento consigliato» dallo stato vuoto
   const [mode, setMode] = useState(modoIniziale);
   // Punti deboli = gli errori ancora da ripassare (sbagliate almeno una volta e non ancora imparate), contati una volta all'apertura
@@ -52,7 +77,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
   // Il tempo è finito senza che l'utente scegliesse nulla: il pannello lo dice (non è un errore di risposta)
   const [tempoScaduto, setTempoScaduto] = useState(false);
   // Una voce per domanda, scritta al primo tentativo: serve alla schermata finale
-  const [esiti, setEsiti] = useState<{ id: string; prompt: string; argomento: string; theoryId?: string; giusta: boolean }[]>([]);
+  const [esiti, setEsiti] = useState<Esito[]>([]);
   const [secondiSessione, setSecondiSessione] = useState(0);
   const [streak, setStreak] = useState(0);
   const [optionsRevealed, setOptionsRevealed] = useState(mode !== 'recall');
@@ -105,6 +130,25 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
     if (nessunErrore) return; // stato vuoto: si carica solo quando si passa a un'altra modalità
     let alive = true;
     setLoadState('loading');
+    // ripresa dopo una ricarica: le stesse domande, nello stesso ordine, dalla stessa domanda
+    const salvato = loadKey === 0 ? leggiSalvato() : null;
+    if (salvato && salvato.mode === mode && (salvato.category ?? '') === (category ?? '')) {
+      provider.getQuestions(salvato.items.map(x => x.id)).then(list => {
+        if (!alive) return;
+        const byId = new Map(list.map(q => [q.id, q]));
+        const ripresi = salvato.items.map(x => { const q = byId.get(x.id); return q && x.order.length === q.options.length ? { q: { ...q, options: x.order.map(i => q.options[i]) }, order: x.order } : null; })
+          .filter((x): x is Item => !!x);
+        if (ripresi.length !== salvato.items.length) { scriviSalvato(null); setLoadKey(k => k + 1); return; }
+        setItems(ripresi);
+        setEsiti(salvato.esiti);
+        imparatePrima.current = salvato.imparatePrima;
+        inizioRef.current = salvato.inizio;
+        setCurrentIndex(Math.max(0, Math.min(ripresi.length - 1, salvato.indice)));
+        setLoadState('ready');
+      }).catch(() => { if (alive) setLoadState('error'); });
+      return () => { alive = false; };
+    }
+    if (loadKey === 0) scriviSalvato(null);
     const ids = selectPracticeIds(appStateRef.current.stats, {
       numQuestions: QUANTE,
       mode,
@@ -130,6 +174,13 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
   }, [loadKey]);
 
   const questions = useMemo(() => items.map(i => i.q), [items]);
+
+  // si salva a ogni domanda (una ricarica riprende da qui); a fine sessione si dimentica
+  useEffect(() => {
+    if (loadState !== 'ready' || items.length === 0) return;
+    if (currentIndex >= items.length) { scriviSalvato(null); return; }
+    scriviSalvato({ mode, category, items: items.map(i => ({ id: i.q.id, order: i.order })), indice: currentIndex, esiti, inizio: inizioRef.current, imparatePrima: imparatePrima.current ?? 0 });
+  }, [loadState, items, currentIndex, esiti, mode, category]);
 
   // Fanfara a fine sessione
   useEffect(() => {
@@ -426,12 +477,12 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
 
       {/* Domanda e risposte */}
       <main className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
-        <div className="mx-auto flex w-full max-w-[520px] flex-col px-5 pb-4 pt-4">
+        <div className="contenuto-stretto flex flex-col px-5 pb-4 pt-4">
           <p aria-label={`Domanda ${currentIndex + 1} di ${questions.length}`} className="mb-3 text-s1 font-semibold tabular-nums text-testo-tenue">
             Domanda {currentIndex + 1} di {questions.length}
           </p>
           <h2 data-testo-ok className="mb-5 text-s3 sm:text-s4 font-bold leading-snug text-testo">
-            {question.prompt}
+            <TestoDomanda testo={question.prompt} />
           </h2>
 
           {!optionsRevealed ? (
@@ -528,7 +579,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
 
       {/* Piè di pagina: prima della risposta «Quanto sei sicuro?» (è anche il modo di controllare); dopo, l'esito con la spiegazione */}
       <div className={cn('shrink-0 border-t transition-colors duration-100', hasChecked ? (isCorrect ? 'border-alto/50 bg-alto-tinta/60' : 'border-errore/50 bg-errore-tinta/60') : 'border-linea bg-superficie')}>
-        <div className="mx-auto flex w-full max-w-[520px] flex-col gap-3 px-4 pb-4 pt-3">
+        <div className="contenuto-stretto flex flex-col gap-3 px-4 pb-4 pt-3">
           {!hasChecked ? (
             <>
               <p id="etichetta-fiducia" data-testo-ok className="text-s1 font-semibold text-testo-tenue">
@@ -562,6 +613,12 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
                 <p data-testo-ok className="text-s2 leading-[22px] text-testo"><span className="font-bold">Risposta esatta:</span> {rispostaEsatta}</p>
               )}
               {result?.explanation && <Spiegazione key={`${question.id}-${attempts}`} testo={result.explanation} />}
+              {onSegnala && (
+                <button type="button" onClick={() => { playTapSound(); onSegnala(question.id); }}
+                  className="-mt-1 inline-flex min-h-[44px] items-center gap-1.5 self-start text-s1 font-semibold text-testo-tenue hover:text-testo">
+                  <Icona nome="segnala" size={16} />Segnala un errore in questa domanda
+                </button>
+              )}
               <div className="flex gap-2.5">
                 {result?.theoryId && onOpenTheory && (
                   <button type="button" onClick={() => { playTapSound(); onOpenTheory(result.theoryId!); }}
@@ -642,16 +699,19 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
   const differenza = dopo - prima;
   const mm = Math.floor(secondi / 60);
   const ss = String(secondi % 60).padStart(2, '0');
+  // il fuoco va sul titolo del riepilogo: con la tastiera si riparte da qui, non dal pulsante appena premuto
+  const titoloFine = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { titoloFine.current?.focus({ preventScroll: true }); }, []);
   const tessera = 'rounded-xl bg-superficie-2 px-2 py-3 flex flex-col items-center gap-1.5 min-w-0';
   const parola = 'text-s1 leading-[16px] font-semibold text-testo-tenue text-center';
 
   return (
     <div className="flex flex-col h-full w-full bg-superficie overflow-hidden transition-colors duration-100">
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
-        <div className="mx-auto w-full max-w-[520px] px-5 py-5 flex flex-col gap-4">
+        <div className="contenuto-stretto px-5 py-5 flex flex-col gap-4">
           <div className="flex flex-col items-center text-center">
             <span aria-hidden="true" className="grid place-items-center"><Illustrazione nome="celebrazione-fiocco" lato={112} /></span>
-            <h2 className="mt-1 text-s3 leading-[26px] font-bold text-testo">Sessione completata</h2>
+            <h2 ref={titoloFine} tabIndex={-1} className="mt-1 text-s3 leading-[26px] font-bold text-testo outline-none">Sessione completata</h2>
             <p role="img" aria-label={`${corrette} giuste su ${totale} al primo tentativo`} className="mt-1 text-s6 leading-[44px] font-extrabold tabular-nums text-testo">
               {corrette}<span className="text-s4 font-bold text-testo-tenue">/{totale}</span>
             </p>
@@ -704,7 +764,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
               <ul data-testo-ok className="divide-y divide-linea">
                 {daRiprendere.slice(0, 5).map(d => (
                   <li key={d.id} className="py-2 first:pt-0 last:pb-0">
-                    <p className="text-s2 font-semibold text-testo leading-snug">{d.prompt}</p>
+                    <p className="text-s2 font-semibold text-testo leading-snug"><TestoDomanda testo={d.prompt} /></p>
                     <p className="text-s1 font-semibold text-testo-tenue mt-0.5">{d.argomento}</p>
                   </li>
                 ))}
@@ -722,7 +782,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
       </div>
 
       <div className="shrink-0 border-t border-linea bg-superficie p-3 sm:p-4">
-        <div className="mx-auto w-full max-w-[520px] flex flex-col gap-2">
+        <div className="contenuto-stretto flex flex-col gap-2">
           <button type="button" onClick={() => { playTapSound(); onContinua(); }}
             className="w-full inline-flex h-[52px] items-center justify-center gap-2.5 bg-azione hover:bg-azione-scuro text-azione-su rounded-xl px-4 font-bold text-s2 transition-colors duration-100">
             <Icona nome="studia" size={22} />Altre {QUANTE} domande

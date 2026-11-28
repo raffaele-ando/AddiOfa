@@ -1,54 +1,104 @@
-import { useRef, useState } from 'react';
+// «Modifica i tuoi dati»: l'UNICO modulo per i dati personali (email e nome, percorso di studi a scelta come all'iscrizione, provenienza, consenso).
+// Si apre da Profilo (tocco sulla carta del nome) e da Project ID («Modifica i dati»): prima erano due moduli diversi (nome e corso a testo libero
+// da una parte, la cascata completa dall'altra). Salvando si aggiorna l'iscrizione nel dispositivo e, se serve, si rimette in coda per ATLAS.
+import { useEffect, useRef, useState } from 'react';
 import { Icona } from '../../../brand/icone/Icona';
-import { cn } from '../../../lib/utils';
-import { CORSO_MAX, NOME_MAX, normalizzaProfilo, type ProfiloDati } from '../../../lib/profilo/dati';
 import { useExtra } from '../contesto';
-import { BottoneAzione } from '../servizi/componenti';
-import { Avatar, Pagina, useProfilo } from './componenti';
+import { BottoneAzione, BottoneSecondario, Nota, Pagina, RigaDato } from '../progetto/comuni';
+import { CampiConsensi, CampoEmail, campiPercorso, formDa, nomeEffettivo, PassoPercorso, ScelteProvenienza, type FormRegistrazione } from '../progetto/registrazione';
+import { useAccesso } from '../progetto/hooks';
+import { atlas, type MeRisposta } from '../../../lib/atlas';
+import { coda } from '../../../lib/progetto/coda';
+import { consensoAccettato, corpoIscrizione, creaProfilo, impostaProfilo, leggiProgetto, type Profilo } from '../../../lib/progetto/profilo';
+import { controllaDatiMinimi } from '../../../lib/progetto/validazione';
+import { esitoPercorso } from '../../../lib/progetto/percorso';
+import { fonteCorsi, riepilogoPercorso } from '../../../lib/progetto/percorsoDati';
+import { ECOSYSTEM } from '../../../config/ecosystem';
 
-const CAMPO = 'h-12 w-full rounded-xl border border-bordo-campo bg-superficie px-3.5 text-s2 font-semibold text-testo placeholder:font-normal placeholder:text-testo-tenue focus:border-azione focus:outline-none focus:ring-2 focus:ring-azione/30';
+const ErroreRiga = ({ testo }: { testo: string }) => <p role="alert" data-testo-ok className="rounded-xl border border-errore/30 bg-errore-tinta p-3 text-center text-s2 font-bold text-errore-testo dark:bg-superficie">{testo}</p>;
 
-/** Modifica nome e corso di studi. Si salva solo con «Salva» (fisso in basso, attivo quando qualcosa è cambiato); la freccia indietro lascia tutto com'era.
- *  Ogni campo ha la sua etichetta sopra, vicina; nessuna illustrazione fra l'etichetta e il campo; in alto la lettera dell'avatar, che segue il nome. */
 export default function ProfiloModifica() {
-  const { indietro } = useExtra();
-  const { profilo, salva } = useProfilo();
-  const [bozza, setBozza] = useState<ProfiloDati>(profilo);
-  const nomeVuoto = !bozza.nome.trim();
-  const modificato = !nomeVuoto && JSON.stringify(normalizzaProfilo(bozza)) !== JSON.stringify(profilo);
-  const aggiorna = (p: Partial<ProfiloDati>) => setBozza(b => ({ ...b, ...p }));
-  const anteprima = normalizzaProfilo(bozza);
+  const { appState, aggiorna, indietro, vai, apriLegale } = useExtra();
+  const { profilo, collegamento } = leggiProgetto(appState);
+  const acc = useAccesso(!!collegamento);
+  // senza iscrizione non c'è niente da modificare: si completa il profilo
+  useEffect(() => { if (!profilo) vai('completa-profilo'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // un doppio tocco su Salva non deve cadere sulla schermata che compare sotto
   const fatto = useRef(false);
-  const conferma = () => { if (fatto.current || !modificato) return; fatto.current = true; salva(bozza); indietro(); };
+  if (!profilo) return null;
+  return <ModuloDati profilo={profilo} remota={acc.me?.signup ?? null} acc={acc} onAnnulla={indietro} apriLegale={apriLegale}
+    onSalva={p => { if (fatto.current) return; fatto.current = true; aggiorna(s => impostaProfilo(s, p)); indietro(); }} />;
+}
 
+/** Modifica dei dati della registrazione. Se l'iscrizione è collegata a un Project ID, dal modulo pubblico non si cambia più: restano percorso di studi e provenienza (via account). */
+function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
+  profilo: Profilo; remota: MeRisposta['signup']; acc: ReturnType<typeof useAccesso>; onAnnulla: () => void; onSalva: (p: Profilo) => void; apriLegale: (s: 'privacy') => void;
+}) {
+  const [form, setForm] = useState<FormRegistrazione>(() => formDa(profilo));
+  const [provato, setProvato] = useState(false);
+  const [errore, setErrore] = useState<string | null>(null);
+  const [cambiaPercorso, setCambiaPercorso] = useState(false);
+  const bloccata = !!remota; // iscrizione collegata
+  const errori = controllaDatiMinimi({ nome: form.nome, email: form.email });
+  const corrente = riepilogoPercorso(profilo);
+  const salva = async () => {
+    if (!bloccata && !consensoAccettato(form.consensi)) { setErrore('Per salvare serve accettare termini e privacy.'); return; }
+    if (!bloccata && (errori.nome || errori.email)) { setProvato(true); return; }
+    const p = creaProfilo(
+      { email: bloccata ? profilo.email : form.email, nome: bloccata ? profilo.nome : nomeEffettivo(form) ?? '', ...(cambiaPercorso && esitoPercorso(form.percorso, fonteCorsi) ? campiPercorso(form.percorso) : { scuola: profilo.scuola, sede: profilo.sede, livello: profilo.livello, corso: profilo.corso, corsoId: profilo.corsoId, anno: profilo.anno }),
+        provenienza: form.provenienza, consensi: bloccata ? profilo.consensi : form.consensi, completato: true },
+      Date.now(), profilo);
+    if (!p) { setProvato(true); return; }
+    if (bloccata) {
+      const r = await acc.esegui(async () => {
+        await atlas.updateMe({ corso: p.corso ?? null, sede: p.sede ?? null, scuola: p.scuola ?? null, livello: p.livello ?? null, anno: p.anno ?? null, provenienza: p.provenienza ?? null });
+        return true;
+      });
+      if (!r) { setErrore(acc.errore ?? 'Non riesco ad aggiornare i dati su ATLAS.'); return; }
+    } else {
+      void coda.accoda(corpoIscrizione(p));
+    }
+    onSalva(p);
+  };
   return (
-    <Pagina titolo="Modifica profilo" indietro={indietro}
-      piede={<>
-        <BottoneAzione disabled={!modificato} icona={<Icona nome="salva" size={20} />} onClick={conferma}>Salva</BottoneAzione>
-        {!modificato && <p data-testo-ok className="mt-2 text-center text-s1 leading-[18px] text-testo-tenue">{nomeVuoto ? 'Scrivi il tuo nome per salvare.' : 'Cambia il nome o il corso per salvare.'}</p>}
-      </>}>
-      <form onSubmit={e => { e.preventDefault(); conferma(); }} className="mt-3 flex flex-col gap-5 rounded-xl border border-linea bg-superficie p-4 shadow-sm dark:shadow-none">
-        <div className="flex items-center gap-3.5">
-          <Avatar profilo={anteprima} lato={56} />
-          <p data-testo-ok className="min-w-0 flex-1 text-s2 leading-[20px] text-testo-tenue">L&apos;avatar è la prima lettera del tuo nome.</p>
-        </div>
+    <Pagina titolo="Modifica i tuoi dati" indietroA={onAnnulla}>
+      <div className="mt-4 flex flex-col gap-6">
+        {bloccata ? (
+          <Nota tono="neutro"><p data-testo-ok>Email, nome e consensi sono registrati su {ECOSYSTEM.engineName} e legati al tuo {ECOSYSTEM.accountName}: da qui non si cambiano. Per ritirare i consensi puoi eliminare il {ECOSYSTEM.accountName}.</p></Nota>
+        ) : (
+          <CampoEmail form={form} onChange={setForm} provato={provato} verificata={profilo.emailVerificata && profilo.email === form.email.trim().toLowerCase()} />
+        )}
 
-        <div>
-          <label htmlFor="mod-nome" className="block text-s2 leading-[21px] font-bold text-testo">Nome</label>
-          <input id="mod-nome" type="text" value={bozza.nome} maxLength={NOME_MAX} onChange={e => aggiorna({ nome: e.target.value })}
-            placeholder="Come ti chiami?" autoComplete="off" aria-invalid={nomeVuoto} aria-describedby={nomeVuoto ? 'mod-nome-errore' : undefined}
-            className={cn(CAMPO, 'mt-2', nomeVuoto && 'border-errore')} />
-          {nomeVuoto && <p id="mod-nome-errore" role="alert" className="mt-1.5 text-s1 leading-[18px] font-semibold text-errore-testo">Scrivi il tuo nome.</p>}
-        </div>
+        <section aria-labelledby="mod-percorso" className="flex flex-col gap-3">
+          <h2 id="mod-percorso" className="text-s3 leading-[24px] font-bold text-testo">Corso di studi</h2>
+          {cambiaPercorso ? (
+            <PassoPercorso scelte={form.percorso} onChange={percorso => setForm(f => ({ ...f, percorso }))} onFine={() => undefined}
+              fine={<BottoneSecondario onClick={() => setCambiaPercorso(false)}>Fatto</BottoneSecondario>} />
+          ) : (
+            <>
+              {corrente.length > 0 && (
+                <ul className="divide-y divide-linea overflow-hidden rounded-xl border border-linea bg-superficie shadow-sm dark:shadow-none">
+                  {corrente.map(r => <RigaDato key={r.etichetta} etichetta={r.etichetta} valore={r.valore} />)}
+                </ul>
+              )}
+              <BottoneSecondario onClick={() => { setForm(f => ({ ...f, percorso: {} })); setCambiaPercorso(true); }} icona={<Icona nome="modifica" size={20} />}>{corrente.length ? 'Cambia' : 'Scegli'}</BottoneSecondario>
+            </>
+          )}
+        </section>
 
-        <div>
-          <label htmlFor="mod-corso" className="block text-s2 leading-[21px] font-bold text-testo">Corso di studi</label>
-          <input id="mod-corso" type="text" value={bozza.corso} maxLength={CORSO_MAX} onChange={e => aggiorna({ corso: e.target.value })}
-            placeholder="Es. Ingegneria informatica" autoComplete="off" className={cn(CAMPO, 'mt-2')} />
+        <section aria-labelledby="mod-prov" className="flex flex-col gap-3">
+          <h2 id="mod-prov" className="text-s3 leading-[24px] font-bold text-testo">Come ci hai conosciuto</h2>
+          <ScelteProvenienza valore={form.provenienza} onChange={id => setForm({ ...form, provenienza: form.provenienza === id ? '' : id })} />
+        </section>
+
+        {!bloccata && <CampiConsensi consensi={form.consensi} onChange={c => setForm({ ...form, consensi: c })} onOpenLegal={() => apriLegale('privacy')} />}
+        {(errore || acc.errore) && <ErroreRiga testo={errore ?? acc.errore ?? ''} />}
+        <div className="flex flex-col gap-2.5">
+          <BottoneAzione onClick={salva} disabled={acc.occupato}>Salva</BottoneAzione>
+          <BottoneSecondario onClick={onAnnulla}>Annulla</BottoneSecondario>
         </div>
-        <button type="submit" hidden aria-hidden="true" tabIndex={-1} />
-      </form>
+      </div>
     </Pagina>
   );
 }
+

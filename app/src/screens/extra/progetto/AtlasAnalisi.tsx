@@ -4,12 +4,12 @@
 import { useMemo, useState } from 'react';
 import { Icona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
-import { BottoneAzione, BottoneSecondario, Nota, Pagina } from './comuni';
-import Radar from '../servizi/Radar';
+import { BottoneAzione, BottoneSecondario, Pagina } from './comuni';
 import { StimaSezione } from '../../../components/home/Stima';
-import { RigaIntervallo, REGOLA_IMPARATA, RISPOSTE_PER_STIMA_STRETTA } from '../../../components/home/comune';
+import { RigaIntervallo, RISPOSTE_PER_STIMA_STRETTA } from '../../../components/home/comune';
 import { livelloDi, MIN_RISPOSTE } from '../../../components/home/stima';
 import { BarraTono, Carta, FoglioInfo, PulsanteInfo, Segmenti, Sezione } from '../ui';
+import ProgressiArgomenti from '../profilo/ProgressiArgomenti';
 import { Vuoto } from '../servizi/componenti';
 import { TESTO_TONO, tonoAccuratezza } from '../servizi/tono';
 import { formatProbabilita } from '../../../lib/diagnostic';
@@ -17,30 +17,12 @@ import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
 import { REAL_TEST_PASS_MARK, REAL_TEST_QUESTIONS } from '../../../config/offer';
 import { ECOSYSTEM } from '../../../config/ecosystem';
-import { analizzaLivello, argomentiRadar, descriviFonte, MIN_RISPOSTE_ARGOMENTO, SOGLIA_DA_MIGLIORARE, type ArgomentoAnalisi } from '../../../lib/servizi/analisi';
+import { analizzaLivello, descriviFonte, MIN_RISPOSTE_ARGOMENTO, SOGLIA_DA_MIGLIORARE } from '../../../lib/servizi/analisi';
 
 type Vista = 'probabilita' | 'argomenti' | 'piano';
 /** Sotto questo numero di risposte la stima è provvisoria. */
 const RISPOSTE_STIMA_SICURA = 30;
 
-function RigaArgomento({ a, onTeoria }: { a: ArgomentoAnalisi; onTeoria: () => void }) {
-  const dato = a.percento !== null;
-  const tono = tonoAccuratezza(a.percento);
-  return (
-    <button type="button" onClick={() => { playTapSound(); onTeoria(); }} className="brand-premibile block w-full px-1 py-3 text-left" aria-label={`Apri la teoria: ${a.titolo}`}>
-      <span className="flex items-baseline justify-between gap-3">
-        <span data-testo-ok className="min-w-0 text-s2 leading-[21px] font-semibold text-testo">{a.titolo}</span>
-        <span className={cn('shrink-0 text-s2 tabular-nums', dato && 'font-bold', TESTO_TONO[tono ?? 'nessuno'])}>{dato ? `${a.percento}%` : '–'}</span>
-      </span>
-      <span className="mt-2 block"><BarraTono valore={dato ? a.percento! : 0} tono={tono ?? 'azione'} className="h-1.5" /></span>
-      <span data-testo-ok className="mt-1.5 block text-s1 leading-[16px] text-testo-tenue">
-        {a.livello} · {a.risposte === 0 ? 'nessuna risposta' : dato ? `${a.risposte} risposte` : `${a.risposte} ${a.risposte === 1 ? 'risposta' : 'risposte'}, ancora poche`} · {a.imparate} di {a.totaleDomande} imparate
-      </span>
-    </button>
-  );
-}
-
-/** Priorità del piano: parola, forma e colore (basso/medio/alto, mai il solo colore). */
 function priorita(percento: number | null): { parola: string; classe: string; icona: 'stato-attenzione' | 'stato-medio' | 'stato-ok' | 'info' } {
   // sotto le MIN_RISPOSTE_ARGOMENTO risposte non c'è una percentuale (la stessa soglia della scheda Argomenti): è solo un'indicazione
   if (percento === null) return { parola: 'Poche risposte', classe: 'bg-superficie-2 text-testo-tenue', icona: 'info' };
@@ -53,9 +35,7 @@ export default function AtlasAnalisi() {
   const { appState, avviaDiagnostico, apriTeoria, avviaEsercizi } = useExtra();
   const an = useMemo(() => analizzaLivello(appState), [appState]);
   const [vista, setVista] = useState<Vista>('probabilita');
-  const [tutti, setTutti] = useState(false);
   const [come, setCome] = useState(false);
-  const radar = useMemo(() => argomentiRadar(an.argomenti), [an.argomenti]);
   const { stima } = an;
   const info = <PulsanteInfo onClick={() => setCome(true)} etichetta="Come è calcolata l'analisi" />;
   const fogliCome = (
@@ -149,52 +129,8 @@ export default function AtlasAnalisi() {
 
       {vista === 'argomenti' && (
         <>
-          <Sezione id="an-radar" titolo="Profilo per argomento" className="mt-4">
-            {radar.length > 0 ? (
-              <Carta>
-                <Radar assi={radar.map(a => ({ nome: a.nome, valore: a.percento ?? 0 }))}
-                  descrizione={`Radar dell'accuratezza su ${radar.length} argomenti: ${radar.map(a => `${a.nome} ${a.percento} per cento`).join(', ')}.`} />
-                <ul className="mt-1 flex flex-wrap justify-center gap-x-3.5 gap-y-1 text-s1 leading-[17px] text-testo-tenue" aria-label="Legenda dei colori">
-                  {([['alto', `Da ${SOGLIA_DA_MIGLIORARE}%`], ['medio', 'Da migliorare'], ['basso', 'Da ripassare']] as const).map(([t, nome]) => (
-                    <li key={t} className="flex items-center gap-1.5"><span aria-hidden="true" className={`h-2.5 w-2.5 ${t === 'alto' ? 'rounded-full bg-alto-numero' : t === 'medio' ? 'rounded-xl bg-medio-numero' : 'rotate-45 rounded-xl bg-basso-numero'}`} />{nome}</li>
-                  ))}
-                </ul>
-                <p data-testo-ok className="mt-2 text-s1 leading-[17px] text-testo-tenue">La linea tratteggiata è l&apos;{SOGLIA_DA_MIGLIORARE}%.</p>
-              </Carta>
-            ) : (
-              <Nota><p data-testo-ok>Compare con almeno 3 risposte in 3 argomenti. Ora: {an.conDati} {an.conDati === 1 ? 'argomento' : 'argomenti'}.</p></Nota>
-            )}
-          </Sezione>
-
-          <Sezione id="an-aree" titolo="Da migliorare">
-            {an.daMigliorare.length > 0 ? (
-              <Carta className="px-3 py-1">
-                <ul className="flex flex-col divide-y divide-linea">
-                  {an.daMigliorare.slice(0, 6).map(a => <li key={a.id}><RigaArgomento a={a} onTeoria={() => apriTeoria(a.id)} /></li>)}
-                </ul>
-              </Carta>
-            ) : an.conDati > 0 ? (
-              <Nota tono="riuscito"><p data-testo-ok>Nessun argomento con dati sufficienti è sotto l&apos;{SOGLIA_DA_MIGLIORARE}%.</p></Nota>
-            ) : (
-              <Nota><p data-testo-ok>Servono almeno {MIN_RISPOSTE_ARGOMENTO} risposte su un argomento. Ora: nessuno.</p></Nota>
-            )}
-          </Sezione>
-
-          <Sezione id="an-tutti" titolo={`Tutti i ${an.argomenti.length} argomenti`}>
-            <button type="button" onClick={() => { playTapSound(); setTutti(v => !v); }} aria-expanded={tutti}
-              className="brand-premibile flex min-h-[52px] w-full items-center justify-between rounded-xl border border-linea bg-superficie px-4 text-left text-s2 font-bold text-testo shadow-sm dark:shadow-none">
-              <span>{tutti ? 'Nascondi l\'elenco' : 'Mostra l\'elenco'}</span>
-              <Icona nome="espandi" size={20} className={tutti ? 'rotate-180' : undefined} />
-            </button>
-            {tutti && (
-              <Carta className="px-3 py-1">
-                <ul className="flex flex-col divide-y divide-linea">
-                  {an.argomenti.map(a => <li key={a.id}><RigaArgomento a={a} onTeoria={() => apriTeoria(a.id)} /></li>)}
-                </ul>
-                <p data-testo-ok className="px-1 pb-2 pt-1 text-s1 leading-[17px] text-testo-tenue">{REGOLA_IMPARATA} La percentuale compare da {MIN_RISPOSTE_ARGOMENTO} risposte.</p>
-              </Carta>
-            )}
-          </Sezione>
+          {/* la stessa scheda Argomenti di Progressi: un solo radar, una sola legenda, un solo elenco */}
+          <ProgressiArgomenti />
 
           {an.fattori.risposteTotali > 0 && (
             <Sezione id="an-tipo" titolo="Per tipo e livello">

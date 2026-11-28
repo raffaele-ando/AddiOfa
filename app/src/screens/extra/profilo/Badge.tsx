@@ -30,7 +30,7 @@ function SchedaBadge({ b, onApri }: { b: BadgeValutato; onApri: () => void }) {
           ) : (
             <>
               <BarraTono valore={b.quota * 100} tono={tono} className="h-1.5" />
-              {b.numeri && <span className="text-s1 leading-[16px] font-semibold tabular-nums text-testo-tenue">{b.numeri.corrente}/{b.numeri.obiettivo}</span>}
+              {b.numeri && <span className="text-s1 leading-[16px] font-semibold tabular-nums text-testo-tenue">{b.numeri.corrente}/{b.numeri.obiettivo}{b.numeri.unita ? `\u00a0${b.numeri.unita}` : ''}</span>}
             </>
           )}
         </span>

@@ -28,9 +28,9 @@ function Cornice({ titolo, titoloRef, onBack, children, intestazione, arte }: {
   titolo?: string; titoloRef: RefObject<HTMLHeadingElement | null>; onBack: () => void; children: ReactNode; intestazione?: ReactNode; arte?: ReactNode;
 }) {
   return (
-    <div className="h-full w-full bg-superficie text-testo sm:rounded-2xl sm:border sm:border-linea overflow-hidden flex flex-col" style={{ fontFamily: FONT }}>
+    <div className="h-full w-full bg-fondo text-testo overflow-hidden flex flex-col" style={{ fontFamily: FONT }}>
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
-        <div className="mx-auto w-full max-w-[440px] px-6 pt-[max(14px,env(safe-area-inset-top))] pb-8">
+        <div className="contenuto px-6 lg:px-8 pt-[max(14px,env(safe-area-inset-top))] pb-8">
           <header className="flex items-start gap-1">
             <button type="button" onClick={() => { playTapSound(); onBack(); }} aria-label="Indietro"
               className="brand-premibile -ml-3 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo">
@@ -145,7 +145,6 @@ function Dettaglio({ topic, numero, prec, succ, titoloRef, onList, onGo }: {
   const corpo = 'text-s2 font-medium text-testo leading-[24px]';
   return (
     <Cornice titoloRef={titoloRef} titolo={titoloBreve(topic)} onBack={onList}
-      arte={<TesseraLezione numero={numero} lato={56} tono="azione" />}
       intestazione={<p className="flex items-center gap-2 pt-1"><ChipLivello livello={topic.livello} /><span className="sr-only">Livello {topic.livello}</span><span className="text-s1 font-semibold tabular-nums text-testo-tenue">Lezione {numero} di {pronti.length}</span></p>}>
       {/* Il testo della scheda è contenuto (esente dal controllo di testo): attorno non c'è nessuna introduzione. */}
       <article data-testo-ok className="mt-5 flex flex-col gap-6">

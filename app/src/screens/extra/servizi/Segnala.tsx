@@ -6,6 +6,7 @@ import { useExtra, useExtraDati } from '../contesto';
 import { Disegno, Pagina, copiaTesto, BottoneAzione } from './componenti';
 import { FoglioInfo, IconaTono, PulsanteInfo, TONI, type Tono } from '../ui';
 import { questions } from '../../../data/questions';
+import { TestoDomanda } from '../studio/comune';
 import { CONTACT_EMAIL } from '../../../config/offer';
 import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
@@ -115,7 +116,7 @@ export default function Segnala() {
             <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-linea bg-superficie p-3.5">
               <Icona nome="segnala-domanda" size={20} className="mt-0.5 shrink-0 text-basso-numero" />
               {domanda
-                ? <p data-testo-ok className="text-s2 leading-[20px] text-testo">{domanda.prompt}</p>
+                ? <p data-testo-ok className="text-s2 leading-[20px] text-testo"><TestoDomanda testo={domanda.prompt} /></p>
                 : <p className="text-s2 leading-[20px] text-testo-tenue">«{params.domanda.slice(0, 20)}»</p>}
             </div>
           )}
@@ -130,7 +131,7 @@ export default function Segnala() {
           <div className="mt-4">
             <label htmlFor={campo} className="mb-1.5 block text-s2 leading-[21px] font-bold text-testo">Cosa vuoi dirci?</label>
             <textarea id={campo} value={testo} onChange={e => setTesto(e.target.value.slice(0, LUNGHEZZA_MAX))} rows={5} maxLength={LUNGHEZZA_MAX}
-              placeholder={SEGNAPOSTO[tipo]}
+              placeholder={domanda && (tipo === 'domanda' || tipo === 'spiegazione') ? (tipo === 'domanda' ? 'Scrivi cosa non torna in questa domanda.' : 'Scrivi cosa non torna nella spiegazione di questa domanda.') : SEGNAPOSTO[tipo]}
               className="w-full resize-y rounded-xl border border-bordo-campo bg-superficie p-3.5 text-s2 leading-[22px] text-testo placeholder:text-testo-tenue outline-none focus:outline focus:outline-2 focus:outline-azione" />
             <p className="text-right text-s1 tabular-nums text-testo-tenue">{testo.length}/{LUNGHEZZA_MAX}</p>
           </div>

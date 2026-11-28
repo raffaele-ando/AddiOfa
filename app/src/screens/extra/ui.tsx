@@ -12,6 +12,7 @@ import { FONT } from '../../brand/tokens';
 import { playTapSound } from '../../lib/audio';
 import { cn } from '../../lib/utils';
 import { useTrappolaFuoco } from '../../hooks/useTrappolaFuoco';
+import { useSchermoAlto } from '../../hooks/useSchermoAlto';
 
 export interface PropsPagina {
   titolo: string;
@@ -22,17 +23,19 @@ export interface PropsPagina {
   destra?: ReactNode;
   /** Fondo velato (`fondo`) con card bianche (`Carta`): il sistema nuovo. Senza, il fondo resta bianco (schermate di altri). */
   velata?: boolean;
-  /** Piè di pagina fisso (il pulsante principale di un modulo): non scorre. */
+  /** Piè di pagina (il pulsante principale di un modulo): fisso in basso sul telefono, subito sotto il contenuto su tablet e computer alti. */
   piede?: ReactNode;
   children: ReactNode;
 }
 
 /** Pagina a scorrimento: colonna centrata, intestazione con freccia indietro e titolo sulla stessa riga. */
 export function Pagina({ titolo, sottotitolo, onBack, destra, velata, piede, children }: PropsPagina) {
+  const alto = useSchermoAlto();
   return (
-    <div className={cn('h-full w-full text-testo overflow-hidden flex flex-col', velata ? 'bg-fondo' : 'bg-superficie')} style={{ fontFamily: FONT }}>
+    // un solo sfondo per tutte le pagine: il fondo grigio-azzurro con le carte bianche (`velata` resta per compatibilità)
+    <div className="h-full w-full text-testo overflow-hidden flex flex-col bg-fondo" style={{ fontFamily: FONT }} data-velata={velata ? '' : undefined}>
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
-        <div className="mx-auto w-full max-w-[440px] px-6 pt-[max(14px,env(safe-area-inset-top))] pb-8">
+        <div className="contenuto px-6 lg:px-8 pt-[max(14px,env(safe-area-inset-top))] pb-8">
           <header className="flex items-start gap-1">
             {onBack && (
               <button type="button" onClick={() => { playTapSound(); onBack(); }} aria-label="Indietro"
@@ -47,11 +50,13 @@ export function Pagina({ titolo, sottotitolo, onBack, destra, velata, piede, chi
             {destra && <div className="shrink-0 pt-0.5">{destra}</div>}
           </header>
           {children}
+          {/* su tablet e computer alti il pulsante segue il contenuto (non resta fisso in fondo, lontano dai campi) */}
+          {piede && alto && <div className="mt-6">{piede}</div>}
         </div>
       </div>
-      {piede && (
-        <div className={cn('shrink-0 border-t border-linea px-6 pt-3 pb-[max(14px,env(safe-area-inset-bottom))]', velata ? 'bg-fondo' : 'bg-superficie')}>
-          <div className="mx-auto w-full max-w-[440px]">{piede}</div>
+      {piede && !alto && (
+        <div className="shrink-0 border-t border-linea bg-fondo px-6 lg:px-8 pt-3 pb-[max(14px,env(safe-area-inset-bottom))]">
+          <div className="contenuto">{piede}</div>
         </div>
       )}
     </div>
@@ -254,8 +259,9 @@ export function TestataScheda({ titolo, onProfilo, destra }: { titolo: string; o
       <h1 className="text-s4 leading-[40px] font-extrabold tracking-[-0.02em] text-testo">{titolo}</h1>
       <div className="flex items-center gap-2">
         {destra}
+        {/* da 1024 px il profilo sta nella barra delle sezioni in alto */}
         <button type="button" onClick={() => { playTapSound(); onProfilo(); }} aria-label="Profilo"
-          className="brand-premibile -m-1 grid h-11 w-11 place-items-center rounded-full">
+          className="brand-premibile -m-1 grid h-11 w-11 place-items-center rounded-full lg:hidden">
           {/* area di tocco 44 px, cerchio disegnato 36 px */}
           <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="profilo" size={22} /></span>
         </button>

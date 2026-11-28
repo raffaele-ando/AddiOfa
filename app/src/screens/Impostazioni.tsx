@@ -30,8 +30,8 @@ interface Props {
 }
 
 // Chiavi del localStorage che contengono i dati dell'utente (progressi con profilo, obiettivi e badge dentro `extra`; ultimo diagnostico;
-// iscrizione in attesa d'invio ad ATLAS; email a cui si è chiesto il link di verifica).
-const CHIAVI_DATI = ['ofa_polimi_app_state', 'addiofa_diagnostico_ultimo', 'addiofa_progetto_coda', 'addiofa_verifica_email'];
+// iscrizione in attesa d'invio ad ATLAS; email a cui si è chiesto il link di verifica; simulazione, sfida e allenamento lasciati a metà).
+const CHIAVI_DATI = ['ofa_polimi_app_state', 'addiofa_diagnostico_ultimo', 'addiofa_progetto_coda', 'addiofa_verifica_email', 'addiofa_simulazione_in_corso', 'addiofa_sfida_in_corso', 'addiofa_allenamento_in_corso'];
 
 function Interruttore({ acceso, onCambia, etichetta }: { acceso: boolean; onCambia: (v: boolean) => void; etichetta: string }) {
   return (
@@ -98,10 +98,10 @@ export default function Impostazioni({ onBack, onImport, onExport, onReset }: Pr
 
       <Sezione id="imp-dati" titolo="Dati">
         <GruppoRighe etichetta="Dati">
-          {onImport && <Riga icona="importa" titolo="Importa i progressi" sottotitolo="Da un file salvato" onClick={onImport} />}
+          {onImport && <Riga icona="importa" titolo="Importa i tuoi dati" sottotitolo="Da un file salvato con «Esporta»" onClick={onImport} />}
           {onExport
-            ? <Riga icona="esporta" titolo="Esporta i progressi" sottotitolo="Salva una copia" onClick={onExport} />
-            : <Riga icona="copia" titolo="Copia i progressi" sottotitolo="Per tenerne una copia" onClick={() => void copiaProgressi()} />}
+            ? <Riga icona="esporta" titolo="Esporta i tuoi dati" sottotitolo="Progressi, profilo e iscrizione in un file" onClick={onExport} />
+            : <Riga icona="copia" titolo="Copia i tuoi dati" sottotitolo="Progressi, profilo e iscrizione" onClick={() => void copiaProgressi()} />}
           <Riga icona="cancella" tono="basso" titolo="Cancella i dati di questo dispositivo" sottotitolo="Progressi, profilo, iscrizione, obiettivi, badge" onClick={() => setChiediCancella(true)} />
         </GruppoRighe>
         {testoCopia !== null && (

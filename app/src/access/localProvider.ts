@@ -1,6 +1,6 @@
 // L'unico provider: tutte le domande sono nel sito (data/questions.ts) e la correzione avviene nel browser.
 import type {
-  DataProvider, ExamQuestionResult, ExamResult, ExamSession, GradeResult, PublicQuestion,
+  DataProvider, ExamQuestionResult, ExamResult, ExamSession, FotoSimulazione, GradeResult, PublicQuestion,
 } from './provider';
 import { EXAM } from '../config/offer';
 import { questions } from '../data/questions';
@@ -46,6 +46,28 @@ export class LocalProvider implements DataProvider {
     const startedAt = Date.now();
     this.sessioni.set(id, { startedAt, domande });
     return { id, startedAt, questions: domande.map(pubblica) };
+  }
+
+  fotografaExam(sessionId: string): FotoSimulazione | null {
+    const s = this.sessioni.get(sessionId);
+    if (!s) return null;
+    return {
+      id: sessionId, startedAt: s.startedAt,
+      domande: s.domande.map(q => ({ id: q.id, ordine: q.options.map(t => this.perId.get(q.id)?.options.indexOf(t) ?? -1) })),
+    };
+  }
+
+  riprendiExam(foto: FotoSimulazione): ExamSession | null {
+    if (!foto || typeof foto.id !== 'string' || !Array.isArray(foto.domande)) return null;
+    const domande: Question[] = [];
+    for (const d of foto.domande) {
+      const q = this.perId.get(d.id);
+      if (!q || !Array.isArray(d.ordine) || d.ordine.length !== q.options.length || d.ordine.some(i => !(i >= 0 && i < q.options.length))) return null;
+      domande.push({ ...q, options: d.ordine.map(i => q.options[i]), correctIndex: d.ordine.indexOf(q.correctIndex) });
+    }
+    if (domande.length === 0) return null;
+    this.sessioni.set(foto.id, { startedAt: foto.startedAt, domande });
+    return { id: foto.id, startedAt: foto.startedAt, questions: domande.map(pubblica) };
   }
 
   async submitExam(sessionId: string, answers: Record<string, number | null>, _elapsedSeconds: number): Promise<ExamResult> {

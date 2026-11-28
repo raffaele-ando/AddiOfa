@@ -67,7 +67,7 @@ export const privacy: LegalDoc = {
     {
       titolo: 'Quanto restano',
       paragrafi: [
-        'Sul dispositivo: finché non li cancelli (da «Project ID» › «Cancella dal dispositivo», dalle Impostazioni o dal browser).',
+        'Sul dispositivo: finché non li cancelli (dalle Impostazioni, «Cancella i dati di questo dispositivo», o dal browser).',
         `Su ${A}: l'iscrizione e il suo registro dei consensi restano finché non vengono cancellati su tua richiesta o con l'eliminazione del ${ID}; l'impronta delle richieste dopo un'ora. Non c'è una cancellazione automatica per inattività.`,
       ],
     },
@@ -78,9 +78,9 @@ export const privacy: LegalDoc = {
         'Dentro l\'app:',
       ],
       elenco: [
-        '«Project ID» › «Esporta»: una copia dei dati del dispositivo e, se hai l\'accesso, di quelli su ATLAS.',
+        'Impostazioni › «Esporta i tuoi dati»: una copia dei dati del dispositivo (progressi, profilo, iscrizione). Con l\'accesso a «Project ID», «Copia i dati su ATLAS» dà anche quelli su ATLAS.',
         '«Project ID» › «Modifica»: correggi email, nome, percorso di studi, come ci hai conosciuto e consensi; salvando di nuovo l\'iscrizione si aggiorna e il cambio dei consensi viene registrato. Se l\'iscrizione è collegata al Project ID, da qui si cambiano percorso di studi e come ci hai conosciuto, e i permessi si ritirano uno per uno nella stessa pagina; email, nome e i consensi dell\'iscrizione (anche quello ai messaggi) si ritirano eliminando il Project ID.',
-        `«Project ID» › «Cancella dal dispositivo» toglie i dati dal tuo dispositivo. Per cancellare ciò che è già su ${A}: ${testoCancellazioneIscrizione()}`,
+        `Impostazioni › «Cancella i dati di questo dispositivo» toglie i dati dal tuo dispositivo. Per cancellare ciò che è già su ${A}: ${testoCancellazioneIscrizione()}`,
         ...(CONTACT_EMAIL ? [`Se pensi che qualcuno abbia usato il tuo indirizzo senza il tuo consenso, scrivi a ${CONTACT_EMAIL}: l'iscrizione si cancella dopo aver verificato la richiesta.`] : []),
         'Reclamo: puoi rivolgerti al Garante per la protezione dei dati personali (www.garanteprivacy.it).',
       ],

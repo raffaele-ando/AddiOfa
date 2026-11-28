@@ -34,7 +34,7 @@ export const cookie: LegalDoc = {
     {
       titolo: 'Come cancellarli',
       paragrafi: [
-        'Da «Project ID» › «Cancella dal dispositivo» togli i dati della registrazione e il collegamento; dalle Impostazioni di AddiOFA cancelli tutti i dati di questo dispositivo; oppure dalle impostazioni del browser cancella i dati del sito. Cancellandoli perdi i progressi salvati: esportali prima se vuoi tenerli.',
+        'Dalle Impostazioni di AddiOFA («Cancella i dati di questo dispositivo») cancelli tutti i dati di questo dispositivo, compresi la registrazione e il collegamento; oppure dalle impostazioni del browser cancella i dati del sito. Cancellandoli perdi i progressi salvati: esportali prima se vuoi tenerli.',
         'Per ogni altro trattamento di dati personali vedi l\'informativa sulla privacy.',
       ],
     },

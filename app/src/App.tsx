@@ -14,8 +14,8 @@ import Menu from './components/Menu';
 import ConfirmDialog from './components/ConfirmDialog';
 import Esercizi from './screens/Esercizi';
 import Impostazioni from './screens/Impostazioni';
-import LearnMode from './components/LearnMode';
-import ExamMode from './components/ExamMode';
+import LearnMode, { allenamentoInCorso } from './components/LearnMode';
+import ExamMode, { simulazioneInCorso } from './components/ExamMode';
 import { Layout } from './components/Layout';
 import Onboarding, { percorsoInCorso } from './components/Onboarding';
 import CheatSheet from './components/CheatSheet';
@@ -52,6 +52,9 @@ const NO_RETURN: View[] = ['learn', 'brand'];
 function initialView(state: AppState): View {
   const params = new URLSearchParams(window.location.search);
   if (params.has('landing')) return 'landing';
+  // una simulazione o un allenamento lasciati a metà da una ricarica riprendono dallo stesso punto
+  if (simulazioneInCorso() && !serveRegistrazione(state)) return 'exam';
+  if (allenamentoInCorso() && !serveRegistrazione(state) && !params.has('vista')) return 'learn';
   // Esercizi e Impostazioni hanno il loro indirizzo (?vista=esercizi, ?vista=impostazioni): una ricarica li riapre
   const vistaScheda = params.get('vista');
   if ((vistaScheda === 'esercizi' || vistaScheda === 'impostazioni') && !serveRegistrazione(state)
@@ -98,8 +101,8 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
     const q = new URLSearchParams(window.location.search);
     if (q.has('sfida')) window.history.replaceState(null, '', window.location.pathname);
   }, []);
-  const [learnMode, setLearnMode] = useState<'standard' | 'weakness' | 'blitz' | 'category' | 'recall' | 'smart'>('smart');
-  const [learnCategory, setLearnCategory] = useState<string | undefined>(undefined);
+  const [learnMode, setLearnMode] = useState<'standard' | 'weakness' | 'blitz' | 'category' | 'recall' | 'smart'>(() => (view === 'learn' ? allenamentoInCorso()?.mode : undefined) ?? 'smart');
+  const [learnCategory, setLearnCategory] = useState<string | undefined>(() => (view === 'learn' ? allenamentoInCorso()?.category : undefined));
   const [teoriaId, setTeoriaId] = useState<string | undefined>(undefined);
   const [legalSection, setLegalSection] = useState<LegalSection>('termini');
   const viewRef = useRef(view);
@@ -111,7 +114,11 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
 
   // teoria aperta da una sessione o da una simulazione: si mostra sopra, la sessione resta com'era (Indietro torna al punto delle correzioni)
   const [teoriaSopra, setTeoriaSopra] = useState<{ id?: string } | null>(null);
-  const setView = (v: View) => { pila.current = []; setTeoriaSopra(null); setViewRaw(v); };
+  // «Segnala un problema» aperto da una domanda dell'allenamento o delle correzioni: anche questo sopra la sessione, che resta com'era
+  const [segnalaSopra, setSegnalaSopra] = useState<string | null>(null);
+  const segnalaSopraRef = useRef(segnalaSopra); segnalaSopraRef.current = segnalaSopra;
+  const teoriaSopraRef = useRef(teoriaSopra); teoriaSopraRef.current = teoriaSopra;
+  const setView = (v: View) => { pila.current = []; setTeoriaSopra(null); setSegnalaSopra(null); setViewRaw(v); };
   // apre una schermata ricordando da dove si viene
   const apri = (v: View) => {
     const da = viewRef.current;
@@ -168,6 +175,8 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
     // (con l'indirizzo della schermata, non quello a cui il browser è tornato) e la schermata decide (dialogo «Uscire?», passo precedente)
     if (v === 'learn' || v === 'exam' || v === 'onboarding') {
       window.history.pushState(null, '', ultimoUrl.current ?? window.location.href);
+      // teoria o segnalazione aperte sopra la sessione: l'indietro le chiude e si torna alla domanda
+      if (segnalaSopraRef.current || teoriaSopraRef.current) { setSegnalaSopra(null); setTeoriaSopra(null); return; }
       window.dispatchEvent(new Event(EVENTO_INDIETRO));
       return;
     }
@@ -236,7 +245,7 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
 
   const apriTeoria = (id: string) => setTeoriaSopra({ id });
   // esercizi e simulazioni aperti da una schermata: uscendo si torna lì (lezione, Simulazioni, Esercizi), non alla Home
-  const esciDaSessione = () => { setTeoriaSopra(null); if (pila.current.length > 0) indietro(); else setView('menu'); };
+  const esciDaSessione = () => { setTeoriaSopra(null); setSegnalaSopra(null); if (pila.current.length > 0) indietro(); else setView('menu'); };
   // dalla home o dalle Lezioni: la freccia indietro riporta lì
   const apriTeoriaDa = (id: string) => { setTeoriaId(id); apri('theory'); };
 
@@ -333,14 +342,19 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
     toast('Progressi importati.', 'ok');
   };
 
-  const handleOnboardingFinish = (result: OnboardingResult) => {
+  const handleOnboardingFinish = (result: OnboardingResult, lezione?: string) => {
     setAppState(prev => {
       const newState = { ...prev, onboarding: result };
       saveState(newState);
       return newState;
     });
     setView('menu');
+    // un argomento toccato nel risultato: si apre la sua lezione (Indietro porta alla Home)
+    if (lezione) { extraPila.current = []; pila.current = ['menu']; setExtra({ id: 'lezione-dettaglio', params: { id: lezione } }); setViewRaw('extra'); }
   };
+  // il percorso iniziale aperto dalla landing salta «Se non superi…», che la landing ha già raccontato
+  const [onbDaLanding, setOnbDaLanding] = useState(false);
+  const apriPercorso = (daLanding: boolean) => { setOnbDaLanding(daLanding); setView('onboarding'); };
 
   // Barra in basso, tre voci: Home (stato, lezioni, simulazione), Esercizi (modi di esercizio, frasi, prontuario), Sfide (sfida del giorno, amici, classifica).
   // Le pagine che si aprono da una voce mostrano la barra con quella voce attiva.
@@ -351,7 +365,7 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
   const conBarra = (scheda: Scheda | 'nessuna' | null, pagina: React.ReactNode) => (
     <div className="h-full w-full flex flex-col overflow-hidden sm:rounded-2xl sm:border sm:border-linea bg-superficie">
       <div className="flex-1 min-h-0 [&>*]:sm:rounded-none [&>*]:sm:border-0">{pagina}</div>
-      <Navigazione attiva={scheda === 'nessuna' ? null : scheda} onVai={vaiScheda} />
+      <Navigazione attiva={scheda === 'nessuna' ? null : scheda} onVai={vaiScheda} onProfilo={SCHERMATE.profilo ? () => vaiExtra('profilo') : undefined} />
     </div>
   );
 
@@ -375,7 +389,7 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
     avviaEsercizi: (modo, categoria) => { setLearnMode(modo); setLearnCategory(categoria); apri('learn'); },
     avviaSimulazione: avviaSimulazioneDa,
     vaiHome: () => setView('menu'),
-    avviaDiagnostico: () => setView('onboarding'),
+    avviaDiagnostico: () => apriPercorso(false),
   };
 
   // Il Brand Kit usa tutta la finestra, fuori dalla cornice dell'app (solo in sviluppo)
@@ -393,7 +407,7 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
     <Layout>
       {view === 'landing' && (
         <Landing
-          onStartDiagnostic={() => setView('onboarding')}
+          onStartDiagnostic={() => apriPercorso(true)}
           onSkip={() => vaiExtra('completa-profilo')}
           onOpenLegal={apriLegale}
         />
@@ -408,7 +422,7 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
           }}
           onOpenTheory={() => { setTeoriaId(undefined); apri('theory'); }}
           onOpenTheoryTopic={apriTeoriaDa}
-          onOpenDiagnostic={() => setView('onboarding')}
+          onOpenDiagnostic={() => apriPercorso(false)}
           onApriLezione={id => vaiExtra('lezione-dettaglio', { id })}
           onStartExam={avviaSimulazione}
           onAllenaArea={f => { setLearnMode('category'); setLearnCategory(f); setView('learn'); }}
@@ -460,6 +474,7 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
           onUpdateAppState={handleUpdateAppState}
           onFinish={handleOnboardingFinish}
           onOpenLegal={apriLegale}
+          daLanding={onbDaLanding}
           onEsci={() => setView(appState.onboarding || leggiProgetto(appState).profilo?.completato ? 'menu' : 'landing')}
         />
       )}
@@ -475,7 +490,7 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
       )}
       {view === 'cheatsheet' && conBarra('esercizi', <CheatSheet onBack={indietro} />)}
       {view === 'learn' && (
-        <div className={teoriaSopra ? 'hidden' : 'contents'}>
+        <div className={teoriaSopra || segnalaSopra ? 'hidden' : 'contents'}>
         <LearnMode
           appState={appState}
           mode={learnMode}
@@ -483,15 +498,17 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
           onUpdateAppState={handleUpdateAppState}
           onExit={esciDaSessione}
           onOpenTheory={apriTeoria}
+          onSegnala={setSegnalaSopra}
         />
         </div>
       )}
       {view === 'exam' && (
-        <div className={teoriaSopra ? 'hidden' : 'contents'}>
+        <div className={teoriaSopra || segnalaSopra ? 'hidden' : 'contents'}>
         <ExamMode
           onComplete={handleExamComplete}
           onExit={esciDaSessione}
           onOpenTheory={apriTeoria}
+          onSegnala={setSegnalaSopra}
         />
         </div>
       )}
@@ -500,6 +517,15 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
           <Theory key={teoriaSopra.id ?? 'elenco'} initialTopicId={teoriaSopra.id} onBack={() => setTeoriaSopra(null)} />
         </Suspense>
       ))}
+      {segnalaSopra && !teoriaSopra && (view === 'learn' || view === 'exam') && SCHERMATE.segnala && (() => {
+        const Comp = componenteExtra('segnala');
+        if (!Comp) return null;
+        return conBarra('nessuna', (
+          <ExtraProvider valore={{ ...ctxExtra, id: 'segnala', params: { domanda: segnalaSopra }, indietro: () => setSegnalaSopra(null) }}>
+            <Suspense fallback={<Caricamento />}><Comp key={`segnala-${segnalaSopra}`} /></Suspense>
+          </ExtraProvider>
+        ));
+      })()}
       <input
         type="file"
         accept=".json"

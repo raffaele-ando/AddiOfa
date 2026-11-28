@@ -120,7 +120,8 @@ export function descriviInvio(rec: RecordInvio | null, ora: number): StatoVisibi
     default: {
       const attesa = attesaResidua(rec, ora);
       const quando = attesa !== null && attesa > 0 ? ` Prossimo tentativo tra ${attesa < 90_000 ? `${Math.ceil(attesa / 1000)} secondi` : `${Math.ceil(attesa / 60_000)} minuti`}.` : '';
-      return { chiave: 'in-attesa', titolo: 'In attesa di collegamento', dettaglio: `${rec.motivo ? DETTAGLIO_MOTIVO[rec.motivo] : 'Da inviare.'}${rec.motivo === 'non-configurato' ? '' : quando}` };
+      // titolo senza gergo: quando ATLAS non è collegato i dati sono semplicemente salvati qui; altrimenti sono da inviare
+      return { chiave: 'in-attesa', titolo: rec.motivo === 'non-configurato' ? 'Salvata su questo dispositivo' : 'Da inviare', dettaglio: `${rec.motivo ? DETTAGLIO_MOTIVO[rec.motivo] : 'Da inviare.'}${rec.motivo === 'non-configurato' ? '' : quando}` };
     }
   }
 }

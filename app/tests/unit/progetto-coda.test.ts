@@ -72,7 +72,7 @@ test('senza indirizzo del servizio: «in attesa di collegamento», nessuna chiam
   assert.equal(s.chiamate.length, 0);
   const v = descriviInvio(r, T0);
   assert.equal(v.chiave, 'in-attesa');
-  assert.equal(v.titolo, 'In attesa di collegamento');
+  assert.equal(v.titolo, 'Salvata su questo dispositivo');
   assert.ok(/non è collegato/.test(v.dettaglio) && /su questo dispositivo/.test(v.dettaglio));
   // il corpo resta: quando il servizio ci sarà, parte
   assert.ok(r?.corpo);

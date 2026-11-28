@@ -204,7 +204,8 @@ export function SceltePasso({ passo, scelte, onScelto, fonte = fonteCorsi }: { p
 
 /**
  * L'elenco dei corsi della scuola, della sede e del livello già scelti, con la ricerca se sono tanti e «Non trovo il mio corso» in fondo.
- * Toccare un corso lo sceglie (resta evidenziato) e fa comparire le pillole dell'anno (`PilloleAnno`, nel piè di pagina): è quel tocco a portare avanti.
+ * L'elenco scorre con la pagina (nessun riquadro che scorre dentro la pagina); il campo di ricerca resta attaccato in alto mentre si scorre.
+ * Toccare un corso lo sceglie (resta evidenziato) e accende le pillole dell'anno (`PilloleAnno`, nel piè di pagina dello stesso passo): è quel tocco a portare avanti.
  */
 export function ElencoCorsi({ scelte, onScelto, fonte = fonteCorsi, className }: { scelte: ScelteCorso; onScelto: (id: string) => void; fonte?: FonteCorsi; className?: string }) {
   const opzioni = useMemo(() => opzioniPasso('corso', scelte, fonte), [scelte.scuola, scelte.sede, scelte.livello, fonte]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -212,40 +213,36 @@ export function ElencoCorsi({ scelte, onScelto, fonte = fonteCorsi, className }:
   const conRicerca = opzioni.length - 1 > CORSI_PER_RICERCA; // «Altro» non conta
   const visibili = filtraCorsi(opzioni.filter(o => o.id !== CORSO_ALTRO_ID), ricerca);
   const lista = useRef<HTMLUListElement>(null);
-  const [piuSotto, setPiuSotto] = useState(false);
-  const misura = () => { const el = lista.current; if (el) setPiuSotto(el.scrollHeight - el.scrollTop - el.clientHeight > 8); };
-  useEffect(() => { misura(); }, [visibili.length, ricerca]);
-  // la voce scelta resta in vista (non sotto la sfumatura in fondo all'elenco)
+  // la voce scelta resta in vista quando si torna a questo passo
   useEffect(() => {
-    lista.current?.querySelector('[aria-pressed="true"], [aria-checked="true"]')?.scrollIntoView({ block: 'nearest' });
-  }, [scelte.corso]);
+    lista.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div className={cn('flex min-h-0 flex-col gap-3', className)}>
+    <div className={cn('flex flex-col gap-3', className)}>
       {conRicerca && (
-        <div className="flex items-center gap-2 rounded-2xl border border-bordo-campo bg-superficie-2 px-4 min-h-12 focus-within:outline focus-within:outline-2 focus-within:outline-azione">
-          <Icona nome="cerca" size={20} className="shrink-0 text-testo-tenue" />
-          <input type="search" value={ricerca} onChange={ev => setRicerca(ev.target.value)} placeholder="Cerca il tuo corso" aria-label="Cerca il tuo corso" autoComplete="off" maxLength={60}
-            className="w-full bg-transparent py-3 text-s3 text-testo placeholder:text-testo-tenue focus:outline-none" />
+        <div className="sticky top-0 z-10 -mx-1 bg-superficie px-1 pb-1">
+          <div className="flex items-center gap-2 rounded-2xl border border-bordo-campo bg-superficie-2 px-4 min-h-12 focus-within:outline focus-within:outline-2 focus-within:outline-azione">
+            <Icona nome="cerca" size={20} className="shrink-0 text-testo-tenue" />
+            <input type="search" value={ricerca} onChange={ev => setRicerca(ev.target.value)} placeholder="Cerca il tuo corso" aria-label="Cerca il tuo corso" autoComplete="off" maxLength={60}
+              className="w-full bg-transparent py-3 text-s3 text-testo placeholder:text-testo-tenue focus:outline-none" />
+          </div>
         </div>
       )}
-      <div className="relative flex min-h-[168px] flex-1 shrink flex-col">
-        <ul ref={lista} onScroll={misura} className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto scrollbar-hide pb-1">
-          {visibili.map(o => (
-            <li key={o.id} data-testo-ok><ChoiceCard selected={scelte.corso === o.id} onClick={() => onScelto(o.id)} title={o.nome} /></li>
-          ))}
-          {visibili.length === 0 && <li role="status" data-testo-ok className="px-1 py-2 text-s2 leading-[22px] text-testo-tenue">Nessun corso con queste parole.</li>}
-          <li><ChoiceCard selected={scelte.corso === CORSO_ALTRO_ID} onClick={() => onScelto(CORSO_ALTRO_ID)} title="Non trovo il mio corso" subtitle="Puoi continuare lo stesso" /></li>
-        </ul>
-        {piuSotto && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-[linear-gradient(in_oklch_to_top,var(--color-superficie),transparent)]" />}
-      </div>
+      <ul ref={lista} className="flex flex-col gap-2">
+        {visibili.map(o => (
+          <li key={o.id} data-testo-ok><ChoiceCard selected={scelte.corso === o.id} onClick={() => onScelto(o.id)} title={o.nome} /></li>
+        ))}
+        {visibili.length === 0 && <li role="status" data-testo-ok className="px-1 py-2 text-s2 leading-[22px] text-testo-tenue">Nessun corso con queste parole.</li>}
+        <li><ChoiceCard selected={scelte.corso === CORSO_ALTRO_ID} onClick={() => onScelto(CORSO_ALTRO_ID)} title="Non trovo il mio corso" subtitle="Puoi continuare lo stesso" /></li>
+      </ul>
     </div>
   );
 }
 
-/** Le pillole dell'anno del corso scelto (1°, 2°, 3°…): nessuna è scelta in partenza, il tocco su una porta avanti. */
-export function PilloleAnno({ scelte, onScelto, fonte = fonteCorsi }: { scelte: ScelteCorso; onScelto: (anno: number) => void; fonte?: FonteCorsi }) {
+/** Le pillole dell'anno del corso scelto (1°, 2°, 3°…): nessuna è scelta in partenza, il tocco su una porta avanti. Spente finché il corso non c'è. */
+export function PilloleAnno({ scelte, onScelto, fonte = fonteCorsi, disabled }: { scelte: ScelteCorso; onScelto: (anno: number) => void; fonte?: FonteCorsi; disabled?: boolean }) {
   const n = anniDelCorso(scelte, fonte);
-  return <Segmenti compatto etichetta="Anno di corso" voci={Array.from({ length: n }, (_, i) => ({ id: i + 1, nome: `${i + 1}°` }))} valore={scelte.anno ?? null} onChange={onScelto} />;
+  return <Segmenti compatto disabled={disabled} etichetta="Anno di corso" voci={Array.from({ length: n }, (_, i) => ({ id: i + 1, nome: `${i + 1}°` }))} valore={scelte.anno ?? null} onChange={onScelto} />;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------

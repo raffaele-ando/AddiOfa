@@ -8,7 +8,7 @@ import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
 import { Pagina, Bottone, StatoVuoto, BarraTono, IconaTono, ChipLivello, Arte, type Tono } from './comune';
 
-const CLASSE_RIGA = 'w-full flex items-center gap-3 rounded-xl bg-superficie-2 p-3 text-left';
+const CLASSE_RIGA = 'w-full flex items-center gap-3 rounded-xl border border-linea bg-superficie p-3 text-left';
 
 function Minuti({ n }: { n: number }) {
   return <span className="shrink-0 text-s1 leading-[17px] tabular-nums text-testo-tenue">{n} min</span>;
@@ -79,7 +79,7 @@ export default function LezioneDettaglio() {
           fine={<span aria-hidden="true" className="shrink-0 grid h-9 w-9 place-items-center rounded-full bg-azione text-azione-su"><Icona nome="studia" size={18} /></span>} />
 
         {/* la verifica è una misura, non un pulsante: riquadro senza fondo, con la parola dell'unità */}
-        <li className="w-full flex items-center gap-3 rounded-xl bg-superficie-2 px-3 py-3 text-left" aria-label={`Verifica: ${l.imparate} domande imparate su ${totaleDomande}${imparata ? ', lezione imparata' : ''}`}>
+        <li className="w-full flex items-center gap-3 rounded-xl border border-linea bg-superficie px-3 py-3 text-left" aria-label={`Verifica: ${l.imparate} domande imparate su ${totaleDomande}${imparata ? ', lezione imparata' : ''}`}>
           {/* una misura, non un'azione: niente bordo né riquadro dell'icona come i passi toccabili */}
           <span aria-hidden="true" className={cn('grid w-11 shrink-0 place-items-center', imparata ? 'text-alto-numero' : 'text-testo-tenue')}><Icona nome={imparata ? 'stato-imparata' : 'verifica'} size={24} /></span>
           <span className="flex-1 min-w-0">
@@ -93,7 +93,7 @@ export default function LezioneDettaglio() {
       </ol>
 
       {imparata && (
-        <div className="mt-5 flex flex-col items-center gap-3 rounded-xl bg-superficie-2 px-4 py-4">
+        <div className="mt-5 flex flex-col items-center gap-3 rounded-xl border border-linea bg-superficie px-4 py-4">
           <Arte nome="documento-completato" gruppo="stati" lato={96} />
           {successiva && (
             <Bottone onClick={() => vai('lezione-dettaglio', { id: successiva.topic.id })} icona={<Icona nome="avanti" size={18} />}>Lezione successiva</Bottone>

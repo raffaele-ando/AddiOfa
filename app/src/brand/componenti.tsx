@@ -2,9 +2,8 @@
 // Interattivi: Pulsante, Interruttore, Casella, Radio (e IconaChip se riceve onClick).
 // Solo visivi: Avanzamento, Barra, Badge, Stato, Misuratore, Caricamento.
 import { CSSProperties, ReactNode } from 'react';
-import { COLORI_STATO } from '../components/home/Indicatore';
 import { livelloDi } from '../components/home/stima';
-import { formatProbabilita } from '../lib/diagnostic';
+import MisuratoreApp from '../components/home/Misuratore';
 import { KIT, KIT_APP, Kit, FONT, STATI, BADGE } from './tokens';
 import { urlGlifo } from './risorse';
 import './brand.css';
@@ -259,34 +258,12 @@ export function IconaChip({ nome, kit = KIT_APP, lato = 57, cerchio, onClick, et
  * La traccia è un grigio-azzurro a ≥ 2:1 sulla superficie in tutti e due i temi; il riempimento è a tinta unita (l'inizio chiaro
  * di un gradiente si confondeva con la traccia proprio dove stanno i valori bassi). Niente animazione.
  */
-export function Misuratore({ valore, larghezza = 232, etichetta, testo }: {
+export function Misuratore({ valore, larghezza = 232 }: {
   valore: number; larghezza?: number; etichetta?: string; // 0-100
-  /** Testo al posto del numero (es. '<1 %'). Senza, il numero è formatProbabilita(valore). */
   testo?: string;
 }) {
-  // Colore semantico della probabilità (corallo basso, ambra medio, verde-acqua alto), non il colore d'azione
-  const col = COLORI_STATO[livelloDi(valore / 100)];
-  // arco di 220° che si apre in basso, come nel kit: dal basso a sinistra, sopra, al basso a destra
-  const cx = 150, cy = 148, r = 116, da = 160, ampiezza = 220, spessore = 26;
-  const punto = (g: number) => [cx + r * Math.cos((g * Math.PI) / 180), cy + r * Math.sin((g * Math.PI) / 180)];
-  const [x0, y0] = punto(da); const [x1, y1] = punto(da + ampiezza);
-  const lung = (Math.PI * r * ampiezza) / 180;
-  const frazione = Math.max(0, Math.min(1, valore / 100));
-  const visibile = Math.max(frazione, 0.05);
-  const [px, py] = punto(da + ampiezza * visibile);
-  const scritto = (testo ?? formatProbabilita(valore / 100)).replace(/\s+%/, '%');
-  const d = `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 1 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
-  const tratto = `${(lung * visibile).toFixed(2)} ${lung.toFixed(2)}`;
-  return (
-    <svg width={larghezza} height={larghezza * (206 / 300)} viewBox="0 0 300 206" role="img" aria-label={etichetta ?? scritto}>
-      <path d={d} fill="none" className="stroke-testo-tenue" strokeOpacity={0.5} strokeWidth={spessore} strokeLinecap="round" />
-      {col.bordo && <path d={d} fill="none" stroke={col.bordo} strokeWidth={spessore} strokeLinecap="round" strokeDasharray={tratto} />}
-      <path d={d} fill="none" stroke={col.punto} strokeWidth={col.bordo ? spessore - 5 : spessore} strokeLinecap="round" strokeDasharray={tratto} />
-      <circle cx={px} cy={py} r="13" fill={col.punto} stroke="var(--color-superficie)" strokeWidth="4.5" />
-      {col.bordo && <circle cx={px} cy={py} r="6" fill="none" stroke={col.bordo} strokeWidth="2" />}
-      <text x={cx} y={cy + 18} textAnchor="middle" fill="currentColor" className={col.numero} style={{ font: `800 60px ${FONT}`, fontVariantNumeric: 'tabular-nums' }}>{scritto}</text>
-    </svg>
-  );
+  // lo stesso indicatore dell'app (components/home/Misuratore): un solo disegno del semicerchio
+  return <div style={{ width: larghezza }}><MisuratoreApp percento={valore} livello={livelloDi(valore / 100)} etichetta="Probabilità stimata" sotto="di superare il test" /></div>;
 }
 
 /** Caricamento (illustrazione di stato "Loading") ricreato in codice: gira davvero. */

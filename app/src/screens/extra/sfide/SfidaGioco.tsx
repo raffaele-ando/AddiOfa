@@ -9,6 +9,7 @@ import { useExtra } from '../contesto';
 import { provider } from '../../../access';
 import type { PublicQuestion } from '../../../access/provider';
 import ConfirmDialog from '../../../components/ConfirmDialog';
+import QuizInCorso from '../../../components/quiz/QuizInCorso';
 import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
 import { FONT } from '../../../brand/tokens';
@@ -21,6 +22,19 @@ import { Bottone, DatiSfida } from './comuni';
 import { Regole } from './scheda';
 
 type Fase = 'carico' | 'pronto' | 'in-corso' | 'consegna' | 'errore-carico' | 'errore-consegna';
+
+// La sfida in corso si salva a ogni risposta: una ricarica la riprende (stesse domande, dal seme; stesse risposte, stessa scadenza).
+const CHIAVE_IN_CORSO = 'addiofa_sfida_in_corso';
+interface SfidaSalvata { id: string; inizio: number; scadenza: number; risposte: Record<string, number>; indice: number; viste: number[] }
+function leggiSalvata(id: string): SfidaSalvata | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(CHIAVE_IN_CORSO) ?? 'null') as SfidaSalvata | null;
+    return v && v.id === id && typeof v.scadenza === 'number' && v.risposte && typeof v.risposte === 'object' ? v : null;
+  } catch { return null; }
+}
+function scriviSalvata(v: SfidaSalvata | null) {
+  try { if (v) localStorage.setItem(CHIAVE_IN_CORSO, JSON.stringify(v)); else localStorage.removeItem(CHIAVE_IN_CORSO); } catch { /* memoria non disponibile */ }
+}
 
 export default function SfidaGioco() {
   const { params, indietro, vai } = useExtra();
@@ -53,7 +67,9 @@ export default function SfidaGioco() {
   const [errore, setErrore] = useState<string | null>(erroreIniziale);
   const [base, setBase] = useState<DomandeSfida | null>(null);
   const [risposte, setRisposte] = useState<Record<string, number>>({});
-  const [indice, setIndice] = useState(0);
+  const [indice, setIndiceStato] = useState(0);
+  const [viste, setViste] = useState<Set<number>>(new Set([0]));
+  const setIndice = (i: number) => { setIndiceStato(i); setViste(v => (v.has(i) ? v : new Set(v).add(i))); };
   const [restano, setRestano] = useState(SECONDI_SFIDA);
   const [conferma, setConferma] = useState<null | 'esci' | 'consegna'>(null);
   const [info, setInfo] = useState(false);
@@ -76,6 +92,18 @@ export default function SfidaGioco() {
       const b = await preparaDomande(provider, ids, seme);
       if (!vivo.current) return;
       setBase(b);
+      // lasciata a metà da una ricarica: riprende da lì
+      const v = leggiSalvata(id);
+      if (v) {
+        const ids = new Set(b.domande.map(q => q.id));
+        const r = Object.fromEntries(Object.entries(v.risposte).filter(([qid, i]) => ids.has(qid) && Number.isInteger(i)));
+        const ind = Math.max(0, Math.min(b.domande.length - 1, Number.isInteger(v.indice) ? v.indice : 0));
+        inizio.current = v.inizio; scadenza.current = v.scadenza; risposteRef.current = r; inviata.current = false;
+        setRisposte(r); setIndiceStato(ind); setViste(new Set([...(Array.isArray(v.viste) ? v.viste : []), ind]));
+        setRestano(Math.max(0, Math.ceil((v.scadenza - Date.now()) / 1000)));
+        setFase('in-corso');
+        return;
+      }
       setFase('pronto');
     } catch {
       if (!vivo.current) return;
@@ -90,13 +118,12 @@ export default function SfidaGioco() {
 
   const domande: PublicQuestion[] = base?.domande ?? [];
 
-  // a sfida iniziata una ricarica o la chiusura della scheda la perderebbe: il browser chiede conferma prima
+  // a sfida iniziata si salva tutto a ogni risposta e a ogni cambio di domanda (una ricarica la riprende)
   useEffect(() => {
     if (fase !== 'in-corso') return;
-    const avvisa = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; };
-    window.addEventListener('beforeunload', avvisa);
-    return () => window.removeEventListener('beforeunload', avvisa);
-  }, [fase]);
+    scriviSalvata({ id, inizio: inizio.current, scadenza: scadenza.current, risposte, indice, viste: [...viste] });
+  }, [fase, id, risposte, indice, viste]);
+  const esci = () => { scriviSalvata(null); indietro(); };
 
   // ---- Avvio e tempo (dalla scadenza, non contando i secondi: non si sfasa se la scheda va in secondo piano)
   const avvia = () => {
@@ -106,7 +133,8 @@ export default function SfidaGioco() {
     risposteRef.current = {};
     inviata.current = false;
     setRisposte({});
-    setIndice(0);
+    setIndiceStato(0);
+    setViste(new Set([0]));
     setRestano(SECONDI_SFIDA);
     setFase('in-corso');
   };
@@ -140,6 +168,7 @@ export default function SfidaGioco() {
         risposte: domande.map(q => (risposteRef.current[q.id] === undefined ? -1 : base.ordini[q.id][risposteRef.current[q.id]])),
         ...(avversario ? { avversario: { id: avversario.id, nome: avversario.nome, corrette: avversario.corrette, totale: avversario.totale, secondi: avversario.secondi } } : {}),
       };
+      scriviSalvata(null);
       ricordaCorrezioni(id, { ...base, perQuestion, risposte: { ...risposteRef.current } });
       if (tipo === 'duello') imposta(nome);
       aggiungi(voce);
@@ -209,29 +238,26 @@ export default function SfidaGioco() {
     return (
       <div className={corniceVelata} style={{ fontFamily: FONT }}>
         {/* testata fissa, blocco al centro, pulsante fisso in basso: niente vuoto fra il testo e il pulsante */}
-        <div className="mx-auto flex w-full max-w-[440px] shrink-0 items-center justify-between px-6 pt-[max(14px,env(safe-area-inset-top))]">
+        <div className="contenuto-stretto flex shrink-0 items-center justify-between px-6 pt-[max(14px,env(safe-area-inset-top))]">
           <button type="button" onClick={() => { playTapSound(); indietro(); }} aria-label="Indietro" className="brand-premibile -ml-3 grid h-11 w-11 place-items-center rounded-full text-testo-tenue hover:text-testo">
             <Icona nome="indietro" size={28} />
           </button>
           <PulsanteInfo onClick={() => setInfo(true)} etichetta="Regole" />
         </div>
-        <div className="mx-auto flex w-full max-w-[440px] flex-1 min-h-0 flex-col items-center justify-center px-6 text-center">
+        <div className="contenuto-stretto flex flex-1 min-h-0 flex-col items-center justify-center px-6 text-center">
           <h1 className="text-s5 leading-[38px] font-extrabold tracking-[-0.02em] text-testo">{titoloSfida}</h1>
           <DatiSfida domande={domande.length} minuti={SECONDI_SFIDA / 60} className="mt-2" />
           <p data-testo-ok className="mt-1 text-s2 leading-[21px] text-testo-tenue">{aiuto}</p>
         </div>
         <div className="shrink-0 border-t border-linea px-6 pt-3 pb-[max(14px,env(safe-area-inset-bottom))]">
-          <div className="mx-auto w-full max-w-[440px]"><Bottone icona={tipo === 'giorno' ? 'sfida-giorno' : 'duello'} onClick={avvia}>Inizia la sfida</Bottone></div>
+          <div className="contenuto-stretto"><Bottone icona={tipo === 'giorno' ? 'sfida-giorno' : 'duello'} onClick={avvia}>Inizia la sfida</Bottone></div>
         </div>
         <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Regole">{regole}</FoglioInfo>
       </div>
     );
   }
 
-  // ================== Prova in corso ==================
-  const q = domande[indice];
-  const m = Math.floor(restano / 60), s = restano % 60;
-  const tempo = `${m}:${String(s).padStart(2, '0')}`;
+  // ================== Prova in corso: lo stesso quiz della simulazione (pillola «Domanda N di 10» con il foglio della griglia) ==================
   const dialogo = (
     <ConfirmDialog
       open={conferma !== null}
@@ -243,92 +269,19 @@ export default function SfidaGioco() {
       cancelLabel={conferma === 'esci' ? 'Resta' : 'Torna alle domande'}
       danger={conferma === 'esci'}
       onCancel={() => setConferma(null)}
-      onConfirm={() => { const c = conferma; setConferma(null); if (c === 'esci') indietro(); else void consegna(); }}
+      onConfirm={() => { const c = conferma; setConferma(null); if (c === 'esci') esci(); else void consegna(); }}
     />
   );
   return (
     <div className={cornice} style={{ fontFamily: FONT }}>
-      <header className="flex flex-col gap-2 p-3 sm:p-4 border-b border-linea shrink-0">
-        <div className="flex items-center justify-between">
-          <button type="button" onClick={() => { if (Object.keys(risposte).length > 0) setConferma('esci'); else indietro(); }}
-            aria-label="Esci dalla sfida" className="grid h-11 w-11 place-items-center text-testo-tenue hover:text-testo hover:bg-linea rounded-full transition-colors duration-100">
-            <Icona nome="chiudi" size={22} />
-          </button>
-          <div role="timer" aria-label="Tempo rimasto" className={cn('rounded-full px-3 py-1 font-bold tabular-nums text-s2 sm:text-s3 flex items-center gap-1.5', restano < 60 ? 'bg-basso-tinta text-basso-testo' : 'bg-medio-tinta text-medio-testo')}>
-            <Icona nome="tempo" size={18} /> {tempo}
-          </div>
-          {indice < domande.length - 1 ? (
-            <button type="button" onClick={() => (rimaste > 0 ? setConferma('consegna') : void consegna())}
-              className="inline-flex h-11 items-center text-s1 font-bold text-azione-testo hover:bg-azione-tinta border border-azione/60 px-4 rounded-xl transition-colors duration-100">
-              Consegna
-            </button>
-          ) : <span className="w-[84px]" aria-hidden />}
-        </div>
-        <div className="flex items-center gap-2 mt-1">
-          <span className="text-s1 font-bold text-testo-tenue w-10 text-right tabular-nums">{indice + 1}/{domande.length}</span>
-          <div className="flex-1 bg-tacca h-3 rounded-full overflow-hidden">
-            <div className="bg-azione h-full rounded-full" style={{ width: `${((indice + 1) / domande.length) * 100}%` }} />
-          </div>
-        </div>
-      </header>
-
-      <main className="flex-1 min-h-0 p-4 sm:p-8 flex flex-col w-full overflow-y-auto scrollbar-hide">
-        <div className="mb-4 flex items-center justify-between gap-2">
-          <span role="img" aria-label={tipo === 'giorno' ? 'Sfida del giorno' : titoloSfida}
-            className={cn('grid h-8 w-8 place-items-center rounded-full', tipo === 'giorno' ? 'bg-alto-tinta text-alto-numero' : 'bg-basso-tinta text-basso-numero')}>
-            <Icona nome={tipo === 'giorno' ? 'sfida-giorno' : 'duello'} size={17} />
-          </span>
-          {/* il numero ha la sua parola: quante domande sono ancora senza risposta */}
-          <span className={cn('inline-flex items-center gap-1 text-s2 font-bold tabular-nums', rimaste === 0 ? 'text-alto-testo' : 'text-medio-testo')}>
-            <Icona nome={rimaste === 0 ? 'stato-ok' : 'stato-risposta-omessa'} size={16} />{rimaste === 0 ? 'Tutte con risposta' : `${rimaste} senza risposta`}
-          </span>
-        </div>
-        <h2 data-testo-ok className="text-s3 sm:text-s4 font-bold text-testo mb-5 leading-snug">{q.prompt}</h2>
-        <div data-testo-ok className="grid grid-cols-1 gap-2.5 content-start">
-          {q.options.map((opt, i) => {
-            const on = risposte[q.id] === i;
-            return (
-              <button key={i} type="button" onClick={() => scegli(q.id, i)} aria-pressed={on}
-                className={cn('p-3 text-left border rounded-2xl transition-colors duration-100 flex items-center min-h-[56px]',
-                  on ? 'bg-azione-tinta border-azione text-testo' : 'border-linea bg-superficie-2 hover:bg-linea hover:border-tacca text-testo')}>
-                <span className="flex items-center gap-4 w-full">
-                  <span className={cn('w-8 h-8 text-s2 flex shrink-0 items-center justify-center border rounded-full font-bold transition-colors duration-100',
-                    on ? 'border-azione bg-azione text-azione-su' : 'border-linea text-testo bg-superficie')}>
-                    {String.fromCharCode(65 + i)}
-                  </span>
-                  <span className="text-s2 sm:text-s2 font-semibold leading-snug flex-1">{opt}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </main>
-
-      <div className="p-3 sm:p-4 border-t border-linea bg-superficie shrink-0 flex items-center min-h-[70px]">
-        <div className="w-full flex justify-between items-center gap-2 px-1">
-          <button type="button" onClick={() => setIndice(i => Math.max(0, i - 1))} disabled={indice === 0} aria-label="Domanda precedente"
-            className="grid h-11 w-11 shrink-0 place-items-center text-testo-tenue disabled:opacity-30 rounded-xl hover:bg-linea transition-colors duration-100"><Icona nome="indietro" size={28} /></button>
-          <div className="flex flex-1 max-w-[220px] gap-1 items-center justify-center">
-            {domande.map((d, i) => (
-              <button key={d.id} type="button" onClick={() => setIndice(i)} aria-label={`Vai alla domanda ${i + 1}`} aria-current={i === indice ? 'step' : undefined}
-                className="grid h-11 min-w-[8px] flex-1 place-items-center">
-                {/* area di tocco alta 44 px, puntino disegnato sottile */}
-                <span aria-hidden="true" className={cn('block w-full rounded-full transition-colors duration-100',
-                  i === indice ? 'bg-testo h-3' : risposte[d.id] !== undefined ? 'bg-azione h-2' : 'bg-tacca h-2')} />
-              </button>
-            ))}
-          </div>
-          {indice < domande.length - 1 ? (
-            <button type="button" onClick={() => setIndice(i => Math.min(domande.length - 1, i + 1))} aria-label="Domanda successiva"
-              className="grid h-11 w-11 shrink-0 place-items-center text-testo-tenue rounded-xl hover:bg-linea transition-colors duration-100"><Icona nome="avanti" size={28} /></button>
-          ) : (
-            <button type="button" onClick={() => (rimaste > 0 ? setConferma('consegna') : void consegna())} aria-label="Consegna"
-              className="inline-flex h-11 items-center rounded-xl bg-azione px-4 text-s1 font-bold text-azione-su hover:bg-azione-scuro transition-colors duration-100">Consegna</button>
-          )}
-        </div>
-      </div>
+      <QuizInCorso domande={domande} risposte={risposte} indice={indice} viste={viste} restano={restano}
+        avviso={{ ambra: 120, corallo: 60 }}
+        onScegli={scegli} onVai={i => setIndice(Math.max(0, Math.min(domande.length - 1, i)))}
+        onEsci={() => { if (Object.keys(risposte).length > 0) setConferma('esci'); else esci(); }}
+        onConsegna={() => (rimaste > 0 ? setConferma('consegna') : void consegna())}
+        etichettaEsci="Esci dalla sfida"
+        etichetta={<span className="inline-flex items-center gap-1.5"><Icona nome={tipo === 'giorno' ? 'sfida-giorno' : 'duello'} size={16} />{titoloSfida}</span>} />
       {dialogo}
     </div>
   );
 }
-

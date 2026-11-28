@@ -219,9 +219,17 @@
 }
 .vetro-forte { background: var(--landing-vetro-forte); }
 
-/* Guscio (components/Layout.tsx): colonna unica da 480 px; da 1024 px una pagina può chiedere 960 px con useColonnaLarga() o <Layout larga>. */
-:root { --colonna: 480px; }
-@media (min-width: 1024px) { :root[data-colonna="larga"] { --colonna: 960px; } }
+/* Guscio (components/Layout.tsx): la stessa colonna per TUTTE le schermate. Telefono: tutta la finestra; da 640 px (tablet) fino a 720 px, così
+   a 768 px la larghezza si usa; da 1024 px 960 px (la Home a due colonne, le altre pagine con lo stesso margine sinistro).
+   --contenuto: il contenuto delle pagine riempie la colonna (stessi margini ovunque); --contenuto-stretto: i passi a tutto schermo
+   (test, allenamento, simulazione, sfide, pagine legali) stanno in 640 px al centro, per leggere e toccare comodi. */
+:root { --colonna: 100%; --contenuto: 100%; --contenuto-stretto: 640px; }
+@media (min-width: 640px) { :root { --colonna: 720px; } }
+@media (min-width: 1024px) { :root { --colonna: 960px; } }
+.contenuto { width: 100%; margin-inline: auto; max-width: var(--contenuto); }
+.contenuto-stretto { width: 100%; margin-inline: auto; max-width: var(--contenuto-stretto); }
+/* centra senza un involucro (per le zone flessibili di Screen): il margine cresce quanto serve per stare in --contenuto-stretto */
+.px-centrato { padding-inline: max(20px, calc((100% - var(--contenuto-stretto)) / 2)); }
 /* Le schermate che hanno ancora la cornice finta (angoli arrotondati, filo, altezza massima) la perdono dentro la colonna: la colonna è la cornice. */
 @media (min-width: 640px) {
   .guscio-colonna [class*="sm:rounded-2xl sm:border sm:border-linea"] { border-radius: 0; border-width: 0; box-shadow: none; }

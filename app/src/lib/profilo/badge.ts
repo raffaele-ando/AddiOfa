@@ -41,7 +41,7 @@ export interface ValutazioneBadge {
   /** Falso se con le domande del banco non si può arrivare alla fine. */
   raggiungibile: boolean;
   /** Gli stessi numeri di `avanzamento`, senza parole («37» e «50»): la schermata li mostra accanto alla barra. */
-  numeri?: { corrente: number; obiettivo: number };
+  numeri?: { corrente: number; obiettivo: number; /** L'unità scritta accanto («risposte», «min», «%»): il numero non resta mai senza parola. */ unita?: string };
 }
 
 export interface DefinizioneBadge {
@@ -188,11 +188,11 @@ export const BADGE: DefinizioneBadge[] = [
     condizione: `Rispondi bene all'${Math.round(SOGLIA_ACCURATEZZA * 100)} % o più, su almeno ${MIN_RISPOSTE_ACCURATEZZA} risposte date.`,
     valuta: (_c, m) => {
       if (m.risposte < MIN_RISPOSTE_ACCURATEZZA) {
-        return { sbloccato: false, quota: m.risposte / MIN_RISPOSTE_ACCURATEZZA, avanzamento: `${m.risposte} su ${MIN_RISPOSTE_ACCURATEZZA} risposte date`, raggiungibile: true, numeri: { corrente: m.risposte, obiettivo: MIN_RISPOSTE_ACCURATEZZA } };
+        return { sbloccato: false, quota: m.risposte / MIN_RISPOSTE_ACCURATEZZA, avanzamento: `${m.risposte} su ${MIN_RISPOSTE_ACCURATEZZA} risposte date`, raggiungibile: true, numeri: { corrente: m.risposte, obiettivo: MIN_RISPOSTE_ACCURATEZZA, unita: 'risposte' } };
       }
       const perc = Math.round(m.accuratezza * 100);
       const ok = m.accuratezza >= SOGLIA_ACCURATEZZA;
-      return { sbloccato: ok, quota: Math.min(1, m.accuratezza / SOGLIA_ACCURATEZZA), avanzamento: `Ora sei al ${perc} %, serve l'${Math.round(SOGLIA_ACCURATEZZA * 100)} %`, raggiungibile: true, numeri: { corrente: perc, obiettivo: Math.round(SOGLIA_ACCURATEZZA * 100) } };
+      return { sbloccato: ok, quota: Math.min(1, m.accuratezza / SOGLIA_ACCURATEZZA), avanzamento: `Ora sei al ${perc} %, serve l'${Math.round(SOGLIA_ACCURATEZZA * 100)} %`, raggiungibile: true, numeri: { corrente: perc, obiettivo: Math.round(SOGLIA_ACCURATEZZA * 100), unita: '%' } };
     },
   },
   {
@@ -200,7 +200,7 @@ export const BADGE: DefinizioneBadge[] = [
     condizione: 'Studia per 5 ore in tutto (tempo attivo nelle schermate di studio).',
     valuta: (_c, m) => {
       const minuti = Math.floor(m.secondiTotali / 60);
-      return { sbloccato: minuti >= 300, quota: Math.min(1, minuti / 300), avanzamento: `${Math.min(minuti, 300)} su 300 minuti`, raggiungibile: true, numeri: { corrente: Math.min(minuti, 300), obiettivo: 300 } };
+      return { sbloccato: minuti >= 300, quota: Math.min(1, minuti / 300), avanzamento: `${Math.min(minuti, 300)} su 300 minuti`, raggiungibile: true, numeri: { corrente: Math.min(minuti, 300), obiettivo: 300, unita: 'min' } };
     },
   },
   {

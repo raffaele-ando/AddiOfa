@@ -6,7 +6,7 @@ import { minSec } from '../../screens/extra/studio/comune';
 
 function Tessera({ nome, valore, tono, aria, parola }: { nome: NomeIcona; valore: string; tono: Tono | 'errore'; aria: string; parola: string }) {
   return (
-    <div role="group" aria-label={aria} className="rounded-xl bg-superficie-2 px-2 py-3 flex flex-col items-center gap-1.5 min-w-0">
+    <div role="group" aria-label={aria} className="rounded-xl border border-linea bg-superficie px-2 py-3 flex flex-col items-center gap-1.5 min-w-0">
       {tono === 'errore'
         ? <span aria-hidden="true" className="grid shrink-0 place-items-center rounded-full bg-errore-tinta text-errore" style={{ width: 36, height: 36 }}><Icona nome={nome} size={19} /></span>
         : <IconaTono tono={tono} lato={36} className="rounded-full"><Icona nome={nome} size={19} /></IconaTono>}

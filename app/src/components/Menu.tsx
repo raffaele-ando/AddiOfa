@@ -9,7 +9,7 @@ import Cta from './home/Cta';
 import FoglioStima from './FoglioStima';
 import { StimaSezione, BannerStato } from './home/Stima';
 import GraficoStime from './home/GraficoStime';
-import Lezioni from './home/Lezione';
+import Lezioni, { DalTest } from './home/Lezione';
 import Aree from './home/Aree';
 import Simulazione from './home/Simulazione';
 import { calcolaFattori, calcolaStima, livelloDi, serieStime } from './home/stima';
@@ -17,7 +17,6 @@ import { chiaveBanner, ctaPrincipale, rigaSaluto, variazioneDaPrima } from './ho
 import { lezioniPercorso } from '../lib/studio/percorso';
 import { elencoSimulazioni } from '../lib/studio/simulazioni';
 import { leggiProgetto } from '../lib/progetto/profilo';
-import { cn } from '../lib/utils';
 import { useColonnaLarga } from './Layout';
 
 interface MenuProps {
@@ -62,11 +61,6 @@ function usePiuLargoDi(px: number): boolean {
   return vero;
 }
 
-const SCHEDE_DESKTOP: { id: Scheda; nome: string; icona: 'home' | 'esercizi' | 'sfide' }[] = [
-  { id: 'home', nome: 'Home', icona: 'home' },
-  { id: 'esercizi', nome: 'Esercizi', icona: 'esercizi' },
-  { id: 'sfide', nome: 'Sfide', icona: 'sfide' },
-];
 
 /**
  * Home «completa»: stato e prossime azioni (concept 14, 01, 33, 21, 03; revisione 18/10). Gerarchia: una sola card dominante, il pulsante «prossimo passo» (pieno, `Cta`);
@@ -82,15 +76,19 @@ export default function Menu({ appState, onStartSmart, onOpenTheory, onOpenTheor
   const largo = usePiuLargoDi(1024);
 
   // Tutti i numeri vengono da qui (la stessa fonte delle altre schermate): stima, serie misurata, aree, lezioni del percorso, ultima simulazione
-  const dati = useMemo(() => ({
+  const dati = useMemo(() => { const percorso = lezioniPercorso(appState); return {
     stima: calcolaStima(appState),
     tutti: serieStime(appState, 0),
     fattori: calcolaFattori(appState),
-    prossime: lezioniPercorso(appState).filter(l => l.stato !== 'imparata').slice(0, 3),
+    prossime: percorso.filter(l => l.stato !== 'imparata').slice(0, 3),
+    // gli argomenti sbagliati nel test di livello, nell'ordine del risultato (dal più sbagliato), finché non sono imparati
+    dalTest: (appState.onboarding?.argomentiDeboli ?? [])
+      .map(g => percorso.find(l => l.topic.grammarTopic === g))
+      .filter((l): l is NonNullable<typeof l> => !!l && l.stato !== 'imparata').slice(0, 3),
     ultima: elencoSimulazioni(appState.history)[0] ?? null,
     nome: leggiProgetto(appState).profilo?.nome ?? '',
-  }), [appState]);
-  const { stima, tutti, fattori, prossime, ultima, nome } = dati;
+  }; }, [appState]);
+  const { stima, tutti, fattori, prossime, dalTest, ultima, nome } = dati;
   const punti = tutti.slice(-5);
   const livello = stima ? livelloDi(stima.p) : 'basso';
   const chiave = chiaveBanner(stima, livello);
@@ -114,23 +112,13 @@ export default function Menu({ appState, onStartSmart, onOpenTheory, onOpenTheor
   );
 
   return (
-    <div className="h-full w-full bg-superficie text-testo overflow-hidden flex flex-col" style={{ fontFamily: FONT }}>
+    <div className="h-full w-full bg-fondo text-testo overflow-hidden flex flex-col" style={{ fontFamily: FONT }}>
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
         <div className="w-full px-6 lg:px-8 pt-[max(16px,env(safe-area-inset-top))] corto:pt-[max(10px,env(safe-area-inset-top))] lg:pt-6 pb-6">
           {/* intestazione: marchio più leggero del numero a sinistra, il profilo a destra; da 1024 px anche le tre schede */}
-          <header className="flex items-center justify-between gap-4 h-9">
+          <header className="flex items-center justify-between gap-4 h-9 lg:hidden">
+            {/* da 1024 px marchio e profilo stanno nella barra delle sezioni, in alto come in tutte le schede */}
             <Marchio disposizione="orizzontale" altezza={28} />
-            {onNaviga && (
-              <nav aria-label="Sezioni" className="hidden lg:flex items-center gap-1">
-                {SCHEDE_DESKTOP.map(v => (
-                  <button key={v.id} type="button" onClick={() => { playTapSound(); onNaviga(v.id); }} aria-current={v.id === 'home' ? 'page' : undefined}
-                    className={cn('brand-premibile inline-flex items-center gap-2 h-11 px-4 rounded-xl text-s2 leading-[20px]',
-                      v.id === 'home' ? 'bg-azione-tinta text-azione-testo font-bold' : 'text-testo-tenue font-semibold hover:text-testo')}>
-                    <Icona nome={v.icona} size={20} />{v.nome}
-                  </button>
-                ))}
-              </nav>
-            )}
             {onOpenImpostazioni && (
               <button type="button" onClick={() => { playTapSound(); onOpenImpostazioni(); }} aria-label="Profilo"
                 className="brand-premibile -m-1 grid h-11 w-11 place-items-center rounded-full">
@@ -140,7 +128,7 @@ export default function Menu({ appState, onStartSmart, onOpenTheory, onOpenTheor
             )}
           </header>
 
-          <div className="lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-8 lg:mt-6 lg:items-start">
+          <div className="lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-8 lg:mt-2 lg:items-start">
             {/* sinistra: misuratore, fascia di stato, pulsante (sul desktop restano fermi mentre a destra si scorre) */}
             <div className="lg:sticky lg:top-6">
               {nome && (
@@ -165,6 +153,7 @@ export default function Menu({ appState, onStartSmart, onOpenTheory, onOpenTheor
 
             {/* destra (sul telefono sotto): prossima lezione, aree, simulazione, andamento */}
             <div className="mt-8 corto:mt-6 lg:mt-0 flex flex-col gap-8 corto:gap-6 lg:gap-8">
+              <DalTest lezioni={dalTest} onApri={apriLezione} />
               <Lezioni lezioni={prossime} onApri={apriLezione} onTutte={onApriExtra ? () => onApriExtra('percorso') : undefined} />
               <Aree categorie={fattori.categorie} livelli={fattori.livelli} onVai={onAllenaArea} />
               {!largo && sezioneSimulazione}
@@ -175,7 +164,7 @@ export default function Menu({ appState, onStartSmart, onOpenTheory, onOpenTheor
         </div>
       </div>
       {stima && <FoglioStima aperto={foglio} onChiudi={() => setFoglio(false)} tipo={stima.fonte === 'diagnostico' ? 'diagnostico' : 'simulazione'} risposte={stima.risposte} />}
-      {onNaviga && <div className="shrink-0 lg:hidden"><Navigazione attiva="home" onVai={onNaviga} /></div>}
+      {onNaviga && <Navigazione attiva="home" onVai={onNaviga} onProfilo={onOpenImpostazioni} />}
     </div>
   );
 }

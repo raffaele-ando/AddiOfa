@@ -8,11 +8,11 @@ import type { Livello } from './stima';
  *  Per le barre la fascia media usa medio-numero: l'ambra da sola non arriva a 3:1 sullo sfondo. */
 export function coloreValore(v: number): string { return v < 40 ? 'var(--color-basso)' : v < 70 ? 'var(--color-medio-numero)' : 'var(--color-alto)'; }
 
-/** Carta chiara come nel concept: tinta della superficie-2, raggio 16, niente bordo né ombra. Ferma. */
+/** Carta: superficie bianca (in scuro la superficie) con il filo, sul fondo grigio-azzurro di tutte le pagine (una sola regola). Ferma. */
 export function Carta({ className, children, tinta }: { className?: string; children: ReactNode; tinta?: string }) {
   return (
     <section
-      className={cn('rounded-xl', tinta ?? 'bg-superficie-2', className)}>
+      className={cn('rounded-xl', tinta ?? 'border border-linea bg-superficie', className)}>
       {children}
     </section>
   );

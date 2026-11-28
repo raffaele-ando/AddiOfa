@@ -4028,7 +4028,7 @@ export const questions: Question[] = [
       "That"
     ],
     "correctIndex": 0,
-    "explanation": "'This' si usa per una persona o cosa singolare vicina a chi parla, e qui il suggerimento dice 'near'. 'These' e 'those' sono plurali ('is' va con il singolare) e 'that' indica qualcosa di lontano.",
+    "explanation": "'This' si usa per una persona o cosa singolare vicina a chi parla, e qui l'uomo è 'next to me', accanto a chi parla. 'These' e 'those' sono plurali ('is' va con il singolare) e 'that' indica qualcosa di lontano.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Demonstratives",
@@ -4108,7 +4108,7 @@ export const questions: Question[] = [
       "them"
     ],
     "correctIndex": 0,
-    "explanation": "'Kind' è singolare, quindi serve un dimostrativo singolare, e il suggerimento 'near/current' dice di usare 'this'. 'These' e 'those' sono plurali, mentre 'them' è un pronome complemento, non un dimostrativo.",
+    "explanation": "'Kind' è singolare, quindi serve un dimostrativo singolare: tra le opzioni l'unico è 'this' ('this kind of music'). 'These' e 'those' sono plurali, mentre 'them' è un pronome complemento, non un dimostrativo.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Demonstratives",
@@ -4124,7 +4124,7 @@ export const questions: Question[] = [
       "them"
     ],
     "correctIndex": 0,
-    "explanation": "'Apples' è plurale e il suggerimento dice 'far/past', quindi 'those'. 'That' e 'this' sono singolari, e 'them' è un pronome complemento che non si può mettere davanti a un nome.",
+    "explanation": "'Apples' è plurale, quindi serve un dimostrativo plurale: tra le opzioni l'unico è 'those' (quelle mele, comprate al mercato e non qui davanti). 'That' e 'this' sono singolari, e 'them' è un pronome complemento che non si può mettere davanti a un nome.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Demonstratives",
@@ -4156,7 +4156,7 @@ export const questions: Question[] = [
       "this"
     ],
     "correctIndex": 0,
-    "explanation": "'Pen' è singolare e il suggerimento dice 'far', quindi 'that pen'. 'Those' e 'these' sono plurali (servirebbe 'pens'), mentre 'this' indica qualcosa di vicino.",
+    "explanation": "'Pen' è singolare e 'over there' dice che è lontana da chi parla, quindi 'that pen'. 'Those' e 'these' sono plurali (servirebbe 'pens'), mentre 'this' indica qualcosa di vicino.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Demonstratives",

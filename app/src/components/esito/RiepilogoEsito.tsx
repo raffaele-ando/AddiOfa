@@ -1,14 +1,10 @@
 // Il riquadro del risultato di una simulazione, uguale alla consegna e al dettaglio di una già svolta: misuratore con la soglia nominata,
-// un solo badge (verde «Superata»; ambra «Sotto la soglia» da 20 in su; corallo sotto), quanto manca, soglia e tempo a parole,
+// l'esito scritto sotto il numero del misuratore (verde «Superata»; ambra «Sotto la soglia» a 5 o meno dalla soglia; corallo sotto), quanto manca, soglia e tempo a parole,
 // e, solo se ci sono domande vuote, una riga che dice che contano come errori. Niente illustrazione con la X sopra il misuratore.
 import type { ReactNode } from 'react';
 import { Icona } from '../../brand/icone/Icona';
-import { cn } from '../../lib/utils';
 import MisuratoreEsito from './MisuratoreEsito';
 import { RigaTempo } from './TessereEsito';
-
-/** Da quante risposte sotto la soglia il badge è ambra (vicino) invece che corallo. */
-const VICINO = 5;
 
 export default function RiepilogoEsito({ giuste, totale, soglia, superata, vuote, secondi, minuti, scaduto, data, arte }: {
   giuste: number; totale: number; soglia: number; superata: boolean;
@@ -21,18 +17,10 @@ export default function RiepilogoEsito({ giuste, totale, soglia, superata, vuote
   arte?: ReactNode;
 }) {
   const mancano = Math.max(0, soglia - giuste);
-  const vicino = !superata && giuste >= soglia - VICINO;
-  const classeBadge = superata ? 'bg-alto-tinta text-alto-testo' : vicino ? 'bg-medio-tinta text-medio-testo' : 'bg-basso-tinta text-basso-testo';
   return (
-    <section aria-label="Risultato" className="rounded-xl bg-superficie-2 px-4 pt-3 pb-4 text-center">
+    <section aria-label="Risultato" className="rounded-xl border border-linea bg-superficie px-4 pt-3 pb-4 text-center">
       {superata && arte && <div className="mb-1 flex justify-center">{arte}</div>}
       <MisuratoreEsito giuste={giuste} totale={totale} soglia={soglia} superata={superata} />
-      <div className="-mt-1 flex justify-center">
-        <span className={cn('inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-s2 font-extrabold', classeBadge)}>
-          <Icona nome={superata ? 'stato-ok' : 'soglia'} size={19} />
-          {superata ? 'Superata' : 'Sotto la soglia'}
-        </span>
-      </div>
       {!superata && (
         <p data-testo-ok className="mt-2 text-s2 leading-[20px] text-testo-tenue">
           {mancano === 1 ? 'Ti manca 1 risposta esatta' : `Ti mancano ${mancano} risposte esatte`}

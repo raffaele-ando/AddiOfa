@@ -18,6 +18,8 @@ const file = [];
 })(join(radice, 'docs'));
 file.push(join(radice, 'CLAUDE.md'), join(radice, 'README.md'));
 
+// uscite delle build (non stanno nel repository): app/dist-demo, APK di Android
+const generati = ['app/dist-demo', 'app/android/app/build/'];
 const prefissi = ['app/', 'pass/', 'atlas/', 'contenuti/', 'grafica/', 'docs/', 'tools/', '.claude/'];
 let rotti = 0;
 for (const f of file) {
@@ -25,7 +27,7 @@ for (const f of file) {
   const testo = readFileSync(f, 'utf8');
   for (const m of testo.matchAll(/`([A-Za-z0-9_.\-/]+)`/g)) {
     const p = m[1].replace(/[:#].*$/, '').replace(/\/$/, '');
-    if (!prefissi.some(x => p.startsWith(x)) || p.includes('*')) continue;
+    if (!prefissi.some(x => p.startsWith(x)) || p.includes('*') || generati.some(x => p.startsWith(x))) continue;
     if (!existsSync(join(radice, p))) { console.log(`${f.replace(radice + '/', '')}: ${p}`); rotti++; }
   }
 }

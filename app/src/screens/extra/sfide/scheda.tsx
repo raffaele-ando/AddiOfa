@@ -5,7 +5,6 @@
 import { useState, type ReactNode } from 'react';
 import { Icona } from '../../../brand/icone/Icona';
 import { FONT } from '../../../brand/tokens';
-import { cn } from '../../../lib/utils';
 import { useExtra } from '../contesto';
 import { FoglioInfo, PulsanteInfo, Segmenti, TestataScheda } from '../ui';
 
@@ -35,11 +34,11 @@ export function SchedaProveSfide({ sezione, info, titoloInfo = 'Regole', velata,
   const { vai, indietro } = useExtra();
   const [aperto, setAperto] = useState(false);
   const prove = sezione === 'prove';
-  const fondoVelato = velata ?? !prove;
+  void velata; // un solo sfondo per tutte le pagine (fondo grigio-azzurro)
   return (
-    <div className={cn('relative h-full w-full text-testo overflow-hidden flex flex-col', fondoVelato ? 'bg-fondo' : 'bg-superficie')} style={{ fontFamily: FONT }}>
+    <div className="relative h-full w-full text-testo overflow-hidden flex flex-col bg-fondo" style={{ fontFamily: FONT }}>
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
-        <div className="mx-auto w-full max-w-[440px] px-6 pt-[max(14px,env(safe-area-inset-top))] pb-8">
+        <div className="contenuto px-6 lg:px-8 pt-[max(14px,env(safe-area-inset-top))] pb-8">
           {prove ? (
             // Le simulazioni si aprono dalla Home: freccia di ritorno e «i», niente selettore né profilo (Sfide ha la sua voce in barra).
             <header className="flex items-center gap-1">

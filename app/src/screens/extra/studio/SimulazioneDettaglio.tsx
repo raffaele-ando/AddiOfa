@@ -1,5 +1,5 @@
-// Dettaglio di una simulazione svolta (concept 18.9, 30.11, 43): lo stesso riquadro del risultato della consegna (RiepilogoEsito), tessere icona/numero/parola,
-// confronto con la precedente, riepilogo per argomento e correzioni complete con confronto.
+// Dettaglio di una simulazione svolta (concept 18.9, 30.11, 43): la stessa struttura dell'esito della consegna (components/esito/EsitoSimulazione.tsx):
+// RiepilogoEsito, tessere, confronto con la precedente, «Vedi le correzioni» / «Fai un'altra simulazione», come sei andato (livelli e argomenti), correzioni complete.
 // Le regole del punteggio stanno dietro la «i». Senza `id` (o con un id che non c'è) mostra solo «non trovata»: la nuova simulazione si avvia dalla scheda.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icona } from '../../../brand/icone/Icona';
@@ -9,16 +9,17 @@ import { provider } from '../../../access';
 import type { ExamQuestionResult, PublicQuestion, DataProvider } from '../../../access/provider';
 import { EXAM } from '../../../config/offer';
 import { calcolaStima } from '../../../components/home/stima';
-import { elencoSimulazioni, entrataStorico, perArgomentoSimulazione, trovaSimulazione } from '../../../lib/studio/simulazioni';
+import { elencoSimulazioni, entrataStorico, trovaSimulazione } from '../../../lib/studio/simulazioni';
+import ComeSeiAndato, { AzioniEsito, type RigaProva } from '../../../components/esito/ComeSeiAndato';
+import { questions as BANCO } from '../../../data/questions';
 import RiepilogoEsito from '../../../components/esito/RiepilogoEsito';
 import CorrezioniComplete from '../../../components/esito/CorrezioniComplete';
 import InfoPunteggio from '../../../components/esito/InfoPunteggio';
 import { TessereEsito } from '../../../components/esito/TessereEsito';
 import ConfrontoPrecedente from '../../../components/esito/ConfrontoPrecedente';
-import { Pagina, Carta, Barra, coloreValore, dataBreve, StatoVuoto, Bottone as BottoneStudio } from './comune';
+import { Pagina, dataBreve, StatoVuoto, Bottone as BottoneStudio } from './comune';
 import { PulsanteInfo } from '../ui';
 import type { ExamHistory } from '../../../types';
-import { nomeArgomento } from '../../../lib/studio/nomiArgomenti';
 
 // ---- Correzioni di una simulazione svolta
 type Correzioni =
@@ -59,8 +60,22 @@ async function caricaCorrezioni(provider: DataProvider, h: ExamHistory): Promise
   return complete.length > 0 ? { fase: 'ok', domande: complete, perQ, risposte } : { fase: 'errore' };
 }
 
+/** Le domande di una prova salvata come righe di «Come sei andato»: dai log (livello e argomento), o dalle categorie per i salvataggi vecchi. */
+function righeProva(h: ExamHistory): RigaProva[] {
+  const logs = Array.isArray(h.questionLogs) ? h.questionLogs : [];
+  if (logs.length > 0) {
+    const perId = new Map(BANCO.map(q => [q.id, q]));
+    return logs.map(l => ({ livello: l.level ?? perId.get(l.questionId)?.level, argomento: l.grammarTopic || perId.get(l.questionId)?.grammarTopic || l.category, esatta: l.isCorrect === true }));
+  }
+  const perId = new Map(BANCO.map(q => [q.id, q]));
+  if (Array.isArray(h.questionIds) && h.answers) {
+    return h.questionIds.map(id => { const q = perId.get(id); return { livello: q?.level, argomento: q?.grammarTopic || q?.category, esatta: !!q && h.answers![id] === q.correctIndex }; });
+  }
+  return Object.entries(h.categoryStats ?? {}).flatMap(([nome, v]) => Array.from({ length: v.total }, (_, i) => ({ argomento: nome, esatta: i < v.correct })));
+}
+
 function Svolta({ chiave }: { chiave: string }) {
-  const { appState, vai, indietro, apriTeoria } = useExtra();
+  const { appState, vai, indietro, apriTeoria, avviaSimulazione } = useExtra();
   const s = useMemo(() => trovaSimulazione(appState.history, chiave), [appState.history, chiave]);
   const entrata = useMemo(() => (s ? entrataStorico(appState.history, s.id) : undefined), [appState.history, s]);
   const [corr, setCorr] = useState<Correzioni>({ fase: 'carico' });
@@ -81,7 +96,6 @@ function Svolta({ chiave }: { chiave: string }) {
   const f = EXAM;
   const prima = elencoSimulazioni(appState.history).find(x => x.numero === s.numero - 1);
   const scaduta = s.tempoSecondi >= f.minutes * 60;
-  const { righe } = perArgomentoSimulazione(entrata);
 
   return (
     <div className="relative h-full">
@@ -95,24 +109,9 @@ function Svolta({ chiave }: { chiave: string }) {
         <div className="mt-3"><TessereEsito giuste={s.esatte} sbagliate={s.sbagliate} vuote={s.omesse} /></div>
         {prima && <div className="mt-3"><ConfrontoPrecedente prima={{ esatte: prima.esatte, totale: prima.totale }} dopo={{ esatte: s.esatte, totale: s.totale }} /></div>}
 
-        {righe.length > 0 && (
-          <section aria-labelledby="titolo-argomenti" className="mt-7 flex flex-col gap-2.5">
-            <h2 id="titolo-argomenti" className="flex items-center gap-2 text-s2 leading-[20px] font-bold text-testo"><Icona nome="argomenti" size={20} className="text-viola" />Come sei andato per argomento</h2>
-            <Carta className="p-4">
-              <ul className="flex flex-col gap-3.5">
-                {righe.map(r => (
-                  <li key={r.nome}>
-                    <div className="flex items-baseline justify-between gap-3 text-s2">
-                      <span data-testo-ok className="font-semibold text-testo break-words min-w-0">{nomeArgomento(r.nome)}</span>
-                      <span className="shrink-0 font-bold tabular-nums text-testo">{r.esatte}/{r.totale}</span>
-                    </div>
-                    <div className="mt-1.5"><Barra valore={r.percento} colore={coloreValore(r.percento)} alta={7} /></div>
-                  </li>
-                ))}
-              </ul>
-            </Carta>
-          </section>
-        )}
+        <div className="mt-4"><AzioniEsito onCorrezioni={() => correzioniRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' })} onNuova={avviaSimulazione} /></div>
+
+        <div className="mt-4"><ComeSeiAndato righe={righeProva(entrata)} /></div>
 
         <div ref={correzioniRef} className="mt-7 scroll-mt-3">
           {corr.fase === 'carico' && <p role="status" aria-label="Carico le correzioni" className="flex justify-center text-testo-tenue"><Icona nome="stato-caricamento" size={22} className="animate-spin" /></p>}
@@ -124,7 +123,7 @@ function Svolta({ chiave }: { chiave: string }) {
           {corr.fase === 'assenti' && (
             <StatoVuoto icona="correzioni" titolo="Correzioni non salvate" testo="Questa simulazione è di una versione precedente." />
           )}
-          {corr.fase === 'ok' && <CorrezioniComplete questions={corr.domande} perQuestion={corr.perQ} answers={corr.risposte} onOpenTheory={apriTeoria} senzaLettere />}
+          {corr.fase === 'ok' && <CorrezioniComplete questions={corr.domande} perQuestion={corr.perQ} answers={corr.risposte} onOpenTheory={apriTeoria} onSegnala={id => vai('segnala', { domanda: id })} senzaLettere />}
         </div>
       </Pagina>
       <InfoPunteggio format={f} aperto={info} onChiudi={() => setInfo(false)} risposteStima={calcolaStima(appState)?.risposte} />

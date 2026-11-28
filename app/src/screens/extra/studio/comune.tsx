@@ -58,7 +58,7 @@ export function StatoVuoto({ titolo, testo, icona, illustrazione, children, pagi
   titolo: string; testo?: string; icona?: NomeIcona; illustrazione?: { nome: string; gruppo?: string; kit?: KitId; lato?: number }; children?: ReactNode; pagina?: boolean;
 }) {
   return (
-    <div role="status" className={cn('text-center', pagina ? 'flex min-h-0 flex-1 flex-col items-center justify-center px-2 py-6' : 'rounded-xl bg-superficie-2 px-5 py-6')}>
+    <div role="status" className={cn('text-center', pagina ? 'flex min-h-0 flex-1 flex-col items-center justify-center px-2 py-6' : 'rounded-xl border border-linea bg-superficie px-5 py-6')}>
       {illustrazione
         ? <div className="mx-auto mb-3 flex justify-center"><Arte nome={illustrazione.nome} gruppo={illustrazione.gruppo ?? 'stati'} kit={illustrazione.kit} lato={illustrazione.lato ?? 96} /></div>
         : icona && <span aria-hidden="true" className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-xl bg-superficie text-testo-tenue"><Icona nome={icona} size={26} /></span>}
@@ -67,6 +67,15 @@ export function StatoVuoto({ titolo, testo, icona, illustrazione, children, pagi
       {children && <div className="mt-5 mx-auto flex w-full max-w-[300px] flex-col gap-2.5">{children}</div>}
     </div>
   );
+}
+
+/** Il testo di una domanda con «_____» (la parola mancante): il vuoto si disegna come un tratto blu, uguale nel test di livello, nell'allenamento,
+ *  nella simulazione, nelle sfide e nelle correzioni (prima solo il test lo disegnava; altrove restavano i trattini di battitura). */
+export function TestoDomanda({ testo }: { testo: string }) {
+  const pezzi = testo.split(/(_{2,})/);
+  return <>{pezzi.map((p, i) => /^_{2,}$/.test(p)
+    ? <span key={i} role="img" aria-label="spazio da completare" className="mx-1 inline-block h-[3px] w-12 translate-y-[-0.2em] rounded-full bg-azione align-middle" />
+    : <span key={i}>{p}</span>)}</>;
 }
 
 export type StatoOpzione = 'neutra' | 'scelta' | 'giusta' | 'sbagliata' | 'spenta';

@@ -2,7 +2,8 @@ import { ReactNode, useEffect } from 'react';
 
 /**
  * Guscio dell'app: UNA colonna centrata a tutta altezza, senza cornice finta (niente riquadro arrotondato, niente margine attorno).
- * Larghezza = `--colonna` (480 px; vedi index.css). Sotto i 640 px la colonna è tutta la finestra. Da 640 px il fondo pagina (`fondo`) fa risaltare
+ * Larghezza = `--colonna`, la stessa per tutte le schermate (index.css: tutta la finestra sul telefono, 720 px da 640, 960 px da 1024).
+ * `useColonnaLarga` e `<Layout larga>` restano per compatibilità ma non cambiano più nulla: la colonna è già larga per tutti. Sotto i 640 px la colonna è tutta la finestra. Da 640 px il fondo pagina (`fondo`) fa risaltare
  * la colonna (`superficie`) con due fili laterali; nei due temi i colori seguono i token.
  * La barra in basso (Navigazione) sta dentro la colonna, quindi ha la sua stessa larghezza.
  *
@@ -27,7 +28,7 @@ export function Layout({ children, larga = false }: { children: ReactNode; larga
   useColonnaLarga(larga);
   return (
     <div className="h-[100dvh] w-full bg-fondo text-testo font-['Inter',sans-serif] selection:bg-azione-tinta transition-colors duration-100 overflow-hidden flex flex-col">
-      <div className="guscio-colonna w-full max-w-[var(--colonna)] mx-auto flex-1 min-h-0 flex flex-col relative bg-superficie sm:border-x sm:border-linea">
+      <div className="guscio-colonna w-full max-w-[var(--colonna)] mx-auto flex-1 min-h-0 flex flex-col relative bg-fondo sm:border-x sm:border-linea">
         {children}
       </div>
     </div>

@@ -82,6 +82,8 @@ export interface OnboardingResult {
   diagnosticCorrect?: number;
   diagnosticTotal?: number;
   passProbability?: number; // 0–1, stima del quiz diagnostico
+  /** Argomenti (grammarTopic) sbagliati nel test di livello, dal più sbagliato: la Home li riprende in «Dal test di livello». */
+  argomentiDeboli?: string[];
 }
 
 export interface AppState {

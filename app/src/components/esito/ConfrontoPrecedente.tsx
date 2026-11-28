@@ -12,7 +12,7 @@ export default function ConfrontoPrecedente({ prima, dopo }: { prima: PuntiConfr
   if (d === null) return null;
   const aria = `Simulazione precedente ${prima.esatte} su ${prima.totale}, questa ${dopo.esatte} su ${dopo.totale}. ${fraseDifferenza(d)}`;
   return (
-    <section role="group" aria-label={aria} className="rounded-xl bg-superficie-2 px-4 py-3">
+    <section role="group" aria-label={aria} className="rounded-xl border border-linea bg-superficie px-4 py-3">
       <div aria-hidden="true" className="flex items-end justify-center gap-5">
         <div className="text-center">
           <div className="text-s4 leading-[28px] font-extrabold tabular-nums text-testo-tenue">{prima.esatte}<span className="text-s2 font-bold">/{prima.totale}</span></div>

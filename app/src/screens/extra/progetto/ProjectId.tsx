@@ -4,31 +4,25 @@
 import { useState } from 'react';
 import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
-import { BottoneAzione, BottoneRiga, BottoneSecondario, Etichetta, Interruttore, Nota, Pagina, RigaDato, Sezione, copiaTesto, type TonoStato } from './comuni';
-import { CampiConsensi, CampoEmail, campiPercorso, formDa, nomeEffettivo, PassoPercorso, ScelteProvenienza, type FormRegistrazione } from './registrazione';
-import { consensoAccettato } from '../../../lib/progetto/profilo';
+import { BottoneAzione, BottoneRiga, BottoneSecondario, Etichetta, Nota, Pagina, RigaDato, Sezione, copiaTesto, type TonoStato } from './comuni';
 import { useAccesso, useInvio, useRitornoVerifica, useSincronizzaCollegamento } from './hooks';
 import { atlas, type MeRisposta } from '../../../lib/atlas';
 import { coda, descriviInvio, type ChiaveStato } from '../../../lib/progetto/coda';
-import { aggiornaProgetto, corpoIscrizione, creaProfilo, impostaProfilo, leggiProgetto, type Collegamento, type Profilo } from '../../../lib/progetto/profilo';
-import { controllaDatiMinimi } from '../../../lib/progetto/validazione';
+import { aggiornaProgetto, corpoIscrizione, leggiProgetto, type Collegamento, type Profilo } from '../../../lib/progetto/profilo';
 import { nomeProvenienza } from '../../../lib/progetto/corsi';
-import { esitoPercorso } from '../../../lib/progetto/percorso';
-import { fonteCorsi, riepilogoPercorso } from '../../../lib/progetto/percorsoDati';
+import { riepilogoPercorso } from '../../../lib/progetto/percorsoDati';
 import { inviaLinkVerifica, verificaDisponibile } from '../../../lib/firebase';
-import { ATLAS_API_URL, CONSENT_VERSION, ECOSYSTEM, REQUIRED_SCOPES, SCOPES, type ScopeId } from '../../../config/ecosystem';
-import { CONTACT_EMAIL } from '../../../config/offer';
+import { CONSENT_VERSION, ECOSYSTEM, REQUIRED_SCOPES, SCOPES, type ScopeId } from '../../../config/ecosystem';
 import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
-import type { Tono } from '../ui';
 
-type Vista = 'principale' | 'consenso' | 'modifica' | 'esporta' | 'cancella-locale' | 'elimina-account';
+type Vista = 'principale' | 'consenso' | 'elimina-account';
 
 /** Una icona per ogni riga del percorso di studi (nessuna in comune: ogni dato ha il suo segno). */
 const ICONA_PERCORSO: Record<string, NomeIcona> = { Scuola: 'percorso-scuola', Sede: 'percorso-sede', Livello: 'percorso-livello', Anno: 'percorso-anno', Corso: 'percorso-corso' };
 const TONO_INVIO: Record<ChiaveStato, TonoStato> = { inviata: 'alto', 'in-attesa': 'medio', invio: 'azione', rifiutata: 'errore', 'solo-locale': 'neutro' };
 export default function ProjectId() {
-  const { appState, aggiorna, vai, apriLegale } = useExtra();
+  const { appState, aggiorna, vai, apriLegale, apriImpostazioni } = useExtra();
   const { profilo, collegamento } = leggiProgetto(appState);
   const invio = useInvio();
   const acc = useAccesso(!!collegamento);
@@ -67,26 +61,6 @@ export default function ProjectId() {
 
   if (vista === 'consenso' && acc.utente) {
     return <Consenso profilo={profilo} acc={acc} onAnnulla={() => torna()} onFatto={(scopes, r) => { salvaCollegamento(scopes, r); void acc.ricarica(); torna('Collegato.'); }} />;
-  }
-  if (vista === 'modifica' && profilo) {
-    return <Modifica profilo={profilo} remota={iscrizioneRemota} acc={acc} onAnnulla={() => torna()} onSalva={p => { aggiorna(s => impostaProfilo(s, p)); torna('Salvato.'); }} apriLegale={apriLegale} />;
-  }
-  if (vista === 'esporta') return <Esporta profilo={profilo} collegamento={collegamento} acc={acc} onChiudi={() => torna()} />;
-  if (vista === 'cancella-locale') {
-    return (
-      <Conferma titolo="Cancella dal dispositivo" onAnnulla={() => torna()} etichetta="Cancella" occupato={false}
-        onConferma={() => { aggiorna(s => aggiornaProgetto(s, () => ({}))); coda.svuota(); torna('Cancellato da questo dispositivo.'); }}>
-        <p data-testo-ok>Si cancellano da questo dispositivo nome, email, corso, sede, scelte e collegamento. I progressi di studio non si toccano.</p>
-        {/* solo le strade che esistono davvero su questo sito */}
-        {!acc.atlasOnline ? (
-          <p data-testo-ok className="mt-2">Non è stato inviato niente ad {ECOSYSTEM.engineName}: dopo questa cancellazione non resta nulla altrove.</p>
-        ) : (
-          <p data-testo-ok className="mt-2">
-            Quello che è già stato inviato ad {ECOSYSTEM.engineName} resta lì. Per cancellarlo: {acc.loginDisponibile ? <>accedi con Google, collega la tua iscrizione ed elimina il {ECOSYSTEM.accountName}{CONTACT_EMAIL ? `; oppure scrivi a ${CONTACT_EMAIL}` : ''}</> : CONTACT_EMAIL ? `scrivi a ${CONTACT_EMAIL} dall'indirizzo dell'iscrizione` : 'chiedi al titolare indicato nell\'informativa privacy'}.
-          </p>
-        )}
-      </Conferma>
-    );
   }
   if (vista === 'elimina-account') {
     return (
@@ -144,7 +118,8 @@ export default function ProjectId() {
               {statoInvio.chiave === 'solo-locale' && acc.atlasOnline && !iscrizioneRemota && (
                 <BottoneSecondario onClick={() => { void coda.accoda(corpoIscrizione(profilo), { forza: true }); }} icona={<Icona nome="invia-dati" size={20} />}>{`Invia ad ${ECOSYSTEM.engineName}`}</BottoneSecondario>
               )}
-              <BottoneSecondario onClick={() => setVista('modifica')} icona={<Icona nome="modifica" size={20} />}>Modifica i dati</BottoneSecondario>
+              {/* un solo modulo per i dati personali: lo stesso di Profilo → Modifica */}
+              <BottoneSecondario onClick={() => vai('profilo-modifica')} icona={<Icona nome="modifica" size={20} />}>Modifica i dati</BottoneSecondario>
             </div>
           </>
         )}
@@ -167,11 +142,12 @@ export default function ProjectId() {
           onElimina={() => setVista('elimina-account')} />
       </Sezione>
 
+      {/* una sola esportazione e una sola cancellazione, nelle Impostazioni: comprendono anche iscrizione e collegamento */}
       <Sezione id="pid-dati" titolo="Esporta e cancella">
+        <p data-testo-ok className="-mt-1 text-s2 leading-[20px] text-testo-tenue">Si fanno dalle Impostazioni, insieme ai progressi: la copia e la cancellazione comprendono anche l&apos;iscrizione e il collegamento.</p>
         <div className="flex flex-col gap-2">
-          <BottoneRiga icona="esporta" onClick={() => setVista('esporta')}>Esporta</BottoneRiga>
+          <BottoneRiga icona="impostazioni" onClick={() => apriImpostazioni()}>Esporta o cancella i tuoi dati</BottoneRiga>
           <BottoneRiga icona="privacy" onClick={() => apriLegale('privacy')}>Informativa privacy</BottoneRiga>
-          <BottoneRiga icona="cancella" tono="rischio" disabled={!profilo && !collegamento && !invio} onClick={() => setVista('cancella-locale')}>Cancella dal dispositivo</BottoneRiga>
         </div>
       </Sezione>
     </Pagina>
@@ -234,6 +210,8 @@ function AccountBlocco({ acc, collegamento, profilo, onCollega, onPermesso, onSc
         </ul>
       )}
       <div className="flex flex-col gap-2">
+        {/* la copia di ciò che ATLAS ha di te (i dati del dispositivo si esportano dalle Impostazioni) */}
+        <BottoneRiga icona="esporta" disabled={acc.occupato} onClick={() => { void (async () => { const r = await acc.esegui(() => atlas.exportMe()); if (r) await copiaTesto(JSON.stringify(r, null, 2)); })(); }}>{`Copia i dati su ${ECOSYSTEM.engineName}`}</BottoneRiga>
         {collegamento && <BottoneRiga icona="scollega" disabled={acc.occupato} onClick={onScollega}>Scollega AddiOFA</BottoneRiga>}
         <BottoneRiga icona="esci" onClick={() => { void acc.esci(); }}>Esci</BottoneRiga>
         <BottoneRiga icona="cancella" tono="rischio" disabled={acc.occupato} onClick={onElimina}>{`Elimina ${ECOSYSTEM.accountName}`}</BottoneRiga>
@@ -282,110 +260,6 @@ function Consenso({ profilo, acc, onAnnulla, onFatto }: {
       <div className="mt-5 flex flex-col gap-2.5">
         <BottoneAzione onClick={conferma} disabled={acc.occupato}>{acc.occupato ? 'Collego…' : 'Accetto e collego'}</BottoneAzione>
         <BottoneSecondario onClick={onAnnulla} disabled={acc.occupato}>Annulla</BottoneSecondario>
-      </div>
-    </Pagina>
-  );
-}
-
-/** Modifica dei dati della registrazione. Se l'iscrizione è collegata a un Project ID, dal modulo pubblico non si cambia più: restano percorso di studi e provenienza (via account). */
-function Modifica({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
-  profilo: Profilo; remota: MeRisposta['signup']; acc: ReturnType<typeof useAccesso>; onAnnulla: () => void; onSalva: (p: Profilo) => void; apriLegale: (s: 'privacy') => void;
-}) {
-  const [form, setForm] = useState<FormRegistrazione>(() => formDa(profilo));
-  const [provato, setProvato] = useState(false);
-  const [errore, setErrore] = useState<string | null>(null);
-  const [cambiaPercorso, setCambiaPercorso] = useState(false);
-  const bloccata = !!remota; // iscrizione collegata
-  const errori = controllaDatiMinimi({ nome: form.nome, email: form.email });
-  const corrente = riepilogoPercorso(profilo);
-  const salva = async () => {
-    if (!bloccata && !consensoAccettato(form.consensi)) { setErrore('Per salvare serve accettare termini e privacy.'); return; }
-    if (!bloccata && (errori.nome || errori.email)) { setProvato(true); return; }
-    const p = creaProfilo(
-      { email: bloccata ? profilo.email : form.email, nome: bloccata ? profilo.nome : nomeEffettivo(form) ?? '', ...(cambiaPercorso && esitoPercorso(form.percorso, fonteCorsi) ? campiPercorso(form.percorso) : { scuola: profilo.scuola, sede: profilo.sede, livello: profilo.livello, corso: profilo.corso, corsoId: profilo.corsoId, anno: profilo.anno }),
-        provenienza: form.provenienza, consensi: bloccata ? profilo.consensi : form.consensi, completato: true },
-      Date.now(), profilo);
-    if (!p) { setProvato(true); return; }
-    if (bloccata) {
-      const r = await acc.esegui(async () => {
-        await atlas.updateMe({ corso: p.corso ?? null, sede: p.sede ?? null, scuola: p.scuola ?? null, livello: p.livello ?? null, anno: p.anno ?? null, provenienza: p.provenienza ?? null });
-        return true;
-      });
-      if (!r) { setErrore(acc.errore ?? 'Non riesco ad aggiornare i dati su ATLAS.'); return; }
-    } else {
-      void coda.accoda(corpoIscrizione(p));
-    }
-    onSalva(p);
-  };
-  return (
-    <Pagina titolo="Modifica i dati" indietroA={onAnnulla}>
-      <div className="mt-4 flex flex-col gap-6">
-        {bloccata ? (
-          <Nota tono="neutro"><p data-testo-ok>Email, nome e consensi sono registrati su {ECOSYSTEM.engineName} e legati al tuo {ECOSYSTEM.accountName}: da qui non si cambiano. Per ritirare i consensi puoi eliminare il {ECOSYSTEM.accountName}.</p></Nota>
-        ) : (
-          <CampoEmail form={form} onChange={setForm} provato={provato} verificata={profilo.emailVerificata && profilo.email === form.email.trim().toLowerCase()} />
-        )}
-
-        <section aria-labelledby="mod-percorso" className="flex flex-col gap-3">
-          <h2 id="mod-percorso" className="text-s3 leading-[24px] font-bold text-testo">Corso di studi</h2>
-          {cambiaPercorso ? (
-            <PassoPercorso scelte={form.percorso} onChange={percorso => setForm(f => ({ ...f, percorso }))} onFine={() => undefined}
-              fine={<BottoneSecondario onClick={() => setCambiaPercorso(false)}>Fatto</BottoneSecondario>} />
-          ) : (
-            <>
-              {corrente.length > 0 && (
-                <ul className="divide-y divide-linea overflow-hidden rounded-xl border border-linea bg-superficie shadow-sm dark:shadow-none">
-                  {corrente.map(r => <RigaDato key={r.etichetta} etichetta={r.etichetta} valore={r.valore} />)}
-                </ul>
-              )}
-              <BottoneSecondario onClick={() => { setForm(f => ({ ...f, percorso: {} })); setCambiaPercorso(true); }} icona={<Icona nome="modifica" size={20} />}>{corrente.length ? 'Cambia' : 'Scegli'}</BottoneSecondario>
-            </>
-          )}
-        </section>
-
-        <section aria-labelledby="mod-prov" className="flex flex-col gap-3">
-          <h2 id="mod-prov" className="text-s3 leading-[24px] font-bold text-testo">Come ci hai conosciuto</h2>
-          <ScelteProvenienza valore={form.provenienza} onChange={id => setForm({ ...form, provenienza: form.provenienza === id ? '' : id })} />
-        </section>
-
-        {!bloccata && <CampiConsensi consensi={form.consensi} onChange={c => setForm({ ...form, consensi: c })} onOpenLegal={() => apriLegale('privacy')} />}
-        {(errore || acc.errore) && <ErroreRiga testo={errore ?? acc.errore ?? ''} />}
-        <div className="flex flex-col gap-2.5">
-          <BottoneAzione onClick={salva} disabled={acc.occupato}>Salva</BottoneAzione>
-          <BottoneSecondario onClick={onAnnulla}>Annulla</BottoneSecondario>
-        </div>
-      </div>
-    </Pagina>
-  );
-}
-
-/** Mostra i dati di Project ID e dell'iscrizione come testo, da copiare: niente scaricamento via link (non funziona nelle anteprime). */
-function Esporta({ profilo, collegamento, acc, onChiudi }: { profilo: Profilo | undefined; collegamento: Collegamento | undefined; acc: ReturnType<typeof useAccesso>; onChiudi: () => void }) {
-  const [testo, setTesto] = useState<string | null>(null);
-  const [copiato, setCopiato] = useState(false);
-  const [lavoro, setLavoro] = useState(false);
-  const prepara = async () => {
-    setLavoro(true);
-    const remoto = acc.utente && acc.atlasOnline ? await acc.esegui(() => atlas.exportMe()) : null;
-    const dati = { esportatoIl: new Date().toISOString(), suQuestoDispositivo: { iscrizione: profilo ?? null, invio: coda.leggi() ? { ...coda.leggi(), corpo: undefined } : null, collegamento: collegamento ?? null }, suAtlas: remoto };
-    const t = JSON.stringify(dati, null, 2);
-    setTesto(t);
-    setCopiato(await copiaTesto(t));
-    setLavoro(false);
-  };
-  return (
-    <Pagina titolo="Esporta" indietroA={onChiudi}>
-      <div className="mt-4 flex flex-col gap-3">
-        <p data-testo-ok className="text-s2 leading-[20px] text-testo-tenue">I dati di iscrizione e collegamento su questo dispositivo{acc.utente && acc.atlasOnline ? `, più la copia che ${ECOSYSTEM.engineName} ha di te` : ''}. I progressi di studio si esportano dalle Impostazioni.</p>
-        <BottoneAzione onClick={prepara} disabled={lavoro} icona={<Icona nome="copia" size={20} />}>{testo ? 'Aggiorna' : 'Mostra e copia'}</BottoneAzione>
-        {acc.errore && <ErroreRiga testo={acc.errore} />}
-        {testo && (
-          <>
-            <p role="status" data-testo-ok className="text-s1 font-semibold text-testo-tenue">{copiato ? 'Copiato negli appunti. Puoi anche selezionare il testo qui sotto.' : 'Non riesco a copiare da solo: seleziona il testo qui sotto e copialo a mano.'}</p>
-            <textarea readOnly value={testo} rows={12} onFocus={e => e.currentTarget.select()} aria-label="I tuoi dati"
-              className="w-full resize-y rounded-xl border border-bordo-campo bg-superficie p-3 font-mono text-s1 leading-[17px] text-testo" />
-          </>
-        )}
       </div>
     </Pagina>
   );
