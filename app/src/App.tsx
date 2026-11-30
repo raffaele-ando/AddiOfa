@@ -27,8 +27,13 @@ import Landing from './screens/Landing';
 import Legal from './screens/Legal';
 import { ExtraProvider, type ExtraCtx } from './screens/extra/contesto';
 import { SCHERMATE } from './screens/extra/registro';
-// La teoria pesa: si carica solo quando serve
-const Theory = lazy(() => import('./screens/Theory'));
+import { schermataPronta, teoriaPronta } from './screens/extra/pronte';
+const TheoryPigra = lazy(() => import('./screens/Theory'));
+// la teoria già pronta all'avvio (screens/extra/pronte.ts): niente caricamento quando si apre
+function Theory(p: { initialTopicId?: string; onBack: () => void }) {
+  const T = (teoriaPronta() ?? TheoryPigra) as React.ComponentType<typeof p>;
+  return <T {...p} />;
+}
 // Strumenti da sviluppo: fuori dalla build di produzione
 const BrandKit = import.meta.env.DEV ? lazy(() => import('./brand/BrandKit')) : null;
 
@@ -39,6 +44,8 @@ type View = 'landing' | 'onboarding' | 'menu' | 'learn' | 'exam' | 'cheatsheet'
 const COMPONENTI_EXTRA = new Map<string, React.LazyExoticComponent<React.ComponentType>>();
 function componenteExtra(id: string) {
   let c = COMPONENTI_EXTRA.get(id);
+  const pronta = schermataPronta(id);
+  if (pronta) return pronta;
   if (!c && SCHERMATE[id]) { c = lazy(SCHERMATE[id].carica); COMPONENTI_EXTRA.set(id, c); }
   return c;
 }
@@ -69,18 +76,9 @@ function initialView(state: AppState): View {
 
 // Mentre arriva il codice di una schermata: solo il fondo, nessun marchio né spinner (le schermate sono già precaricate, vedi sotto)
 function Caricamento() {
-  return <div className="h-full w-full bg-fondo" aria-hidden="true" />;
+  return <div data-caricamento="" className="h-full w-full bg-fondo" aria-hidden="true" />;
 }
 
-// Dopo l'avvio, a browser libero, si scarica il codice di tutte le schermate: aprirle poi è immediato, senza schermate di caricamento
-function precaricaSchermate() {
-  const tutte = () => {
-    void import('./screens/Theory').catch(() => {});
-    for (const s of Object.values(SCHERMATE)) void s.carica().catch(() => {});
-  };
-  const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
-  if (w.requestIdleCallback) w.requestIdleCallback(tutte, { timeout: 2000 }); else setTimeout(tutte, 800);
-}
 
 // Sito statico: nessun server, nessun account. Lo stato dei progressi sta qui e si salva nel browser (lib/storage.ts).
 export default function App() {
@@ -153,7 +151,6 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
 
   const apriLegale = (s: LegalSection) => { setLegalSection(s); apri('legal'); };
 
-  useEffect(() => { precaricaSchermate(); }, []);
   useEffect(() => { coda.avvia(); }, []); // invio delle iscrizioni ad ATLAS, con nuovi tentativi
 
   // Tasto «indietro» di Android: torna alla schermata precedente; dalla Home (o dalla landing) esce dall'app.

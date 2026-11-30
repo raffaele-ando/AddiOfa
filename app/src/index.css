@@ -138,6 +138,8 @@
 }
 
 @layer base {
+  /* fondo unico anche fuori dall'app (rimbalzo dello scorrimento, aree sicure, prima del disegno): stesso colore delle pagine */
+  html, body { background-color: var(--color-fondo); }
   html, body, #root {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   }

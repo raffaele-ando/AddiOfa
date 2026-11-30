@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#2563EB" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0A101F" media="(prefers-color-scheme: dark)" />
+    <!-- barra del telefono dello stesso colore del fondo dell'app (lo script sotto e useTheme la aggiornano col tema scelto) -->
+    <meta name="theme-color" content="#F7F9FD" />
     <title>AddiOFA – Preparazione OFA di Inglese</title>
     <meta name="description" content="Allenati all'OFA di Inglese con ripasso dilazionato e simulazioni da 30 domande in 15 minuti. Progetto studentesco indipendente, non affiliato al Politecnico di Milano." />
     <link rel="canonical" href="https://addiofa.theproject.world/" />
@@ -27,6 +27,8 @@
           scuro = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         } catch (e) {}
         document.documentElement.classList.toggle('dark', scuro);
+        var m = document.querySelector('meta[name=theme-color]');
+        if (m) m.setAttribute('content', scuro ? '#0A101F' : '#F7F9FD');
       })();
       // Indirizzo inesistente (es. /pagina/che/non/esiste): l'host rimanda questa pagina ma i file con percorso relativo (./assets/…)
       // non si trovano e la pagina resterebbe bianca. Se un file della pagina non si carica, si torna una volta alla Home del sito.
