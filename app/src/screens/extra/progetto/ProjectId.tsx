@@ -2,6 +2,7 @@
 // Tre blocchi: «La tua iscrizione» (i dati salvati nel dispositivo e se sono arrivati ad ATLAS), «Project ID» (accesso con Google, permessi uno per uno,
 // tutti spenti di partenza) e «I tuoi dati» (esporta, scollega, cancella dal dispositivo, elimina l'account). Se ATLAS o Google non sono configurati, lo dice con una riga vera.
 import { useState } from 'react';
+import { AttesaDiscreta } from '../../../components/AttesaDiscreta';
 import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
 import { BottoneAzione, BottoneRiga, BottoneSecondario, Etichetta, Nota, Pagina, RigaDato, Sezione, copiaTesto, type TonoStato } from './comuni';
@@ -168,7 +169,7 @@ function AccountBlocco({ acc, collegamento, profilo, onCollega, onPermesso, onSc
     return <Nota tono="neutro"><p data-testo-ok>L&apos;accesso con Google non è attivo su questo sito.</p></Nota>;
   }
   if (acc.controllo) {
-    return <div role="status" aria-label="Controllo l'accesso" className="mx-auto my-3 h-7 w-7 animate-spin rounded-full border-[3px] border-azione/30 border-t-azione" />;
+    return <AttesaDiscreta><div role="status" aria-label="Controllo l'accesso" className="mx-auto my-3 h-7 w-7 animate-spin rounded-full border-[3px] border-azione/30 border-t-azione" /></AttesaDiscreta>;
   }
   if (!acc.utente) {
     return (

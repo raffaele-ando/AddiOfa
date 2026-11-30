@@ -2,6 +2,7 @@
 // Parametri: `tipo` ('giorno' | 'duello'), `seme`; per il duello anche `ruolo` ('sfidante' | 'sfidato'), `nome` e, per chi accetta, `codice`.
 // Le domande e le correzioni passano dal provider locale (le domande stanno nel sito, tutto gira nel browser).
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AttesaDiscreta } from '../../../components/AttesaDiscreta';
 import { Icona } from '../../../brand/icone/Icona';
 import { Illustrazione } from '../../../brand/Illustrazione';
 import { FoglioInfo, PulsanteInfo } from '../ui';
@@ -197,8 +198,10 @@ export default function SfidaGioco() {
   if (fase === 'carico' || fase === 'consegna') {
     return (
       <div className={cn(corniceVelata, 'items-center justify-center gap-3 p-8 text-center')} style={{ fontFamily: FONT }} role="status">
-        <Illustrazione nome="attesa-caricamento" lato={110} />
-        <p className="text-s3 font-bold text-testo">{fase === 'carico' ? 'Preparo le domande' : 'Consegno e correggo'}</p>
+        <AttesaDiscreta>
+          <Illustrazione nome="attesa-caricamento" lato={110} />
+          <p className="text-s3 font-bold text-testo">{fase === 'carico' ? 'Preparo le domande' : 'Consegno e correggo'}</p>
+        </AttesaDiscreta>
       </div>
     );
   }

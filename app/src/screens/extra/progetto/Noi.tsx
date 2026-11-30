@@ -1,6 +1,7 @@
 // «NOI» (concept 49 schermate 11-13, 30/34): la classifica. Quella vera la dà ATLAS, e solo se risponde: se non è collegato o non risponde, la schermata lo dice
 // con una riga e non mostra nessuna posizione, nessun utente, nessun numero inventato. Partecipare è un permesso a parte, spento di partenza.
 import { useCallback, useEffect, useState } from 'react';
+import { AttesaDiscreta } from '../../../components/AttesaDiscreta';
 import { Icona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
 import { SCHERMATE } from '../registro';
@@ -69,7 +70,7 @@ export default function Noi() {
 
       {acc.atlasOnline && (
         <Sezione id="noi-classifica" titolo="Classifica">
-          {dati.fase === 'carico' && <div role="status" aria-label="Carico la classifica" className="mx-auto my-3 h-7 w-7 animate-spin rounded-full border-[3px] border-azione/30 border-t-azione" />}
+          {dati.fase === 'carico' && <AttesaDiscreta><div role="status" aria-label="Carico la classifica" className="mx-auto my-3 h-7 w-7 animate-spin rounded-full border-[3px] border-azione/30 border-t-azione" /></AttesaDiscreta>}
           {dati.fase === 'errore' && (
             <div role="alert" className="flex flex-col items-center gap-2 rounded-xl border border-errore/30 bg-errore-tinta p-4 text-center dark:bg-superficie">
               <p data-testo-ok className="text-s2 font-bold text-errore-testo">{dati.testo}</p>

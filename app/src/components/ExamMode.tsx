@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { AttesaDiscreta } from './AttesaDiscreta';
 import { ExamHistory, ExamQuestionLog, QuestionClickEvent } from '../types';
 import { EVENTO_INDIETRO, ignoraClicBrevemente } from '../lib/utils';
 import { playTapSound, playVictorySound } from '../lib/audio';
@@ -367,7 +368,7 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, onSegnala, 
         <TopBar onBack={esci} />
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           {!mostraStato ? (
-            <div role="status" aria-label="Preparo le domande"><IllustrazioneAnimata nome="attesa-caricamento" lato={110} /></div>
+            <AttesaDiscreta><div role="status" aria-label="Preparo le domande"><IllustrazioneAnimata nome="attesa-caricamento" lato={110} /></div></AttesaDiscreta>
           ) : (
             <StatoVuoto pagina illustrazione={{ nome: 'documento-errore', lato: 96 }} titolo="La simulazione non parte" testo="Le domande non si sono caricate.">
               <Bottone onClick={() => void avvia()} icona={<Icona nome="riprova" size={20} />}>Riprova</Bottone>

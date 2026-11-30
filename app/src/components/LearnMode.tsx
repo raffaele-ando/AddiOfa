@@ -1,4 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react';
+import { AttesaDiscreta } from './AttesaDiscreta';
 import { AppState, QuestionClickEvent, QuestionTelemetry, UserStats } from '../types';
 import { selectPracticeIds, updateStats, bankMeta, countLearned, isLearned } from '../lib/spacedRepetition';
 import { Icona } from '../brand/icone/Icona';
@@ -251,7 +252,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
   if (loadState === 'loading') {
     return (
       <Screen className="items-center justify-center text-center">
-        <div role="status" aria-label="Caricamento"><IllustrazioneAnimata nome="attesa-caricamento" lato={110} /></div>
+        <AttesaDiscreta><div role="status" aria-label="Caricamento"><IllustrazioneAnimata nome="attesa-caricamento" lato={110} /></div></AttesaDiscreta>
       </Screen>
     );
   }

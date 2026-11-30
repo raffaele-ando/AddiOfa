@@ -2,6 +2,7 @@
 // il link e le correzioni. Illustrazioni (docs/design/ILLUSTRAZIONI.md §3.2): vinto = coriandoli, pari = fiocco, perso = foglio con la croce,
 // duello senza risposta = clessidra, sfida del giorno = coppa. Le regole dietro la «i». Parametro: `voce` (la partita nello storico locale).
 import { useState } from 'react';
+import { AttesaDiscreta } from '../../../components/AttesaDiscreta';
 import { Icona } from '../../../brand/icone/Icona';
 import { Illustrazione } from '../../../brand/Illustrazione';
 import { useExtra } from '../contesto';
@@ -31,7 +32,7 @@ function RivediRisposte({ voce, primario }: { voce: VoceSfida; primario: boolean
     }
   };
   if (stato === 'chiuso') return <Bottone variante={primario ? 'primario' : 'secondario'} icona="correzioni" onClick={() => void apri()}>Rivedi le risposte</Bottone>;
-  if (stato === 'carico') return <p role="status" aria-label="Carico" className="flex items-center justify-center py-3 text-testo-tenue"><Icona nome="stato-caricamento" size={22} className="animate-spin" /></p>;
+  if (stato === 'carico') return <AttesaDiscreta><p role="status" aria-label="Carico" className="flex items-center justify-center py-3 text-testo-tenue"><Icona nome="stato-caricamento" size={22} className="animate-spin" /></p></AttesaDiscreta>;
   if (stato === 'errore' || !c) {
     return (
       <Carta tono="medio" className="flex flex-col gap-3">

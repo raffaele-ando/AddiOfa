@@ -2,6 +2,7 @@
 // RiepilogoEsito, tessere, confronto con la precedente, «Vedi le correzioni» / «Fai un'altra simulazione», come sei andato (livelli e argomenti), correzioni complete.
 // Le regole del punteggio stanno dietro la «i». Senza `id` (o con un id che non c'è) mostra solo «non trovata»: la nuova simulazione si avvia dalla scheda.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AttesaDiscreta } from '../../../components/AttesaDiscreta';
 import { Icona } from '../../../brand/icone/Icona';
 import { Illustrazione } from '../../../brand/Illustrazione';
 import { useExtra } from '../contesto';
@@ -114,7 +115,7 @@ function Svolta({ chiave }: { chiave: string }) {
         <div className="mt-4"><ComeSeiAndato righe={righeProva(entrata)} /></div>
 
         <div ref={correzioniRef} className="mt-7 scroll-mt-3">
-          {corr.fase === 'carico' && <p role="status" aria-label="Carico le correzioni" className="flex justify-center text-testo-tenue"><Icona nome="stato-caricamento" size={22} className="animate-spin" /></p>}
+          {corr.fase === 'carico' && <AttesaDiscreta><p role="status" aria-label="Carico le correzioni" className="flex justify-center text-testo-tenue"><Icona nome="stato-caricamento" size={22} className="animate-spin" /></p></AttesaDiscreta>}
           {corr.fase === 'errore' && (
             <StatoVuoto icona="stato-errore" titolo="Correzioni non disponibili" testo="Non siamo riusciti a leggerle.">
               <BottoneStudio variante="secondario" icona={<Icona nome="riprova" size={18} />} onClick={() => setTentativo(n => n + 1)}>Riprova</BottoneStudio>
