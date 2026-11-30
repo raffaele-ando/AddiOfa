@@ -44,7 +44,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
   const vaiA = (i: number) => { setGriglia(false); onVai(i); };
 
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden bg-superficie transition-colors duration-100">
+    <div className="relative flex h-full w-full flex-col overflow-hidden bg-fondo transition-colors duration-100">
       <header className="shrink-0 border-b border-linea">
         <div className="contenuto-stretto flex flex-col gap-2 px-2 pb-3 pt-2 sm:px-4">
           <div className="flex items-center justify-between">
@@ -85,14 +85,14 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
         </div>
       </main>
 
-      <div className="shrink-0 border-t border-linea bg-superficie">
+      <div className="shrink-0 border-t border-linea bg-fondo">
         <div className="contenuto-stretto flex items-center justify-between gap-2 px-3 py-3 sm:px-4">
           <button type="button" onClick={() => onVai(indice - 1)} disabled={indice === 0} aria-label="Domanda precedente"
             className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-testo transition-colors duration-100 hover:bg-linea disabled:opacity-30">
             <Icona nome="indietro" size={28} />
           </button>
           <button type="button" onClick={() => { playTapSound(); setGriglia(true); }} aria-haspopup="dialog"
-            className="inline-flex h-12 min-w-0 max-w-[240px] flex-1 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie-2 px-3 text-s2 font-bold tabular-nums text-testo transition-colors duration-100 hover:bg-linea">
+            className="inline-flex h-12 min-w-0 max-w-[240px] flex-1 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-3 text-s2 font-bold tabular-nums text-testo transition-colors duration-100 hover:bg-linea">
             Domanda {indice + 1} di {domande.length}<Icona nome="espandi" size={18} className="text-testo-tenue" />
           </button>
           <button type="button" onClick={() => onVai(indice + 1)} disabled={indice === domande.length - 1} aria-label="Domanda successiva"
@@ -107,7 +107,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
         <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-s1 font-semibold text-testo">
           <li className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="h-4 w-4 rounded-xl border-2 border-azione bg-azione" />Risposte <span className="tabular-nums">{date}</span></li>
           <li className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="h-4 w-4 rounded-xl border-2 border-dashed border-medio-numero bg-medio-tinta" />Saltate <span className="tabular-nums">{nSaltate}</span></li>
-          <li className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="h-4 w-4 rounded-xl border-2 border-tacca bg-superficie-2" />Da vedere <span className="tabular-nums">{nDaVedere}</span></li>
+          <li className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="h-4 w-4 rounded-xl border-2 border-tacca bg-superficie" />Da vedere <span className="tabular-nums">{nDaVedere}</span></li>
         </ul>
         <div role="group" aria-label="Domande" className={cn('grid gap-2', domande.length <= 10 ? 'grid-cols-5' : 'grid-cols-6')}>
           {domande.map((q, i) => {
@@ -119,7 +119,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
                 className={cn('grid h-12 w-full place-items-center rounded-xl border-2 text-s2 font-bold tabular-nums transition-colors duration-100',
                   st === 'risposta' && 'border-azione bg-azione text-azione-su',
                   st === 'saltata' && 'border-dashed border-medio-numero bg-medio-tinta text-medio-testo',
-                  st === 'da-vedere' && 'border-tacca bg-superficie-2 text-testo',
+                  st === 'da-vedere' && 'border-tacca bg-superficie text-testo',
                   corrente && 'outline outline-2 outline-offset-2 outline-testo')}>
                 {i + 1}
               </button>

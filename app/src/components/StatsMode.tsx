@@ -258,7 +258,7 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
   // ================== Dettaglio delle domande ==================
   if (showDetailedStats) {
     return (
-      <div className="h-full w-full bg-superficie sm:rounded-2xl sm:border sm:border-linea overflow-hidden shadow-sm dark:shadow-none transition-colors duration-100 flex flex-col">
+      <div className="h-full w-full bg-fondo sm:rounded-2xl sm:border sm:border-linea overflow-hidden shadow-sm dark:shadow-none transition-colors duration-100 flex flex-col">
         <header className="flex items-center justify-between gap-3 p-4 border-b border-linea shrink-0 transition-colors duration-100">
           <button type="button" onClick={() => { playTapSound(); setShowDetailedStats(false); }} aria-label="Indietro"
             className="grid h-10 w-10 place-items-center rounded-full text-testo-tenue hover:text-testo"><Icona nome="indietro" size={26} /></button>
@@ -377,7 +377,7 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
   if (incorporata) return <div className="flex flex-col gap-6">{corpo}</div>;
 
   return (
-    <div className="h-full w-full bg-superficie sm:rounded-2xl sm:border sm:border-linea overflow-hidden shadow-sm dark:shadow-none transition-colors duration-100">
+    <div className="h-full w-full bg-fondo sm:rounded-2xl sm:border sm:border-linea overflow-hidden shadow-sm dark:shadow-none transition-colors duration-100">
       <div className="h-full overflow-y-auto scrollbar-hide">
         <div className="mx-auto w-full max-w-[var(--contenuto)] px-6 lg:px-8 pt-[max(14px,env(safe-area-inset-top))] pb-8 flex flex-col gap-6">
           <Intestazione onExit={onExit} />

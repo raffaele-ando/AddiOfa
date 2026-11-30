@@ -443,7 +443,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
   const rispostaEsatta = result && !isCorrect && !optionsRevealed && correctDisplay >= 0 ? question.options[correctDisplay] : null;
 
   return (
-    <div ref={radice} className="flex flex-col h-full w-full bg-superficie overflow-hidden transition-colors duration-100">
+    <div ref={radice} className="flex flex-col h-full w-full bg-fondo overflow-hidden transition-colors duration-100">
       <ConfirmDialog open={chiediUscita} title="Uscire dall'allenamento?"
         message="Le risposte date finora restano nei tuoi progressi; il riepilogo di questa sessione si perde."
         confirmLabel="Esci" cancelLabel="Resta" onConfirm={() => { setChiediUscita(false); onExit(); }} onCancel={() => setChiediUscita(false)} />
@@ -489,7 +489,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
             <div className="flex flex-col gap-4">
               <div className={cn(
                 'flex min-h-[100px] w-full flex-wrap content-start items-center gap-2 rounded-2xl border-[1.5px] p-3 transition-colors duration-100',
-                hasChecked && !isCorrect ? 'border-errore bg-errore-tinta' : 'border-tacca bg-superficie-2'
+                hasChecked && !isCorrect ? 'border-errore bg-errore-tinta' : 'border-tacca bg-superficie'
               )}>
                 {selectedRecallWords.length === 0 && <span data-testo-ok className="px-1 text-s2 text-testo-tenue">Tocca le parole per comporre la frase</span>}
                 {selectedRecallWords.map((wordIndex) => (
@@ -524,7 +524,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
                       disabled={isSelected || hasChecked}
                       className={cn(
                         'min-h-[44px] rounded-xl border px-4 py-2 text-s2 font-bold transition-colors duration-100',
-                        isSelected ? 'cursor-default border-linea bg-tacca text-transparent' : 'border-tacca bg-superficie-2 text-testo hover:bg-linea'
+                        isSelected ? 'cursor-default border-linea bg-tacca text-transparent' : 'border-tacca bg-superficie text-testo hover:bg-linea'
                       )}
                     >
                       {word}
@@ -702,11 +702,11 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
   // il fuoco va sul titolo del riepilogo: con la tastiera si riparte da qui, non dal pulsante appena premuto
   const titoloFine = useRef<HTMLHeadingElement>(null);
   useEffect(() => { titoloFine.current?.focus({ preventScroll: true }); }, []);
-  const tessera = 'rounded-xl bg-superficie-2 px-2 py-3 flex flex-col items-center gap-1.5 min-w-0';
+  const tessera = 'rounded-xl border border-linea bg-superficie px-2 py-3 flex flex-col items-center gap-1.5 min-w-0';
   const parola = 'text-s1 leading-[16px] font-semibold text-testo-tenue text-center';
 
   return (
-    <div className="flex flex-col h-full w-full bg-superficie overflow-hidden transition-colors duration-100">
+    <div className="flex flex-col h-full w-full bg-fondo overflow-hidden transition-colors duration-100">
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
         <div className="contenuto-stretto px-5 py-5 flex flex-col gap-4">
           <div className="flex flex-col items-center text-center">
@@ -737,7 +737,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
           </div>
 
           {gruppo > 0 && (
-            <section aria-label={`Domande imparate: prima ${prima}, ora ${dopo}, su ${gruppo}`} className="rounded-xl bg-superficie-2 p-4">
+            <section aria-label={`Domande imparate: prima ${prima}, ora ${dopo}, su ${gruppo}`} className="rounded-xl border border-linea bg-superficie p-4">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="flex items-center gap-2 text-s2 leading-[20px] font-bold text-testo"><span className="text-alto-numero"><Icona nome="stato-imparata" size={22} /></span>Domande imparate</h3>
                 {differenza !== 0 && (
@@ -759,7 +759,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
           )}
 
           {daRiprendere.length > 0 && (
-            <section aria-labelledby="titolo-da-riprendere" className="rounded-xl bg-superficie-2 p-4 text-left">
+            <section aria-labelledby="titolo-da-riprendere" className="rounded-xl border border-linea bg-superficie p-4 text-left">
               <h3 id="titolo-da-riprendere" className="mb-2.5 flex items-center gap-2 text-s2 leading-[20px] font-bold text-testo"><span className="text-basso-numero"><Icona nome="stato-da-ripassare" size={20} /></span>Da riprendere</h3>
               <ul data-testo-ok className="divide-y divide-linea">
                 {daRiprendere.slice(0, 5).map(d => (
@@ -781,7 +781,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
         </div>
       </div>
 
-      <div className="shrink-0 border-t border-linea bg-superficie p-3 sm:p-4">
+      <div className="shrink-0 border-t border-linea bg-fondo p-3 sm:p-4">
         <div className="contenuto-stretto flex flex-col gap-2">
           <button type="button" onClick={() => { playTapSound(); onContinua(); }}
             className="w-full inline-flex h-[52px] items-center justify-center gap-2.5 bg-azione hover:bg-azione-scuro text-azione-su rounded-xl px-4 font-bold text-s2 transition-colors duration-100">

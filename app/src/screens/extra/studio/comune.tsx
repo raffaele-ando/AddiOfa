@@ -86,7 +86,7 @@ export function OpzioneRisposta({ lettera, testo, stato, disabilitata, onClick }
   lettera: string; testo: string; stato: StatoOpzione; disabilitata?: boolean; onClick?: () => void;
 }) {
   const classi: Record<StatoOpzione, { riga: string; cerchio: string }> = {
-    neutra: { riga: 'border-tacca bg-superficie-2 hover:bg-linea', cerchio: 'border-tacca bg-superficie text-testo' },
+    neutra: { riga: 'border-tacca bg-superficie hover:bg-linea', cerchio: 'border-tacca bg-superficie text-testo' },
     scelta: { riga: 'border-azione bg-azione-tinta', cerchio: 'border-azione bg-azione text-azione-su' },
     giusta: { riga: 'border-alto bg-alto-tinta', cerchio: 'border-alto bg-alto-pieno text-alto-su' },
     sbagliata: { riga: 'border-errore bg-errore-tinta', cerchio: 'border-errore bg-errore text-errore-su' },

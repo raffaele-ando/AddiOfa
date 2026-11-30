@@ -1,6 +1,7 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { Icona } from '../brand/icone/Icona';
 import StatoPagina from '../screens/extra/servizi/StatoPagina';
+import { eErroreDiAggiornamento, ricaricaDopoAggiornamento } from '../lib/aggiornamento';
 
 interface Props {
   children: ReactNode;
@@ -38,6 +39,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    if (eErroreDiAggiornamento(error) && ricaricaDopoAggiornamento()) return; // sito aggiornato: si ricarica da solo
     console.error('Uncaught error in ErrorBoundary:', error, errorInfo);
   }
 

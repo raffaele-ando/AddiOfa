@@ -12,7 +12,7 @@ import { FONT } from './tokens';
 export default function Splash({ stato = 'Caricamento', pienoSchermo = false }: { stato?: string; pienoSchermo?: boolean }) {
   return (
     <div role="status" aria-label={stato}
-      className={`flex w-full flex-col items-center justify-center px-8 text-center text-testo ${pienoSchermo ? 'min-h-[100dvh] bg-fondo' : 'h-full bg-superficie'}`}
+      className={`flex w-full flex-col items-center justify-center px-8 text-center text-testo ${pienoSchermo ? 'min-h-[100dvh] bg-fondo' : 'h-full bg-fondo'}`}
       style={{ fontFamily: FONT }}>
       <Marchio disposizione="orizzontale" altezza={72} className="max-w-full" />
       <div className="mt-8" aria-hidden="true"><Caricamento lato={36} etichetta={stato} /></div>

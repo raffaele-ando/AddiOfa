@@ -22,7 +22,7 @@ const VOCI: { id: Scheda; nome: string; icona: NomeIcona }[] = [
 export default function Navigazione({ attiva, onVai, onProfilo }: { attiva: Scheda | null; onVai: (s: Scheda) => void; /** Da 1024 px il profilo sta qui, a destra (sul telefono resta nella testata della pagina). */ onProfilo?: () => void }) {
   // Telefono e tablet: barra in basso. Da 1024 px la stessa barra sale in alto (order-first) con il marchio: uguale in tutte le schede, Home compresa.
   return (
-    <nav aria-label="Sezioni" className="shrink-0 flex border-t border-linea bg-superficie pt-[6px] pb-[max(10px,env(safe-area-inset-bottom))] lg:order-first lg:h-16 lg:items-center lg:gap-1 lg:border-t-0 lg:border-b lg:px-8 lg:py-0">
+    <nav aria-label="Sezioni" className="shrink-0 flex border-t border-linea bg-fondo pt-[6px] pb-[max(10px,env(safe-area-inset-bottom))] lg:order-first lg:h-16 lg:items-center lg:gap-1 lg:border-t-0 lg:border-b lg:px-8 lg:py-0">
       <span className="hidden lg:mr-6 lg:block"><Marchio disposizione="orizzontale" altezza={28} /></span>
       {VOCI.map(({ id, nome, icona }) => {
         const on = id === attiva;

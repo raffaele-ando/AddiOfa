@@ -26,7 +26,6 @@ import { ToastProvider, useToast } from './components/Toast';
 import Landing from './screens/Landing';
 import Legal from './screens/Legal';
 import { ExtraProvider, type ExtraCtx } from './screens/extra/contesto';
-import Splash from './brand/Splash';
 import { SCHERMATE } from './screens/extra/registro';
 // La teoria pesa: si carica solo quando serve
 const Theory = lazy(() => import('./screens/Theory'));
@@ -68,8 +67,19 @@ function initialView(state: AppState): View {
   return serveRegistrazione(state) ? 'extra' : 'menu'; // chi ha già usato l'app completa il profilo alla prima apertura
 }
 
+// Mentre arriva il codice di una schermata: solo il fondo, nessun marchio né spinner (le schermate sono già precaricate, vedi sotto)
 function Caricamento() {
-  return <Splash />;
+  return <div className="h-full w-full bg-fondo" aria-hidden="true" />;
+}
+
+// Dopo l'avvio, a browser libero, si scarica il codice di tutte le schermate: aprirle poi è immediato, senza schermate di caricamento
+function precaricaSchermate() {
+  const tutte = () => {
+    void import('./screens/Theory').catch(() => {});
+    for (const s of Object.values(SCHERMATE)) void s.carica().catch(() => {});
+  };
+  const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
+  if (w.requestIdleCallback) w.requestIdleCallback(tutte, { timeout: 2000 }); else setTimeout(tutte, 800);
 }
 
 // Sito statico: nessun server, nessun account. Lo stato dei progressi sta qui e si salva nel browser (lib/storage.ts).
@@ -143,6 +153,7 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
 
   const apriLegale = (s: LegalSection) => { setLegalSection(s); apri('legal'); };
 
+  useEffect(() => { precaricaSchermate(); }, []);
   useEffect(() => { coda.avvia(); }, []); // invio delle iscrizioni ad ATLAS, con nuovi tentativi
 
   // Tasto «indietro» di Android: torna alla schermata precedente; dalla Home (o dalla landing) esce dall'app.

@@ -27,7 +27,7 @@ export function Screen({ children, className, testata, piede, piedeFisso }: {
   const alto = useSchermoAlto() && !piedeFisso;
   return (
     // Su tablet e computer i passi a tutto schermo stanno in una colonna da 640 px al centro della colonna dell'app (px-centrato, index.css)
-    <div className="h-full w-full bg-superficie overflow-hidden transition-colors duration-100 flex flex-col">
+    <div className="h-full w-full bg-fondo overflow-hidden transition-colors duration-100 flex flex-col">
       {testata !== undefined && <div className="shrink-0 px-centrato pt-1 sm:pt-4">{testata}</div>}
       <div className={cn(
         'flex flex-col flex-1 min-h-0 gap-4 overflow-y-auto scrollbar-hide px-centrato',
@@ -148,7 +148,7 @@ export function ChoiceCard({ selected, onClick, title, subtitle, avanza }: {
         'w-full min-h-16 text-left px-4 py-3 rounded-2xl border flex items-center gap-3 transition-colors duration-100',
         selected
           ? 'border-azione ring-1 ring-azione bg-azione-tinta'
-          : 'border-tacca bg-superficie-2 hover:bg-linea',
+          : 'border-tacca bg-superficie hover:bg-linea',
       )}
     >
       <span className="flex min-w-0 flex-1 flex-col">
@@ -184,7 +184,7 @@ export function Segmenti<T extends string | number>({ voci, valore, onChange, et
             className={cn(
               'rounded-2xl border px-2 text-s2 leading-[22px] font-semibold transition-colors duration-100 disabled:border-dashed disabled:bg-transparent disabled:text-testo-tenue disabled:hover:bg-transparent',
               compatto ? 'min-h-12' : 'min-h-14',
-              sel ? 'border-azione ring-1 ring-azione bg-azione-tinta text-azione-testo' : 'border-tacca bg-superficie-2 text-testo hover:bg-linea',
+              sel ? 'border-azione ring-1 ring-azione bg-azione-tinta text-azione-testo' : 'border-tacca bg-superficie text-testo hover:bg-linea',
             )}>
             {v.nome}
           </button>

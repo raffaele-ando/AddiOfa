@@ -355,7 +355,7 @@ export function CasellaConsenso({ spuntata, onChange, titolo, testo }: { spuntat
     <button type="button" role="checkbox" aria-checked={spuntata} aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`}
       onClick={() => { playTapSound(); onChange(!spuntata); }}
       className={cn('brand-premibile flex w-full min-h-16 items-start gap-3.5 rounded-2xl border p-4 text-left transition-colors duration-100',
-        spuntata ? 'border-azione ring-1 ring-azione bg-azione-tinta' : 'border-tacca bg-superficie-2')}>
+        spuntata ? 'border-azione ring-1 ring-azione bg-azione-tinta' : 'border-tacca bg-superficie')}>
       <span aria-hidden="true" className={cn('mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-xl border-2 transition-colors duration-100',
         spuntata ? 'border-azione bg-azione text-azione-su' : 'border-bordo-campo bg-superficie')}>
         {spuntata && (

@@ -28,7 +28,7 @@ export function Layout({ children, larga = false }: { children: ReactNode; larga
   useColonnaLarga(larga);
   return (
     <div className="h-[100dvh] w-full bg-fondo text-testo font-['Inter',sans-serif] selection:bg-azione-tinta transition-colors duration-100 overflow-hidden flex flex-col">
-      <div className="guscio-colonna w-full max-w-[var(--colonna)] mx-auto flex-1 min-h-0 flex flex-col relative bg-fondo sm:border-x sm:border-linea">
+      <div className="guscio-colonna w-full max-w-[var(--colonna)] mx-auto flex-1 min-h-0 flex flex-col relative bg-fondo">
         {children}
       </div>
     </div>

@@ -13,10 +13,9 @@ import Lezioni, { DalTest } from './home/Lezione';
 import Aree from './home/Aree';
 import Simulazione from './home/Simulazione';
 import { calcolaFattori, calcolaStima, livelloDi, serieStime } from './home/stima';
-import { chiaveBanner, ctaPrincipale, rigaSaluto, variazioneDaPrima } from './home/stato';
+import { chiaveBanner, ctaPrincipale, variazioneDaPrima } from './home/stato';
 import { lezioniPercorso } from '../lib/studio/percorso';
 import { elencoSimulazioni } from '../lib/studio/simulazioni';
-import { leggiProgetto } from '../lib/progetto/profilo';
 import { useColonnaLarga } from './Layout';
 
 interface MenuProps {
@@ -65,7 +64,7 @@ function usePiuLargoDi(px: number): boolean {
 /**
  * Home «completa»: stato e prossime azioni (concept 14, 01, 33, 21, 03; revisione 18/10). Gerarchia: una sola card dominante, il pulsante «prossimo passo» (pieno, `Cta`);
  * il resto è secondario (bordo leggero, righe compatte, testi da 12 a 15 px, niente illustrazioni, misuratore più piccolo). Dall'alto: intestazione (marchio e profilo),
- * saluto con nome (solo se il nome esiste e lo schermo è alto), misuratore con la «i», fascia di stato, il pulsante, prossima lezione, le tue aree (dalla più debole),
+ * misuratore con la «i», fascia di stato, il pulsante, prossima lezione, le tue aree (dalla più debole),
  * ultima simulazione, andamento, barra a tre voci.
  * Da 1024 px (colonna da 960 px del guscio, `useColonnaLarga`): due colonne (a sinistra misuratore, fascia, pulsante e simulazione, fissi; a destra lezione, aree, andamento) e navigazione in alto.
  * Strumenti, frasi e prontuario stanno in Esercizi (docs/design/ARCHITETTURA.md).
@@ -86,9 +85,8 @@ export default function Menu({ appState, onStartSmart, onOpenTheory, onOpenTheor
       .map(g => percorso.find(l => l.topic.grammarTopic === g))
       .filter((l): l is NonNullable<typeof l> => !!l && l.stato !== 'imparata').slice(0, 3),
     ultima: elencoSimulazioni(appState.history)[0] ?? null,
-    nome: leggiProgetto(appState).profilo?.nome ?? '',
   }; }, [appState]);
-  const { stima, tutti, fattori, prossime, dalTest, ultima, nome } = dati;
+  const { stima, tutti, fattori, prossime, dalTest, ultima } = dati;
   const punti = tutti.slice(-5);
   const livello = stima ? livelloDi(stima.p) : 'basso';
   const chiave = chiaveBanner(stima, livello);
@@ -131,15 +129,9 @@ export default function Menu({ appState, onStartSmart, onOpenTheory, onOpenTheor
           <div className="lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-8 lg:mt-2 lg:items-start">
             {/* sinistra: misuratore, fascia di stato, pulsante (sul desktop restano fermi mentre a destra si scorre) */}
             <div className="lg:sticky lg:top-6">
-              {nome && (
-                <div className="mt-3 corto:hidden lg:block!">
-                  <p className="text-s3 leading-[26px] font-bold tracking-[-0.01em] text-testo break-words">Ciao, {nome}</p>
-                  <p className="text-s2 leading-[20px] text-testo-tenue">{rigaSaluto(chiave)}</p>
-                </div>
-              )}
 
               {/* misuratore a tutta larghezza (senza stima: arco vuoto e nessun numero) */}
-              <div className="-mx-6 lg:mx-0 mt-[20px] corto:mt-[10px]">
+              <div className="-mx-6 lg:mx-0 mt-3 corto:mt-1">
                 <div className="mx-auto max-w-[300px] corto:max-w-[260px] lg:max-w-[320px]">
                   <StimaSezione stima={stima} livello={livello} onInfo={stima ? () => setFoglio(true) : undefined} />
                 </div>

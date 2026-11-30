@@ -190,7 +190,7 @@ export default function SfidaGioco() {
 
   const rimaste = domande.length - Object.keys(risposte).length;
   const titoloSfida = tipo === 'giorno' ? 'Sfida del giorno' : ruolo === 'sfidato' ? `Duello con ${avversario?.nome ?? ''}` : 'Duello';
-  const cornice = 'relative h-full w-full bg-superficie text-testo sm:rounded-2xl sm:border sm:border-linea overflow-hidden flex flex-col';
+  const cornice = 'relative h-full w-full bg-fondo text-testo sm:rounded-2xl sm:border sm:border-linea overflow-hidden flex flex-col';
   const corniceVelata = cornice.replace('bg-superficie', 'bg-fondo');
 
   // ================== Schermate di attesa e di errore ==================

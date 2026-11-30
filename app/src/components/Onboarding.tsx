@@ -291,7 +291,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
         </div>
 
         {/* 2. Il punteggio probabile contro la soglia, e che cosa vuol dire */}
-        <section aria-label="Punteggio probabile" className="flex flex-col gap-3 rounded-2xl border border-tacca bg-superficie-2 p-4">
+        <section aria-label="Punteggio probabile" className="flex flex-col gap-3 rounded-2xl border border-tacca bg-superficie p-4">
           <div className="flex items-baseline justify-between gap-3">
             <span data-testo-ok className="text-s2 leading-[20px] font-semibold text-testo">Punteggio probabile</span>
             <span className="text-s3 leading-[24px] font-bold tabular-nums text-testo">{min === max ? min : `${min}–${max}`} <span className="text-s2 font-medium text-testo-tenue">su {totale}</span></span>
@@ -331,11 +331,11 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
                     <li key={x.nome}>
                       {lezione ? (
                         <button type="button" onClick={() => onFinish(result(), lezione)} aria-label={`${nomeArgomento(x.nome)}, ${testoErrori(x.errori)}: apri la lezione`}
-                          className="brand-premibile flex w-full min-h-12 items-center gap-3 rounded-2xl border border-tacca bg-superficie-2 px-4 py-2 text-left">
+                          className="brand-premibile flex w-full min-h-12 items-center gap-3 rounded-2xl border border-tacca bg-superficie px-4 py-2 text-left">
                           {dentro}<Icona nome="avanti" size={18} className="shrink-0 text-testo-tenue" />
                         </button>
                       ) : (
-                        <div className="flex min-h-12 items-center gap-3 rounded-2xl border border-tacca bg-superficie-2 px-4 py-2">{dentro}</div>
+                        <div className="flex min-h-12 items-center gap-3 rounded-2xl border border-tacca bg-superficie px-4 py-2">{dentro}</div>
                       )}
                     </li>
                   );

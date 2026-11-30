@@ -5,6 +5,13 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import './index.css';
 import './brand/brand.css'; // font Inter incorporato (5 pesi, solo latin) e stili del Brand Kit
 import { inAppNativa } from './lib/nativo';
+import { ricaricaDopoAggiornamento } from './lib/aggiornamento';
+
+// Dopo un aggiornamento del sito i file vecchi di una schermata non esistono più: si ricarica una volta da soli, senza chiedere nulla
+window.addEventListener('vite:preloadError', (e) => {
+  e.preventDefault();
+  ricaricaDopoAggiornamento();
+});
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

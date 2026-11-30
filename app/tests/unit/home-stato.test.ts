@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calcolaStima, serieStime, livelloDi, type Fattore, type PuntoStima } from '../../src/components/home/stima';
-import { chiaveBanner, testiFascia, rigaSaluto, ctaPrincipale, variazioneDaPrima, areeOrdinate, nomeArea, scalaGrafico, type ChiaveBanner } from '../../src/components/home/stato';
+import { chiaveBanner, testiFascia, ctaPrincipale, variazioneDaPrima, areeOrdinate, nomeArea, scalaGrafico, type ChiaveBanner } from '../../src/components/home/stato';
 import { statoVuoto, simulazione } from './aiuti';
 
 const diag = (dc: number) => ({ completedAt: 1, hasCertification: false, hasOfa: 'unknown' as const, diagnosticCorrect: dc, diagnosticTotal: 10 });
@@ -32,7 +32,6 @@ test('testi della fascia: titolo di al massimo 3 parole, riga di al massimo 10, 
     assert.ok(parole(riga) <= 10, `riga: ${riga}`);
     assert.doesNotMatch(titolo + ' ' + riga, /rischio|fallimento|Pass|Sblocca|beta|presto|in arrivo/i);
   }
-  assert.ok(chiavi.every(k => parole(rigaSaluto(k)) <= 5));
 });
 
 test('riga del vicino alla soglia: il punteggio probabile viene dall\'intervallo vero', () => {

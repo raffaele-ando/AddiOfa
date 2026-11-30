@@ -23,11 +23,6 @@ export function testiFascia(chiave: ChiaveBanner, stima: Stima | null, areeConDa
   }
 }
 
-/** Riga sotto «Ciao, {nome}» (solo se il nome esiste): breve, mai una promessa. */
-export function rigaSaluto(chiave: ChiaveBanner): string {
-  return chiave === 'nuovo' ? 'Facciamo la prima stima.' : chiave === 'strada' ? 'Ottimo lavoro.' : chiave === 'soglia' ? 'Ci sei quasi.' : 'Un passo alla volta.';
-}
-
 export type AzioneCta = 'diagnostico' | 'simulazione' | 'allenamento';
 export interface Cta { azione: AzioneCta; etichetta: string; sotto: string }
 
