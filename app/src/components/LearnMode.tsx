@@ -465,7 +465,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
           )}
           <div role="timer" aria-label={`Tempo per questa domanda: ${timeLeft} secondi`}
             className={cn('inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-1 font-bold tabular-nums text-s2 transition-colors duration-100',
-              inAllarmeForte ? 'bg-basso-tinta text-basso-testo' : inAllarme ? 'bg-medio-tinta text-medio-testo' : 'bg-superficie-2 text-testo')}>
+              inAllarmeForte ? 'bg-basso-pieno text-basso-su' : inAllarme ? 'bg-medio-pieno text-medio-su' : 'bg-superficie-2 text-testo')}>
             <Icona nome="tempo" size={16} /><span>{timeLeft} s</span>
           </div>
         </div>

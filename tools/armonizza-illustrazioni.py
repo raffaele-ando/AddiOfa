@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Ultimo passo di `npm run grafica:sync`: porta il kit blu a una sola tavolozza (docs/design/SISTEMA.md).
-- niente ardesia, navy spento o viola: diventano i blu del kit; una sola tinta di rosso-corallo per il rischio, cremisi per l'errore;
+- niente ardesia, navy spento o viola: diventano i blu del kit; un solo rosso e un solo verde, gli stessi dell'app;
+- nel tema scuro fogli e ombre sono grigi neutri, come le card;
 - i fogli bianchi hanno un filo azzurro visibile anche su fondo chiaro e sulla tinta.
 Idempotente. Tocca solo la copia dell'app."""
 import glob, os, re
@@ -15,6 +16,9 @@ for f in sorted(glob.glob(D + '*/*.svg')):
     def m(x):
         c = x.group(0).upper(); h, l, s = hsl(c); g = h * 360
         if 245 < g < 300 and s > .25: return '#4B8EFE' if l < .8 else '#DCE8FE'                       # viola
+        if (g < 28 or g > 335) and s > .4 and .35 < l < .8: return ('#FF6B60' if l < .79 else '#FFA39B') if scuro else ('#D92D20' if l < .66 else '#F28B82')   # un solo rosso
+        if 140 < g < 180 and s > .3 and .2 < l < .75: return '#3DD17F' if scuro else '#16A34A'         # un solo verde
+        if scuro and 200 < g < 245 and s < .47 and l < .56: v = f'{round(l * 255):02X}'; return f'#{v}{v}{v}'   # tema scuro: fogli e ombre grigi, mai blu notte
         if not scuro:
             if c in CHIARI: return CHIARI[c]
             if 195 < g < 245 and s < .45 and l < .5: return '#2F5FC4' if l > .25 else '#1E3A8A'          # ardesia e navy
@@ -28,9 +32,9 @@ for f in sorted(glob.glob(D + '*/*.svg')):
         t = re.sub('#EC4764|#EF7D88', '#3B7EFC', t, flags=re.I); t = re.sub('(id="risposta-3-casella" fill=")#[0-9A-F]{6}', r'\1#7097E2', t)
     if n == 'quiz-test-lista':      # lettere leggibili e ordine A, spunta, C, D
         t = re.sub('(id="risposta-[abc]-casella"[^>]*fill=")#[0-9A-F]{6}', r'\1#CFE0FD', t); t = re.sub('(id="risposta-[abc]-lettera" fill=")#[0-9A-F]{6}', r'\1#2563EB', t)
-        c = re.search('id="risposta-c-lettera"[^>]* d="([^"]+)"', t).group(1); D = 'M-33.6 4.54v-9.09h3.3q2.1 0 3.3 1.2t1.2 3.34-1.2 3.35-3.3 1.2Zm2.1-1.8h1.1q1.3 0 1.9-.7t.6-2.05-.6-2.04-1.9-.7h-1.1Z'
-        if c != D:
-            t = re.sub('(id="risposta-b-lettera"[^>]* d=")[^"]+', lambda x: x.group(1) + c, t); t = re.sub('(id="risposta-c-lettera"[^>]* d=")[^"]+', lambda x: x.group(1) + D, t)
+        c = re.search('id="risposta-c-lettera"[^>]* d="([^"]+)"', t).group(1); LETTERA_D = 'M-33.6 4.54v-9.09h3.3q2.1 0 3.3 1.2t1.2 3.34-1.2 3.35-3.3 1.2Zm2.1-1.8h1.1q1.3 0 1.9-.7t.6-2.05-.6-2.04-1.9-.7h-1.1Z'
+        if c != LETTERA_D:
+            t = re.sub('(id="risposta-b-lettera"[^>]* d=")[^"]+', lambda x: x.group(1) + c, t); t = re.sub('(id="risposta-c-lettera"[^>]* d=")[^"]+', lambda x: x.group(1) + LETTERA_D, t)
     if n == 'messaggi-supporto' and not scuro: t = t.replace('id="fumetto-bianco-sagoma" fill="#F8FAFE" stroke="#E0EAFD"', 'id="fumetto-bianco-sagoma" fill="#DCE8FE" stroke="#AFCCF9"')
     if t != o: open(f, 'w', encoding='utf-8').write(t); print('armonizzata', os.path.relpath(f, D))
 
@@ -52,6 +56,8 @@ with sync_playwright() as p:
         for q in (f, f[:-4] + '.scuro.svg'):
             if not os.path.exists(q): continue
             t = open(q, encoding='utf-8').read(); i = t.index('<svg'); j = t.index('>', i); s = t[i:j]
+            ora = [float(v) for v in re.search(r'viewBox="([^"]*)"', s).group(1).split()]
+            if max(abs(a - b) for a, b in zip(ora, (x, y, w, h))) <= 1.5: continue   # già a filo: niente deriva a ogni passata
             s = re.sub(r' width="[^"]*"', f' width="{w}"', s, count=1); s = re.sub(r' height="[^"]*"', f' height="{h}"', s, count=1); s = re.sub(r'viewBox="[^"]*"', f'viewBox="{x} {y} {w} {h}"', s)
             if s != t[i:j]: open(q, 'w', encoding='utf-8').write(t[:i] + s + t[j:])
     b.close()

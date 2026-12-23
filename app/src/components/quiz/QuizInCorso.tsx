@@ -53,7 +53,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
             </button>
             <div role="timer" aria-label="Tempo rimasto"
               className={cn('flex items-center gap-2 rounded-full px-4 py-1 text-s2 font-bold tabular-nums transition-colors duration-100',
-                corallo ? 'bg-basso-tinta text-basso-testo' : ambra ? 'bg-medio-tinta text-medio-testo' : 'bg-superficie-2 text-testo')}>
+                corallo ? 'bg-basso-pieno text-basso-su' : ambra ? 'bg-medio-pieno text-medio-su' : 'bg-superficie-2 text-testo')}>
               <Icona nome="tempo" size={20} /> {tempo}
             </div>
             <button type="button" onClick={onConsegna}
@@ -106,7 +106,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
       <FoglioInfo aperto={griglia} onChiudi={() => setGriglia(false)} titolo="Vai a una domanda">
         <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-s1 font-semibold text-testo">
           <li className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-4 rounded border-2 border-azione bg-azione" />Risposte <span className="tabular-nums">{date}</span></li>
-          <li className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-4 rounded border-2 border-dashed border-medio-numero bg-medio-tinta" />Saltate <span className="tabular-nums">{nSaltate}</span></li>
+          <li className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-4 rounded border-2 border-dashed border-oro bg-medio-tinta" />Saltate <span className="tabular-nums">{nSaltate}</span></li>
           <li className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-4 rounded border-2 border-tacca bg-superficie" />Da vedere <span className="tabular-nums">{nDaVedere}</span></li>
         </ul>
         <div role="group" aria-label="Domande" className={cn('grid gap-2', domande.length <= 10 ? 'grid-cols-5' : 'grid-cols-6')}>
@@ -118,7 +118,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
                 aria-label={`Domanda ${i + 1}: ${st === 'risposta' ? 'risposta data' : st === 'saltata' ? 'saltata' : corrente ? 'quella di ora' : 'da vedere'}`}
                 className={cn('grid h-12 w-full place-items-center rounded-xl border-2 text-s2 font-bold tabular-nums transition-colors duration-100',
                   st === 'risposta' && 'border-azione bg-azione text-azione-su',
-                  st === 'saltata' && 'border-dashed border-medio-numero bg-medio-tinta text-medio-testo',
+                  st === 'saltata' && 'border-dashed border-oro bg-medio-tinta text-medio-testo',
                   st === 'da-vedere' && 'border-tacca bg-superficie text-testo',
                   corrente && 'outline outline-2 outline-offset-2 outline-testo')}>
                 {i + 1}

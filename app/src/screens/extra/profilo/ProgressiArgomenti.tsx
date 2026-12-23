@@ -9,21 +9,20 @@ import { BarraTono, Carta, FoglioInfo, TONI, type Tono } from '../ui';
 import { useExtra } from '../contesto';
 import Radar from '../servizi/Radar';
 import { BottoneAzione, Vuoto } from '../servizi/componenti';
-import { SOGLIA_DA_RIPASSARE, TESTO_TONO, tonoAccuratezza } from '../servizi/tono';
+import { SOGLIA_DA_RIPASSARE } from '../servizi/tono';
 
 const TONO_LIVELLO: Record<string, Tono> = { A1: 'viola', A2: 'viola', B1: 'viola' };
 
 function RigaArgomento({ a, onApri }: { a: ArgomentoAnalisi; onApri: () => void }) {
   const dato = a.percento !== null;
-  const tono = tonoAccuratezza(a.percento);
   return (
     <button type="button" onClick={() => { playTapSound(); onApri(); }} aria-label={`${a.titolo}: apri la lezione`}
       className="brand-premibile block w-full py-3 text-left">
       <span className="flex items-baseline justify-between gap-3">
         <span data-testo-ok className="min-w-0 text-s2 font-semibold text-testo">{a.titolo}</span>
-        <span className={`shrink-0 text-s2 tabular-nums ${dato ? 'font-bold' : ''} ${TESTO_TONO[tono ?? 'nessuno']}`}>{dato ? `${a.percento}%` : '–'}</span>
+        <span className={`shrink-0 text-s2 tabular-nums ${dato ? 'font-bold text-testo' : 'text-testo-tenue'}`}>{dato ? `${a.percento}%` : '–'}</span>
       </span>
-      <span className="mt-2 block"><BarraTono valore={dato ? Math.max(3, a.percento!) : 0} tono={tono ?? 'azione'} /></span>
+      <span className="mt-2 block"><BarraTono valore={dato ? Math.max(3, a.percento!) : 0} tono="azione" /></span>
       <span className="mt-2 flex items-center gap-3 text-s1 text-testo-tenue tabular-nums">
         <span className={`rounded-full px-2 font-bold ${TONI[TONO_LIVELLO[a.livello] ?? 'azione'].tinta} ${TONI[TONO_LIVELLO[a.livello] ?? 'azione'].testo}`}>{a.livello}</span>
         <span>{a.risposte} {a.risposte === 1 ? 'risposta' : 'risposte'}</span>
@@ -64,13 +63,7 @@ export default function ProgressiArgomenti() {
         <Carta>
           <Radar assi={radar.map(a => ({ nome: a.nome, valore: a.percento ?? 0 }))}
             descrizione={`Radar dell'accuratezza su ${radar.length} argomenti: ${radar.map(a => `${a.nome} ${a.percento} per cento`).join(', ')}.`} />
-          <ul className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1" aria-label="Colori">
-            {/* ogni fascia ha il suo colore, la sua forma (icona) e la sua parola: mai il solo colore */}
-            {([['alto', 'Solido', 'stato-ok'], ['medio', 'Da migliorare', 'stato-medio'], ['basso', 'Da ripassare', 'stato-da-ripassare']] as const).map(([t, nome, icona]) => (
-              <li key={t} className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-s1 font-bold ${TONI[t].tinta} ${TONI[t].testo}`}>
-                <Icona nome={icona} size={16} />{nome}
-              </li>
-            ))}
+          <ul className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1" aria-label="Legenda">
             <li className="inline-flex items-center gap-2 px-2 py-1 text-s1 font-semibold text-testo-tenue"><span aria-hidden="true" className="w-4 border-t-2 border-dashed border-testo-tenue" />Traguardo {SOGLIA_DA_MIGLIORARE} %</li>
           </ul>
         </Carta>
@@ -97,7 +90,7 @@ export default function ProgressiArgomenti() {
       <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Come si calcola">
         <ul className="flex list-disc flex-col gap-2 pl-5">
           <li>Calcolata sulle tue risposte, argomento per argomento. Nessun confronto con altri studenti e nessun chatbot: sono conti fatti sul tuo dispositivo.</li>
-          <li>Verde: da {SOGLIA_DA_MIGLIORARE} % di risposte esatte (più o meno la soglia del test). Ambra: da migliorare. Corallo: sotto {SOGLIA_DA_RIPASSARE} %, da ripassare. La linea tratteggiata del radar è l'{SOGLIA_DA_MIGLIORARE} %.</li>
+          <li>Un argomento è solido da {SOGLIA_DA_MIGLIORARE} % di risposte esatte (più o meno la soglia del test), da ripassare sotto {SOGLIA_DA_RIPASSARE} %. La linea tratteggiata del radar è l'{SOGLIA_DA_MIGLIORARE} %.</li>
           <li>La percentuale compare da {MIN_RISPOSTE_ARGOMENTO} risposte su un argomento; il radar da 3 argomenti con dati. Per il livello per tipo di domanda servono almeno {MIN_RISPOSTE} risposte.</li>
           <li>{REGOLA_IMPARATA}</li>
           <li>Le domande lasciate senza risposta in simulazione contano come errori nella stima, perché al test valgono zero; negli argomenti non sono errori di conoscenza.</li>

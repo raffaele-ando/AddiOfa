@@ -1,5 +1,5 @@
 import { Icona } from '../../brand/icone/Icona';
-import { Carta, Barra, coloreValore } from './comune';
+import { Carta, Barra, COLORE_DATO } from './comune';
 import type { Fattore } from './stima';
 import { playTapSound } from '../../lib/audio';
 
@@ -14,7 +14,7 @@ function Riga({ f, icona, onVai, piccolo }: { f: Fattore; icona?: React.ReactNod
         </span>
         <span className={`text-s1 tabular-nums shrink-0 ${dato ? 'font-bold text-testo' : 'text-testo-tenue'}`}>{dato ? `${f.percento}%` : '\u2013'}</span>
       </span>
-      <span className="block mt-2"><Barra valore={dato ? f.percento! : 0} colore={dato ? coloreValore(f.percento!) : 'transparent'} alta={piccolo ? 6 : 7} /></span>
+      <span className="block mt-2"><Barra valore={dato ? f.percento! : 0} colore={dato ? COLORE_DATO : 'transparent'} alta={piccolo ? 6 : 7} /></span>
       <span className="flex items-center justify-between text-s1 text-testo-tenue mt-1">
         <span className="inline-flex items-center gap-1 truncate"><Icona nome="risposte" size={16} />{dato ? f.risposte : '–'}</span>
         {onVai && <Icona nome="avanti" size={16} className="shrink-0 text-testo-tenue" />}

@@ -48,9 +48,6 @@ export function Sezione({ id, titolo, children, className }: { id: string; titol
  *  In scuro la nota ha la superficie con un bordo nel colore del tono, non un fondo colorato. */
 export function Nota({ children, tono = 'neutro', className }: { children: ReactNode; tono?: 'neutro' | 'azione' | 'attenzione' | 'riuscito' | 'rischio'; className?: string }) {
   const tinta = tono === 'azione' ? 'bg-azione-tinta border-azione/25 dark:bg-superficie dark:border-azione/45'
-    : tono === 'attenzione' ? 'bg-medio-tinta border-medio/40 dark:bg-superficie dark:border-medio/45'
-    : tono === 'riuscito' ? 'bg-alto-tinta border-alto/30 dark:bg-superficie dark:border-alto/45'
-    : tono === 'rischio' ? 'bg-basso-tinta border-basso/30 dark:bg-superficie dark:border-basso/45'
     : 'bg-superficie border-linea';
   const icona = tono === 'azione' ? 'text-azione-testo' : tono === 'attenzione' ? 'text-medio-numero' : tono === 'riuscito' ? 'text-alto-numero' : tono === 'rischio' ? 'text-basso-numero' : 'text-testo-tenue';
   return (

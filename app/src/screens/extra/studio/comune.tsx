@@ -7,7 +7,7 @@ import { FONT } from '../../../brand/tokens';
 import { Illustrazione } from '../../../brand/Illustrazione';
 import type { KitId } from '../../../brand/risorse';
 export { TitoloSezione } from '../../../components/home/Stima';
-export { Carta, Barra, coloreValore } from '../../../components/home/comune';
+export { Carta, Barra, COLORE_DATO } from '../../../components/home/comune';
 
 import { Pagina as PaginaBase, Pulsante, Vuoto, TONI, IconaTono, BarraTono, type Tono } from '../ui';
 export { TONI, IconaTono, BarraTono };

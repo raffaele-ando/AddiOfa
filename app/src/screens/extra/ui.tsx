@@ -85,9 +85,9 @@ export function Carta({ children, className, tono = 'neutro', as: Tag = 'div' }:
   const stile = {
     neutro: 'border-linea bg-superficie',
     azione: 'border-azione/25 bg-azione-tinta dark:bg-superficie dark:border-azione/45',
-    alto: 'border-alto/30 bg-alto-tinta dark:bg-superficie dark:border-alto/45',
-    medio: 'border-medio/40 bg-medio-tinta dark:bg-superficie dark:border-medio/45',
-    basso: 'border-basso/30 bg-basso-tinta dark:bg-superficie dark:border-basso/45',
+    alto: 'border-linea bg-superficie',
+    medio: 'border-linea bg-superficie',
+    basso: 'border-linea bg-superficie',
     viola: 'border-viola/30 bg-viola-tinta dark:bg-superficie dark:border-viola/45',
   } as const;
   return <Tag className={cn('rounded-2xl border p-4', stile[tono], className)}>{children}</Tag>;

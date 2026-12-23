@@ -26,7 +26,7 @@ function Podio({ righe }: { righe: RigaClassifica[] }) {
         const pos = righe.indexOf(r);
         return (
           <li key={r.id} className="flex min-w-0 flex-col items-center">
-            {pos === 0 && <Icona nome="stato-primo" size={24} className="mb-0.5 text-medio-numero" />}
+            {pos === 0 && <Icona nome="stato-primo" size={24} className="mb-0.5 text-oro" />}
             <Avatar nome={r.nome} grande={pos === 0} io={r.io} />
             <p className="mt-1 max-w-full truncate text-s1 font-bold text-testo">{r.nome}</p>
             <p className="text-s1 font-semibold tabular-nums text-testo-tenue">{suDieci(r.percentuale)}</p>

@@ -1,7 +1,6 @@
 import { Icona, type NomeIcona } from '../../brand/icone/Icona';
 import { TitoloSezione } from './Stima';
-import { PIENO_FASCIA } from './comune';
-import { tonoAccuratezza } from '../../screens/extra/servizi/tono';
+import { COLORE_DATO } from './comune';
 import { AREA_DEBOLE, areeOrdinate, nomeArea } from './stato';
 import { MIN_RISPOSTE, type Fattore } from './stima';
 import { playTapSound } from '../../lib/audio';
@@ -10,15 +9,12 @@ import { playTapSound } from '../../lib/audio';
 const ICONA_CATEGORIA = (f: Fattore): NomeIcona => f.nome === 'Traduzione' ? 'frasi' : 'teoria-regola';
 const eLivello = (f: Fattore) => f.filtro.startsWith('level:');
 
-const TESTO_PERCENTO = { basso: 'text-basso-testo', medio: 'text-medio-testo', alto: 'text-alto-testo' } as const;
-
 /**
  * Una riga compatta (secondaria): icona da 20 in una tessera da 40, nome e percentuale SULLA STESSA RIGA (percentuale a destra), sotto la barra da 8 px.
  * Sotto il 40 % la parola «Da ripassare» con il suo segno (il colore non è l'unico segnale); con meno di 5 risposte «–», barra vuota e la causa.
  */
 function Riga({ f, onVai }: { f: Fattore; onVai?: (filtro: string) => void }) {
   const dato = f.percento !== null;
-  const liv = dato ? tonoAccuratezza(f.percento) as 'basso' | 'medio' | 'alto' : null;
   const debole = dato && f.percento! < AREA_DEBOLE;
   const nome = nomeArea(f);
   const corpo = (
@@ -29,10 +25,10 @@ function Riga({ f, onVai }: { f: Fattore; onVai?: (filtro: string) => void }) {
       <span className="flex-1 min-w-0">
         <span className="flex items-baseline justify-between gap-2">
           <span className="min-w-0 truncate text-s2 font-semibold text-testo">{nome}</span>
-          <span className={`shrink-0 text-s2 tabular-nums ${dato ? `font-bold ${TESTO_PERCENTO[liv!]}` : 'font-medium text-testo-tenue'}`}>{dato ? `${f.percento}%` : '–'}</span>
+          <span className={`shrink-0 text-s2 tabular-nums ${dato ? 'font-bold text-testo' : 'font-medium text-testo-tenue'}`}>{dato ? `${f.percento}%` : '–'}</span>
         </span>
         <span className="mt-2 block h-2 rounded-full bg-linea dark:bg-tacca overflow-hidden">
-          {dato && <span className="block h-full rounded-full" style={{ width: `${Math.max(4, Math.min(100, f.percento!))}%`, background: PIENO_FASCIA[liv!] }} />}
+          {dato && <span className="block h-full rounded-full" style={{ width: `${Math.max(4, Math.min(100, f.percento!))}%`, background: COLORE_DATO }} />}
         </span>
         {debole && (
           <span className="mt-1 inline-flex items-center gap-1 text-s1 font-semibold text-basso-testo">

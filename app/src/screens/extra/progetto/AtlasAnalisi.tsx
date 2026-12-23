@@ -11,7 +11,7 @@ import { livelloDi, MIN_RISPOSTE } from '../../../components/home/stima';
 import { BarraTono, Carta, FoglioInfo, PulsanteInfo, Segmenti, Sezione } from '../ui';
 import ProgressiArgomenti from '../profilo/ProgressiArgomenti';
 import { Vuoto } from '../servizi/componenti';
-import { TESTO_TONO, tonoAccuratezza } from '../servizi/tono';
+import { TESTO_TONO } from '../servizi/tono';
 import { formatProbabilita } from '../../../lib/diagnostic';
 import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
@@ -140,9 +140,9 @@ export default function AtlasAnalisi() {
                     <li key={f.id}>
                       <span className="flex items-baseline justify-between text-s2 font-semibold text-testo">
                         <span>{f.nome}</span>
-                        <span className={cn('text-s2 tabular-nums', f.percento !== null ? `font-bold ${TESTO_TONO[tonoAccuratezza(f.percento) ?? 'nessuno']}` : 'font-normal text-testo-tenue')}>{f.percento !== null ? `${f.percento}%` : '–'}</span>
+                        <span className={cn('text-s2 tabular-nums', f.percento !== null ? 'font-bold text-testo' : 'font-normal text-testo-tenue')}>{f.percento !== null ? `${f.percento}%` : '–'}</span>
                       </span>
-                      <span className="mt-2 block"><BarraTono valore={f.percento ?? 0} tono={tonoAccuratezza(f.percento) ?? 'azione'} /></span>
+                      <span className="mt-2 block"><BarraTono valore={f.percento ?? 0} tono="azione" /></span>
                       <span data-testo-ok className="mt-1 block text-s1 text-testo-tenue">{f.percento !== null ? `${f.risposte} risposte` : f.risposte > 0 ? `${f.risposte} ${f.risposte === 1 ? 'risposta' : 'risposte'}, ancora poche` : 'nessuna risposta'}</span>
                     </li>
                   ))}

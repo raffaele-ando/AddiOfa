@@ -54,7 +54,7 @@ export default function Simulazioni() {
           <h2 id="titolo-svolte" className="text-s3 font-bold text-testo">Svolte</h2>
           {migliore !== null && (
             <span role="img" aria-label={`Migliore: ${migliore} su ${f.questions}`} className="inline-flex items-center gap-2 text-s2 font-semibold tabular-nums text-testo-tenue">
-              <Icona nome="stato-primo" size={20} className="text-medio-numero" />Migliore {migliore}/{f.questions}
+              <Icona nome="stato-primo" size={20} className="text-oro" />Migliore {migliore}/{f.questions}
             </span>
           )}
         </div>

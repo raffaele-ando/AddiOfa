@@ -4,9 +4,8 @@ import { formatPunteggio, type IntervalloStima } from '../../lib/diagnostic';
 import { REAL_TEST_PASS_MARK } from '../../config/offer';
 import type { Livello } from './stima';
 
-/** Colore di un'ACCURATEZZA 0-100 (stesse soglie di screens/extra/servizi/tono.ts: 50 e 85; la probabilità ha le sue, livelloDi) (sempre accompagnato dal numero scritto, mai solo colore).
- *  Barre, archi e punti della fascia media usano medio-barra (3:1 sulla carta). */
-export function coloreValore(v: number): string { return v < 50 ? 'var(--color-basso)' : v < 85 ? 'var(--color-medio-barra)' : 'var(--color-alto)'; }
+/** Le barre di accuratezza sono dati: blu, con il numero accanto. Rosso, giallo e verde restano agli esiti (docs/design/SISTEMA.md). */
+export const COLORE_DATO = 'var(--color-azione)';
 
 /** Carta: superficie bianca (in scuro la superficie) con il filo, sul fondo grigio-azzurro di tutte le pagine (una sola regola). Ferma. */
 export function Carta({ className, children, tinta }: { className?: string; children: ReactNode; tinta?: string }) {
@@ -18,7 +17,7 @@ export function Carta({ className, children, tinta }: { className?: string; chil
   );
 }
 
-/** Colore pieno di una fascia per barre e punti: la fascia media usa un ambra più profondo (senza contorno) così si distingue dal fondo chiaro. */
+/** Colore pieno di una fascia della probabilità, per i punti dei grafici. */
 export const PIENO_FASCIA: Record<Livello, string> = {
   basso: 'var(--color-basso)',
   medio: 'var(--color-medio-barra)',

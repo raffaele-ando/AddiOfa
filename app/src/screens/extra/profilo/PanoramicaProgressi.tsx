@@ -20,7 +20,6 @@ import { useExtra, useExtraDati } from '../contesto';
 import { PIENO_FASCIA } from '../../../components/home/comune';
 import { livelloDi } from '../../../components/home/stima';
 import { VICINO } from '../../../components/esito/MisuratoreEsito';
-import { tonoAccuratezza, TESTO_TONO } from '../servizi/tono';
 import { useBanco, useNumeri } from './componenti';
 
 const data = (ms: number) => { const d = new Date(ms); return `${d.getDate()} ${NOMI_MESI[d.getMonth()].slice(0, 3)}`; };
@@ -169,15 +168,14 @@ function PerArgomento({ onTutti }: { onTutti: () => void }) {
           <p className="mt-1 text-s1 text-testo-tenue">I più deboli per primi</p>
           <ul className="mt-2 flex flex-col gap-1">
             {deboli.map(a => {
-              const tono = tonoAccuratezza(a.percento) ?? 'azione';
               return (
                 <li key={a.id}>
                   <button type="button" onClick={() => { playTapSound(); vai('lezione-dettaglio', { id: a.id }); }} className="brand-premibile block min-h-11 w-full py-1 text-left" aria-label={`${a.titolo}: ${a.percento}%`}>
                     <span className="flex items-baseline justify-between gap-3">
                       <span data-testo-ok className="min-w-0 text-s2 font-semibold text-testo">{a.titolo}</span>
-                      <span className={cn('shrink-0 text-s2 font-bold tabular-nums', TESTO_TONO[tono])}>{a.percento}%</span>
+                      <span className="shrink-0 text-s2 font-bold tabular-nums text-testo">{a.percento}%</span>
                     </span>
-                    <BarraTono className="mt-2" tono={tono} valore={a.percento ?? 0} />
+                    <BarraTono className="mt-2" tono="azione" valore={a.percento ?? 0} />
                   </button>
                 </li>
               );

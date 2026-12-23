@@ -4,8 +4,8 @@ Uso: python3 tools/disegna-sfide.py  (scrive in grafica/brand/disegni/kit-blu/il
 import os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = [f'{R}/grafica/brand/disegni/kit-blu/illustrazioni', f'{R}/app/src/brand/essenziali/disegni/kit-blu/illustrazioni']
-C = dict(foglio='#F8FAFE', filo='#BFD4FA', blu='#4B8EFE', scuro='#2563EB', medio='#81B2FD', chiaro='#AFCCF9', tenue='#DCE8FE', ambra='#FFC75C', ambra2='#FDB43A', bianco='#F8FAFE', verde='#10B78C')
-S = dict(foglio='#24304D', filo='#4A6090', blu='#4B8EFE', scuro='#2F6FF0', medio='#81B2FD', chiaro='#AFCCF9', tenue='#364669', ambra='#FFC75C', ambra2='#F5B045', bianco='#F1F5FD', verde='#2FB98F')
+C = dict(foglio='#F8FAFE', filo='#BFD4FA', blu='#4B8EFE', scuro='#2563EB', medio='#81B2FD', chiaro='#AFCCF9', tenue='#DCE8FE', ambra='#FFC75C', ambra2='#FDB43A', bianco='#F8FAFE', verde='#16A34A')
+S = dict(foglio='#3A3A3D', filo='#6A6A70', blu='#4B8EFE', scuro='#2F6FF0', medio='#81B2FD', chiaro='#AFCCF9', tenue='#48484C', ambra='#FFC75C', ambra2='#F5B045', bianco='#F5F5F7', verde='#3DD17F')
 
 
 def stella(cx, cy, r, col):
