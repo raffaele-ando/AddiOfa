@@ -64,9 +64,9 @@ export default function ComeSeiAndato({ righe }: { righe: RigaProva[] }) {
           <h4 className="text-s1 font-semibold text-testo-tenue">Per argomento, dal più debole</h4>
           <Righe gruppi={visibili} nome={g => nomeArgomento(g.nome)} />
           {argomenti.length > ARGOMENTI_VISIBILI && (
-            <button type="button" onClick={() => { playTapSound(); setTutti(v => !v); }}
-              className="inline-flex min-h-11 items-center self-start text-s2 font-semibold text-azione-testo underline underline-offset-2">
-              {tutti ? 'Mostra meno argomenti' : `Mostra tutti i ${argomenti.length} argomenti`}
+            <button type="button" onClick={() => { playTapSound(); setTutti(v => !v); }} aria-expanded={tutti}
+              className="brand-premibile -mb-4 flex min-h-11 w-full items-center justify-center gap-2 border-t border-linea text-s2 font-bold text-azione-testo">
+              <Icona nome="espandi" size={20} className={tutti ? 'rotate-180' : undefined} />{tutti ? 'Mostra meno argomenti' : `Mostra tutti i ${argomenti.length} argomenti`}
             </button>
           )}
         </div>

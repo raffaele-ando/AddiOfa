@@ -50,6 +50,9 @@ export default function GraficoStime({ punti, onInfo }: { punti: PuntoStima[]; o
   const val = punti.map(p => p.p * 100);
   const { lo, hi } = scalaGrafico(val);
   const yDi = (v: number) => SU + (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * (ALTO - SU - GIU);
+  // la soglia ha la precedenza: un estremo a meno di 16 px (una riga di testo) dal 70 % non si scrive, si sovrapporrebbe
+  const conSoglia = lo < 70 && hi > 70;
+  const scritte = conSoglia ? [70, ...[hi, lo].filter(v => Math.abs(yDi(v) - yDi(70)) >= 16)] : [hi, lo];
   const xs = punti.map((_, i) => xDi(i, n) * W);
   const ys = val.map(yDi);
   const fasce = punti.map(p => livelloDi(p.p));
@@ -60,11 +63,11 @@ export default function GraficoStime({ punti, onInfo }: { punti: PuntoStima[]; o
       {titolo}
       <div className="rounded-2xl border border-linea bg-superficie p-4">
         <div role="img" className="relative pr-10" aria-label={`Andamento della stima. ${descrizione}`}>
-          {/* scala scritta a destra, fuori dalla curva; il 70 % (fascia alta) è tratteggiato quando sta nella scala */}
-          {[...new Set([hi, lo, ...(lo < 62 && hi > 78 ? [70] : [])])].map(v => <span key={v} aria-hidden="true" className="absolute right-0 -translate-y-1/2 text-s1 font-medium tabular-nums text-testo-tenue" style={{ top: yDi(v) }}>{Math.round(v)}%</span>)}
+          {/* scala scritta a destra, fuori dalla curva; il 70 % (fascia alta) è tratteggiato e scritto quando sta nella scala */}
+          {scritte.map(v => <span key={v} aria-hidden="true" className="absolute right-0 -translate-y-1/2 text-s1 font-medium tabular-nums text-testo-tenue" style={{ top: yDi(v) }}>{Math.round(v)}%</span>)}
           <div className="relative w-full" style={{ height: ALTO }}>
             <svg viewBox={`0 0 ${W} ${ALTO}`} preserveAspectRatio="none" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
-              {lo < 70 && hi > 70 && <line x1="0" x2={W} y1={yDi(70)} y2={yDi(70)} strokeWidth="1.5" strokeDasharray="5 4" vectorEffect="non-scaling-stroke" className="stroke-testo-tenue" />}
+              {conSoglia && <line x1="0" x2={W} y1={yDi(70)} y2={yDi(70)} strokeWidth="1.5" strokeDasharray="5 4" vectorEffect="non-scaling-stroke" className="stroke-testo-tenue" />}
               {[SU, ALTO - GIU].map(y => (
                 <line key={y} x1="0" x2={W} y1={y} y2={y} strokeWidth="1" vectorEffect="non-scaling-stroke" className="stroke-tacca" opacity="0.7" />
               ))}

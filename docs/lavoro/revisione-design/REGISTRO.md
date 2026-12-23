@@ -4,7 +4,7 @@ Note complete dei revisori in `giro-1-griglia.md`, `giro-1-colore.md`, `giro-1-i
 
 ## Giro 1: 6 difetti alti, 65 medi (alcuni segnalati da due revisori)
 
-**Corretti:** tutti gli alti e tutti i medi, tranne quelli sotto.
+**Corretti:** gli alti e i medi, tranne quelli sotto. Il ricontrollo sulle catture a 360 px ne ha trovato uno dato per chiuso e invece aperto («Prima domanda…» tagliato nei Badge), più tre nati dopo: etichette 84 % e 70 % sovrapposte in «Andamento», numero sulla barra corallo a 4,23:1, «Mostra tutti gli argomenti» con due aspetti. Ora sono corretti.
 
 **Lasciati, con il motivo**
 - *Due rossi per la croce* (`documento-errore` cremisi, `mancato-superamento` corallo): voluto. Cremisi è l'errore, corallo è il risultato sotto la soglia: la stessa regola dei colori dell'app.

@@ -133,7 +133,7 @@ function RisultatiSimulazioni() {
                 const ok = p.esatte >= REAL_TEST_PASS_MARK;
                 return (
                   <div key={p.numero} className="relative h-full min-w-0 flex-1">
-                    <div className={cn('absolute bottom-0 left-1/2 w-full max-w-8 -translate-x-1/2 rounded-t-lg text-center text-s1 font-bold tabular-nums', ok ? 'bg-alto' : p.esatte >= REAL_TEST_PASS_MARK - VICINO ? 'bg-medio-barra' : 'bg-basso')} style={{ height: `${alt}%` }}>
+                    <div className={cn('absolute bottom-0 left-1/2 w-full max-w-8 -translate-x-1/2 rounded-t-lg text-center text-s1 font-bold tabular-nums', ok ? 'bg-alto' : p.esatte >= REAL_TEST_PASS_MARK - VICINO ? 'bg-medio-barra' : 'bg-basso-pieno')} style={{ height: `${alt}%` }}>
                       <span className={cn('block', alt > 20 ? (ok || p.esatte >= REAL_TEST_PASS_MARK - VICINO ? 'pt-1 text-medio-su' : 'pt-1 text-basso-su') : '-translate-y-5 text-testo')}>{p.esatte}</span>
                     </div>
                   </div>
