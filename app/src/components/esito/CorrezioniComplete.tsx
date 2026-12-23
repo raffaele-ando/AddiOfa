@@ -110,7 +110,7 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
               <div className="flex items-center gap-3 mb-2">
                 <span className="w-7 h-7 rounded-full bg-superficie-2 text-s1 font-bold tabular-nums text-testo-tenue flex items-center justify-center shrink-0">{n}</span>
                 <span role="img" aria-label={s.parola} className={cn('grid h-7 w-7 shrink-0 place-items-center rounded-full', s.badge)}><Icona nome={s.nome} size={16} /></span>
-                <span data-testo-ok className="ml-auto min-w-0 truncate text-right text-s1 font-semibold text-testo-tenue">{nomeArgomento(q.grammarTopic || q.category)}</span>
+                <span data-testo-ok className="ml-auto min-w-0 text-right text-s1 font-semibold text-testo-tenue">{nomeArgomento(q.grammarTopic || q.category)}</span>
               </div>
               <p data-testo-ok className="font-bold text-s2 sm:text-s2 text-testo mb-2"><TestoDomanda testo={q.prompt} /></p>
 

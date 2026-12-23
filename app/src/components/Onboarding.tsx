@@ -442,7 +442,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
               </InfoFoglio>
             } />
           <ul className="flex flex-col">
-            {GUADAGNI.map(g => <RigaStoria key={g.testo} tono="alto" icona={g.icona} testo={g.testo} />)}
+            {GUADAGNI.map(g => <RigaStoria key={g.testo} icona={g.icona} testo={g.testo} />)}
           </ul>
         </Screen>
       );

@@ -70,14 +70,14 @@ export default function FoglioStima({ aperto, onChiudi, tipo, risposte = DIAGNOS
       <div
         ref={pannelloRef}
         role="dialog" aria-modal="true" aria-labelledby="foglio-stima-titolo"
-        className="relative flex max-h-[88vh] w-full max-w-xl flex-col rounded-t-2xl bg-superficie-2 border border-b-0 border-linea shadow-2xl dark:shadow-none"
+        className="relative flex max-h-[88vh] w-full max-w-xl flex-col rounded-t-2xl bg-superficie border border-b-0 border-linea shadow-2xl dark:shadow-none"
       >
-        <div className="flex items-start justify-between gap-3 px-4 pt-5 pb-3 shrink-0">
+        <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3 shrink-0">
           <h2 id="foglio-stima-titolo" ref={titoloRef} tabIndex={-1} className="text-s3 font-bold text-testo outline-none">
             Come viene calcolata la stima
           </h2>
           <button type="button" onClick={onChiudi} aria-label="Chiudi"
-            className="-mr-2 -mt-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:bg-linea hover:text-testo">
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-superficie-2 text-testo">
             <Icona nome="chiudi" size={20} />
           </button>
         </div>
@@ -135,9 +135,9 @@ export default function FoglioStima({ aperto, onChiudi, tipo, risposte = DIAGNOS
           </ul>
         </div>
 
-        <div className="px-4 pt-3 pb-5 shrink-0">
+        <div className="px-4 pt-3 pb-4 shrink-0">
           <button type="button" onClick={onChiudi}
-            className="w-full rounded-2xl bg-azione py-3 text-s2 font-bold text-azione-su hover:bg-azione-scuro transition-colors duration-100">
+            className="w-full min-h-12 rounded-xl bg-azione py-3 text-s2 font-bold text-azione-su hover:bg-azione-scuro transition-colors duration-100">
             Ho capito
           </button>
         </div>

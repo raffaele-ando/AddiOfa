@@ -248,6 +248,7 @@ export default function SfidaGioco() {
           <PulsanteInfo onClick={() => setInfo(true)} etichetta="Regole" />
         </div>
         <div className="contenuto-stretto flex flex-1 min-h-0 flex-col items-center justify-center px-4 sm:px-8 text-center">
+          <span aria-hidden="true" className="mb-6"><Illustrazione nome={tipo === 'giorno' ? 'sfida-giorno' : 'duello'} lato={160} /></span>
           <h1 className="text-s5 font-extrabold tracking-[-0.02em] text-testo">{titoloSfida}</h1>
           <DatiSfida domande={domande.length} minuti={SECONDI_SFIDA / 60} className="mt-2" />
           <p data-testo-ok className="mt-1 text-s2 text-testo-tenue">{aiuto}</p>

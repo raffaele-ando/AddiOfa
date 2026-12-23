@@ -66,7 +66,7 @@ export function campiPercorso(s: ScelteCorso, fonte: FonteCorsi = fonteCorsi): {
 }
 
 // segnaposto più tenue del testo vero (non deve sembrare un valore già scritto); campo non valido = bordo e anello d'errore
-const CAMPO = 'w-full min-h-12 rounded-xl border border-bordo-campo bg-superficie px-4 py-3 text-s3 text-testo placeholder:text-testo-tenue/60 focus:outline focus:outline-2 focus:outline-azione aria-[invalid=true]:border-errore aria-[invalid=true]:focus:outline-errore';
+const CAMPO = 'w-full min-h-12 rounded-xl border border-bordo-campo bg-superficie px-4 py-3 text-s3 text-testo placeholder:text-testo-tenue focus:outline focus:outline-2 focus:outline-azione aria-[invalid=true]:border-errore aria-[invalid=true]:focus:outline-errore';
 
 function Campo({ id, etichetta, destra, errore, children }: { id: string; etichetta: string; destra?: ReactNode; errore?: string; children: ReactNode }) {
   return (

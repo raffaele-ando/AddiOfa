@@ -123,22 +123,22 @@ function RisultatiSimulazioni() {
             <div aria-hidden="true" className="absolute inset-x-0 border-t-2 border-dashed border-testo-tenue/70" style={{ bottom: `${(REAL_TEST_PASS_MARK / totali) * 100}%` }} />
             {/* la soglia si scrive nella colonna a destra, fuori dalle barre: non copre i valori */}
             <span aria-hidden="true" className="absolute right-0 whitespace-nowrap pl-1 text-s1 font-semibold text-testo-tenue" style={{ bottom: `calc(${(REAL_TEST_PASS_MARK / totali) * 100}% + 4px)` }}>Soglia {REAL_TEST_PASS_MARK}</span>
-            <div aria-hidden="true" className="absolute inset-y-0 left-0 right-[68px] flex items-end gap-2">
+            <div aria-hidden="true" className="absolute inset-y-0 left-0 flex items-end gap-2" style={{ right: 68 }}>
               {punti.map(p => {
                 const alt = Math.max(4, (p.esatte / totali) * 100);
                 // il numero sta sempre dentro la colonna (testo scuro su ambra e verde, ≥ 4,5:1); solo le colonne bassissime lo portano sopra
                 const ok = p.esatte >= REAL_TEST_PASS_MARK;
                 return (
                   <div key={p.numero} className="relative h-full min-w-0 flex-1">
-                    <div className={cn('absolute bottom-0 left-1/2 w-full max-w-8 -translate-x-1/2 rounded-t-lg', ok ? 'bg-alto' : 'bg-medio-barra')} style={{ height: `${alt}%` }} />
-                    <span className={cn('absolute left-1/2 -translate-x-1/2 text-s1 font-bold tabular-nums', alt > 20 ? 'text-medio-su' : 'text-testo')}
-                      style={{ bottom: alt > 20 ? `calc(${alt}% - 22px)` : `calc(${alt}% + 4px)` }}>{p.esatte}</span>
+                    <div className={cn('absolute bottom-0 left-1/2 w-full max-w-8 -translate-x-1/2 rounded-t-lg text-center text-s1 font-bold tabular-nums', ok ? 'bg-alto' : 'bg-medio-barra')} style={{ height: `${alt}%` }}>
+                      <span className={cn('block', alt > 20 ? 'pt-1 text-medio-su' : '-translate-y-5 text-testo')}>{p.esatte}</span>
+                    </div>
                   </div>
                 );
               })}
             </div>
           </div>
-          <div aria-hidden="true" className="mt-2 flex gap-2 pr-[68px]">
+          <div aria-hidden="true" className="mt-2 flex gap-2" style={{ paddingRight: 68 }}>
             {punti.map(p => <span key={p.numero} className="min-w-0 flex-1 truncate text-center text-s1 font-medium text-testo-tenue">{data(p.data)}</span>)}
           </div>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-s1 font-semibold" aria-label="Legenda">
@@ -171,7 +171,7 @@ function PerArgomento({ onTutti }: { onTutti: () => void }) {
                 <li key={a.id}>
                   <button type="button" onClick={() => { playTapSound(); vai('lezione-dettaglio', { id: a.id }); }} className="brand-premibile block min-h-11 w-full py-1 text-left" aria-label={`${a.titolo}: ${a.percento}%`}>
                     <span className="flex items-baseline justify-between gap-3">
-                      <span data-testo-ok className="min-w-0 truncate text-s2 font-semibold text-testo">{a.titolo}</span>
+                      <span data-testo-ok className="min-w-0 text-s2 font-semibold text-testo">{a.titolo}</span>
                       <span className={cn('shrink-0 text-s2 font-bold tabular-nums', TESTO_TONO[tono])}>{a.percento}%</span>
                     </span>
                     <BarraTono className="mt-2" tono={tono} valore={a.percento ?? 0} />

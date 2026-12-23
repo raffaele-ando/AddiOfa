@@ -107,7 +107,7 @@ export default function FoglioCondividi({ aperto, onChiudi, testo, url, titolo =
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onChiudi}>
       <div role="dialog" aria-modal="true" aria-labelledby="foglio-condividi-titolo" onClick={e => e.stopPropagation()}
         onKeyDown={e => { if (e.key === 'Escape') onChiudi(); }}
-        className="w-full max-w-[440px] max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-superficie border border-linea p-5 shadow-xl dark:shadow-none">
+        className="w-full max-w-[440px] max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-superficie border border-linea p-4 shadow-xl dark:shadow-none">
         <div className="flex items-center justify-between gap-3 mb-4">
           <h2 id="foglio-condividi-titolo" className="text-s3 font-extrabold text-testo">{titolo}</h2>
           <button ref={chiudi} type="button" onClick={() => { playTapSound(); onChiudi(); }} aria-label="Chiudi"
