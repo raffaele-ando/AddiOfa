@@ -105,10 +105,13 @@ export default function ProgressiCalendario() {
                 scelto === c.data && !c.studiato && !c.oggi && 'border-2 border-testo font-bold',
                 scelto === c.data && c.studiato && 'ring-2 ring-offset-2 ring-testo ring-offset-superficie',
               )}>{c.giorno}</span>
+              {/* il giorno di studio ha anche un segno, non solo la tinta (3:1) */}
+              {c.studiato && <span aria-hidden="true" className="absolute bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-azione" />}
               {c.test && <Icona nome="data-test" size={16} className="absolute top-0.5 right-0.5 text-azione-testo" />}
             </button>
           ) : <span key={c.data} aria-hidden="true" />)}
         </div>
+        <p className="mt-3 flex items-center gap-2 text-s1 font-semibold text-testo-tenue"><span aria-hidden="true" className="h-1 w-1 rounded-full bg-azione" />Giorno di studio</p>
       </Carta>
 
       <Carta>

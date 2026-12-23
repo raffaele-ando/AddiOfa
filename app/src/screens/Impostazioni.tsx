@@ -39,7 +39,7 @@ function Interruttore({ acceso, onCambia, etichetta }: { acceso: boolean; onCamb
       className="grid h-11 w-12 shrink-0 place-items-center">
       {/* area di tocco 51x44, interruttore disegnato 51x31 */}
       <span aria-hidden="true" className={cn('relative block h-7 w-12 rounded-full', acceso ? 'bg-azione' : 'bg-tacca ring-2 ring-inset ring-bordo-campo')}>
-        <span className={cn('absolute top-0.5 h-6 w-6 rounded-full bg-superficie dark:bg-testo shadow-[0_1px_3px_rgba(0,0,0,0.25)]', acceso ? 'left-[22px]' : 'left-0.5')} />
+        <span className={cn('absolute top-0.5 h-6 w-6 rounded-full bg-superficie shadow-[0_1px_3px_rgba(0,0,0,0.25)]', acceso ? 'left-[22px] dark:bg-azione-su' : 'left-0.5 dark:bg-testo')} />
       </span>
     </button>
   );

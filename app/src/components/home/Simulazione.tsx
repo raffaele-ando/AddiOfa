@@ -41,7 +41,7 @@ export default function Simulazione({ ultima, onInizia, onApriUltima, onTutte }:
         <span aria-hidden="true" className={cn('text-s4 font-extrabold tabular-nums', ultima.superata ? 'text-alto-numero' : vicino ? 'text-medio-testo' : 'text-basso-numero')}>{ultima.esatte}</span>
         <span aria-hidden="true" className="text-s2 font-bold tabular-nums text-testo-tenue">/{ultima.totale}</span>
         <span aria-hidden="true" className={cn('ml-1 inline-flex items-center gap-1 text-s1 font-semibold', ultima.superata ? 'text-alto-testo' : vicino ? 'text-medio-testo' : 'text-basso-testo')}>
-          <Icona nome={ultima.superata ? 'stato-ok' : 'soglia'} size={16} className={vicino ? 'text-medio-barra' : undefined} />{ultima.superata ? 'Superata' : 'Sotto la soglia'}
+          <Icona nome={ultima.superata ? 'stato-ok' : vicino ? 'soglia' : 'chiudi'} size={16} className={vicino ? 'text-medio-barra' : undefined} />{ultima.superata ? 'Superata' : vicino ? 'Vicina alla soglia' : 'Sotto la soglia'}
         </span>
       </span>
       <span aria-hidden="true" className="block text-s1 text-testo-tenue">

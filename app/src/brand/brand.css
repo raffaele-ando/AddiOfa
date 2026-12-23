@@ -14,6 +14,9 @@
 
 .brand-premibile { transition: filter .1s ease, box-shadow .1s ease; cursor: pointer; }
 .brand-premibile:hover { filter: brightness(1.04); }
+/* premuto: si vede anche sulle card bianche (e, in scuro, schiarisce) */
+.brand-premibile:active { filter: brightness(.92); }
+.dark .brand-premibile:active { filter: brightness(1.2); }
 .brand-premibile:focus-visible { outline: 2px solid var(--color-azione); outline-offset: 2px; }
 .brand-premibile:disabled { cursor: not-allowed; }
 

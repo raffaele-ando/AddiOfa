@@ -15,16 +15,16 @@ type Filtro = 'tutte' | Stato;
 
 const FILTRI: { id: Filtro; nome: NomeIcona; aria: string; attivo: string }[] = [
   { id: 'tutte', nome: 'risposte', aria: 'Tutte', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
-  { id: 'sbagliata', nome: 'chiudi', aria: 'Sbagliate', attivo: 'bg-errore-tinta text-errore-testo border-errore' },
-  { id: 'vuota', nome: 'stato-risposta-omessa', aria: 'Vuote', attivo: 'bg-medio-tinta text-medio-testo border-medio' },
-  { id: 'giusta', nome: 'stato-risposta-giusta', aria: 'Giuste', attivo: 'bg-alto-tinta text-alto-testo border-alto' },
+  { id: 'sbagliata', nome: 'chiudi', aria: 'Sbagliate', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
+  { id: 'vuota', nome: 'stato-risposta-omessa', aria: 'Vuote', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
+  { id: 'giusta', nome: 'stato-risposta-giusta', aria: 'Giuste', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
 ];
 
 // Ogni riga ha la sua carta neutra: il colore sta nell'icona di stato e nelle caselle della risposta.
 const STATO = {
   giusta: { parola: 'Giusta', nome: 'stato-risposta-giusta', badge: 'bg-alto-pieno text-alto-su' },
   sbagliata: { parola: 'Sbagliata', nome: 'chiudi', badge: 'bg-errore text-errore-su' },
-  vuota: { parola: 'Senza risposta', nome: 'stato-risposta-omessa', badge: 'bg-medio-pieno text-medio-su' },
+  vuota: { parola: 'Senza risposta', nome: 'stato-risposta-omessa', badge: 'bg-tacca text-testo' },
 } as const satisfies Record<Stato, { parola: string; nome: NomeIcona; badge: string }>;
 
 interface Props {
@@ -120,8 +120,8 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
               ) : (
                 // Confronto affiancato: a sinistra cosa hai risposto, a destra la risposta esatta
                 <div className="grid grid-cols-2 gap-2 text-s2">
-                  <div className={cn('flex items-start gap-2 rounded-xl border p-3', dato === undefined ? 'border-medio/30 bg-medio-tinta' : 'border-errore/30 bg-errore-tinta')}>
-                    <Icona nome={dato === undefined ? 'stato-risposta-omessa' : 'chiudi'} size={16} className={cn('mt-0.5 shrink-0', dato === undefined ? 'text-medio-testo' : 'text-errore-testo')} />
+                  <div className={cn('flex items-start gap-2 rounded-xl border p-3', dato === undefined ? 'border-linea bg-superficie-2' : 'border-errore/30 bg-errore-tinta')}>
+                    <Icona nome={dato === undefined ? 'stato-risposta-omessa' : 'chiudi'} size={16} className={cn('mt-0.5 shrink-0', dato === undefined ? 'text-testo-tenue' : 'text-errore-testo')} />
                     <div className="min-w-0">
                     <p className="mb-0.5 text-s1 font-semibold text-testo-tenue">La tua</p>
                     <p data-testo-ok className="min-w-0 font-semibold text-testo break-words">

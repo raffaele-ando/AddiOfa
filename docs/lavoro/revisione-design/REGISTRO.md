@@ -13,3 +13,11 @@ Note complete dei revisori in `giro-1-griglia.md`, `giro-1-colore.md`, `giro-1-i
 - *Titolo di riga a peso 700 nelle domande frequenti e nei moduli*: resta 600 per le righe toccabili, 700 per titoli e pulsanti (SISTEMA.md).
 
 **Bassi:** corretti quelli su icone ambigue (dadi, RAM, nastro), margini dei disegni, «da 5 %» verde, contatori blu non toccabili, bordi delle scelte, tempo ambra nella landing. Gli altri restano annotati nei file dei revisori.
+
+## Giri 2 e 3
+Il giro 2 è stato interrotto dal cambio di colori (scelta dell'utente: palette «Grafite») e ripreso: 0 alti, 7 medi, tutti corretti. Il giro 3, con revisori nuovi sulla palette definitiva: 0 alti, 24 medi (12 griglia, 9 colore, 3 illustrazioni), tutti corretti; dei 49 bassi circa 30 corretti.
+
+**Bassi lasciati, con il motivo**
+- *Badge 7, 14 e 31 giorni con tre calendari simili*: il kit di icone non ha un calendario con il numero; il numero è scritto sotto.
+- *Barra della probabilità blu in Profilo e Obiettivi*: lì è avanzamento verso l'obiettivo, non un esito.
+- *Pillola del livello poco staccata dal fondo in chiaro*, *peso ottico di `progressi-statistiche`*, *prospettiva di `studio-inglese`*, *filo di luce del tocco in scuro*, *spazi interni della landing a 768 e 1280*, *etichette estreme di «Andamento»*, *ordine unità/verdetto nel misuratore*: rifiniture, non cambiano la lettura.

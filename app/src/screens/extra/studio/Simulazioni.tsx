@@ -26,8 +26,8 @@ function Dato({ icona, tono, children }: { icona: NomeIcona; tono: Tono; childre
 /** Quanto manca alla soglia, a parole e a colori: verde superata, ambra vicina (a 5 risposte o meno), corallo sotto. */
 function esitoVista(esatte: number, soglia: number, superata: boolean) {
   if (superata) return { parola: 'Superata', icona: 'stato-ok' as const, tinta: 'bg-alto-tinta text-alto-testo', numero: 'text-alto-numero', segno: undefined };
-  if (esatte >= soglia - 5) return { parola: 'Sotto la soglia', icona: 'soglia' as const, tinta: 'bg-medio-tinta text-medio-testo', numero: 'text-medio-testo', segno: 'text-medio-barra' };
-  return { parola: 'Sotto la soglia', icona: 'soglia' as const, tinta: 'bg-basso-tinta text-basso-testo', numero: 'text-basso-numero', segno: undefined };
+  if (esatte >= soglia - 5) return { parola: 'Vicina alla soglia', icona: 'soglia' as const, tinta: 'bg-medio-tinta text-medio-testo', numero: 'text-medio-testo', segno: 'text-medio-barra' };
+  return { parola: 'Sotto la soglia', icona: 'chiudi' as const, tinta: 'bg-basso-tinta text-basso-testo', numero: 'text-basso-numero', segno: undefined };
 }
 
 export default function Simulazioni() {

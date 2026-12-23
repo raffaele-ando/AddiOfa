@@ -186,7 +186,7 @@ input:not([type='checkbox']):not([type='radio']):not(.bg-transparent):focus-visi
   --landing-fascia: rgba(255, 255, 255, 0.82);
   --landing-pagina-da: #EEEFF3;
   --landing-blocco-scuro-da: #0E1B3F;
-  --landing-blocco-scuro-a: #1B2F73;
+  --landing-blocco-scuro-a: #123EA8;
   --landing-blocco-blu-da: #2358D6;
   --landing-blocco-blu-a: #123EA8;
   --landing-corallo-linea: #D73337;

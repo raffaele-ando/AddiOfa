@@ -21,8 +21,8 @@ function PiuDettagli() {
       <TestoOfa />
       <dl className="mt-3 grid grid-cols-3 gap-2">
         {OFA_DEADLINES.map(d => (
-          <div key={d.scuola} className="rounded-xl bg-medio-tinta px-2 py-2 text-center">
-            <dt className="text-s1 font-semibold text-medio-testo">{d.scuola}</dt>
+          <div key={d.scuola} className="rounded-xl bg-superficie-2 px-2 py-2 text-center">
+            <dt className="text-s1 font-semibold text-testo-tenue">{d.scuola}</dt>
             <dd className="text-s2 font-extrabold text-testo">{d.data}</dd>
           </div>
         ))}

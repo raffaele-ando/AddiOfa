@@ -117,7 +117,7 @@ export default function FoglioStima({ aperto, onChiudi, tipo, risposte = DIAGNOS
                 ? <>Una risposta in più cambia molto il risultato.
                     <span className="mt-2 grid grid-cols-3 gap-2">
                       {esempio.map(e => (
-                        <span key={e.k} className="flex flex-col items-center rounded-xl bg-medio-tinta px-1 py-2 text-testo">
+                        <span key={e.k} className="flex flex-col items-center rounded-xl bg-superficie-2 px-1 py-2 text-testo">
                           <span className="text-s1 font-bold tabular-nums text-testo-tenue">{e.k}/{DIAGNOSTIC_LENGTH}</span>
                           <span className="text-s3 font-extrabold tabular-nums">{e.p}</span>
                         </span>

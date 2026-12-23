@@ -70,7 +70,7 @@ export type Tono = 'azione' | 'alto' | 'medio' | 'basso' | 'viola';
 
 /** Classi complete (Tailwind le trova come testo): tinta di fondo, icona, testo di accento leggibile, barra piena, fondo di pulsante col suo testo (`*-su`: sopra l'ambra mai il bianco). Nella barra l'ambra è medio-barra (3:1 sulla carta). */
 export const TONI: Record<Tono, { tinta: string; icona: string; testo: string; barra: string; pieno: string; bordo: string }> = {
-  azione: { tinta: 'bg-azione-tinta', icona: 'text-azione-testo', testo: 'text-azione-testo', barra: 'bg-azione', pieno: 'bg-azione text-azione-su', bordo: 'border-azione/30' },
+  azione: { tinta: 'bg-azione-tinta', icona: 'text-azione-testo', testo: 'text-azione-testo', barra: 'bg-azione', pieno: 'bg-azione text-azione-su', bordo: 'border-azione/30 dark:border-linea' },
   alto: { tinta: 'bg-alto-tinta', icona: 'text-alto-numero', testo: 'text-alto-testo', barra: 'bg-alto', pieno: 'bg-alto-pieno text-alto-su', bordo: 'border-alto/30' },
   medio: { tinta: 'bg-medio-tinta', icona: 'text-medio-numero', testo: 'text-medio-testo', barra: 'bg-medio-barra', pieno: 'bg-medio-pieno text-medio-su', bordo: 'border-medio/30' },
   basso: { tinta: 'bg-basso-tinta', icona: 'text-basso-numero', testo: 'text-basso-testo', barra: 'bg-basso', pieno: 'bg-basso-pieno text-basso-su', bordo: 'border-basso/30' },
