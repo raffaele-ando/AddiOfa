@@ -21,3 +21,11 @@ Chiesta dall'utente il 23/12/2026. Il sito pubblico è ancora la versione preced
 
 ## Aggiornamento: ripresa
 Prima del giro 2 è cambiato il colore: tema scuro grigio, un solo rosso, giallo e verde puliti, barre dei dati in blu (regole in `docs/design/SISTEMA.md`). Le catture si fanno una volta sola, una larghezza per volta: il «non raggiunta» veniva da più catture insieme.
+
+## Seconda sospensione, durante il giro 4
+Chiesta dall'utente. Giri 2 e 3 chiusi (vedi `REGISTRO.md`). Giro 4 a metà: note e stato in `giro-4-griglia.md`, `giro-4-colore.md`, `giro-4-illustrazioni.md`; istruzioni dei revisori in `BRIEF-REVISORI.md`.
+Ordine alla ripresa:
+1. Correggere: legenda del Percorso (cerchio quadrato di 16 px; la correzione dopo la build 4187 va verificata), spunta verde con esito scarso a fine allenamento e nella sfida del giorno, lezione imparata in verde nella scheda della lezione, più i bassi confermati.
+2. Nuova build ferma, catture a 400, 1280, 360 e 768 una larghezza per volta (a 768 mancano).
+3. I tre revisori finiscono dal loro «Stato»; poi, se restano alti o medi, un altro giro con revisori nuovi.
+4. `npm run check`, unione a `main` (già autorizzata), prova sul sito, artifact con prima e dopo.
