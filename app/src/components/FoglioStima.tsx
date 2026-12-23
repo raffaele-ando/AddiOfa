@@ -65,12 +65,12 @@ export default function FoglioStima({ aperto, onChiudi, tipo, risposte = DIAGNOS
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center" onKeyDown={tastiera}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" onKeyDown={tastiera}>
       <div className="absolute inset-0 bg-black/60" onClick={onChiudi} aria-hidden />
       <div
         ref={pannelloRef}
         role="dialog" aria-modal="true" aria-labelledby="foglio-stima-titolo"
-        className="relative flex max-h-[88vh] w-full max-w-xl flex-col rounded-t-2xl bg-superficie border border-b-0 border-linea shadow-2xl dark:shadow-none"
+        className="relative flex max-h-[88vh] w-full max-w-xl flex-col rounded-t-2xl bg-superficie border border-b-0 border-linea sm:rounded-2xl sm:border-b shadow-2xl dark:shadow-none"
       >
         <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3 shrink-0">
           <h2 id="foglio-stima-titolo" ref={titoloRef} tabIndex={-1} className="text-s3 font-bold text-testo outline-none">

@@ -147,7 +147,7 @@ function Dettaglio({ topic, numero, prec, succ, titoloRef, onList, onGo }: {
     <Cornice titoloRef={titoloRef} titolo={titoloBreve(topic)} onBack={onList}
       intestazione={<p className="flex items-center gap-2"><ChipLivello livello={topic.livello} /><span className="sr-only">Livello {topic.livello}</span><span className="text-s1 font-semibold tabular-nums text-testo-tenue">Lezione {numero} di {pronti.length}</span></p>}>
       {/* Il testo della scheda è contenuto (esente dal controllo di testo): attorno non c'è nessuna introduzione. */}
-      <article data-testo-ok className="mt-4 flex flex-col gap-8">
+      <article data-testo-ok className="mt-6 flex flex-col gap-8">
         <section aria-labelledby="t-regola" className="flex flex-col gap-3">
           <h2 id="t-regola" className={h2}>Regola</h2>
           {topic.regola.map((r, i) => <p key={i} className={corpo}><RichText text={r} /></p>)}

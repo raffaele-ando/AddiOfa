@@ -315,7 +315,7 @@ export function PulsanteInfo({ onClick, etichetta = 'Informazioni', className }:
   );
 }
 
-/** Foglio in basso con una spiegazione a richiesta. Si chiude con la X, toccando fuori o con Esc. Niente `alert/confirm`. */
+/** Foglio in basso (al centro da 640 px) con una spiegazione a richiesta. Si chiude con la X, toccando fuori o con Esc. Niente `alert/confirm`. */
 export function FoglioInfo({ aperto, onChiudi, titolo, children }: { aperto: boolean; onChiudi: () => void; titolo: string; children: ReactNode }) {
   // il fuoco entra nel foglio (sul primo campo, se c'è, altrimenti su Chiudi), Tab resta dentro, Esc chiude; alla chiusura torna dov'era
   const foglio = useRef<HTMLDivElement>(null);
@@ -329,8 +329,8 @@ export function FoglioInfo({ aperto, onChiudi, titolo, children }: { aperto: boo
   }, [aperto]);
   if (!aperto) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60" onClick={e => { if (e.target === e.currentTarget) onChiudi(); }}>
-      <div ref={foglio} role="dialog" aria-modal="true" aria-label={titolo} className="max-h-[80%] w-full max-w-[480px] overflow-y-auto rounded-t-2xl border-t border-linea bg-superficie p-4 pb-8 text-testo shadow-xl dark:shadow-none">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 sm:items-center sm:p-6" onClick={e => { if (e.target === e.currentTarget) onChiudi(); }}>
+      <div ref={foglio} role="dialog" aria-modal="true" aria-label={titolo} className="max-h-[80%] w-full max-w-[480px] overflow-y-auto rounded-t-2xl border-t border-linea bg-superficie p-4 pb-8 text-testo sm:rounded-2xl sm:border sm:p-6 shadow-xl dark:shadow-none">
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="text-s3 font-bold">{titolo}</h2>
           <button type="button" onClick={onChiudi} aria-label="Chiudi" className="brand-premibile grid h-11 w-11 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="chiudi" size={20} /></button>

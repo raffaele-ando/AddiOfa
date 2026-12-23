@@ -79,7 +79,7 @@ export function BottoneContorno({ children, onClick, className, freccia }: { chi
       type="button"
       onClick={() => { playTapSound(); onClick(); }}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-xl border border-azione-testo/60 bg-transparent hover:bg-azione-tinta text-azione-testo font-bold text-s2 h-12 px-6 transition-colors duration-100 whitespace-nowrap',
+        'inline-flex items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie hover:bg-superficie-2 text-azione-testo font-bold text-s2 h-12 px-6 transition-colors duration-100 whitespace-nowrap',
         FOCUS, className,
       )}
     >
