@@ -1,5 +1,8 @@
 # Illustrazioni di AddiOFA: inventario e piano d'uso
 
+> **Aggiornamento (dicembre 2026), prevale su tutto il resto del file.** L'app usa un solo kit, `kit-blu` (gruppi `illustrazioni` e `stati`). `kit-luminoso`, `sfere`, `vuoto`, `composizione-tre` e `risultato-probabilita` non si usano. Tre misure: 72 (card), 96 (stati, attese, esiti), 160 e oltre (testate, registrazione). Regole in `SISTEMA.md`.
+> Nove disegni fatti in casa, generati da `tools/disegna-sfide.py`: `sfida-giorno`, `duello`, `community`, `scuola`, `laurea`, `megafono`, `tutela`, `rete-assente`, `rete-presente`. `tools/armonizza-illustrazioni.py` (ultimo passo di `npm run grafica:sync`) tiene una sola palette e i riquadri a filo del disegno.
+
 Scritto dall'agente ASSET il 16/10. Risponde a «non stai usando tutte le illustrazioni e i concept»: tutta la grafica ridisegnata che esiste in `grafica/brand/` è ora spedita con l'app (tema chiaro e scuro) e ogni illustrazione ha un posto previsto in una schermata. Dove una non può averlo, c'è il motivo (sezione 4).
 
 Numeri (verificati con `python3 tools/controlla-illustrazioni.py`): **67 illustrazioni** dell'app, più il misuratore (in codice) e il logo; **16 sono già usate** da qualche schermata, **48 aspettano** le schermate (il piano è nella sezione 3), **3 non si usano** con motivo (sezione 4); il kit rosso (21 file) resta solo per il catalogo `?brand`.
