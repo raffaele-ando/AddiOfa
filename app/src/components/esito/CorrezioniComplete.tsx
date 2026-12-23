@@ -60,9 +60,7 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
 
   return (
     <section aria-labelledby={`${idBase}-titolo`} className="text-left">
-      <h3 id={`${idBase}-titolo`} className="flex items-center gap-2 text-s2 font-bold text-testo">
-        <Icona nome="correzioni" size={20} className="text-azione-testo" />Correzioni
-      </h3>
+      <h3 id={`${idBase}-titolo`} className="text-s3 font-bold text-testo">Correzioni</h3>
 
       <div role="tablist" aria-label="Filtra le correzioni" className="mt-3 grid grid-cols-2 gap-2"
         onKeyDown={e => {

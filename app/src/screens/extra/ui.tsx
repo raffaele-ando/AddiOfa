@@ -258,11 +258,13 @@ export function GruppoRighe({ children, etichetta, className }: { children: Reac
 /** Riga di lista: tessera 40 px (raggio 12) con l'icona a tratto 20 px, titolo 15/600, sottotitolo 12 tenue, a destra un valore o la freccia.
  *  Minimo 56 px; il filetto fra le righe parte dopo la tessera. Niente illustrazioni nelle righe. */
 export function Riga({ icona, tono, titolo, sottotitolo, destra, onClick, className }: {
-  icona?: NomeIcona; tono?: Tono; titolo: ReactNode; sottotitolo?: ReactNode; destra?: ReactNode; onClick?: () => void; className?: string;
+  icona?: NomeIcona; tono?: Tono | 'errore'; titolo: ReactNode; sottotitolo?: ReactNode; destra?: ReactNode; onClick?: () => void; className?: string;
 }) {
   const corpo = (
     <>
-      {icona && (tono
+      {icona && (tono === 'errore'
+        ? <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-errore-tinta text-errore-testo"><Icona nome={icona} size={20} /></span>
+        : tono
         ? <IconaTono tono={tono} lato={40}><Icona nome={icona} size={20} /></IconaTono>
         : <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-superficie-2 text-testo-tenue"><Icona nome={icona} size={20} /></span>)}
       <span className="min-w-0 flex-1">

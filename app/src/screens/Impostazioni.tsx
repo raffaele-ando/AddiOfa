@@ -102,7 +102,7 @@ export default function Impostazioni({ onBack, onImport, onExport, onReset }: Pr
           {onExport
             ? <Riga icona="esporta" titolo="Esporta i tuoi dati" sottotitolo="Progressi, profilo e iscrizione in un file" onClick={onExport} />
             : <Riga icona="copia" titolo="Copia i tuoi dati" sottotitolo="Progressi, profilo e iscrizione" onClick={() => void copiaProgressi()} />}
-          <Riga icona="cancella" tono="basso" titolo="Cancella i dati di questo dispositivo" sottotitolo="Progressi, profilo, iscrizione, obiettivi, badge" onClick={() => setChiediCancella(true)} />
+          <Riga icona="cancella" tono="errore" titolo="Cancella i dati di questo dispositivo" sottotitolo="Progressi, profilo, iscrizione, obiettivi, badge" onClick={() => setChiediCancella(true)} />
         </GruppoRighe>
         {testoCopia !== null && (
           <div>

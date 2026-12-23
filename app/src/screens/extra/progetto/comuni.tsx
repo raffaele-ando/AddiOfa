@@ -57,7 +57,7 @@ export function BottoneRiga({ icona, children, onClick, tono = 'neutro', disable
   return (
     <button type="button" disabled={disabled} onClick={() => { playTapSound(); onClick(); }}
       className={cn('brand-premibile flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-s2 font-semibold disabled:opacity-50 disabled:pointer-events-none',
-        tono === 'rischio' ? 'border-basso/40 bg-basso-tinta text-basso-testo dark:bg-superficie' : 'border-linea bg-superficie text-testo')}>
+        tono === 'rischio' ? 'border-errore/30 bg-superficie text-errore-testo' : 'border-linea bg-superficie text-testo')}>
       <Icona nome={icona} size={20} className={tono === 'rischio' ? '' : 'text-azione-testo'} />{children}
     </button>
   );
