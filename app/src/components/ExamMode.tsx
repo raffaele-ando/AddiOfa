@@ -348,7 +348,7 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, onSegnala, 
       confirmLabel={confirm === 'exit' ? 'Esci' : 'Consegna'}
       cancelLabel={confirm === 'exit' ? 'Resta' : 'Torna alle domande'}
       danger={confirm === 'exit'}
-      illustrazione={confirm === 'exit' ? <Illustrazione nome="attenzione-rischio" lato={72} /> : <Illustrazione nome="simulazione-esame" lato={80} />}
+      illustrazione={confirm === 'exit' ? <Illustrazione nome="attenzione-rischio" lato={72} /> : <Illustrazione nome="simulazione-esame" lato={72} />}
       onCancel={() => setConfirm(null)}
       onConfirm={() => {
         const c = confirm;
@@ -368,7 +368,7 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, onSegnala, 
         <TopBar onBack={esci} />
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           {!mostraStato ? (
-            <AttesaDiscreta><div role="status" aria-label="Preparo le domande"><IllustrazioneAnimata nome="attesa-caricamento" lato={110} /></div></AttesaDiscreta>
+            <AttesaDiscreta><div role="status" aria-label="Preparo le domande"><IllustrazioneAnimata nome="attesa-caricamento" lato={96} /></div></AttesaDiscreta>
           ) : (
             <StatoVuoto pagina illustrazione={{ nome: 'documento-errore' }} titolo="La simulazione non parte" testo="Le domande non si sono caricate.">
               <Bottone onClick={() => void avvia()} icona={<Icona nome="riprova" size={20} />}>Riprova</Bottone>

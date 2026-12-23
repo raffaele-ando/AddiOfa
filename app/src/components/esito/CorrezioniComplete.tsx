@@ -23,7 +23,7 @@ const FILTRI: { id: Filtro; nome: NomeIcona; aria: string; attivo: string }[] = 
 // Ogni riga ha la sua carta neutra: il colore sta nell'icona di stato e nelle caselle della risposta.
 const STATO = {
   giusta: { parola: 'Giusta', nome: 'stato-risposta-giusta', badge: 'bg-alto-pieno text-alto-su' },
-  sbagliata: { parola: 'Sbagliata', nome: 'stato-risposta-sbagliata', badge: 'bg-errore text-errore-su' },
+  sbagliata: { parola: 'Sbagliata', nome: 'chiudi', badge: 'bg-errore text-errore-su' },
   vuota: { parola: 'Senza risposta', nome: 'stato-risposta-omessa', badge: 'bg-medio-pieno text-medio-su' },
 } as const satisfies Record<Stato, { parola: string; nome: NomeIcona; badge: string }>;
 
@@ -90,7 +90,7 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
         {visibili.length === 0 && (
           // Nessuna sbagliata o vuota: tutto in ordine (`documento-completato`); nessuna giusta: `vuoto`.
           <div role="status" aria-label={filtro === 'giusta' ? 'Nessuna giusta' : 'Nessuna'} className="flex flex-col items-center rounded-xl border border-dashed border-linea py-5">
-            <Illustrazione nome={filtro === 'giusta' ? 'ricerca-scintille' : 'documento-completato'} lato={88} />
+            <Illustrazione nome={filtro === 'giusta' ? 'ricerca-scintille' : 'documento-completato'} lato={72} />
             <span data-testo-ok className="mt-1 text-s2 font-semibold text-testo-tenue">{filtro === 'giusta' ? 'Nessuna risposta giusta' : filtro === 'sbagliata' ? 'Nessuna risposta sbagliata' : 'Nessuna domanda senza risposta'}</span>
           </div>
         )}

@@ -78,7 +78,7 @@ export default function Sfide() {
             <DatiSfida domande={DOMANDE_SFIDA} minuti={SECONDI_SFIDA / 60} className="mt-1" />
             <p data-testo-ok className="mt-1 text-s1 text-testo-tenue">Le stesse domande per tutti, ogni giorno.</p>
           </div>
-          <span aria-hidden="true" className="shrink-0"><Illustrazione nome="sfida-giorno" lato={88} /></span>
+          <span aria-hidden="true" className="shrink-0"><Illustrazione nome="sfida-giorno" lato={72} /></span>
         </div>
         {oggi ? (
           <button type="button" aria-label={`Sfida del giorno: ${oggi.corrette} su ${oggi.totale}, tempo ${tempoBreve(oggi.secondi)}`} onClick={() => { playTapSound(); vai('sfida-risultato', { voce: oggi.id }); }}

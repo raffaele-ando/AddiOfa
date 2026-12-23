@@ -27,7 +27,7 @@ export function Illustrazione({ nome, kit = 'kit-blu', gruppo, lato, formato = '
   const anim = animazione === 'gira' ? animazione : undefined; // solo lo spinner gira; ogni altra animazione è ignorata
   // La variante giusta per il tema la sceglie il CSS (classe .dark sull'antenato), non chi chiama: nessun lampeggio al cambio di tema
   // e nessun bisogno di passare il tema. `fondoScuro` resta accettato per compatibilità e viene ignorato.
-  const stile: CSSProperties = { width: lato, height: 'auto', maxWidth: '100%', filter: tinta ? `hue-rotate(${tinta}deg)` : undefined };
+  const stile: CSSProperties = { width: lato, height: 'auto', maxWidth: '100%', maxHeight: lato, objectFit: 'contain', filter: tinta ? `hue-rotate(${tinta}deg)` : undefined };
   const doppia = !!scura && scura !== chiara;
   return (
     <span className={anim ? `brand-anim-${anim}` : undefined} style={{ display: 'inline-block', lineHeight: 0, ...style }}>

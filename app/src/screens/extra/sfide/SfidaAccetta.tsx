@@ -90,7 +90,7 @@ export default function SfidaAccetta() {
             <p aria-hidden className="text-s5 font-extrabold tabular-nums text-testo">{giaGiocata.corrette}<span className="text-s3 font-bold text-testo-tenue">/{giaGiocata.totale}</span></p>
             <p aria-hidden className="mt-1 text-s2 font-semibold text-testo-tenue"><Tempo secondi={giaGiocata.secondi} /></p>
           </div>
-          <Illustrazione nome="documento-completato" lato={84} />
+          <Illustrazione nome="documento-completato" lato={96} />
         </Carta>
         <div className="mt-4">
           <Bottone icona="correzioni" onClick={() => vai('sfida-risultato', { voce: giaGiocata.id })}>Vedi il risultato</Bottone>

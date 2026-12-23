@@ -47,7 +47,7 @@ export default function SeNonSuperi({ onStart }: { onStart(): void }) {
       <ol data-testo-ok className="mt-6 grid grid-cols-2 gap-3 lg:mt-10 lg:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.25fr)] lg:gap-4">
         {CARTE.map(c => (
           <li key={c.titolo} className="flex flex-col justify-start rounded-2xl border border-linea bg-superficie p-4">
-            <span aria-hidden="true" className="mb-3 flex h-[72px] items-center"><Illustrazione nome={c.arte} lato={80} /></span>
+            <span aria-hidden="true" className="mb-3 flex h-[72px] items-center"><Illustrazione nome={c.arte} lato={72} /></span>
             <span className="block text-s2 font-bold text-testo">{c.titolo}</span>
             <span className="mt-1 block text-s1 font-medium text-testo-tenue">{c.sotto}</span>
           </li>

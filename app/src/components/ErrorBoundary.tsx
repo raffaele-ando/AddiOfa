@@ -64,7 +64,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="h-[100dvh] w-full bg-fondo">
           <StatoPagina
             illustrazione="documento-errore"
-            figuraLato={120}
+            figuraLato={96}
             ruolo="alert"
             titolo="Qualcosa non ha funzionato"
             info={<p>Si è verificato un problema imprevisto. I tuoi progressi sono salvati su questo dispositivo: puoi riprovare in sicurezza.</p>}

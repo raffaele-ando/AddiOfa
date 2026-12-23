@@ -252,7 +252,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
   if (loadState === 'loading') {
     return (
       <Screen className="items-center justify-center text-center">
-        <AttesaDiscreta><div role="status" aria-label="Caricamento"><IllustrazioneAnimata nome="attesa-caricamento" lato={110} /></div></AttesaDiscreta>
+        <AttesaDiscreta><div role="status" aria-label="Caricamento"><IllustrazioneAnimata nome="attesa-caricamento" lato={96} /></div></AttesaDiscreta>
       </Screen>
     );
   }
@@ -603,7 +603,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
             <>
               <div className="flex items-center gap-3">
                 <span aria-hidden="true" className={cn('grid h-8 w-8 shrink-0 place-items-center rounded-full', isCorrect ? 'bg-alto-pieno text-alto-su' : 'bg-errore text-errore-su')}>
-                  <Icona nome={isCorrect ? 'stato-risposta-giusta' : 'stato-risposta-sbagliata'} size={20} />
+                  <Icona nome={isCorrect ? 'stato-risposta-giusta' : 'chiudi'} size={20} />
                 </span>
                 <p role="status" className={cn('flex-1 text-s2 leading-6 font-bold', isCorrect ? 'text-alto-testo' : 'text-errore-testo')}>{titoloPannello}</p>
                 {isCorrect && streak > 2 && (
@@ -711,7 +711,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
         <div className="contenuto-stretto px-4 py-4 flex flex-col gap-4">
           <div className="flex flex-col items-center text-center">
-            <span aria-hidden="true" className="grid place-items-center"><Illustrazione nome="celebrazione-fiocco" lato={112} /></span>
+            <span aria-hidden="true" className="grid place-items-center"><Illustrazione nome="celebrazione-fiocco" lato={96} /></span>
             <h2 ref={titoloFine} tabIndex={-1} className="mt-1 text-s3 font-bold text-testo outline-none">Sessione completata</h2>
             <p role="img" aria-label={`${corrette} giuste su ${totale} al primo tentativo`} className="mt-1 text-s6 font-extrabold tabular-nums text-testo">
               {corrette}<span className="text-s4 font-bold text-testo-tenue">/{totale}</span>

@@ -143,7 +143,7 @@ function RisultatiSimulazioni() {
           </div>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-s1 font-semibold" aria-label="Legenda">
             <li className={cn('inline-flex items-center gap-2', TONI.alto.testo)}><Icona nome="stato-ok" size={16} />Superata</li>
-            <li className={cn('inline-flex items-center gap-2', TONI.medio.testo)}><Icona nome="stato-attenzione" size={16} />Sotto soglia</li>
+            <li className={cn('inline-flex items-center gap-2', TONI.medio.testo)}><Icona nome="soglia" size={16} />Sotto soglia</li>
           </ul>
         </>
       )}

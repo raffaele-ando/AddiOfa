@@ -222,17 +222,6 @@ export function Eroe({ nome, gruppo, max = 280, min = 0, className }: { nome: st
   );
 }
 
-/** Come `Eroe`, ma con l'icona della funzione al posto dell'illustrazione, quando nessuna illustrazione dice la cosa giusta (e nessuna può essere riciclata):
- *  la stessa zona flessibile, l'icona nuda nel colore d'azione (nessuna cornice, nessun cerchio), al massimo `max` px. */
-export function EroeIcona({ icona, max = 112, min = 0, className }: { icona: NomeIcona; max?: number; min?: number; className?: string }) {
-  const [ref, lato] = useLatoZona(max);
-  return (
-    <div ref={ref} aria-hidden="true" data-eroe className={cn('flex flex-1 basis-0 items-center justify-center overflow-hidden text-azione-testo', className)} style={{ minHeight: min }}>
-      {lato > 0 && <Icona nome={icona} size={lato} />}
-    </div>
-  );
-}
-
 /** Misura la zona flessibile: il lato dell'immagine è il minore fra `max`, la larghezza e l'altezza della zona; sotto i 96 px non si disegna nulla. */
 function useLatoZona(max: number) {
   const ref = useRef<HTMLDivElement>(null);

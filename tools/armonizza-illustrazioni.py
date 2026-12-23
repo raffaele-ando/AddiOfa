@@ -21,4 +21,37 @@ for f in sorted(glob.glob(D + '*/*.svg')):
             if s < .2 and .6 < l < .93: return '#BCCBE6'                                                 # grigi
         return x.group(0)
     t = re.sub(r'#[0-9A-Fa-f]{6}\b', m, t)
+    n = os.path.basename(f).split('.')[0]
+    if n == 'attesa-caricamento':   # il corallo è il rischio: la clessidra è blu come «attesa»
+        t = re.sub(r'#[0-9A-Fa-f]{6}\b', lambda x: ('#2B3C62' if hsl(x.group(0))[1] < .45 else '#4B8EFE' if hsl(x.group(0))[1] < .64 else '#81B2FD' if hsl(x.group(0))[1] < .8 else '#D1DEF9') if hsl(x.group(0))[2] > .15 and hsl(x.group(0))[0] * 360 < 45 else x.group(0), t)
+    if n == 'quiz-test':            # la risposta scelta è blu: rossa sembrava sbagliata
+        t = re.sub('#EC4764|#EF7D88', '#3B7EFC', t, flags=re.I); t = re.sub('(id="risposta-3-casella" fill=")#[0-9A-F]{6}', r'\1#7097E2', t)
+    if n == 'quiz-test-lista':      # lettere leggibili e ordine A, spunta, C, D
+        t = re.sub('(id="risposta-[abc]-casella"[^>]*fill=")#[0-9A-F]{6}', r'\1#CFE0FD', t); t = re.sub('(id="risposta-[abc]-lettera" fill=")#[0-9A-F]{6}', r'\1#2563EB', t)
+        c = re.search('id="risposta-c-lettera"[^>]* d="([^"]+)"', t).group(1); D = 'M-33.6 4.54v-9.09h3.3q2.1 0 3.3 1.2t1.2 3.34-1.2 3.35-3.3 1.2Zm2.1-1.8h1.1q1.3 0 1.9-.7t.6-2.05-.6-2.04-1.9-.7h-1.1Z'
+        if c != D:
+            t = re.sub('(id="risposta-b-lettera"[^>]* d=")[^"]+', lambda x: x.group(1) + c, t); t = re.sub('(id="risposta-c-lettera"[^>]* d=")[^"]+', lambda x: x.group(1) + D, t)
+    if n == 'messaggi-supporto' and not scuro: t = t.replace('id="fumetto-bianco-sagoma" fill="#F8FAFE" stroke="#E0EAFD"', 'id="fumetto-bianco-sagoma" fill="#DCE8FE" stroke="#AFCCF9"')
     if t != o: open(f, 'w', encoding='utf-8').write(t); print('armonizzata', os.path.relpath(f, D))
+
+# margini: ogni riquadro a filo del disegno (2 px), così le illustrazioni si allineano al testo e pesano uguale alla stessa misura
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/opt/pw-browsers/chromium', args=['--no-sandbox']); g = b.new_page()
+    for f in sorted(glob.glob(D + '*/*.svg')):
+        if '/sfere/' in f or f.endswith('.scuro.svg'): continue
+        t = open(f, encoding='utf-8').read(); g.set_content('<body style="margin:0">' + t[t.index('<svg'):])
+        # ingombro vero, tratti compresi: disegna largo e cerca i pixel non trasparenti
+        x, y, w, h = g.evaluate("""async () => { const s = document.querySelector('svg'), v = s.viewBox.baseVal, m = 12, k = 4;
+          s.setAttribute('viewBox', `${v.x - m} ${v.y - m} ${v.width + 2 * m} ${v.height + 2 * m}`); const W = Math.round((v.width + 2 * m) * k), H = Math.round((v.height + 2 * m) * k); s.setAttribute('width', W); s.setAttribute('height', H);
+          const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(new XMLSerializer().serializeToString(s)); await i.decode();
+          const c = new OffscreenCanvas(W, H), q = c.getContext('2d'); q.drawImage(i, 0, 0, W, H); const d = q.getImageData(0, 0, W, H).data; let a = W, b = H, e = 0, f = 0;
+          for (let r = 0; r < H; r++) for (let o = 0; o < W; o++) if (d[(r * W + o) * 4 + 3] > 40) { a = Math.min(a, o); b = Math.min(b, r); e = Math.max(e, o); f = Math.max(f, r); }
+          return [v.x - m + a / k, v.y - m + b / k, (e - a) / k, (f - b) / k]; }""")
+        x, y, w, h = round(x - 2), round(y - 2), round(w + 4), round(h + 4)
+        for q in (f, f[:-4] + '.scuro.svg'):
+            if not os.path.exists(q): continue
+            t = open(q, encoding='utf-8').read(); i = t.index('<svg'); j = t.index('>', i); s = t[i:j]
+            s = re.sub(r' width="[^"]*"', f' width="{w}"', s, count=1); s = re.sub(r' height="[^"]*"', f' height="{h}"', s, count=1); s = re.sub(r'viewBox="[^"]*"', f'viewBox="{x} {y} {w} {h}"', s)
+            if s != t[i:j]: open(q, 'w', encoding='utf-8').write(t[:i] + s + t[j:])
+    b.close()

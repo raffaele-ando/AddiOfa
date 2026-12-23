@@ -36,3 +36,14 @@ Revisione di design su http://127.0.0.1:4181. Le misure sono in px CSS, lette da
 - [bassa] home-1280 (e tutte): il filo sotto la barra va da 160 a 1120, il contenuto da 192 a 1088 → pieno schermo o 896
 - [bassa] ricco-home-1280-chiaro: colonna sinistra finisce a circa 660, la destra a 1125: metà pagina vuota → spostare «Andamento» a sinistra
 - [bassa] ricco-profilo-1280-chiaro: cinque badge sparsi con circa 105 px di vuoto tra l’uno e l’altro → gruppo a sinistra con 12 px, o tutti e 12
+
+## Landing (360, 768, 1280) e tema scuro (400, 768)
+- [media] landing-360-chiaro: «25/30» quasi tocca l’anello (3 px per lato: numero 69 px in un foro da circa 76) → numero 19/24 o anello da 128 con tratto più sottile
+- [bassa] landing-360-chiaro: card «25 risposte esatte su 30» in due colonne con testo da 154 px, cinque a capo → sotto i 480 px anello sopra e testo sotto
+- [media] landing (tutte): spazio interno delle card 16, 20 e 24 nella stessa pagina (schede, domande e «Il test in cifre», riquadri blu) → 16 sul telefono, 24 solo per i due riquadri con foto
+- [media] landing-1280-chiaro: il telefono in primo piano esce dalla griglia (finisce a circa 1267, margine a 1208) e resta a 13 px dalla finestra → riportarlo dentro 1208
+- [media] allenamento, simulazione-esame, simulazione-risultato (tutte): il trattino della parola mancante sta 8-11 px sopra la linea di base, si legge come un «—»; in Progressi e nella landing è «____» sulla base → bordo inferiore allineato alla base, uguale ovunque
+- [bassa] allenamento-400: due barre una sotto l’altra (domande, vuota alla prima, e tempo, blu piena): quella blu sembra l’avanzamento → tempo in grigio o solo nella pillola
+- [media] legale-privacy-400-scuro: titolo ripetuto due volte (15 px nella barra, 24 sotto) e linguette diverse dalle altre (icona sopra, scelta più scura della traccia, testo non blu) → barra standard s4 e stesso componente a linguette
+- [bassa] ricco-classifica-768-scuro: il primo posto del podio perde l’oro, i gradini si vedono appena → tinta oro anche nello scuro
+- [bassa] ricco-simulazioni-768-scuro: i cerchi delle tre icone sono dello stesso colore della card e spariscono → tessera `superficie-2`

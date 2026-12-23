@@ -114,12 +114,10 @@ function Colonna({ nome, r, io, vince }: { nome: string; r: Risultato; io?: bool
   );
 }
 
-/** Il segno di ogni esito: solo «vinto» ha un'illustrazione (i coriandoli, che nell'app non fanno altro che questo); «pari» e «perso» hanno solo l'icona di stato,
- *  nel tono dell'esito (calmo: una sfida persa non è un fallimento, niente illustrazione che la ingrandisca). */
+/** Il segno di ogni esito: «vinto» ha i coriandoli; «pari» e «perso» il duello, neutro (una sfida persa non è un fallimento: l'esito lo dice la parola). */
 export function IlluEsito({ esito }: { esito: Esito }) {
-  if (esito === 'vinto') return <Illustrazione nome="celebrazione" lato={104} />;
-  const e = ESITO_VISTA[esito];
-  return <span aria-hidden="true" className={TONI[e.tono].testo}><Icona nome={e.nome} size={44} /></span>;
+  if (esito === 'vinto') return <Illustrazione nome="celebrazione" lato={96} />;
+  return <Illustrazione nome="duello" lato={96} />;
 }
 
 /** L'esito di un duello: UN blocco tinto nel tono dell'esito (verde vinto, ambra pari, corallo smorzato perso) con l'illustrazione, la frase

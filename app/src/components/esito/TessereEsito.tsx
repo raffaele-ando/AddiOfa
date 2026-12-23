@@ -21,7 +21,7 @@ export function TessereEsito({ giuste, sbagliate, vuote }: { giuste: number; sba
   return (
     <div className="grid grid-cols-3 gap-3">
       <Tessera nome="stato-risposta-giusta" tono="alto" parola="Giuste" valore={String(giuste)} aria={`${giuste} risposte giuste`} />
-      <Tessera nome="stato-risposta-sbagliata" tono="errore" parola="Sbagliate" valore={sbagliate === null ? '–' : String(sbagliate)} aria={sbagliate === null ? 'Sbagliate: dato non salvato' : `${sbagliate} risposte sbagliate`} />
+      <Tessera nome="chiudi" tono="errore" parola="Sbagliate" valore={sbagliate === null ? '–' : String(sbagliate)} aria={sbagliate === null ? 'Sbagliate: dato non salvato' : `${sbagliate} risposte sbagliate`} />
       <Tessera nome="stato-risposta-omessa" tono="medio" parola="Senza risposta" valore={vuote === null ? '–' : String(vuote)} aria={vuote === null ? 'Senza risposta: dato non salvato' : `${vuote} domande senza risposta`} />
     </div>
   );

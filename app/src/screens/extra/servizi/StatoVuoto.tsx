@@ -19,5 +19,5 @@ export default function StatoVuoto() {
       : azione ? [{ testo: etichetta || 'Apri', onClick: () => vai(azione), icona: <Icona nome="avanti" size={20} /> }] : []),
     { testo: 'Torna indietro', onClick: indietro, tipo: (azione ? 'secondaria' : 'primaria') as 'secondaria' | 'primaria', icona: <Icona nome="indietro" size={20} /> },
   ];
-  return <StatoPagina illustrazione={illustrazione} titolo={titolo} testo={testo} azioni={azioni} figuraLato={104} />;
+  return <StatoPagina illustrazione={illustrazione} titolo={titolo} testo={testo} azioni={azioni} figuraLato={96} />;
 }

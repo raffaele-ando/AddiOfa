@@ -103,7 +103,7 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
                 <h2 id="titolo-consigliato" className="text-s3 font-bold text-testo">Allenamento consigliato</h2>
                 <p data-testo-ok className="mt-1 text-s2 text-testo-tenue">10 domande scelte per te, 30 secondi l’una</p>
               </div>
-              <Arte nome="quiz-test-lista" lato={88} />
+              <Arte nome="quiz-test-lista" lato={72} />
             </div>
             <button type="button" onClick={() => { playTapSound(); avvia('smart'); }}
               className="brand-premibile mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro">

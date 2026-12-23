@@ -20,7 +20,7 @@ export default function Offline() {
   const online = useOnline();
   return online ? (
     <StatoPagina
-      illustrazione="mondo-globo" figuraLato={104}
+      illustrazione="rete-presente" figuraLato={96}
       titolo="Sei di nuovo online"
       testo="La connessione è tornata: sfide e iscrizione funzionano di nuovo."
       azioni={[
@@ -29,7 +29,7 @@ export default function Offline() {
       ]} />
   ) : (
     <StatoPagina
-      illustrazione="mondo-globo" figuraLato={104}
+      illustrazione="rete-assente" figuraLato={96}
       titolo="Sei offline"
       testo="Domande, correzione e progressi funzionano lo stesso. Sfide e classifica servono la rete."
       info={<p>Quello che hai già fatto è salvato su questo dispositivo e non si perde. Le domande sono già nel sito: se la pagina è aperta puoi continuare a studiare.</p>}

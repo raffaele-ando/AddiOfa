@@ -175,7 +175,7 @@ function Dettaglio({ topic, numero, prec, succ, titoloRef, onList, onGo }: {
                 <li key={i} className="rounded-2xl border border-linea bg-superficie p-4 flex flex-col gap-3">
                   <h3 className="sr-only">Errore {i + 1}</h3>
                   <p className="flex gap-3 items-start">
-                    <span role="img" aria-label="Sbagliato" className="mt-0.5 inline-flex items-center shrink-0 rounded-full bg-errore-tinta text-errore-testo p-1"><Icona nome="stato-risposta-sbagliata" size={16} /></span>
+                    <span role="img" aria-label="Sbagliato" className="mt-0.5 inline-flex items-center shrink-0 rounded-full bg-errore-tinta text-errore-testo p-1"><Icona nome="chiudi" size={16} /></span>
                     <span lang="en" className="font-semibold text-testo line-through decoration-errore/60 break-words min-w-0">{e.sbagliato}</span>
                   </p>
                   <p className="flex gap-3 items-start">

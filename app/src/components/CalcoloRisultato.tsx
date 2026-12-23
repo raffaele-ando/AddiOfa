@@ -30,7 +30,7 @@ export default function CalcoloRisultato({ dati, onFine }: { dati: DatiCalcolo; 
   return (
     <>
       <div className="flex flex-col items-center gap-1 pt-2">
-        <Illustrazione nome="documento-in-corso" lato={112} />
+        <Illustrazione nome="documento-in-corso" lato={96} />
         <h2 className="text-center text-s4 sm:text-s5 font-extrabold text-testo">Calcolo</h2>
       </div>
       <ol className="flex flex-col gap-3" aria-label="Tre tappe del calcolo">

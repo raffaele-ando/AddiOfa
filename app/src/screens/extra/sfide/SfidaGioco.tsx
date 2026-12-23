@@ -199,7 +199,7 @@ export default function SfidaGioco() {
     return (
       <div className={cn(corniceVelata, 'items-center justify-center gap-3 p-8 text-center')} style={{ fontFamily: FONT }} role="status">
         <AttesaDiscreta>
-          <Illustrazione nome="attesa-caricamento" lato={110} />
+          <Illustrazione nome="attesa-caricamento" lato={96} />
           <p className="text-s3 font-bold text-testo">{fase === 'carico' ? 'Preparo le domande' : 'Consegno e correggo'}</p>
         </AttesaDiscreta>
       </div>
