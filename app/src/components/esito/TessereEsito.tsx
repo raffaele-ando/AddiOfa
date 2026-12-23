@@ -1,14 +1,16 @@
-// Tessere dell'esito di una simulazione: giuste (verde-acqua), sbagliate (errore, cremisi), senza risposta (ambra): icona, numero e la parola sotto.
+// Tessere dell'esito di una simulazione: giuste (verde-acqua), sbagliate (errore, cremisi), senza risposta (neutro): icona, numero e la parola sotto.
 // Servono alla consegna (EsitoSimulazione) e alle simulazioni già svolte (SimulazioneDettaglio).
 import { Icona, type NomeIcona } from '../../brand/icone/Icona';
 import { IconaTono, type Tono } from '../../screens/extra/ui';
 import { minSec } from '../../screens/extra/studio/comune';
 
-function Tessera({ nome, valore, tono, aria, parola }: { nome: NomeIcona; valore: string; tono: Tono | 'errore'; aria: string; parola: string }) {
+function Tessera({ nome, valore, tono, aria, parola }: { nome: NomeIcona; valore: string; tono: Tono | 'errore' | 'neutro'; aria: string; parola: string }) {
   return (
     <div role="group" aria-label={aria} className="rounded-2xl border border-linea bg-superficie px-2 py-3 flex flex-col items-center gap-2 min-w-0">
       {tono === 'errore'
         ? <span aria-hidden="true" className="grid shrink-0 place-items-center rounded-full bg-errore-tinta text-errore" style={{ width: 40, height: 40 }}><Icona nome={nome} size={20} /></span>
+        : tono === 'neutro'
+        ? <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-superficie-2 text-testo-tenue"><Icona nome={nome} size={20} /></span>
         : <IconaTono tono={tono} lato={40} className="rounded-full"><Icona nome={nome} size={20} /></IconaTono>}
       <span className="text-s4 font-extrabold tabular-nums text-testo" aria-hidden="true">{valore}</span>
       <span className="text-s1 font-semibold text-testo-tenue text-center" aria-hidden="true">{parola}</span>
@@ -22,7 +24,7 @@ export function TessereEsito({ giuste, sbagliate, vuote }: { giuste: number; sba
     <div className="grid grid-cols-3 gap-3">
       <Tessera nome="stato-risposta-giusta" tono="alto" parola="Giuste" valore={String(giuste)} aria={`${giuste} risposte giuste`} />
       <Tessera nome="chiudi" tono="errore" parola="Sbagliate" valore={sbagliate === null ? '–' : String(sbagliate)} aria={sbagliate === null ? 'Sbagliate: dato non salvato' : `${sbagliate} risposte sbagliate`} />
-      <Tessera nome="stato-risposta-omessa" tono="medio" parola="Senza risposta" valore={vuote === null ? '–' : String(vuote)} aria={vuote === null ? 'Senza risposta: dato non salvato' : `${vuote} domande senza risposta`} />
+      <Tessera nome="stato-risposta-omessa" tono="neutro" parola="Senza risposta" valore={vuote === null ? '–' : String(vuote)} aria={vuote === null ? 'Senza risposta: dato non salvato' : `${vuote} domande senza risposta`} />
     </div>
   );
 }

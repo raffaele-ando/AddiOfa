@@ -14,8 +14,8 @@ export type TonoStato = Tono | 'neutro' | 'errore';
 
 /** Pillola di stato: come quella dei servizi, più il tono `errore` (classi `errore*`, con la parola sempre scritta). In scuro il fondo è neutro. */
 export function Etichetta({ tono = 'neutro', children, className }: { tono?: TonoStato; children: ReactNode; className?: string }) {
-  if (tono !== 'errore') return <EtichettaBase tono={tono} className={cn(tono !== 'neutro' && 'dark:bg-superficie-2', className)}>{children}</EtichettaBase>;
-  return <span className={cn('inline-flex items-center gap-1 rounded-full bg-errore-tinta px-2 py-0.5 text-s1 font-semibold text-errore-testo dark:bg-superficie-2', className)}>{children}</span>;
+  if (tono !== 'errore') return <EtichettaBase tono={tono} className={className}>{children}</EtichettaBase>;
+  return <span className={cn('inline-flex items-center gap-1 rounded-full bg-errore-tinta px-2 py-0.5 text-s1 font-semibold text-errore-testo', className)}>{children}</span>;
 }
 
 /** Illustrazione di testata: SOLO in Community, NOI e Agorà, centrata, a 96 px (160 in Community) (la stessa posizione e dimensione ovunque). */

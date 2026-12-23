@@ -98,7 +98,7 @@ export default function ProjectId() {
           <>
             <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-superficie">
               <RigaDato icona="email" etichetta="Email PoliMi" tono={profilo.emailVerificata ? 'alto' : 'medio'}
-                valore={<span className="flex flex-wrap items-center gap-2">{profilo.email}{profilo.emailVerificata ? <Etichetta tono="alto">Verificata</Etichetta> : <Etichetta tono="medio">Non verificata</Etichetta>}</span>} />
+                valore={<span className="flex flex-wrap items-center gap-2">{profilo.email}{profilo.emailVerificata ? <Etichetta tono="alto">Verificata</Etichetta> : <Etichetta>Non verificata</Etichetta>}</span>} />
               <RigaDato icona="profilo" etichetta="Nome" valore={profilo.nome || 'Non indicato'} />
               {percorso.length > 0
                 ? percorso.map(r => <RigaDato key={r.etichetta} icona={ICONA_PERCORSO[r.etichetta] ?? 'percorso-corso'} etichetta={r.etichetta} valore={r.valore} tono="alto" />)

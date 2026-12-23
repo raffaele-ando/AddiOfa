@@ -30,7 +30,7 @@ function Podio({ righe }: { righe: RigaClassifica[] }) {
             <Avatar nome={r.nome} grande={pos === 0} io={r.io} />
             <p className="mt-1 max-w-full truncate text-s1 font-bold text-testo">{r.nome}</p>
             <p className="text-s1 font-semibold tabular-nums text-testo-tenue">{suDieci(r.percentuale)}</p>
-            <div className={cn('mt-2 flex w-full items-start justify-center rounded-t-xl pt-1 text-s3 font-extrabold', alt[pos], pos === 0 ? 'bg-medio-tinta text-medio-testo dark:bg-superficie-2' : 'bg-superficie-2 text-testo-tenue')}>
+            <div className={cn('mt-2 flex w-full items-start justify-center rounded-t-xl pt-1 text-s3 font-extrabold', alt[pos], pos === 0 ? 'bg-medio-tinta text-medio-testo' : 'bg-superficie-2 text-testo-tenue')}>
               {pos + 1}
               <span className="sr-only">° posto</span>
             </div>

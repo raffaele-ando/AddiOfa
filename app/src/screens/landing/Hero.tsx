@@ -27,7 +27,7 @@ export default function Hero({ onStart, onSkip }: { onStart(): void; onSkip(): v
 
       <Colonna className="relative z-10 pb-12 pt-[21.5rem] lg:pb-32 lg:pt-36">
         <div className="max-w-[34rem] lg:max-w-[28rem] xl:max-w-[33rem]">
-          <Occhiello data-testo-ok className="text-testo-tenue">Per gli studenti del Politecnico di Milano</Occhiello>
+          <Occhiello data-testo-ok className="text-testo">Per gli studenti del Politecnico di Milano</Occhiello>
           <h1 id="t-hero" data-testo-ok className="mt-3 text-s5 font-extrabold tracking-[-0.03em] text-testo text-balance sm:text-s6 lg:text-s6 xl:text-s6">
             Scopri a che punto sei <span className="text-azione">con l’OFA di inglese.</span>
           </h1>

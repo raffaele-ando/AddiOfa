@@ -184,7 +184,7 @@ function Dettaglio({ topic, numero, prec, succ, titoloRef, onList, onGo }: {
                   </p>
                   <p className="flex gap-3 items-start text-s2 font-medium text-testo-tenue leading-6">
                     <span role="img" aria-label="Perché" className="grid mt-0.5 shrink-0 text-azione-testo"><Icona nome="spiegazioni" size={20} /></span>
-                    <span className="min-w-0"><RichText text={e.perche} /></span>
+                    <span className="min-w-0"><RichText text={e.perche} negate /></span>
                   </p>
                 </li>
               ))}

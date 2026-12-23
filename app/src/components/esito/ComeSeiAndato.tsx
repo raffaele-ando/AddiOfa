@@ -35,7 +35,7 @@ function Righe({ gruppi, nome }: { gruppi: Gruppo[]; nome: (g: Gruppo) => string
             <span className="shrink-0 font-bold tabular-nums text-testo">{g.esatte}/{g.totale}</span>
           </div>
           <div className="mt-2" role="progressbar" aria-valuemin={0} aria-valuemax={g.totale} aria-valuenow={g.esatte} aria-label={`${nome(g)}: ${g.esatte} su ${g.totale}`}>
-            <Barra valore={g.percento} colore={coloreValore(g.percento)} alta={8} />
+            <Barra valore={Math.max(3, g.percento)} colore={coloreValore(g.percento)} alta={8} />
           </div>
         </li>
       ))}

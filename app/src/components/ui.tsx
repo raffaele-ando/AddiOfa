@@ -39,7 +39,7 @@ export function Screen({ children, className, testata, piede, piedeFisso }: {
         {piede !== undefined && alto && <div className="flex flex-col gap-2 pt-2">{piede}</div>}
       </div>
       {piede !== undefined && !alto && (
-        <div className="relative shrink-0 flex flex-col gap-2 px-centrato pt-3 pb-5 sm:pb-6 before:pointer-events-none before:absolute before:inset-x-0 before:-top-4 before:h-4 before:bg-[linear-gradient(in_oklch_to_top,var(--color-superficie),transparent)]">
+        <div className="relative shrink-0 flex flex-col gap-2 px-centrato pt-3 pb-5 sm:pb-6 before:pointer-events-none before:absolute before:inset-x-0 before:-top-4 before:h-4 before:bg-[linear-gradient(in_oklch_to_top,var(--color-fondo),transparent)]">
           {piede}
         </div>
       )}
@@ -69,8 +69,8 @@ export function TopBar({ step, totalSteps, onBack, destra, centro }: { step?: nu
       )}
       {centro}
       {conBarra && (
-        // traccia scura ≥ 2:1 sulla superficie, in tutti e due i temi; una sola barra continua (niente tacche)
-        <div role="progressbar" aria-label="Avanzamento" aria-valuemin={0} aria-valuemax={totalSteps} aria-valuenow={step} className="h-1.5 flex-1 overflow-hidden rounded-full bg-testo-tenue/50">
+        // la stessa traccia del quiz (tacca): il riempimento blu si stacca a più di 3:1
+        <div role="progressbar" aria-label="Avanzamento" aria-valuemin={0} aria-valuemax={totalSteps} aria-valuenow={step} className="h-1.5 flex-1 overflow-hidden rounded-full bg-tacca">
           <div className="h-full rounded-full bg-azione" style={{ width: `${frazione * 100}%` }} />
         </div>
       )}
@@ -254,14 +254,14 @@ export function RigaStoria({ icona, testo, tono = 'azione' }: { icona: NomeIcona
 }
 
 // Rende *corsivo* e **grassetto** nei testi del prontuario, senza HTML arbitrario
-/** `errore`: le forme in evidenza sono quelle da evitare (rosso e barrate), non quelle corrette (blu). */
-export function RichText({ text, errore }: { text: string; errore?: boolean }) {
+/** `negate`: le forme introdotte da «non» («doesn't, non *don't*») sono quelle sbagliate. `errore`: le forme in evidenza sono quelle da evitare (rosso e barrate), non quelle corrette (blu). */
+export function RichText({ text, errore, negate }: { text: string; errore?: boolean; negate?: boolean }) {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).filter(Boolean);
   return (
     <>
       {parts.map((part, i) => {
         if (part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
-        if (part.startsWith('*') && part.endsWith('*')) return <em key={i} className={errore ? 'font-bold not-italic text-errore-testo line-through decoration-1 decoration-errore/50' : 'font-bold not-italic text-azione-testo'}>{part.slice(1, -1)}</em>;
+        if (part.startsWith('*') && part.endsWith('*')) return <em key={i} className={errore || (negate && /\bnon $/.test(parts[i - 1] ?? '')) ? 'font-bold not-italic text-errore-testo line-through decoration-1 decoration-errore/50' : 'font-bold not-italic text-azione-testo'}>{part.slice(1, -1)}</em>;
         return <span key={i}>{part}</span>;
       })}
     </>

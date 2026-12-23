@@ -99,7 +99,7 @@ export default function Amici() {
             <Sezione id="amici-attesa" titolo="In attesa">
               <GruppoRighe etichetta="In attesa">
                 {attesa.map(v => (
-                  <Riga key={v.id} icona="stato-attesa" tono="medio" onClick={() => vai('sfida-risultato', { voce: v.id })}
+                  <Riga key={v.id} icona="stato-attesa" tono="azione" onClick={() => vai('sfida-risultato', { voce: v.id })}
                     titolo={<span aria-label={`Duello del ${dataBreve(v.quando)} in attesa`} className="tabular-nums">{v.corrette}/{v.totale}</span>}
                     sottotitolo={`Duello del ${dataBreve(v.quando)}: aspetti il risultato dell'amico`} />
                 ))}

@@ -19,7 +19,7 @@ export default function CheatSheet({ onBack }: { onBack: () => void }) {
         <span aria-hidden="true" className="grid absolute left-3 top-1/2 -translate-y-1/2 text-testo-tenue pointer-events-none"><Icona nome="cerca" size={20} /></span>
         <input type="search" value={query} onChange={e => setQuery(e.target.value)} aria-label="Cerca una regola"
           placeholder="Cerca una regola" autoComplete="off" spellCheck={false}
-          className="w-full h-12 rounded-xl border border-bordo-campo bg-superficie pl-10 pr-10 text-s2 text-testo placeholder:text-testo-tenue outline-none focus:border-azione [&::-webkit-search-cancel-button]:hidden" />
+          className="w-full h-12 rounded-xl border border-bordo-campo bg-superficie pl-10 pr-10 text-s2 text-testo placeholder:text-testo-tenue [&::-webkit-search-cancel-button]:hidden" />
         {query && (
           <button type="button" onClick={() => setQuery('')} aria-label="Cancella"
             className="absolute right-0.5 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full text-testo-tenue hover:text-testo">

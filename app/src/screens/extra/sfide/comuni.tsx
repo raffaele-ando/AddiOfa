@@ -43,7 +43,7 @@ export function Campo({ id, etichetta, valore, onCambia, segnaposto, maxLength, 
           autoComplete="off" spellCheck={false}
           onKeyDown={onInvio ? e => { if (e.key === 'Enter') onInvio(); } : undefined}
           aria-invalid={errore ? true : undefined} aria-describedby={errore ? `${id}-err` : undefined}
-          className={cn('h-12 w-full min-w-0 rounded-xl border border-bordo-campo bg-superficie pr-4 text-s2 font-semibold text-testo placeholder:font-normal placeholder:text-testo-tenue focus:border-azione focus:outline-none focus:ring-2 focus:ring-azione/30', icona ? 'pl-11' : 'pl-4')} />
+          className={cn('h-12 w-full min-w-0 rounded-xl border border-bordo-campo bg-superficie pr-4 text-s2 font-semibold text-testo placeholder:font-normal placeholder:text-testo-tenue', icona ? 'pl-11' : 'pl-4')} />
       </div>
       {errore && <p id={`${id}-err`} role="alert" className="flex items-center gap-1 text-s1 font-bold text-errore-testo"><Icona nome="stato-errore" size={16} />{errore}</p>}
     </div>
@@ -70,7 +70,7 @@ const ESITO_VISTA = {
 export function PillolaEsito({ esito, className }: { esito: Esito; className?: string }) {
   const e = ESITO_VISTA[esito];
   return (
-    <span className={cn('inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-s1 font-bold dark:bg-superficie-2', TONI[e.tono].tinta, TONI[e.tono].testo, className)}>
+    <span className={cn('inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-s1 font-bold', TONI[e.tono].tinta, TONI[e.tono].testo, className)}>
       <Icona nome={e.nome} size={16} />{e.parola}
     </span>
   );

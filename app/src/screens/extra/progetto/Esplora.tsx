@@ -12,8 +12,8 @@ import { playTapSound } from '../../../lib/audio';
 
 interface Carta { id: string; titolo: string; riga: string; stato: { testo: string; tono: TonoStato } }
 
-// il colore c'è solo dove dice qualcosa: ambra = non attivo o da completare, rosso = rifiutata
-const TONO_INVIO: Record<ChiaveStato, TonoStato> = { inviata: 'neutro', 'in-attesa': 'medio', invio: 'neutro', rifiutata: 'errore', 'solo-locale': 'neutro' };
+// il colore c'è solo dove dice qualcosa: rosso = rifiutata; il resto è neutro
+const TONO_INVIO: Record<ChiaveStato, TonoStato> = { inviata: 'neutro', 'in-attesa': 'neutro', invio: 'neutro', rifiutata: 'errore', 'solo-locale': 'neutro' };
 
 export default function Esplora() {
   const { appState, vai } = useExtra();
@@ -22,9 +22,9 @@ export default function Esplora() {
   const sInvio = descriviInvio(invio, Date.now());
 
   const statoProjectId: Carta['stato'] = collegamento ? { testo: 'Collegato', tono: 'neutro' }
-    : !profilo ? { testo: 'Da completare', tono: 'medio' }
+    : !profilo ? { testo: 'Da completare', tono: 'neutro' }
     : { testo: sInvio.chiave === 'solo-locale' ? 'Su questo dispositivo' : sInvio.titolo, tono: TONO_INVIO[sInvio.chiave] };
-  const statoNoi: Carta['stato'] = !ATLAS_API_URL ? { testo: 'Non attivo', tono: 'medio' }
+  const statoNoi: Carta['stato'] = !ATLAS_API_URL ? { testo: 'Non attivo', tono: 'neutro' }
     : collegamento ? { testo: 'Partecipi', tono: 'neutro' } : { testo: 'Da collegare', tono: 'neutro' };
 
   const carte: Carta[] = [

@@ -471,7 +471,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
         </div>
         {timerAttivo && (
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1">
-            <div className={cn('h-full', inAllarmeForte ? 'bg-basso' : inAllarme ? 'bg-medio-barra' : 'bg-azione')} style={{ width: `${Math.max(0, Math.min(100, (timeLeft / timeLimit) * 100))}%` }} />
+            <div className={cn('h-full', inAllarmeForte ? 'bg-basso' : inAllarme ? 'bg-medio-barra' : 'bg-testo-tenue')} style={{ width: `${Math.max(0, Math.min(100, (timeLeft / timeLimit) * 100))}%` }} />
           </div>
         )}
       </header>
@@ -648,17 +648,17 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
 }
 
 const FIDUCIA = [
-  { id: 'low' as const, livello: 1, nome: 'Tirato a caso', pronto: 'border-basso bg-basso-tinta', colore: 'text-basso-numero' },
-  { id: 'medium' as const, livello: 2, nome: 'Non del tutto', pronto: 'border-medio-numero bg-medio-tinta', colore: 'text-medio-numero' },
-  { id: 'high' as const, livello: 3, nome: 'Sicuro', pronto: 'border-alto bg-alto-tinta', colore: 'text-alto-numero' },
+  { id: 'low' as const, livello: 1, nome: 'Tirato a caso', pronto: 'border-azione bg-azione-tinta', colore: 'text-azione-testo' },
+  { id: 'medium' as const, livello: 2, nome: 'Non del tutto', pronto: 'border-azione bg-azione-tinta', colore: 'text-azione-testo' },
+  { id: 'high' as const, livello: 3, nome: 'Sicuro', pronto: 'border-azione bg-azione-tinta', colore: 'text-azione-testo' },
 ];
 
 /** Tre barre (una, due o tre piene): il livello di sicurezza si legge dalla forma, non solo dal colore. */
 function BarreFiducia({ livello, className }: { livello: number; className?: string }) {
   return (
-    <span aria-hidden="true" className={cn('flex h-[18px] items-end gap-1', className)}>
-      {[7, 12, 18].map((alt, i) => (
-        <span key={alt} className={cn('w-[5px] rounded-xl bg-current', i >= livello && 'opacity-25')} style={{ height: alt }} />
+    <span aria-hidden="true" className={cn('flex h-5 items-end gap-1', className)}>
+      {[8, 12, 20].map((alt, i) => (
+        <span key={alt} className={cn('w-1 rounded-full bg-current', i >= livello && 'opacity-25')} style={{ height: alt }} />
       ))}
     </span>
   );

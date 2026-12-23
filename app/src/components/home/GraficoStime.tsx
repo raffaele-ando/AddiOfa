@@ -37,8 +37,8 @@ export default function GraficoStime({ punti, onInfo }: { punti: PuntoStima[]; o
     return (
       <section aria-labelledby="titolo-grafico" className="flex flex-col gap-3">
         {titolo}
-        <div role="status" className="flex items-center gap-3 rounded-2xl border border-linea dark:border-tacca bg-superficie px-3 py-3">
-          <span aria-hidden="true" className="w-8 h-8 shrink-0 grid place-items-center rounded-xl bg-superficie-2 text-testo-tenue"><Icona nome="andamento" size={20} /></span>
+        <div role="status" className="flex items-center gap-3 rounded-2xl border border-linea bg-superficie p-4">
+          <span aria-hidden="true" className="w-10 h-10 shrink-0 grid place-items-center rounded-xl bg-superficie-2 text-testo-tenue"><Icona nome="andamento" size={20} /></span>
           <span className="min-w-0">
             <span className="block text-s2 font-bold text-testo">Ancora nessun dato</span>
             <span data-testo-ok className="block text-s1 text-testo-tenue">Dopo il test di livello vedrai la curva.</span>
@@ -58,11 +58,14 @@ export default function GraficoStime({ punti, onInfo }: { punti: PuntoStima[]; o
   return (
     <section aria-labelledby="titolo-grafico" className="flex flex-col gap-3">
       {titolo}
-      <div className="rounded-2xl border border-linea dark:border-tacca bg-superficie px-3 pt-3 pb-3">
-        <div role="img" aria-label={`Andamento della stima. ${descrizione}`}>
+      <div className="rounded-2xl border border-linea bg-superficie p-4">
+        <div role="img" className="relative pr-10" aria-label={`Andamento della stima. ${descrizione}`}>
+          {/* scala scritta a destra, fuori dalla curva; il 70 % (fascia alta) è tratteggiato quando sta nella scala */}
+          {[...new Set([hi, lo, ...(lo < 62 && hi > 78 ? [70] : [])])].map(v => <span key={v} aria-hidden="true" className="absolute right-0 -translate-y-1/2 text-s1 font-medium tabular-nums text-testo-tenue" style={{ top: yDi(v) }}>{Math.round(v)}%</span>)}
           <div className="relative w-full" style={{ height: ALTO }}>
             <svg viewBox={`0 0 ${W} ${ALTO}`} preserveAspectRatio="none" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
-              {[SU, (SU + ALTO - GIU) / 2, ALTO - GIU].map(y => (
+              {lo < 70 && hi > 70 && <line x1="0" x2={W} y1={yDi(70)} y2={yDi(70)} strokeWidth="1.5" strokeDasharray="5 4" vectorEffect="non-scaling-stroke" className="stroke-testo-tenue" />}
+              {[SU, ALTO - GIU].map(y => (
                 <line key={y} x1="0" x2={W} y1={y} y2={y} strokeWidth="1" vectorEffect="non-scaling-stroke" className="stroke-tacca" opacity="0.7" />
               ))}
               {n > 1 && <path d={linea} fill="none" style={{ stroke: 'var(--color-testo-tenue)' }} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}

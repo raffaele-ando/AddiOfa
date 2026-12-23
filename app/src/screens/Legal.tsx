@@ -39,7 +39,7 @@ export default function Legal({ section, onBack, onSection }: {
     <Screen testata={<TopBar onBack={onBack} centro={<span className="truncate text-s2 font-bold text-testo">{doc.titolo}</span>} />}>
       <div ref={cima} aria-hidden="true" className="-mt-4" />
       <div className={cn(MISURA, 'flex flex-col gap-4 pb-6')}>
-        <div role="tablist" aria-label="Documenti legali" className="grid grid-cols-3 gap-1 rounded-xl bg-superficie-2 p-1">
+        <div role="tablist" aria-label="Documenti legali" className="grid grid-cols-3 gap-1 rounded-xl border border-linea bg-superficie-2 p-1 dark:bg-fondo">
           {LEGAL_TABS.map((t) => (
             <button
               key={t.id}
@@ -51,7 +51,7 @@ export default function Legal({ section, onBack, onSection }: {
               className={cn(
                 'flex min-h-12 flex-col items-center justify-center rounded-xl px-1 py-2 text-s1 font-bold transition-colors duration-100',
                 t.id === section
-                  ? 'bg-superficie text-testo shadow-sm dark:shadow-none'
+                  ? 'bg-superficie text-azione-testo shadow-sm dark:bg-superficie-2 dark:shadow-none'
                   : 'text-testo-tenue hover:text-testo'
               )}
             >

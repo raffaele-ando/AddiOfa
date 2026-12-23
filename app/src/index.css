@@ -155,6 +155,9 @@
 
 input:not([type='checkbox']):not([type='radio']), textarea, select { font-size: 1rem; line-height: 1.5rem; }
 
+/* un solo fuoco anche per i campi: lo stesso anello dei pulsanti (i campi trasparenti lo lasciano al loro contenitore) */
+input:not([type='checkbox']):not([type='radio']):not(.bg-transparent):focus-visible, textarea:focus-visible, select:focus-visible, .campo:focus-within { outline: 2px solid var(--color-azione); outline-offset: 2px; box-shadow: none; }
+
 /* Landing pubblica: scena dell'hero e carte di vetro (prefisso --landing-*). Il tema scuro rende la scena notturna, con il bagliore caldo della porta. */
 :root {
   --landing-cielo-alto: #7DB2FF;

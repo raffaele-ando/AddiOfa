@@ -3,14 +3,14 @@
 Revisione di design su http://127.0.0.1:4181. Le misure sono in px CSS, lette dal DOM o dagli scatti 2x.
 
 ## Telefono, 360 (tema chiaro)
-- [media] home-360-chiaro: tra titolo di sezione e card ci sono 16 px («Le tue aree», «Simulazione», «Andamento»), ma 12 dove c'è il sottotitolo → 12 ovunque, come da SISTEMA
+- [media] tutte (misurato a 400): tra titolo di sezione e card 16 px in Home, Profilo, Badge, Impostazioni, ATLAS, Project ID, Sfide, Agorà, NOI; 12 in Esercizi, Simulazioni, Teoria, Modifica dati → un valore solo (SISTEMA dice 12)
 - [media] home-360-chiaro: tre colonne di testo in tre card impilate: 84 px (avviso), 96 px (azione blu, cerchio da 48), 85 px (lezioni) → cerchio da 40 nell'azione e 1 px di bordo trasparente sulle card senza filo, così tutto parte da 85
 - [bassa] home-360-chiaro: card «Andamento» con spazio interno 12, le altre 16 → 16
 - [bassa] home-360-chiaro: «Continua l’allenamento» 19/800, gli altri titoli s3 sono 700 → 700
 - [media] ricco-home-360-chiaro: «Per livello» sta a 12 px dalla lista sopra e a 8 px dalla sua: il gruppo non si stacca → 24 sopra, 8 sotto
 - [media] percorso-360-chiaro: il cerchio di stato è 3 px più in alto del centro riga (centro 563 contro 566 di numero e minuti), in tutte le 31 righe → svg `block` o `flex` sul contenitore
 - [bassa] percorso-360-chiaro: la barra cambia lunghezza quando il conteggio è corto («0 di 6») → larghezza fissa al conteggio
-- [media] amici-360-chiaro: pulsante dello stato vuoto a x 20 (largo 320) mentre la pagina è a 16; in stato-vuoto e offline è a 24 (312) → 328 pieni, uno solo ovunque
+- [bassa] amici, classifica, stato-vuoto, offline (360): pulsante dello stato vuoto a x 20 (largo 320) o 24 (312), la pagina è a 16 → 328 pieni sotto i 400
 - [media] ricco-amici-360-chiaro: spazio interno 12 (avatar a x 29, testo a 81, freccia che finisce a 331), nella card sotto 33/85/327 → 16
 - [media] condividi-360-chiaro: riquadro del messaggio con interno 12, icone in cerchio (altrove tessere r12) e «Messaggi» grigio col filo accanto a due blu → interno 16, tre tessere uguali
 - [media] frasi-360-chiaro: 8 px tra le card, 12 nel Riepilogo di grammatica che è la pagina gemella → 12
@@ -22,7 +22,7 @@ Revisione di design su http://127.0.0.1:4181. Le misure sono in px CSS, lette da
 - [alta] ricco-progressi-360-chiaro: «5 h 51 min» è largo 99 px in una tessera da 101, tocca i due bordi (interno 4) → 15/800 per il tempo, oppure «5 h 51» o due righe
 - [alta] ricco-progressi-calendario-360-chiaro: «1 h 47 min» esce di 2-3 px dal bordo destro della tessera e non è centrato → stessa correzione, con `whitespace-nowrap` e corpo che scende
 - [alta] ricco-obiettivi-360-chiaro: «74% probabilità / ora» va a capo sotto il numero e «Obiettivo / 70%» si spezza accanto: riga rotta alta 72 px → etichetta sotto il numero, «Obiettivo 70%» che non va a capo
-- [media] segnala-360-chiaro: «Spiegazione» sta a 1 px dai bordi della tessera (71,6 su 76) → griglia 2×2 sotto i 380 px
+- [media] segnala-360-chiaro: «Spiegazione» sta a 2 px dai bordi della tessera (71,6 su 76) → griglia 2×2 sotto i 380 px
 - [media] ricco-progressi-argomenti-360-chiaro: «Quantificatori» e «Past Simple» passano sopra il bordo della ragnatela (circa 10 px) → raggio più piccolo o etichette laterali a capo
 - [media] completa-profilo-360-chiaro, onboarding-2, test-iniziale: striscia bianca di 15 px sopra il pulsante: la sfumatura arriva a #FFF ma la pagina è #F7F9FD → sfumare verso il colore della pagina
 
@@ -47,3 +47,20 @@ Revisione di design su http://127.0.0.1:4181. Le misure sono in px CSS, lette da
 - [media] legale-privacy-400-scuro: titolo ripetuto due volte (15 px nella barra, 24 sotto) e linguette diverse dalle altre (icona sopra, scelta più scura della traccia, testo non blu) → barra standard s4 e stesso componente a linguette
 - [bassa] ricco-classifica-768-scuro: il primo posto del podio perde l’oro, i gradini si vedono appena → tinta oro anche nello scuro
 - [bassa] ricco-simulazioni-768-scuro: i cerchi delle tre icone sono dello stesso colore della card e spariscono → tessera `superficie-2`
+
+## Componenti, confronto tra schermate (400 e 360, tema chiaro)
+- [media] profilo-modifica-400-chiaro: scelte in 19/600 alte 64, nome in 19 su riquadro grigio senza filo, email in 16 con filo: tre stili di campo in una pagina; il consenso ha il cerchio delle scelte singole → campi tutti 48 con testo 16, scelte 15/600 alte 48, casella quadrata per il consenso
+- [media] pulsanti con bordo: testo blu in «Fai un'altra simulazione» e «Rivedi la teoria», nero in «Rifai il test di livello», «Annulla», «Modifica i dati», «Sfida un amico» → un colore solo
+- [media] righe di lista: titolo 600 in Home e Sfide, 700 in Percorso, Esercizi, Amici e Project ID → 600 ovunque
+- [media] project-id-400-chiaro: «Esporta o cancella» e «Informativa privacy» sono righe senza tessera né freccia, a 8 px l’una dall’altra; nelle altre pagine riga con tessera 40, freccia, 12 px → stesso componente di Impostazioni
+- [media] badge-360-chiaro: «Prima domanda…» è troncato (a 400 si legge «imparata»), interno laterale 8 → tre righe o nome più corto, interno 12
+- [media] ricco-progressi e ricco-simulazioni: la simulazione da 17 è ambra nel grafico e corallo nell’elenco → stessa fascia nei due posti
+- [media] ricco-profilo, ricco-badge, ricco-progressi: l’avanzamento di livello è viola in Profilo e Badge, blu in Progressi; le tessere A1/A2/B1 in Home sono blu, altrove le pillole sono viola → un colore per il livello
+- [bassa] ricco-progressi, badge, profilo: «74%» attaccato ma «60 %» e «80 %» con lo spazio → una forma sola
+- [bassa] elenchi: filo divisorio a tutta larghezza in Percorso, Home e Project ID, rientrato dal testo in Sfide, Impostazioni e Profilo → rientrato ovunque
+- [bassa] risposta-data-400-chiaro: quattro azioni nel pannello e vuoti di 40 px attorno a «Leggi tutto» e «Segnala» per le aree da 44 → «Segnala» in linea con «Leggi tutto»
+- [bassa] ricco-home, home: le etichette del grafico «Andamento» («1% Sim. 1», «74% Oggi») sono a filo della card, i punti sono 19-35 px più dentro → etichetta centrata sotto il suo punto
+- [bassa] foglio-stima-400: tessere da 36, altrove 40 → 40
+
+## Schermate a posto (nessun difetto di griglia trovato)
+esercizi (360, 400), prontuario-360, faq-360, sfida-accetta-360, conferma-uscita (360, 1280), foglio-sfide-360, avvio-360, agora-360, noi-360, ricco-lezione (360, 1280), ricco-atlas-360, simulazione-esame (a parte il trattino), iscrizioni-admin-360. Nessun testo tagliato o fuori tessera a 400 px (controllo automatico su tutte le schermate a 360 e 400: solo i tre casi segnati a 360).

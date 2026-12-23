@@ -36,7 +36,7 @@ function Riga({ l, prossima, onApri }: { l: LezionePercorso; prossima: boolean; 
           {totale > 0 && (
             <span className="mt-2 flex items-center gap-3">
               <BarraTono valore={percento} tono={l.stato === 'imparata' ? 'alto' : 'azione'} className=" flex-1" />
-              <span className={cn('shrink-0 text-s1 font-semibold tabular-nums', l.stato === 'imparata' ? 'text-alto-testo' : l.stato === 'in-corso' ? 'text-azione-testo' : 'text-testo-tenue')}>{l.imparate} di {totale}</span>
+              <span className={cn('shrink-0 text-s1 font-semibold tabular-nums', l.stato === 'imparata' ? 'text-alto-testo' : 'text-testo-tenue')}>{l.imparate} di {totale}</span>
             </span>
           )}
         </span>

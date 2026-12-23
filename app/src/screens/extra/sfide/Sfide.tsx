@@ -25,7 +25,7 @@ function RigaStorico({ voce, onApri }: { voce: VoceSfida; onApri: () => void }) 
       sottotitolo={<span className="tabular-nums">{giorno ? 'Sfida del giorno' : avv ? `Duello con ${avv.nome}` : 'Duello'} · {dataBreve(voce.quando)} · {tempoBreve(voce.secondi)}</span>}
       destra={(
         <span className="flex shrink-0 items-center gap-1">
-          {avv ? <PillolaEsito esito={confronta(voce, avv)} /> : !giorno ? <span className="inline-flex items-center gap-1 rounded-full bg-medio-tinta px-2 py-0.5 text-s1 font-bold text-medio-testo dark:bg-superficie-2"><Icona nome="stato-attesa" size={16} />In attesa</span> : null}
+          {avv ? <PillolaEsito esito={confronta(voce, avv)} /> : !giorno ? <span className="inline-flex items-center gap-1 rounded-full bg-superficie-2 px-2 py-0.5 text-s1 font-bold text-testo-tenue"><Icona nome="stato-attesa" size={16} />In attesa</span> : null}
           <Icona nome="avanti" size={20} className="text-testo-tenue" />
         </span>
       )} />

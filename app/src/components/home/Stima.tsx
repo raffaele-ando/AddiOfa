@@ -47,7 +47,7 @@ export function BannerStato({ chiave, stima = null, areeConDati = false, variazi
         <span className="flex items-baseline justify-between gap-2">
           <span className="text-s2 font-bold text-testo">{titolo}</span>
           {variazione && (
-            <span title={`Prima stima: ${variazione.da} %`} className={`shrink-0 inline-flex items-center gap-1 text-s1 font-bold tabular-nums ${variazione.verso === 'su' ? 'text-alto-testo' : 'text-testo-tenue'}`}>
+            <span title={`Prima stima: ${variazione.da} %`} className={`shrink-0 inline-flex items-center gap-1 text-s1 font-bold tabular-nums ${'text-testo-tenue'}`}>
               <Icona nome={variazione.verso === 'su' ? 'trend-su' : 'trend-giu'} size={16} />
               <span className="sr-only">Prima stima </span>da {variazione.da}%
             </span>

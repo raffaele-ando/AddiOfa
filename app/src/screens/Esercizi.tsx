@@ -132,7 +132,7 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
           {sceltaArgomento && (
             <div className="mt-3 flex flex-col gap-3">
               <select aria-label="Argomento" value={filtro} onChange={e => setFiltro(e.target.value)}
-                className="w-full min-h-12 appearance-none rounded-xl border border-bordo-campo bg-superficie px-4 text-s2 font-semibold text-testo outline-none focus:border-azione">
+                className="w-full min-h-12 appearance-none rounded-xl border border-bordo-campo bg-superficie px-4 text-s2 font-semibold text-testo">
                 <option value="" disabled>Scegli un argomento</option>
                 <optgroup label="Categorie">
                   {categorie.map(c => <option key={`category:${c}`} value={`category:${c}`}>{c}</option>)}

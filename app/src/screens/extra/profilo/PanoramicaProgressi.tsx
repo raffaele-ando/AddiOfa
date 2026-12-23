@@ -17,6 +17,9 @@ import { andamentoSimulazioni, formatTempoStudio, tessereStatistiche } from '../
 import { NOMI_MESI } from '../../../lib/profilo/giorni';
 import { BarraTono, Carta, IconaTono, TONI, type Tono } from '../ui';
 import { useExtra, useExtraDati } from '../contesto';
+import { PIENO_FASCIA } from '../../../components/home/comune';
+import { livelloDi } from '../../../components/home/stima';
+import { VICINO } from '../../../components/esito/MisuratoreEsito';
 import { tonoAccuratezza, TESTO_TONO } from '../servizi/tono';
 import { useBanco, useNumeri } from './componenti';
 
@@ -62,8 +65,8 @@ function GraficoProbabilita() {
             <span aria-hidden="true" className="absolute left-0 text-s1 font-semibold text-testo-tenue" style={{ top: `calc(${y(target / 100)}% - 20px)` }}>Obiettivo {target}%</span>
             {punti.map((p, i) => (
               <span key={i} aria-hidden="true" className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${x(i)}%`, top: `${y(p.p)}%` }}>
-                <span className={cn('block h-3 w-3 rounded-full border-2 border-superficie bg-azione', i === punti.length - 1 && 'h-4 w-4')} />
-                {i === punti.length - 1 && <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded-xl bg-azione px-1 py-0.5 text-s1 font-bold tabular-nums text-azione-su">{formatProbabilita(p.p).replace(/\s+%/, '%')}</span>}
+                <span className={cn('block h-3 w-3 rounded-full border-2 border-superficie', i === punti.length - 1 && 'h-4 w-4')} style={{ background: PIENO_FASCIA[livelloDi(p.p)] }} />
+                {i === punti.length - 1 && <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-testo px-2 text-s1 font-bold tabular-nums text-fondo">{formatProbabilita(p.p).replace(/\s+%/, '%')}</span>}
               </span>
             ))}
           </div>
@@ -130,8 +133,8 @@ function RisultatiSimulazioni() {
                 const ok = p.esatte >= REAL_TEST_PASS_MARK;
                 return (
                   <div key={p.numero} className="relative h-full min-w-0 flex-1">
-                    <div className={cn('absolute bottom-0 left-1/2 w-full max-w-8 -translate-x-1/2 rounded-t-lg text-center text-s1 font-bold tabular-nums', ok ? 'bg-alto' : 'bg-medio-barra')} style={{ height: `${alt}%` }}>
-                      <span className={cn('block', alt > 20 ? 'pt-1 text-medio-su' : '-translate-y-5 text-testo')}>{p.esatte}</span>
+                    <div className={cn('absolute bottom-0 left-1/2 w-full max-w-8 -translate-x-1/2 rounded-t-lg text-center text-s1 font-bold tabular-nums', ok ? 'bg-alto' : p.esatte >= REAL_TEST_PASS_MARK - VICINO ? 'bg-medio-barra' : 'bg-basso')} style={{ height: `${alt}%` }}>
+                      <span className={cn('block', alt > 20 ? (ok || p.esatte >= REAL_TEST_PASS_MARK - VICINO ? 'pt-1 text-medio-su' : 'pt-1 text-basso-su') : '-translate-y-5 text-testo')}>{p.esatte}</span>
                     </div>
                   </div>
                 );
@@ -143,7 +146,7 @@ function RisultatiSimulazioni() {
           </div>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-s1 font-semibold" aria-label="Legenda">
             <li className={cn('inline-flex items-center gap-2', TONI.alto.testo)}><Icona nome="stato-ok" size={16} />Superata</li>
-            <li className={cn('inline-flex items-center gap-2', TONI.medio.testo)}><Icona nome="soglia" size={16} />Sotto soglia</li>
+            <li className={cn('inline-flex items-center gap-2', 'text-testo-tenue')}><Icona nome="soglia" size={16} />Sotto soglia</li>
           </ul>
         </>
       )}
@@ -205,7 +208,7 @@ function PerLivello() {
               <span className="text-s2 font-semibold text-testo">{q.livello}</span>
               <span className="text-s2 font-semibold tabular-nums text-testo-tenue">{q.imparate} di {q.totale} domande imparate</span>
             </div>
-            <BarraTono className="mt-2" tono="azione" valore={q.totale ? (q.imparate / q.totale) * 100 : 0} />
+            <BarraTono className="mt-2" tono="viola" valore={q.totale ? (q.imparate / q.totale) * 100 : 0} />
           </li>
         ))}
       </ul>

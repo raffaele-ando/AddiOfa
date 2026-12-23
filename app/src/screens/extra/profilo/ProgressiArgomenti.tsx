@@ -23,7 +23,7 @@ function RigaArgomento({ a, onApri }: { a: ArgomentoAnalisi; onApri: () => void 
         <span data-testo-ok className="min-w-0 text-s2 font-semibold text-testo">{a.titolo}</span>
         <span className={`shrink-0 text-s2 tabular-nums ${dato ? 'font-bold' : ''} ${TESTO_TONO[tono ?? 'nessuno']}`}>{dato ? `${a.percento}%` : '–'}</span>
       </span>
-      <span className="mt-2 block"><BarraTono valore={dato ? a.percento! : 0} tono={tono ?? 'azione'} /></span>
+      <span className="mt-2 block"><BarraTono valore={dato ? Math.max(3, a.percento!) : 0} tono={tono ?? 'azione'} /></span>
       <span className="mt-2 flex items-center gap-3 text-s1 text-testo-tenue tabular-nums">
         <span className={`rounded-full px-2 font-bold ${TONI[TONO_LIVELLO[a.livello] ?? 'azione'].tinta} ${TONI[TONO_LIVELLO[a.livello] ?? 'azione'].testo}`}>{a.livello}</span>
         <span>{a.risposte} {a.risposte === 1 ? 'risposta' : 'risposte'}</span>
@@ -71,6 +71,7 @@ export default function ProgressiArgomenti() {
                 <Icona nome={icona} size={16} />{nome}
               </li>
             ))}
+            <li className="inline-flex items-center gap-2 px-2 py-1 text-s1 font-semibold text-testo-tenue"><span aria-hidden="true" className="w-4 border-t-2 border-dashed border-testo-tenue" />Traguardo {SOGLIA_DA_MIGLIORARE} %</li>
           </ul>
         </Carta>
       )}

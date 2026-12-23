@@ -49,7 +49,7 @@ export default function Faq() {
     <Pagina titolo="Domande frequenti" destra={<PulsanteInfo onClick={() => setInfo(true)} etichetta="Avvertenze" />}>
       <div className="mt-3">
         <label htmlFor={campo} className="sr-only">Cerca nelle domande</label>
-        <div className="flex items-center gap-2 rounded-xl border border-bordo-campo bg-superficie px-4 focus-within:outline focus-within:outline-2 focus-within:outline-azione">
+        <div className="flex items-center gap-2 rounded-xl border border-bordo-campo bg-superficie px-4 campo">
           <Icona nome="cerca" size={20} className="shrink-0 text-testo-tenue" />
           <input id={campo} type="search" value={testo} onChange={e => setTesto(e.target.value)} placeholder="Cerca nelle domande" autoComplete="off" maxLength={80}
             className="h-12 min-w-0 flex-1 bg-transparent text-s2 text-testo placeholder:text-testo-tenue outline-none [&::-webkit-search-cancel-button]:hidden" />

@@ -17,9 +17,9 @@ const tutteLeFrasi = () => (cache ??= estraiFrasi(questions));
 // Il filtro scelto prende il colore dell'icona che compare sulle righe: preferite ambra, da ripassare corallo, imparate verde. Ogni filtro ha la sua parola e il numero.
 const FILTRI: { id: FiltroFrasi; nome: string; icona: NomeIcona; attivo: string }[] = [
   { id: 'tutte', nome: 'Tutte', icona: 'filtro-tutte', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
-  { id: 'preferite', nome: 'Preferite', icona: 'preferita', attivo: 'bg-medio-tinta text-medio-testo border-medio' },
-  { id: 'da-ripassare', nome: 'Da ripassare', icona: 'stato-da-ripassare', attivo: 'bg-basso-tinta text-basso-testo border-basso' },
-  { id: 'gia-note', nome: 'Imparate', icona: 'stato-imparata', attivo: 'bg-alto-tinta text-alto-testo border-alto' },
+  { id: 'preferite', nome: 'Preferite', icona: 'preferita', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
+  { id: 'da-ripassare', nome: 'Da ripassare', icona: 'stato-da-ripassare', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
+  { id: 'gia-note', nome: 'Imparate', icona: 'stato-imparata', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
 ];
 const PAGINA = 40;
 
@@ -60,7 +60,7 @@ export default function Frasi() {
         <span aria-hidden="true" className="grid absolute left-3 top-1/2 -translate-y-1/2 text-testo-tenue pointer-events-none"><Icona nome="cerca" size={20} /></span>
         <input type="search" value={testo} onChange={e => { setTesto(e.target.value); setQuante(PAGINA); }}
           aria-label="Cerca una frase" placeholder="Cerca una frase" autoComplete="off" spellCheck={false}
-          className="w-full h-12 rounded-xl border border-bordo-campo bg-superficie pl-10 pr-10 text-s2 text-testo placeholder:text-testo-tenue outline-none focus:border-azione [&::-webkit-search-cancel-button]:hidden" />
+          className="w-full h-12 rounded-xl border border-bordo-campo bg-superficie pl-10 pr-10 text-s2 text-testo placeholder:text-testo-tenue [&::-webkit-search-cancel-button]:hidden" />
         {testo && (
           <button type="button" onClick={() => { setTesto(''); setQuante(PAGINA); }} aria-label="Cancella"
             className="absolute right-0.5 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full text-testo-tenue hover:text-testo">

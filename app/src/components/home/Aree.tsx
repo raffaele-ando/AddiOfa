@@ -14,7 +14,7 @@ const TESTO_PERCENTO = { basso: 'text-basso-testo', medio: 'text-medio-testo', a
 
 /**
  * Una riga compatta (secondaria): icona da 20 in una tessera da 40, nome e percentuale SULLA STESSA RIGA (percentuale a destra), sotto la barra da 8 px.
- * Sotto il 40 % la parola «Da migliorare» con il suo segno (il colore non è l'unico segnale); con meno di 5 risposte «–», barra vuota e la causa.
+ * Sotto il 40 % la parola «Da ripassare» con il suo segno (il colore non è l'unico segnale); con meno di 5 risposte «–», barra vuota e la causa.
  */
 function Riga({ f, onVai }: { f: Fattore; onVai?: (filtro: string) => void }) {
   const dato = f.percento !== null;
@@ -23,7 +23,7 @@ function Riga({ f, onVai }: { f: Fattore; onVai?: (filtro: string) => void }) {
   const nome = nomeArea(f);
   const corpo = (
     <>
-      <span aria-hidden="true" className="w-10 h-10 shrink-0 grid place-items-center rounded-xl bg-azione-tinta text-azione-testo">
+      <span aria-hidden="true" className={`w-10 h-10 shrink-0 grid place-items-center rounded-xl ${eLivello(f) ? 'bg-viola-tinta text-viola-testo' : 'bg-azione-tinta text-azione-testo'}`}>
         {eLivello(f) ? <span className="text-s2 font-bold">{f.nome}</span> : <Icona nome={ICONA_CATEGORIA(f)} size={20} />}
       </span>
       <span className="flex-1 min-w-0">
@@ -32,11 +32,11 @@ function Riga({ f, onVai }: { f: Fattore; onVai?: (filtro: string) => void }) {
           <span className={`shrink-0 text-s2 tabular-nums ${dato ? `font-bold ${TESTO_PERCENTO[liv!]}` : 'font-medium text-testo-tenue'}`}>{dato ? `${f.percento}%` : '–'}</span>
         </span>
         <span className="mt-2 block h-2 rounded-full bg-linea dark:bg-tacca overflow-hidden">
-          {dato && f.percento! > 0 && <span className="block h-full rounded-full" style={{ width: `${Math.max(4, Math.min(100, f.percento!))}%`, background: PIENO_FASCIA[liv!] }} />}
+          {dato && <span className="block h-full rounded-full" style={{ width: `${Math.max(4, Math.min(100, f.percento!))}%`, background: PIENO_FASCIA[liv!] }} />}
         </span>
         {debole && (
           <span className="mt-1 inline-flex items-center gap-1 text-s1 font-semibold text-basso-testo">
-            <Icona nome="stato-attenzione" size={16} />Da migliorare
+            <Icona nome="stato-attenzione" size={16} />Da ripassare
           </span>
         )}
         {!dato && <span className="mt-1 block text-s1 text-testo-tenue">Meno di {MIN_RISPOSTE} risposte</span>}

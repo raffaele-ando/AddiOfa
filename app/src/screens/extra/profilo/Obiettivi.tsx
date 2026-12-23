@@ -24,7 +24,7 @@ function Scelte({ nome, valori, scelto, onScegli, formato }: { nome: string; val
       {elenco.map(v => (
         <button key={v} type="button" role="radio" aria-checked={scelto === v} onClick={() => { playTapSound(); onScegli(v); }}
           className={cn('brand-premibile h-11 rounded-xl border text-s2 font-semibold tabular-nums',
-            scelto === v ? 'border-azione ring-1 ring-azione bg-azione-tinta text-azione-testo' : 'border-linea bg-superficie text-testo')}>
+            scelto === v ? 'border-azione ring-1 ring-azione bg-azione-tinta text-azione-testo' : 'border-tacca bg-superficie text-testo')}>
           {formato(v)}
         </button>
       ))}

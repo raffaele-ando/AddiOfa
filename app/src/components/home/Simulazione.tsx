@@ -51,7 +51,7 @@ export default function Simulazione({ ultima, onInizia, onApriUltima, onTutte }:
   ) : <DatiFormato />;
 
   const etichettaUltima = ultima ? `Ultima simulazione, ${dataBreve(ultima.data)}: ${ultima.esatte} su ${ultima.totale}, ${ultima.superata ? 'superata' : `sotto soglia (soglia ${EXAM.passMark})`}` : '';
-  const arte = <span aria-hidden="true" className="w-10 h-10 shrink-0 grid place-items-center rounded-xl bg-superficie-2 text-azione-testo"><Icona nome="simulazioni" size={20} /></span>;
+  const arte = <span aria-hidden="true" className="w-10 h-10 shrink-0 grid place-items-center rounded-xl bg-azione-tinta text-azione-testo"><Icona nome="simulazioni" size={20} /></span>;
   const classiCorpo = 'flex flex-1 min-w-0 items-center gap-3 text-left';
 
   return (
