@@ -164,32 +164,32 @@ input:not([type='checkbox']):not([type='radio']):not(.bg-transparent):focus-visi
 
 /* Landing pubblica: scena dell'hero e carte di vetro (prefisso --landing-*). Il tema scuro rende la scena notturna, con il bagliore caldo della porta. */
 :root {
-  --landing-cielo-alto: #121212;
-  --landing-cielo-medio: #1C1C1E;
-  --landing-cielo-basso: #2A2A2D;
+  --landing-cielo-alto: #7DB2FF;
+  --landing-cielo-medio: #BCD8FF;
+  --landing-cielo-basso: #EEF5FF;
   --landing-lastra-1: #3B7BFF;
   --landing-lastra-2: #1446B8;
   --landing-lastra-3: #0A2A82;
   --landing-lastra-fianco: #0A2A82;
-  --landing-gradino-sopra: #E3E3E6;
-  --landing-gradino-fronte: #5A5A60;
-  --landing-gradino-ombra: #3D3D41;
-  --landing-muro-1: #1C1C1E;
-  --landing-muro-2: #3D3D41;
+  --landing-gradino-sopra: #FDFEFF;
+  --landing-gradino-fronte: #A6BFEC;
+  --landing-gradino-ombra: #7C9DDA;
+  --landing-muro-1: #EEF5FF;
+  --landing-muro-2: #A6BFEC;
   --landing-luce: #FFF6D2;
   --landing-luce-bordo: #FCBA43;
-  --landing-vetro: rgba(42, 42, 45, 0.62);
-  --landing-vetro-forte: rgba(42, 42, 45, 0.80);
+  --landing-vetro: rgba(255, 255, 255, 0.58);
+  --landing-vetro-forte: rgba(255, 255, 255, 0.78);
   --landing-vetro-bordo: rgba(255, 255, 255, 0.9);
   --landing-vetro-ombra: 0 1px 2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --landing-barra: rgba(18, 18, 18, 0.72);
-  --landing-fascia: rgba(28, 28, 30, 0.82);
-  --landing-pagina-da: #1C1C1E;
-  --landing-blocco-scuro-da: #2A2A2D;
-  --landing-blocco-scuro-a: #1C1C1E;
+  --landing-barra: rgba(247, 249, 253, 0.72);
+  --landing-fascia: rgba(255, 255, 255, 0.82);
+  --landing-pagina-da: #EEF5FF;
+  --landing-blocco-scuro-da: #0E1B3F;
+  --landing-blocco-scuro-a: #1B2F73;
   --landing-blocco-blu-da: #2358D6;
   --landing-blocco-blu-a: #123EA8;
-  --landing-corallo-linea: #FF6B60;
+  --landing-corallo-linea: #D92D20;
   --landing-luce-ombra: #E49B2E;
   --landing-lastra-ombra: #0B1F66;
 }
