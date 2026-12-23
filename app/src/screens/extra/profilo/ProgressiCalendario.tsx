@@ -34,14 +34,14 @@ function Numeri({ voci }: { voci: { icona: 'risposte' | 'tempo' | 'simulazioni' 
 }
 
 /** Barre statiche in CSS, una per giorno: altezza proporzionale al valore più alto del periodo. */
-function Barre({ giorni, valore, titolo, icona, tono }: { giorni: GiornoRecente[]; valore: (g: GiornoRecente) => number; titolo: string; icona: 'risposte' | 'tempo'; tono: Tono }) {
+function Barre({ giorni, valore, titolo, tono }: { giorni: GiornoRecente[]; valore: (g: GiornoRecente) => number; titolo: string; tono: Tono }) {
   const max = Math.max(1, ...giorni.map(valore));
   const sottile = giorni.length > 10;
   const descrizione = `${titolo}: ${giorni.map(g => `${lungo(g.data)} ${valore(g)}`).join(', ')}`;
   return (
     <Carta>
       <div className="flex items-center justify-between gap-3">
-        <h3 className="inline-flex items-center gap-2 text-s2 font-bold text-testo"><Icona nome={icona} size={20} className={TONI[tono].icona} />{titolo}</h3>
+        <h3 className="text-s3 font-bold text-testo">{titolo}</h3>
         <span className="text-s1 font-semibold text-testo-tenue tabular-nums">massimo {max}</span>
       </div>
       <div className="mt-3 flex items-end h-32 border-b border-tacca" style={{ gap: sottile ? 2 : 8 }} role="img" aria-label={descrizione}>
@@ -112,7 +112,7 @@ export default function ProgressiCalendario() {
       </Carta>
 
       <Carta>
-        <h3 className="flex items-center gap-2 text-s2 font-bold text-testo" aria-live="polite">
+        <h3 className="flex items-center gap-2 text-s3 font-bold text-testo first-letter:uppercase" aria-live="polite">
           {nomeGiorno(scelto)}{scelto === chiaveOggi ? ' (oggi)' : ''}
           {eTest && <span role="img" aria-label="Data del test" className="grid text-azione-testo"><Icona nome="data-test" size={20} /></span>}
         </h3>
@@ -137,8 +137,8 @@ export default function ProgressiCalendario() {
             { icona: 'tempo', valore: formatoDurata(attivi.secondi), nome: 'Tempo', tono: 'azione' },
             { icona: 'giorni-studio', valore: `${attivi.giorniDiStudio}/${attivi.giorni}`, nome: 'Giorni', tono: 'azione' },
           ]} />
-          <Barre giorni={giorni} valore={g => g.domande} titolo="Risposte per giorno" icona="risposte" tono="azione" />
-          <Barre giorni={giorni} valore={g => g.minuti} titolo="Minuti per giorno" icona="tempo" tono="azione" />
+          <Barre giorni={giorni} valore={g => g.domande} titolo="Risposte per giorno" tono="azione" />
+          <Barre giorni={giorni} valore={g => g.minuti} titolo="Minuti per giorno" tono="azione" />
         </>
       ) : (
         <Carta><Vuoto titolo="Nessuna attività" causa="Qui compaiono le risposte e i minuti di ogni giorno." /></Carta>

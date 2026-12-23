@@ -220,11 +220,13 @@ function Vicino({ t, verso, onGo }: { t: TheoryTopic; verso: 'prec' | 'succ'; on
       className="w-full flex items-center gap-3 rounded-2xl border border-linea bg-superficie px-4 py-3 text-left transition-colors duration-100 hover:bg-superficie-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azione"
     >
       {!succ && <span aria-hidden="true" className="grid shrink-0 text-testo-tenue"><Icona nome="indietro" size={20} /></span>}
+      {/* la stessa card della scheda della lezione: tessera col numero, titolo, freccia grigia */}
+      <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-superficie-2 text-s2 font-extrabold tabular-nums text-testo-tenue">{numeroLezione(t)}</span>
       <span className="block min-w-0 flex-1">
-        <span className="block text-s1 font-semibold text-testo-tenue">{succ ? 'Successiva' : 'Precedente'}</span>
-        <span className="block font-bold text-testo break-words">{titoloBreve(t)}</span>
+        <span className="block text-s1 font-semibold text-testo-tenue">{succ ? 'Lezione successiva' : 'Lezione precedente'}</span>
+        <span className="block text-s2 font-bold text-testo break-words">{titoloBreve(t)}</span>
       </span>
-      {succ && <span aria-hidden="true" className="grid shrink-0 text-azione-testo"><Icona nome="avanti" size={20} /></span>}
+      {succ && <span aria-hidden="true" className="grid shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>}
     </button>
   );
 }

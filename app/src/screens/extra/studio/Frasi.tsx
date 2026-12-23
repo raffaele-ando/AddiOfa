@@ -24,10 +24,10 @@ const FILTRI: { id: FiltroFrasi; nome: string; icona: NomeIcona; attivo: string 
 const PAGINA = 40;
 
 // Stati vuoti: la causa in una riga; il foglio con la spunta quando non c'è nulla da ripassare (è una buona notizia)
-const VUOTI: Record<Exclude<FiltroFrasi, 'tutte'>, { titolo: string; testo: string; nome: string }> = {
-  preferite: { titolo: 'Nessuna preferita', testo: 'Tocca la stella accanto a una frase per salvarla.', nome: 'suggerimenti-consigli' },
+const VUOTI: Record<Exclude<FiltroFrasi, 'tutte'>, { titolo: string; testo: string; nome?: string }> = {
+  preferite: { titolo: 'Nessuna preferita', testo: 'Tocca la stella accanto a una frase per salvarla.' },
   'da-ripassare': { titolo: 'Niente da ripassare', testo: 'Qui compaiono le frasi che sbagli negli esercizi.', nome: 'documento-completato' },
-  'gia-note': { titolo: 'Nessuna frase imparata', testo: 'Compaiono quando rispondi bene più volte.', nome: 'documento-in-corso' },
+  'gia-note': { titolo: 'Nessuna frase imparata', testo: 'Compaiono quando rispondi bene più volte.' },
 };
 
 export default function Frasi() {
@@ -93,7 +93,7 @@ export default function Frasi() {
               </StatoVuoto>
             )
             : (
-              <StatoVuoto illustrazione={{ nome: VUOTI[filtro].nome }} titolo={VUOTI[filtro].titolo} testo={VUOTI[filtro].testo}>
+              <StatoVuoto illustrazione={VUOTI[filtro].nome ? { nome: VUOTI[filtro].nome! } : undefined} titolo={VUOTI[filtro].titolo} testo={VUOTI[filtro].testo}>
                 <Bottone variante="secondario" onClick={() => { setFiltro('tutte'); setQuante(PAGINA); }}>Vedi tutte le frasi</Bottone>
               </StatoVuoto>
             )

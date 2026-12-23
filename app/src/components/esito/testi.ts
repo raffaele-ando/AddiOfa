@@ -14,7 +14,8 @@ export function fraseDifferenza(d: number): string {
   return `${n} ${n === 1 ? 'risposta esatta' : 'risposte esatte'} ${d > 0 ? 'in più' : 'in meno'} della precedente`;
 }
 
-/** Le virgolette dritte attorno a una parola o a una frase («'more' …») diventano caporali; gli apostrofi (l'auto, students') restano. */
+/** Le virgolette dritte attorno a una parola o a una frase («'more' …») diventano caporali; gli apostrofi (l'auto, students') restano; i trattini dei suffissi non vanno a capo. */
 export function tipografiche(t: string): string {
-  return t.replace(/(^|[\s(\[—-])'((?:[^'\n]|'(?=\p{L})){1,80}?)'(?=$|[\s.,;:!?)\]—])/gu, '$1«$2»');
+  // il trattino di un suffisso («-ing», «-s») non si separa dalla sua parola a fine riga
+  return t.replace(/(^|[\s(«'"/])-(?=\p{L})/gu, '$1\u2011').replace(/(^|[\s(\[—\u2011-])'((?:[^'\n]|'(?=\p{L})){1,80}?)'(?=$|[\s.,;:!?)\]—])/gu, '$1«$2»');
 }

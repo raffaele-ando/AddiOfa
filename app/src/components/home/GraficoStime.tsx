@@ -71,7 +71,7 @@ export default function GraficoStime({ punti, onInfo }: { punti: PuntoStima[]; o
               {[SU, ALTO - GIU].map(y => (
                 <line key={y} x1="0" x2={W} y1={y} y2={y} strokeWidth="1" vectorEffect="non-scaling-stroke" className="stroke-tacca" opacity="0.7" />
               ))}
-              {n > 1 && <path d={linea} fill="none" style={{ stroke: 'var(--color-testo-tenue)' }} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
+              {n > 1 && <path d={linea} fill="none" style={{ stroke: 'var(--color-azione)' }} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
             </svg>
             {/* i punti sono tondi veri (non si deformano con la larghezza); l'ultimo ha l'anello della carta da 3 px */}
             {punti.map((_, i) => {

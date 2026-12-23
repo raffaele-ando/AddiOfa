@@ -26,6 +26,10 @@ for f in sorted(glob.glob(D + '*/*.svg')):
         return x.group(0)
     t = re.sub(r'#[0-9A-Fa-f]{6}\b', m, t)
     n = os.path.basename(f).split('.')[0]
+    if not scuro: t = t.replace('stroke="#DBE5F9"', 'stroke="#BFD4FA"')   # filo dei fogli visibile anche sul fondo
+    if n == 'mancato-superamento' and not scuro: t = t.replace('id="lembo" fill="#F8FAFE"', 'id="lembo" fill="#AFCCF9"')
+    if n in ('studio-inglese', 'piano-studi-bloccato'): t = re.sub('#6E98E2|#719DEF|#6D97E1', '#4B8EFE', t, flags=re.I)   # il blu del kit
+    if n == 'celebrazione': t = re.sub('#D73337|#F28B82|#F26A64', '#81B2FD', t, flags=re.I)   # una vittoria non ha rosso
     if n == 'attesa-caricamento':   # il corallo è il rischio: la clessidra è blu come «attesa»
         t = re.sub(r'#[0-9A-Fa-f]{6}\b', lambda x: ('#2B3C62' if hsl(x.group(0))[1] < .45 else '#4B8EFE' if hsl(x.group(0))[1] < .64 else '#81B2FD' if hsl(x.group(0))[1] < .8 else '#D1DEF9') if hsl(x.group(0))[2] > .15 and hsl(x.group(0))[0] * 360 < 45 else x.group(0), t)
     if n == 'quiz-test':            # la risposta scelta è blu: rossa sembrava sbagliata

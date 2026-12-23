@@ -96,8 +96,8 @@ export function useBadge(): BadgeValutato[] {
   return valutati;
 }
 
-/** I badge ottenuti sono blu, quelli di livello viola (il viola è il livello in tutta l'app). Il gruppo lo dice il titolo, non il colore: verde, ambra e corallo restano dei risultati. */
-export const TONO_GRUPPO: Record<GruppoBadge, Tono> = { studio: 'azione', simulazioni: 'azione', costanza: 'azione', livello: 'viola' };
+/** I badge ottenuti sono blu, anche quelli di livello: il viola è solo la sigla A1/A2/B1. Il gruppo lo dice il titolo, non il colore: verde, ambra e corallo restano dei risultati. */
+export const TONO_GRUPPO: Record<GruppoBadge, Tono> = { studio: 'azione', simulazioni: 'azione', costanza: 'azione', livello: 'azione' };
 
 /** Il segno di un badge: la SUA icona (una per badge, nel colore del gruppo) in una tessera. Nessuna illustrazione: quelle fanno altri mestieri.
  *  Da ottenere = tessera neutra, leggibile. */

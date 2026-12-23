@@ -206,7 +206,7 @@ export default function Profilo() {
           {LEGAL_TABS.map(t => <Riga key={t.id} icona={ICONE_LEGALI[t.id]} titolo={t.label} onClick={() => apriLegale(t.id)} />)}
         </GruppoRighe>
       </Sezione>
-      <p data-testo-ok className="mx-auto mt-6 max-w-[52ch] text-center text-s1 text-testo-tenue">{AVVERTENZA_INDIPENDENZA}</p>
+      <p data-testo-ok className="mx-auto mt-6 max-w-[52ch] text-balance text-center text-s1 text-testo-tenue">{AVVERTENZA_INDIPENDENZA}</p>
     </Pagina>
   );
 }

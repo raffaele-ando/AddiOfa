@@ -61,7 +61,7 @@ export default function Badge() {
       ]} />
 
       {prossimo && filtro !== 'ottenuti' && (
-        <Carta tono="azione" className="mt-4">
+        <Carta className="mt-4">
           <p className="text-s1 font-semibold text-testo-tenue">Il prossimo badge</p>
           <button type="button" onClick={() => { playTapSound(); setAperto(prossimo); }} className="brand-premibile mt-2 flex w-full items-center gap-3 text-left" aria-label={`${prossimo.titolo}: ${prossimo.avanzamento}`}>
             <span className="rounded-xl bg-superficie dark:bg-transparent"><IconaBadge b={prossimo} lato={56} /></span>

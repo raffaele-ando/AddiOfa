@@ -17,7 +17,7 @@ test('riga della differenza: neutra, con singolare e plurale', () => {
 });
 
 test('virgolette: le dritte diventano caporali, gli apostrofi restano', () => {
-  assert.equal(tipografiche("Con 'more': 'more interesting than'. '-er' va con aggettivi brevi."), 'Con «more»: «more interesting than». «-er» va con aggettivi brevi.');
+  assert.equal(tipografiche("Con 'more': 'more interesting than'. '-er' va con aggettivi brevi."), 'Con «more»: «more interesting than». «\u2011er» va con aggettivi brevi.');
   assert.equal(tipografiche("Dopo 'did' il verbo è base: 'Did he win?'."), 'Dopo «did» il verbo è base: «Did he win?».');
   assert.equal(tipografiche("Il possessivo 'the baker's' indica il negozio."), 'Il possessivo «the baker\'s» indica il negozio.');
   assert.equal(tipografiche("Don't e l'auto non cambiano; i students' books neppure."), "Don't e l'auto non cambiano; i students' books neppure.");

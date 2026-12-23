@@ -22,7 +22,7 @@ function RigaStorico({ voce, onApri }: { voce: VoceSfida; onApri: () => void }) 
   return (
     <Riga icona={giorno ? 'sfida-giorno' : 'sfide'} tono="azione" onClick={onApri}
       titolo={<span aria-label={aria} className="tabular-nums">{avv ? `${voce.corrette} – ${avv.corrette}` : `${voce.corrette}/${voce.totale}`}</span>}
-      sottotitolo={<span className="tabular-nums">{giorno ? 'Sfida del giorno' : avv ? `Duello con ${avv.nome}` : 'Duello'} · {dataBreve(voce.quando)} · {tempoBreve(voce.secondi)}</span>}
+      sottotitolo={<span className="tabular-nums">{giorno ? 'Sfida del giorno' : avv ? `Duello con ${avv.nome}` : 'Duello'} · <span className="whitespace-nowrap">{dataBreve(voce.quando)}</span> · <span className="whitespace-nowrap">{tempoBreve(voce.secondi)}</span></span>}
       destra={(
         <span className="flex shrink-0 items-center gap-1">
           {avv ? <PillolaEsito esito={confronta(voce, avv)} /> : !giorno ? <span className="inline-flex items-center gap-1 rounded-full bg-superficie-2 px-2 py-0.5 text-s1 font-bold text-testo-tenue"><Icona nome="stato-attesa" size={16} />In attesa</span> : null}
@@ -116,12 +116,12 @@ export default function Sfide() {
         <p data-testo-ok className="text-testo-tenue">Giochi le {DOMANDE_SFIDA} domande, poi mandi il link a chi vuoi sfidare.</p>
         <Campo className="mt-4" id="nome-sfida" etichetta="Il nome che vede il tuo amico" valore={nome} onCambia={v => { setNome(v); setErroreNome(null); }}
           segnaposto="Anche un soprannome" maxLength={NOME_MAX} errore={erroreNome} onInvio={iniziaDuello} />
-        <Bottone className="mt-4" icona="crea-link" onClick={iniziaDuello}>Gioca e crea il link</Bottone>
+        <Bottone className="mt-4 sm:max-w-none" icona="crea-link" onClick={iniziaDuello}>Gioca e crea il link</Bottone>
       </FoglioInfo>
       <FoglioInfo aperto={foglio === 'link'} onChiudi={() => setFoglio(null)} titolo="Ho ricevuto una sfida">
         <Campo id="link-sfida" etichetta="Il link della sfida" valore={link} onCambia={v => { setLink(v); setErroreLink(null); }}
           segnaposto="Incolla qui il link" errore={erroreLink} onInvio={apriLink} />
-        <Bottone className="mt-4" icona="avanti" disabled={!link.trim()} onClick={apriLink}>Apri la sfida</Bottone>
+        <Bottone className="mt-4 sm:max-w-none" icona="avanti" disabled={!link.trim()} onClick={apriLink}>Apri la sfida</Bottone>
         {!link.trim() && <p data-testo-ok className="mt-2 text-center text-s1 text-testo-tenue">Incolla il link che ti hanno mandato.</p>}
       </FoglioInfo>
     </SchedaProveSfide>

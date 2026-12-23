@@ -90,7 +90,7 @@ export default function CampoData({ valore, onCambia, anni, className }: { valor
             );
           })}
         </div>
-        <p data-testo-ok className="mt-3 text-s1 text-testo-tenue">Il giorno con il cerchio è oggi.</p>
+        <p data-testo-ok className="mt-3 text-s1 text-testo-tenue">Il giorno con il bordo è oggi.</p>
       </FoglioInfo>
     </>
   );

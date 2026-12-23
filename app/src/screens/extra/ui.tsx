@@ -125,7 +125,7 @@ export function Vuoto({ illustrazione, titolo, causa, azioni, pagina, className 
       {illustrazione && <span aria-hidden="true" className="mb-4 grid h-24 place-items-center"><Illustrazione nome={illustrazione} lato={96} /></span>}
       <h2 className="text-s3 font-bold text-testo text-balance">{titolo}</h2>
       {causa && <p data-testo-ok className="mt-1 max-w-[34ch] text-s2 leading-6 text-testo-tenue text-balance">{causa}</p>}
-      {azioni && <div className="mt-6 flex w-full max-w-[320px] flex-col gap-3">{azioni}</div>}
+      {azioni && <div className="mt-6 flex w-full max-w-[360px] flex-col gap-3">{azioni}</div>}
     </div>
   );
 }
@@ -213,7 +213,7 @@ export function Segmenti<T extends string>({ nome, voci, valore, onScegli, class
         const on = v.id === valore;
         return (
           <button key={v.id} type="button" role="radio" aria-checked={on} tabIndex={on ? 0 : -1} onClick={() => { if (!on) { playTapSound(); onScegli(v.id); } }}
-            className={cn('brand-premibile flex h-11 min-w-0 items-center justify-center gap-2 rounded-xl px-1 text-s2 transition-colors duration-100',
+            className={cn('brand-premibile flex h-11 min-w-0 items-center justify-center gap-2 rounded-lg px-1 text-s2 transition-colors duration-100',
               on ? 'bg-superficie font-bold text-azione-testo shadow-sm dark:bg-superficie-2 dark:shadow-none' : 'font-semibold text-testo-tenue')}>
             {v.icona && <Icona nome={v.icona} size={20} className="shrink-0 max-[399px]:hidden" />}
             <span className="truncate">{v.nome}</span>

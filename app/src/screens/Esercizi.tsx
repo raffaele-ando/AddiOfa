@@ -131,8 +131,9 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
 
           {sceltaArgomento && (
             <div className="mt-3 flex flex-col gap-3">
+              <span className="relative block">
               <select aria-label="Argomento" value={filtro} onChange={e => setFiltro(e.target.value)}
-                className="w-full min-h-12 appearance-none rounded-xl border border-bordo-campo bg-superficie px-4 text-s2 font-semibold text-testo">
+                className="w-full min-h-12 appearance-none rounded-xl border border-bordo-campo bg-superficie pl-4 pr-12 text-s2 font-semibold text-testo">
                 <option value="" disabled>Scegli un argomento</option>
                 <optgroup label="Categorie">
                   {categorie.map(c => <option key={`category:${c}`} value={`category:${c}`}>{c}</option>)}
@@ -144,8 +145,10 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
                   {argomenti.map(t => <option key={`topic:${t}`} value={`topic:${t}`}>{nomeArgomento(t)}</option>)}
                 </optgroup>
               </select>
+              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 grid place-items-center text-testo-tenue"><Icona nome="espandi" size={20} /></span>
+              </span>
               <button type="button" disabled={!filtro} onClick={() => { playTapSound(); avvia('category', filtro); }}
-                className="brand-premibile flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su hover:bg-azione-scuro disabled:border disabled:border-linea disabled:bg-superficie-2 disabled:text-testo-tenue">
+                className="brand-premibile flex h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su hover:bg-azione-scuro disabled:border disabled:border-linea disabled:bg-superficie-2 disabled:text-testo-tenue">
                 <Icona nome="studia" size={20} />Inizia con questo argomento
               </button>
               {!filtro && <p data-testo-ok className="text-center text-s1 text-testo-tenue">Scegli prima un argomento dall'elenco.</p>}

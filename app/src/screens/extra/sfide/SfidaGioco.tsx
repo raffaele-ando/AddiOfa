@@ -254,7 +254,7 @@ export default function SfidaGioco() {
           <p data-testo-ok className="mt-1 text-s2 text-testo-tenue">{aiuto}</p>
         </div>
         <div className="shrink-0 border-t border-linea px-4 sm:px-8 pt-3 pb-[max(16px,env(safe-area-inset-bottom))]">
-          <div className="contenuto-stretto"><Bottone icona={tipo === 'giorno' ? 'sfida-giorno' : 'sfide'} onClick={avvia}>Inizia la sfida</Bottone></div>
+          <div className="contenuto-stretto"><Bottone className="sm:mx-auto sm:flex" icona={tipo === 'giorno' ? 'sfida-giorno' : 'sfide'} onClick={avvia}>Inizia la sfida</Bottone></div>
         </div>
         <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Regole">{regole}</FoglioInfo>
       </div>

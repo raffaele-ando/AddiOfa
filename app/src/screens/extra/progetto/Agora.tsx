@@ -19,7 +19,7 @@ export default function Agora() {
       </p>
 
       <a href={AGORA_URL} target="_blank" rel="noopener noreferrer" onClick={() => playTapSound()}
-        className="brand-premibile mt-6 flex w-full min-h-12 items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su">
+        className="brand-premibile mx-auto mt-6 flex w-full sm:max-w-[360px] min-h-12 items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su">
         <Icona nome="instagram" size={20} />Apri su Instagram
       </a>
       <p data-testo-ok className="mt-2 text-center text-s1 text-testo-tenue">Si apre Instagram, fuori da AddiOFA. Qui non ci sono commenti.</p>

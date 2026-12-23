@@ -87,7 +87,7 @@ export function OpzioniCondivisione({ testo, url, mostraAnteprima = true }: { te
         <input id="condividi-link" ref={campo} readOnly value={url} onFocus={e => e.currentTarget.select()}
           className="h-12 min-w-0 rounded-xl border border-bordo-campo bg-superficie px-4 text-s1 font-semibold text-testo" />
         <button type="button" onClick={() => { playTapSound(); void copia(); }}
-          className="brand-premibile flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su">
+          className="brand-premibile flex min-h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su">
           <Icona nome="copia" size={20} />Copia il link
         </button>
         <p role="status" className="min-h-4 text-s1 font-bold text-alto-testo">{stato}</p>

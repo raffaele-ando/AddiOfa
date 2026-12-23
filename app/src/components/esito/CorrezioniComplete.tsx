@@ -62,7 +62,7 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
     <section aria-labelledby={`${idBase}-titolo`} className="text-left">
       <h3 id={`${idBase}-titolo`} className="text-s3 font-bold text-testo">Correzioni</h3>
 
-      <div role="tablist" aria-label="Filtra le correzioni" className="mt-3 grid grid-cols-2 gap-2"
+      <div role="tablist" aria-label="Filtra le correzioni" className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
         onKeyDown={e => {
           if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
           const i = FILTRI.findIndex(f => f.id === filtro);
@@ -77,7 +77,7 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
             <button key={f.id} type="button" role="tab" id={`${idBase}-${f.id}`} aria-selected={attivo} aria-controls={`${idBase}-pannello`} tabIndex={attivo ? 0 : -1}
               onClick={() => { playTapSound(); setFiltro(f.id); }}
               className={cn(
-                'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-3 text-s2 font-bold transition-colors duration-100',
+                'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-3 sm:px-4 text-s2 font-bold transition-colors duration-100',
                 attivo ? f.attivo : 'bg-superficie text-testo border-linea hover:bg-superficie-2'
               )}>
               <Icona nome={f.nome} size={20} />{f.aria}{' '}<span className="tabular-nums font-extrabold">{conteggi[f.id]}</span>

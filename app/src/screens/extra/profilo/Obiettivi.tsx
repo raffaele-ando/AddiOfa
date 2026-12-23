@@ -57,7 +57,7 @@ export default function Obiettivi() {
 
   return (
     <Pagina titolo="Obiettivi" indietro={indietro} destra={<PulsanteInfo onClick={() => setFoglio(true)} etichetta="Come funzionano gli obiettivi" />}>
-      <Carta tono={av.raggiunto ? 'alto' : 'azione'} className="mt-3">
+      <Carta className="mt-3">
         <div className="flex items-center gap-3">
           <span aria-hidden="true" className="shrink-0"><Illustrazione nome="obiettivo" gruppo="stati" lato={72} /></span>
           <div className="min-w-0 flex-1">

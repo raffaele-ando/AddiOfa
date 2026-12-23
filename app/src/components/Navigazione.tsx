@@ -23,7 +23,7 @@ export default function Navigazione({ attiva, onVai, onProfilo }: { attiva: Sche
   // Telefono e tablet: barra in basso. Da 1024 px la stessa barra sale in alto (order-first) con il marchio: uguale in tutte le schede, Home compresa.
   return (
     <nav aria-label="Sezioni" className="shrink-0 flex border-t border-linea bg-fondo pt-2 pb-[max(8px,env(safe-area-inset-bottom))] lg:order-first lg:h-16 lg:items-center lg:gap-1 lg:border-t-0 lg:border-b lg:px-8 lg:py-0">
-      <span className="hidden lg:mr-6 lg:block"><Marchio disposizione="orizzontale" altezza={28} /></span>
+      <span className="hidden lg:mr-6 lg:flex lg:items-center"><Marchio disposizione="orizzontale" altezza={28} /></span>
       {VOCI.map(({ id, nome, icona }) => {
         const on = id === attiva;
         return (
@@ -38,7 +38,7 @@ export default function Navigazione({ attiva, onVai, onProfilo }: { attiva: Sche
       })}
       {onProfilo && (
         <button type="button" onClick={() => { playTapSound(); onProfilo(); }} aria-label="Profilo"
-          className="brand-premibile ml-auto hidden h-11 w-11 place-items-center rounded-full lg:grid">
+          className="brand-premibile -mr-1 ml-auto hidden h-11 w-11 place-items-center rounded-full lg:grid">
           <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="profilo" size={20} /></span>
         </button>
       )}

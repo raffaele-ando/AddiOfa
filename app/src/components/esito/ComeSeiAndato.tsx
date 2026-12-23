@@ -36,7 +36,7 @@ function Righe({ gruppi, nome }: { gruppi: Gruppo[]; nome: (g: Gruppo) => string
             <span className="shrink-0 font-bold tabular-nums text-testo">{g.esatte}/{g.totale}</span>
           </div>
           <div className="mt-2" role="progressbar" aria-valuemin={0} aria-valuemax={g.totale} aria-valuenow={g.esatte} aria-label={`${nome(g)}: ${g.esatte} su ${g.totale}`}>
-            <Barra valore={Math.max(3, g.percento)} colore={COLORE_DATO} alta={8} />
+            <Barra valore={g.esatte > 0 ? Math.max(3, g.percento) : 0} colore={COLORE_DATO} alta={8} />
           </div>
         </li>
       ))}
@@ -78,7 +78,7 @@ export default function ComeSeiAndato({ righe }: { righe: RigaProva[] }) {
 /** Le due azioni sotto il risultato, uguali nell'esito e nel dettaglio: le correzioni (sotto, a un tocco) e una nuova prova. */
 export function AzioniEsito({ onCorrezioni, onNuova }: { onCorrezioni?: () => void; onNuova?: () => void }) {
   return (
-    <div className={cn('grid gap-3', onCorrezioni && onNuova && 'sm:grid-cols-2')}>
+    <div className={cn('grid gap-3', onCorrezioni && onNuova ? 'sm:max-w-[732px] sm:grid-cols-2' : 'sm:max-w-[360px]')}>
       {onCorrezioni && <button type="button" onClick={() => { playTapSound(); onCorrezioni(); }}
         className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro">
         <Icona nome="correzioni" size={20} />Vedi le correzioni

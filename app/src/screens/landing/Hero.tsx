@@ -31,7 +31,7 @@ export default function Hero({ onStart, onSkip }: { onStart(): void; onSkip(): v
           <h1 id="t-hero" data-testo-ok className="mt-3 text-s5 font-extrabold tracking-[-0.03em] text-testo text-balance sm:text-s6 lg:text-s6 xl:text-s6">
             Scopri a che punto sei <span className="text-azione">con l’OFA di inglese.</span>
           </h1>
-          <p data-testo-ok className="mt-4 max-w-[26rem] text-s2 font-medium leading-6 text-testo-tenue sm:text-s3">
+          <p data-testo-ok className="mt-4 max-w-[26rem] text-s2 font-medium leading-6 text-testo-tenue sm:text-s3 lg:text-testo">
             In 3 minuti. Poi ripassi solo ciò che sbagli e provi il test vero: {EXAM.questions} domande, {EXAM.minutes} minuti.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">

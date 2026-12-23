@@ -537,7 +537,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {!showHint ? (
                   <button onClick={() => { playTapSound(); setShowHint(true); }}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-azione-tinta px-4 font-bold text-azione-testo transition-colors duration-100">
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-azione-tinta px-4 text-s2 font-bold text-azione-testo transition-colors duration-100">
                     <Icona nome="suggerimento" size={20} />Suggerimento
                   </button>
                 ) : (
@@ -711,7 +711,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
         <div className="contenuto-stretto px-4 py-4 flex flex-col gap-4">
           <div className="flex flex-col items-center text-center">
-            <span aria-hidden="true" className="grid place-items-center"><Illustrazione nome="celebrazione-fiocco" lato={96} /></span>
+            <span aria-hidden="true" className="grid place-items-center"><Illustrazione nome={totale > 0 && corrette / totale >= 25 / 30 ? 'celebrazione-fiocco' : 'documento-completato'} lato={96} /></span>
             <h2 ref={titoloFine} tabIndex={-1} className="mt-1 text-s3 font-bold text-testo outline-none">Sessione completata</h2>
             <p role="img" aria-label={`${corrette} giuste su ${totale} al primo tentativo`} className="mt-1 text-s6 font-extrabold tabular-nums text-testo">
               {corrette}<span className="text-s4 font-bold text-testo-tenue">/{totale}</span>
@@ -731,7 +731,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
               <span aria-hidden className={parola}>Da riprendere</span>
             </div>
             <div role="group" aria-label={`Tempo ${mm}:${ss}`} className={tessera}>
-              <span className="w-9 h-9 rounded-full flex items-center justify-center bg-medio-tinta text-medio-testo"><Icona nome="tempo" size={20} /></span>
+              <span className="w-9 h-9 rounded-full flex items-center justify-center bg-superficie-2 text-testo-tenue"><Icona nome="tempo" size={20} /></span>
               <span aria-hidden className="text-s4 font-extrabold tabular-nums leading-none text-testo">{mm}:{ss}</span>
               <span aria-hidden className={parola}>Tempo</span>
             </div>
@@ -740,20 +740,20 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
           {gruppo > 0 && (
             <section aria-label={`Domande imparate: prima ${prima}, ora ${dopo}, su ${gruppo}`} className="rounded-2xl border border-linea bg-superficie p-4">
               <div className="flex items-center justify-between gap-3">
-                <h3 className="flex items-center gap-2 text-s2 font-bold text-testo"><span className="grid text-alto-numero"><Icona nome="stato-imparata" size={20} /></span>Domande imparate</h3>
+                <h3 className="flex items-center text-s3 font-bold text-testo">Domande imparate</h3>
                 {differenza !== 0 && (
-                  <span className={cn('inline-flex items-center rounded-full text-s1 font-bold px-2 py-1 tabular-nums', differenza > 0 ? 'bg-alto-tinta text-alto-testo' : 'bg-basso-tinta text-basso-testo')}>
+                  <span className={cn('inline-flex items-center rounded-full text-s1 font-bold px-2 py-1 tabular-nums', differenza > 0 ? 'bg-azione-tinta text-azione-testo' : 'bg-superficie-2 text-testo-tenue')}>
                     {differenza > 0 ? '+' : '−'}{Math.abs(differenza)}
                   </span>
                 )}
               </div>
-              <div className="mt-3 flex items-end justify-center gap-5 tabular-nums">
+              <div className="mt-3 flex items-end justify-center gap-4 tabular-nums">
                 <div className="text-center"><div className="text-s5 font-extrabold leading-none text-testo-tenue">{prima}</div><div className={cn(parola, 'mt-1')}>Prima</div></div>
                 <span className="grid mb-5 text-testo-tenue"><Icona nome="avanti" size={24} /></span>
-                <div className="text-center"><div className="text-s5 font-extrabold leading-none text-alto-numero">{dopo}</div><div className={cn(parola, 'mt-1')}>Ora, su {gruppo}</div></div>
+                <div className="text-center"><div className="text-s5 font-extrabold leading-none text-testo">{dopo}</div><div className={cn(parola, 'mt-1')}>Ora, su {gruppo}</div></div>
               </div>
               <div className="mt-3 relative h-3 rounded-full bg-tacca overflow-hidden" role="presentation">
-                <div className="absolute inset-y-0 left-0 rounded-full bg-alto" style={{ width: `${pc(dopo)}%` }} />
+                <div className="absolute inset-y-0 left-0 rounded-full bg-azione" style={{ width: `${pc(dopo)}%` }} />
                 <div className="absolute inset-y-0 w-0.5 bg-testo" style={{ left: `${pc(prima)}%` }} aria-hidden />
               </div>
             </section>
@@ -761,7 +761,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
 
           {daRiprendere.length > 0 && (
             <section aria-labelledby="titolo-da-riprendere" className="rounded-2xl border border-linea bg-superficie p-4 text-left">
-              <h3 id="titolo-da-riprendere" className="mb-2 flex items-center gap-2 text-s2 font-bold text-testo"><span className="grid text-basso-numero"><Icona nome="stato-da-ripassare" size={20} /></span>Da riprendere</h3>
+              <h3 id="titolo-da-riprendere" className="mb-2 text-s3 font-bold text-testo">Da riprendere</h3>
               <ul data-testo-ok className="divide-y divide-linea">
                 {daRiprendere.slice(0, 5).map(d => (
                   <li key={d.id} className="py-2 first:pt-0 last:pb-0">

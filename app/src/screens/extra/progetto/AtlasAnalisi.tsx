@@ -82,7 +82,7 @@ export default function AtlasAnalisi() {
                 <p className="mb-2 inline-flex items-center gap-1 rounded-full bg-superficie-2 px-2 py-0.5 text-s1 font-semibold text-testo-tenue"><Icona nome="stato-attenzione" size={16} />Stima provvisoria</p>
               )}
               <div data-testo-ok>
-                <StimaSezione stima={stima} livello={an.livelloStima ?? livelloDi(stima.p)} />
+                <div className="mx-auto w-full max-w-[340px]"><StimaSezione stima={stima} livello={an.livelloStima ?? livelloDi(stima.p)} /></div>
                 <RigaIntervallo intervallo={stima.intervallo} className="mt-2" />
               </div>
               <p data-testo-ok className="mt-2 text-center text-s1 text-testo-tenue">{dettaglio}: si basa su {stima.risposte} risposte tra test di livello e simulazioni.</p>

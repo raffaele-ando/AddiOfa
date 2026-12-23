@@ -30,7 +30,7 @@ function Podio({ righe }: { righe: RigaClassifica[] }) {
             <Avatar nome={r.nome} grande={pos === 0} io={r.io} />
             <p className="mt-1 max-w-full truncate text-s1 font-bold text-testo">{r.nome}</p>
             <p className="text-s1 font-semibold tabular-nums text-testo-tenue">{suDieci(r.percentuale)}</p>
-            <div className={cn('mt-2 flex w-full items-start justify-center rounded-t-xl pt-1 text-s3 font-extrabold', alt[pos], pos === 0 ? 'border-t-2 border-oro bg-medio-tinta text-medio-testo' : 'bg-superficie-2 text-testo-tenue')}>
+            <div className={cn('mt-2 flex w-full items-start justify-center rounded-t-xl pt-1 text-s3 font-extrabold', alt[pos], pos === 0 ? 'border-t-2 border-oro bg-superficie-2 text-testo' : 'bg-superficie-2 text-testo-tenue')}>
               {pos + 1}
               <span className="sr-only">° posto</span>
             </div>
@@ -72,7 +72,7 @@ export default function Classifica() {
       ) : (
         <div className="mt-4 flex flex-col gap-3">
           {/* La tua posizione (concept 30.14): un numero vero, calcolato qui. */}
-          <Carta tono="azione">
+          <Carta>
             <div role="status" aria-label={`La tua posizione: ${mia + 1} su ${righe.length}`}>
               <p aria-hidden className="text-s1 font-semibold text-testo-tenue">La tua posizione</p>
               <p aria-hidden className="text-s5 font-extrabold tabular-nums text-testo">{mia + 1}<span className="text-s2 font-bold text-testo-tenue"> su {righe.length}</span></p>
@@ -91,7 +91,7 @@ export default function Classifica() {
                       <span className="block truncate text-s2 font-bold text-testo">{r.io ? `${r.nome} (tu)` : r.nome}</span>
                       <span className="flex items-center gap-3 text-s1 tabular-nums text-testo-tenue">
                         <span role="img" aria-label={`${r.duelli} duelli`} className="inline-flex items-center gap-1"><Icona nome="sfide" size={16} />{r.duelli} {r.duelli === 1 ? 'duello' : 'duelli'}</span>
-                        <span role="img" aria-label={`Tempo medio ${tempoBreve(r.secondiMedi)}`} className="inline-flex items-center gap-1 text-medio-testo"><Icona nome="tempo" size={16} />{tempoBreve(r.secondiMedi)}</span>
+                        <span role="img" aria-label={`Tempo medio ${tempoBreve(r.secondiMedi)}`} className="inline-flex items-center gap-1"><Icona nome="tempo" size={16} />{tempoBreve(r.secondiMedi)}</span>
                       </span>
                     </span>
                     <span className="block text-s3 font-extrabold tabular-nums text-testo" aria-label={`media ${suDieci(r.percentuale)} risposte giuste`}>{suDieci(r.percentuale)}</span>

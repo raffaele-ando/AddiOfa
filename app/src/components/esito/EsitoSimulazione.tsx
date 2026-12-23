@@ -55,7 +55,7 @@ export default function EsitoSimulazione({ format, result, questions, answers, e
   return (
     <div className="relative h-full w-full overflow-hidden bg-fondo transition-colors duration-100">
       <div className="h-full overflow-y-auto scrollbar-hide">
-        <div className="contenuto px-4 sm:px-8 pt-[max(12px,env(safe-area-inset-top))] pb-8 flex flex-col gap-4">
+        <div className="contenuto px-4 sm:px-8 pt-[max(12px,env(safe-area-inset-top))] pb-8 flex flex-col gap-3">
           <header className="flex items-center gap-1 min-h-11">
             <button type="button" onClick={() => { playTapSound(); onExit(); }} aria-label="Indietro" className="brand-premibile -ml-3 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo">
               <Icona nome="indietro" size={24} />

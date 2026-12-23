@@ -59,7 +59,7 @@ export default function Noi() {
 
   return (
     <Pagina titolo={ECOSYSTEM.rankingName}>
-      <Testata nome="successo" />
+      {stato === 'aderito' && <Testata nome="successo" />}
 
       {!acc.controllo && (
         <Nota tono={stato === 'aderito' ? 'riuscito' : 'neutro'} className="mt-4">

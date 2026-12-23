@@ -79,7 +79,7 @@ export default function SfidaAccetta() {
   const proprio = voci.find(v => v.id === idVoce('duello', dati.seme, 'sfidante'));
 
   if (mioSuo || (proprio && dati.tipo === 'd')) {
-    return <Messaggio tono="azione" illustrazione="attesa" titolo="Questa è una tua sfida" testo="L'hai creata tu: la gioca chi la riceve."
+    return <Messaggio tono="azione" illustrazione="attesa-caricamento" titolo="Questa è una tua sfida" testo="L'hai creata tu: la gioca chi la riceve."
       azione={proprio && <Bottone icona="correzioni" onClick={() => vai('sfida-risultato', { voce: proprio.id })}>Vedi il tuo risultato</Bottone>} />;
   }
   if (giaGiocata) {

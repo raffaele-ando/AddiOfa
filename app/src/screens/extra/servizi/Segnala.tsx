@@ -42,13 +42,13 @@ function BloccoTesto({ testo, id }: { testo: string; id: string }) {
       <textarea id={id} data-testo-ok readOnly value={testo} rows={Math.min(9, testo.split('\n').length + 1)} onFocus={e => e.currentTarget.select()}
         className="w-full resize-none rounded-xl border border-bordo-campo bg-superficie p-3 text-s1 text-testo" />
       <button type="button" onClick={async () => { playTapSound(); setEsito((await copiaTesto(testo)) ? 'ok' : 'no'); }}
-        className="brand-premibile mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su">
+        className="brand-premibile mt-2 flex min-h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su">
         <Icona nome={esito === 'ok' ? 'stato-ok' : 'copia'} size={20} />{esito === 'ok' ? 'Copiato' : 'Copia il testo'}
       </button>
       {esito === 'no' && <p className="mt-2 inline-flex items-center gap-1 text-s1 text-testo-tenue" role="status"><Icona nome="stato-attenzione" size={16} />Selezionalo a mano</p>}
       {mailto && (
         <a href={mailto} onClick={() => playTapSound()}
-          className="brand-premibile mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 py-3 text-s2 font-bold text-azione-testo">
+          className="brand-premibile mt-2 flex min-h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 py-3 text-s2 font-bold text-azione-testo">
           <Icona nome="segnala" size={20} />Manda per email
         </a>
       )}
@@ -93,7 +93,7 @@ export default function Segnala() {
           </div>
           <div className="mt-1 flex flex-col gap-3">
             <button type="button" onClick={() => { playTapSound(); setFatta(null); }}
-              className="brand-premibile flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 py-3 text-s2 font-bold text-testo"><Icona nome="segnala" size={20} />Un'altra segnalazione</button>
+              className="brand-premibile flex min-h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 py-3 text-s2 font-bold text-testo"><Icona nome="segnala" size={20} />Un'altra segnalazione</button>
           </div>
         </div>
       ) : (
@@ -137,7 +137,7 @@ export default function Segnala() {
           </div>
           <div className="mt-3">
             <BottoneAzione disabled={!testoValido(testo)} icona={<Icona nome="segnala" size={20} />} onClick={invia}>Prepara il testo</BottoneAzione>
-            <p data-testo-ok className="mt-2 text-center text-s1 text-testo-tenue">{testoValido(testo) ? 'Non parte da sola: al passo dopo la mandi tu per email.' : `Scrivi almeno ${LUNGHEZZA_MIN} caratteri per preparare il testo.`}</p>
+            <p data-testo-ok className="mt-2 text-center text-s1 text-testo-tenue sm:text-left">{testoValido(testo) ? 'Non parte da sola: al passo dopo la mandi tu per email.' : `Scrivi almeno ${LUNGHEZZA_MIN} caratteri per preparare il testo.`}</p>
           </div>
         </>
       )}

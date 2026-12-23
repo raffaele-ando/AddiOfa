@@ -114,7 +114,7 @@ export default function SfidaRisultato() {
               <p aria-hidden className="text-s5 font-extrabold tabular-nums text-testo">{voce.corrette}<span className="text-s3 font-bold text-testo-tenue">/{voce.totale}</span></p>
               <p aria-hidden className="mt-1 text-s2 font-semibold text-testo-tenue"><Tempo secondi={voce.secondi} /> / {tempoBreve(SECONDI_SFIDA)}</p>
             </div>
-            {duello ? <Illustrazione nome="attesa" lato={96} /> : tonoGiorno === 'alto' ? <Illustrazione nome="celebrazione-fiocco" lato={96} /> : null}
+            {duello ? <Illustrazione nome="attesa-caricamento" lato={96} /> : <Illustrazione nome={tonoGiorno === 'alto' ? 'celebrazione-fiocco' : 'documento-completato'} lato={96} />}
           </Carta>
         )}
 

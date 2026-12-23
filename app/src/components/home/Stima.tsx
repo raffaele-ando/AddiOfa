@@ -21,8 +21,8 @@ export function StimaSezione({ stima, livello, onInfo }: { stima: Stima | null; 
 // Classi scritte per intero (Tailwind non legge nomi composti). Fondo neutro come le altre card: il colore sta solo nel tondo dell'icona.
 const FASCIA: Record<ChiaveBanner, { icona: NomeIcona; fondo: string; glifo: string }> = {
   nuovo: { icona: 'stato-nuovo', fondo: 'bg-superficie', glifo: 'bg-azione text-azione-su' },
-  partenza: { icona: 'stato-attenzione', fondo: 'bg-superficie', glifo: 'bg-basso-pieno text-basso-su' },
-  margine: { icona: 'stato-attenzione', fondo: 'bg-superficie', glifo: 'bg-basso-pieno text-basso-su' },
+  partenza: { icona: 'stato-da-ripassare', fondo: 'bg-superficie', glifo: 'bg-basso-pieno text-basso-su' },
+  margine: { icona: 'stato-da-ripassare', fondo: 'bg-superficie', glifo: 'bg-basso-pieno text-basso-su' },
   soglia: { icona: 'progressi', fondo: 'bg-superficie', glifo: 'bg-medio-pieno text-medio-su' },
   strada: { icona: 'stato-ok', fondo: 'bg-superficie', glifo: 'bg-alto-pieno text-alto-su' },
 };

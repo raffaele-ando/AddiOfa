@@ -233,12 +233,10 @@ input:not([type='checkbox']):not([type='radio']):not(.bg-transparent):focus-visi
 }
 .vetro-forte { background: var(--landing-vetro-forte); }
 
-/* Guscio (components/Layout.tsx): la stessa colonna per TUTTE le schermate. Telefono: tutta la finestra; da 640 px (tablet) fino a 720 px, così
-   a 768 px la larghezza si usa; da 1024 px 960 px (la Home a due colonne, le altre pagine con lo stesso margine sinistro).
+/* Guscio (components/Layout.tsx): la stessa colonna per TUTTE le schermate. Telefono: tutta la finestra; anche il tablet, con margini di 32 px; da 1024 px 960 px (la Home a due colonne, le altre pagine con lo stesso margine sinistro).
    --contenuto: il contenuto delle pagine riempie la colonna (stessi margini ovunque); --contenuto-stretto: i passi a tutto schermo
    (test, allenamento, simulazione, sfide, pagine legali) stanno in 640 px al centro, per leggere e toccare comodi. */
 :root { --colonna: 100%; --contenuto: 100%; --contenuto-stretto: 640px; }
-@media (min-width: 640px) { :root { --colonna: 720px; } }
 @media (min-width: 1024px) { :root { --colonna: 960px; } }
 .contenuto { width: 100%; margin-inline: auto; max-width: var(--contenuto); }
 .contenuto-stretto { width: 100%; margin-inline: auto; max-width: var(--contenuto-stretto); }
