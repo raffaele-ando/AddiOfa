@@ -86,7 +86,7 @@ export function AzioniEsito({ onCorrezioni, onNuova }: { onCorrezioni?: () => vo
       {onNuova && (
         <button type="button" onClick={() => { playTapSound(); onNuova(); }}
           className={cn('flex min-h-12 items-center justify-center gap-2 rounded-xl text-s2 font-bold transition-colors duration-100', onCorrezioni ? 'border border-tacca bg-superficie text-testo hover:bg-superficie-2' : 'bg-azione text-azione-su hover:bg-azione-scuro')}>
-          <Icona nome="riprova" size={20} />Fai un'altra simulazione
+          <Icona nome="simulazioni" size={20} />Fai un'altra simulazione
         </button>
       )}
     </div>

@@ -254,7 +254,7 @@ export default function SfidaGioco() {
           <p data-testo-ok className="mt-1 text-s2 text-testo-tenue">{aiuto}</p>
         </div>
         <div className="shrink-0 border-t border-linea px-4 sm:px-8 pt-3 pb-[max(16px,env(safe-area-inset-bottom))]">
-          <div className="contenuto-stretto"><Bottone icona={tipo === 'giorno' ? 'sfida-giorno' : 'duello'} onClick={avvia}>Inizia la sfida</Bottone></div>
+          <div className="contenuto-stretto"><Bottone icona={tipo === 'giorno' ? 'sfida-giorno' : 'sfide'} onClick={avvia}>Inizia la sfida</Bottone></div>
         </div>
         <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Regole">{regole}</FoglioInfo>
       </div>
@@ -284,7 +284,7 @@ export default function SfidaGioco() {
         onEsci={() => { if (Object.keys(risposte).length > 0) setConferma('esci'); else esci(); }}
         onConsegna={() => (rimaste > 0 ? setConferma('consegna') : void consegna())}
         etichettaEsci="Esci dalla sfida"
-        etichetta={<span className="inline-flex items-center gap-2"><Icona nome={tipo === 'giorno' ? 'sfida-giorno' : 'duello'} size={16} />{titoloSfida}</span>} />
+        etichetta={<span className="inline-flex items-center gap-2"><Icona nome={tipo === 'giorno' ? 'sfida-giorno' : 'sfide'} size={16} />{titoloSfida}</span>} />
       {dialogo}
     </div>
   );

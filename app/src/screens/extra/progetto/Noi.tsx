@@ -23,7 +23,7 @@ const TESTO_STATO: Record<StatoNoi, { titolo: string; testo: string }> = {
 };
 
 type Dati = { fase: 'carico' } | { fase: 'ok'; classifica: Leaderboard } | { fase: 'errore'; testo: string };
-const MEDAGLIA = ['bg-medio-pieno text-medio-su', 'bg-testo-tenue text-azione-su', 'bg-basso-pieno text-basso-su'];
+const MEDAGLIA = ['bg-oro text-azione-su', 'bg-testo-tenue text-azione-su', 'bg-superficie-2 text-testo'];
 
 export default function Noi() {
   const { appState, aggiorna, vai } = useExtra();

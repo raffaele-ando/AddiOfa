@@ -20,7 +20,7 @@ function RigaStorico({ voce, onApri }: { voce: VoceSfida; onApri: () => void }) 
   const giorno = voce.tipo === 'giorno';
   const aria = giorno ? `Sfida del giorno, ${dataBreve(voce.quando)}` : avv ? `Duello con ${avv.nome}, ${dataBreve(voce.quando)}` : `Duello in attesa, ${dataBreve(voce.quando)}`;
   return (
-    <Riga icona={giorno ? 'sfida-giorno' : 'duello'} tono="azione" onClick={onApri}
+    <Riga icona={giorno ? 'sfida-giorno' : 'sfide'} tono="azione" onClick={onApri}
       titolo={<span aria-label={aria} className="tabular-nums">{avv ? `${voce.corrette} – ${avv.corrette}` : `${voce.corrette}/${voce.totale}`}</span>}
       sottotitolo={<span className="tabular-nums">{giorno ? 'Sfida del giorno' : avv ? `Duello con ${avv.nome}` : 'Duello'} · {dataBreve(voce.quando)} · {tempoBreve(voce.secondi)}</span>}
       destra={(

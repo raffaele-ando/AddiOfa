@@ -13,7 +13,7 @@
   "messaggi": "message-square",
   "stato-vinto": "circle-arrow-up",
   "stato-perso": "circle-arrow-down",
-  "stato-attesa": "ellipsis",
+  "stato-attesa": "clock-fading",
   "stato-link-rotto": "link-2-off",
   "stato-primo": "medal",
   "espandi": "chevron-down",

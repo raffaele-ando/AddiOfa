@@ -594,7 +594,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
                     className={cn('flex h-16 flex-col items-center justify-center gap-1 rounded-xl border-[1.5px] text-s1 font-bold transition-colors duration-100',
                       // spenti (prima di scegliere) restano leggibili: testo tenue pieno, niente trasparenza
                       daControllare ? cn(f.pronto, 'text-testo') : 'border-linea bg-superficie-2 text-testo-tenue')}>
-                    <BarreFiducia livello={f.livello} className={f.colore} />{f.nome}
+                    <BarreFiducia livello={f.livello} className={daControllare ? f.colore : undefined} />{f.nome}
                   </button>
                 ))}
               </div>

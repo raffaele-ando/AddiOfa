@@ -14,7 +14,7 @@ export default function PiePagina({ onOpenLegal }: { onOpenLegal: (s: LegalSecti
       <Colonna className="flex flex-col items-center gap-3 py-8 text-center lg:flex-row lg:items-center lg:justify-between lg:text-left">
         <div className="flex flex-col items-center gap-2 lg:items-start">
           <Marchio disposizione="orizzontale" altezza={24} />
-          <p data-testo-ok className="max-w-[52ch] text-s1 text-testo-tenue">{AVVERTENZA_INDIPENDENZA}</p>
+          <p data-testo-ok className="max-w-[52ch] text-balance text-s1 text-testo-tenue">{AVVERTENZA_INDIPENDENZA}</p>
         </div>
         <nav aria-label="Informazioni legali" className="flex flex-wrap items-center justify-center gap-x-1">
           {LEGAL_TABS.map(t => (

@@ -10,7 +10,7 @@
   "modo-punti-deboli": "crosshair",
   "modo-blitz": "zap",
   "modo-richiamo": "brain",
-  "modo-argomento": "target",
+  "modo-argomento": "list-tree",
   "serie": "flame",
   "suggerimento": "lightbulb",
   "riprova": "rotate-ccw",
@@ -26,7 +26,6 @@
   "stato-da-iniziare": "circle",
   "stato-da-ripassare": "refresh-cw",
   "stato-risposta-giusta": "check",
-  "stato-risposta-sbagliata": "circle-x",
   "opzioni": "layout-list",
   "teoria-regola": "book-text",
   "teoria-esempi": "quote"

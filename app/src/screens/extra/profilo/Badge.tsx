@@ -20,7 +20,7 @@ function SchedaBadge({ b, onApri }: { b: BadgeValutato; onApri: () => void }) {
         <span className="relative grid h-16 w-16 shrink-0 place-items-center" aria-hidden="true">
           <IconaBadge b={b} lato={56} />
           {b.sbloccato
-            ? <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full border-2 border-superficie bg-alto-pieno text-alto-su"><Icona nome="stato-ok" size={16} /></span>
+            ? <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full border-2 border-superficie bg-azione text-azione-su"><Icona nome="stato-ok" size={16} /></span>
             : null}
         </span>
         <h3 className="mt-1 line-clamp-3 text-s1 font-bold text-testo">{b.titolo}</h3>

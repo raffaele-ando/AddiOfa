@@ -29,17 +29,20 @@ Pesi: 400 prosa, 600 etichette e righe, 700 titoli e pulsanti, 800 titolo di pag
 - Pulsanti: 48 px con testo s2; 56 px con testo s3 solo per l'azione unica di una schermata intera. Area di tocco mai sotto 44 px.
 
 ## Colore: un ruolo, un colore
-- **Fondi**: chiaro #F7F9FD; scuro grigio neutro (#121212, card #1C1C1E, interno #2A2A2D). Nel tema scuro nessun fondo, tinta o bordo è blu.
-- **Blu**: azioni, scelta, avanzamento e tutti i dati, comprese le barre di accuratezza di argomenti, aree e livelli (il numero sta accanto).
-- **Rosso, giallo, verde**: solo un esito: probabilità (`livelloDi`, 40 e 70), punteggio di una simulazione, risposta giusta o sbagliata, tempo che scade. Sempre con parola o forma. Mai come fondo di una card.
+Palette «Grafite», scelta dall'utente fra tre provate sulle schermate vere (`prove-colore/`). Valori in `app/src/index.css`; la prova `sistema-design.test.ts` controlla le regole di questa sezione.
+- **Superfici**: chiaro #F5F6F8, card bianca, interno #EEEFF3; scuro #1B1C1D, #272829, #353537. In scuro la profondità si fa con superfici più chiare, non con ombre [Material, Apple]. Un grigio solo, con una tinta appena percettibile [Refactoring UI, Radix]: mai un fondo o un bordo blu. Fa eccezione, in chiaro, l'azzurro tenue della card con l'azione principale della pagina (una per schermata).
+- **Blu**: azioni, scelta, avanzamento e tutti i dati, comprese le barre di argomenti, aree e livelli, con il numero accanto. Una lezione imparata e un badge ottenuto sono avanzamento: blu.
+- **Rosso, ambra, verde**: solo un esito: probabilità (`livelloDi`, 40 e 70), punteggio di una simulazione, risposta giusta o sbagliata, tempo che scade. Stessa intensità percepita fra loro (OKLCH), meno saturi in scuro perché non vibrino [Material]. Sempre con parola o forma [WCAG 1.4.1]. Mai come fondo di una card.
+- **Ambra e non giallo**: sul bianco il giallo si ferma a circa 1,9:1; l'ambra #D57703 arriva a 3,25:1 [WCAG 1.4.11]. In chiaro il numero della fascia media ha il colore del testo e l'ambra sta nel segno; in scuro anche il numero è ambra.
 - **Un solo rosso** per errore, cancellazione e risultato sotto la soglia: la parola e l'icona dicono quale.
-- **Il giallo non fa mai da testo**: nella fascia media il numero ha il colore del testo; il giallo sta in barra, punto o icona.
-- **Oro** (`oro`): coppa, medaglia, primo posto. **Viola**: solo il livello A1/A2/B1.
-- Contrasto: testo 4,5:1; testo grande, icone e segni dei grafici 3:1. Sopra una tinta la tessera è bianca (`superficie`).
+- **Oro** (`oro`): coppa, medaglia, primo posto. **Viola**: solo la sigla del livello A1/A2/B1, mai una barra.
+- Contrasto minimo: testo 4,5:1 [WCAG 1.4.3]; testo grande, icone e segni dei grafici 3:1 [WCAG 1.4.11].
+
+Fonti del colore: [Material, tema scuro](https://m2.material.io/design/color/dark-theme), [Apple, Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode.md), [Radix](https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette), [Refactoring UI](https://www.refactoringui.com/previews/building-your-color-palette), [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
 ## Illustrazioni
 - Un solo kit (`kit-blu`). Spiegano o segnano un momento: onboarding, stato vuoto, errore, fine sessione, risultato, traguardo, azione principale di una pagina. Mai per riempire, mai nelle righe, nelle impostazioni o durante una domanda.
 - Tre misure: 72 (card), 96 (stato vuoto), 160 e oltre (onboarding, esito).
-- Forme piene, tre toni di blu più giallo; rosso solo per il rischio, verde solo per il riuscito, gli stessi dell'app; nel tema scuro i fogli sono grigi. Niente grigi ardesia né viola. I fogli bianchi hanno un filo azzurro visibile su fondo chiaro.
+- Forme piene, tre toni di blu più ambra; rosso solo per il rischio, verde solo per il riuscito, gli stessi dell'app; nel tema scuro i fogli sono grigi. Niente grigi ardesia né viola. I fogli bianchi hanno un filo azzurro visibile su fondo chiaro.
 
 Fonti: Material (griglia 8/4, margini 16, tocco 48), Apple (tocco 44), WCAG 2.2 (contrasto), Atlassian, SAP Fiori, Wikimedia Codex e NN/g (illustrazioni). Indirizzi in `docs/lavoro/revisione-design/PIANO.md`.

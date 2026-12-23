@@ -25,9 +25,9 @@ const PAGINA = 40;
 
 // Stati vuoti: la causa in una riga; il foglio con la spunta quando non c'è nulla da ripassare (è una buona notizia)
 const VUOTI: Record<Exclude<FiltroFrasi, 'tutte'>, { titolo: string; testo: string; nome: string }> = {
-  preferite: { titolo: 'Nessuna preferita', testo: 'Tocca la stella accanto a una frase per salvarla.', nome: 'ricerca-scintille' },
+  preferite: { titolo: 'Nessuna preferita', testo: 'Tocca la stella accanto a una frase per salvarla.', nome: 'suggerimenti-consigli' },
   'da-ripassare': { titolo: 'Niente da ripassare', testo: 'Qui compaiono le frasi che sbagli negli esercizi.', nome: 'documento-completato' },
-  'gia-note': { titolo: 'Nessuna frase imparata', testo: 'Compaiono quando rispondi bene più volte.', nome: 'ricerca-scintille' },
+  'gia-note': { titolo: 'Nessuna frase imparata', testo: 'Compaiono quando rispondi bene più volte.', nome: 'documento-in-corso' },
 };
 
 export default function Frasi() {

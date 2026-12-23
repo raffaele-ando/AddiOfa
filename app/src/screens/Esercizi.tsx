@@ -97,7 +97,7 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
           <TestataScheda titolo="Esercizi" onProfilo={() => (onOpenProfilo ? onOpenProfilo() : onOpenExtra?.('profilo'))} />
 
           {/* L'unica azione primaria: titolo, che cosa fa, ▶ Inizia. L'illustrazione sta a destra, piccola */}
-          <section aria-labelledby="titolo-consigliato" className="mt-4 rounded-2xl border border-azione/30 bg-azione-tinta p-4 dark:border-azione/45 dark:bg-superficie">
+          <section aria-labelledby="titolo-consigliato" className="mt-4 rounded-2xl border border-azione/30 bg-azione-tinta p-4 dark:border-linea dark:bg-superficie">
             <div className="flex items-center gap-3">
               <div className="min-w-0 flex-1">
                 <h2 id="titolo-consigliato" className="text-s3 font-bold text-testo">Allenamento consigliato</h2>

@@ -145,7 +145,8 @@ function RisultatiSimulazioni() {
           </div>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-s1 font-semibold" aria-label="Legenda">
             <li className={cn('inline-flex items-center gap-2', TONI.alto.testo)}><Icona nome="stato-ok" size={16} />Superata</li>
-            <li className={cn('inline-flex items-center gap-2', 'text-testo-tenue')}><Icona nome="soglia" size={16} />Sotto soglia</li>
+            <li className="inline-flex items-center gap-2 text-testo-tenue"><Icona nome="soglia" size={16} className="text-medio-barra" />Vicina alla soglia</li>
+            <li className={cn('inline-flex items-center gap-2', TONI.basso.testo)}><Icona nome="soglia" size={16} />Sotto soglia</li>
           </ul>
         </>
       )}
@@ -206,7 +207,7 @@ function PerLivello() {
               <span className="text-s2 font-semibold text-testo">{q.livello}</span>
               <span className="text-s2 font-semibold tabular-nums text-testo-tenue">{q.imparate} di {q.totale} domande imparate</span>
             </div>
-            <BarraTono className="mt-2" tono="viola" valore={q.totale ? (q.imparate / q.totale) * 100 : 0} />
+            <BarraTono className="mt-2" tono="azione" valore={q.totale ? (q.imparate / q.totale) * 100 : 0} />
           </li>
         ))}
       </ul>

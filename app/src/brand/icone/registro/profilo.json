@@ -65,7 +65,7 @@
   "stato-medio": "gauge",
   "stato-caricamento": "loader-circle",
   "stato-risposta-omessa": "minus",
-  "community": "network",
+  "community": "users-round",
   "provenienza": "megaphone",
   "consensi": "toggle-right",
   "salva": "save",

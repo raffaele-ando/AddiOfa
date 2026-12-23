@@ -31,7 +31,7 @@ export default function Passi({ onStart }: { onStart(): void }) {
                   {i < PASSI.length - 1 && <span aria-hidden className="absolute left-[calc(1.875rem-1px)] top-12 -bottom-3 w-0.5 bg-tacca" />}
                   <button type="button" aria-pressed={on} onClick={() => setAttivo(i)}
                     className={cn('flex w-full items-start gap-3 rounded-2xl border p-3 text-left transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azione',
-                      on ? 'border-azione/40 bg-azione-tinta' : 'border-transparent hover:bg-superficie-2')}>
+                      on ? 'border-azione/40 bg-azione-tinta dark:border-linea' : 'border-transparent hover:bg-superficie-2')}>
                     <span aria-hidden className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-full text-s2 font-extrabold', on ? 'bg-azione text-azione-su' : 'border-2 border-azione-testo/50 bg-fondo text-azione-testo')}>{i + 1}</span>
                     <span className="min-w-0 pt-0.5">
                       <span className="block text-s2 font-bold text-testo">{p.titolo}</span>

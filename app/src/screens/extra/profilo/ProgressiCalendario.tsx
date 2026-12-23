@@ -102,7 +102,7 @@ export default function ProgressiCalendario() {
                 c.studiato ? 'bg-azione-tinta text-azione-testo font-bold' : c.futuro ? 'text-testo-tenue' : 'text-testo',
                 c.oggi && !c.studiato && 'border-2 border-azione font-bold',
                 c.oggi && c.studiato && 'ring-2 ring-offset-2 ring-azione ring-offset-superficie',
-                scelto === c.data && !c.studiato && !c.oggi && 'bg-azione-tinta font-bold',
+                scelto === c.data && !c.studiato && !c.oggi && 'border-2 border-testo font-bold',
                 scelto === c.data && c.studiato && 'ring-2 ring-offset-2 ring-testo ring-offset-superficie',
               )}>{c.giorno}</span>
               {c.test && <Icona nome="data-test" size={16} className="absolute top-0.5 right-0.5 text-azione-testo" />}

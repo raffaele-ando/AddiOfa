@@ -53,7 +53,7 @@ export default function SeNonSuperi({ onStart }: { onStart(): void }) {
           </li>
         ))}
         {/* niente freccia nel solco fra la quarta carta e la carta blu: galleggiava fra le due; la carta blu si distingue già per colore e azione */}
-        <li className="relative col-span-2 flex flex-col justify-between gap-4 rounded-2xl border border-azione/30 bg-azione-tinta p-4 lg:col-span-1 lg:min-h-0">
+        <li className="relative col-span-2 flex flex-col justify-between gap-4 rounded-2xl border border-azione/30 bg-azione-tinta dark:border-linea p-4 lg:col-span-1 lg:min-h-0">
           <p className="text-s3 font-bold text-testo">Con AddiOFA arrivi <span className="text-azione-testo">al test preparato.</span></p>
           <button type="button" onClick={onStart}
             className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl text-s2 font-bold text-azione-testo underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azione">

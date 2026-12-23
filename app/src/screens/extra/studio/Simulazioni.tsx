@@ -25,9 +25,9 @@ function Dato({ icona, tono, children }: { icona: NomeIcona; tono: Tono; childre
 
 /** Quanto manca alla soglia, a parole e a colori: verde superata, ambra vicina (a 5 risposte o meno), corallo sotto. */
 function esitoVista(esatte: number, soglia: number, superata: boolean) {
-  if (superata) return { parola: 'Superata', icona: 'stato-ok' as const, tinta: 'bg-alto-tinta text-alto-testo', numero: 'text-alto-numero' };
-  if (esatte >= soglia - 5) return { parola: 'Sotto la soglia', icona: 'soglia' as const, tinta: 'bg-medio-tinta text-medio-testo', numero: 'text-medio-testo' };
-  return { parola: 'Sotto la soglia', icona: 'soglia' as const, tinta: 'bg-basso-tinta text-basso-testo', numero: 'text-basso-numero' };
+  if (superata) return { parola: 'Superata', icona: 'stato-ok' as const, tinta: 'bg-alto-tinta text-alto-testo', numero: 'text-alto-numero', segno: undefined };
+  if (esatte >= soglia - 5) return { parola: 'Sotto la soglia', icona: 'soglia' as const, tinta: 'bg-medio-tinta text-medio-testo', numero: 'text-medio-testo', segno: 'text-medio-barra' };
+  return { parola: 'Sotto la soglia', icona: 'soglia' as const, tinta: 'bg-basso-tinta text-basso-testo', numero: 'text-basso-numero', segno: undefined };
 }
 
 export default function Simulazioni() {
@@ -75,7 +75,7 @@ export default function Simulazioni() {
                     </span>
                     <span className="min-w-0 flex-1" aria-hidden="true">
                       <span className="block text-s2 font-bold text-testo">{dataBreve(s.data)}</span>
-                      <span className={cn('mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-s1 font-bold', v.tinta)}><Icona nome={v.icona} size={16} />{v.parola}</span>
+                      <span className={cn('mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-s1 font-bold', v.tinta)}><Icona nome={v.icona} size={16} className={v.segno} />{v.parola}</span>
                       {s.tempoSecondi > 0 && <span className="ml-2 inline-flex items-center gap-1 text-s1 font-semibold tabular-nums text-testo-tenue"><Icona nome="tempo" size={16} />{minSec(s.tempoSecondi)}</span>}
                     </span>
                     <Icona nome="avanti" size={20} className="shrink-0 text-testo-tenue" />

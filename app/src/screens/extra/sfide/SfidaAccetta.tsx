@@ -122,7 +122,7 @@ export default function SfidaAccetta() {
         <Carta className="mt-6 flex flex-col gap-3">
           <Campo id="nome-accetta" etichetta="Il nome che vede chi ti sfida" valore={nome} onCambia={v => { setNome(v); setErroreNome(null); }}
             segnaposto="Anche un soprannome" maxLength={NOME_MAX} errore={erroreNome} onInvio={gioca} />
-          <Bottone icona="duello" onClick={gioca}>Accetta la sfida</Bottone>
+          <Bottone icona="sfide" onClick={gioca}>Accetta la sfida</Bottone>
         </Carta>
       </Pagina>
       <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Regole">{regole}</FoglioInfo>

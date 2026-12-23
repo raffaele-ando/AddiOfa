@@ -16,8 +16,8 @@ for f in sorted(glob.glob(D + '*/*.svg')):
     def m(x):
         c = x.group(0).upper(); h, l, s = hsl(c); g = h * 360
         if 245 < g < 300 and s > .25: return '#4B8EFE' if l < .8 else '#DCE8FE'                       # viola
-        if (g < 28 or g > 335) and s > .4 and .35 < l < .8: return ('#FF6B60' if l < .79 else '#FFA39B') if scuro else ('#D92D20' if l < .66 else '#F28B82')   # un solo rosso
-        if 140 < g < 180 and s > .3 and .2 < l < .75: return '#3DD17F' if scuro else '#16A34A'         # un solo verde
+        if (g < 28 or g > 335) and s > .4 and .35 < l < .8: return ('#F26A64' if l < .79 else '#FFA39B') if scuro else ('#D73337' if l < .66 else '#F28B82')   # un solo rosso
+        if 140 < g < 180 and s > .3 and .2 < l < .75: return '#4CCE7B' if scuro else '#00A453'         # un solo verde
         if scuro and 200 < g < 245 and s < .47 and l < .56: v = f'{round(l * 255):02X}'; return f'#{v}{v}{v}'   # tema scuro: fogli e ombre grigi, mai blu notte
         if not scuro:
             if c in CHIARI: return CHIARI[c]

@@ -11,7 +11,7 @@ export default function CtaFinale({ onStart, onSkip }: { onStart(): void; onSkip
     <section aria-labelledby="t-fine" className="py-10 lg:py-14">
       <Colonna>
         <div className="relative isolate flex flex-col overflow-hidden rounded-2xl text-white bg-[var(--landing-blocco-blu-a)] sm:min-h-[19rem]">
-          <div aria-hidden className="landing-notte landing-notte-cta pointer-events-none order-2 -mt-14 h-56 w-full sm:absolute sm:inset-y-0 sm:right-0 sm:z-0 sm:order-none sm:mt-0 sm:h-full sm:w-[42%] lg:w-[68%]">
+          <div aria-hidden className="landing-notte landing-notte-cta pointer-events-none order-2 -mt-6 h-56 w-full sm:absolute sm:inset-y-0 sm:right-0 sm:z-0 sm:order-none sm:mt-0 sm:h-full sm:w-[42%] lg:w-[68%]">
             <img src={ctaFondo} alt="" draggable={false} className="h-full w-full select-none object-cover object-[66%_50%]" />
           </div>
           <div data-testo-ok className="relative z-10 flex max-w-[34rem] flex-col p-4 pb-0 sm:max-w-[58%] sm:p-12 lg:max-w-[34rem]">

@@ -15,21 +15,21 @@ def Y(x):
     f=lambda x:x/12.92 if x<=.04045 else((x+.055)/1.055)**2.4
     r,g,b=(f(int(x[i:i+2],16)/255) for i in(1,3,5));return .2126*r+.7152*g+.0722*b
 def c(a,b): a,b=sorted((Y(a),Y(b)),reverse=True); return round((a+.05)/(b+.05),2)
-BLU,VER,GIA,ROS,VIO=262,152,84,25,300
+BLU,VER,GIA,ROS,VIO=262,152,84,25,300;AMB=74   # ambra d'esito in scuro; in chiaro 60 (sotto 3:1 il giallo sul bianco non è a norma, WCAG 1.4.11)
 def famiglia(H,cn,ess):
     d={k:h(L,C,H) for k,L,C in(('fondo',.225,cn),('superficie',.275,cn),('superficie-2',.33,cn),('linea',.36,cn),('tacca',.44,cn),('testo-tenue',.775,cn+.002),('testo',.96,.003),('bordo-campo',.62,cn))}
     k=d['fondo']; I=d['superficie-2']
     d.update({'azione':h(.73,.135,BLU),'azione-scuro':h(.79,.11,BLU),'azione-testo':h(.80,.105,BLU),'azione-tinta':I,'azione-tinta-scura':I,'azione-chiaro':h(.85,.08,BLU),'azione-da':h(.76,.12,BLU),'azione-a':h(.70,.14,BLU),'azione-su':k,'marchio':h(.73,.135,BLU),'viola':h(.75,.12,VIO),'viola-testo':h(.83,.08,VIO),'viola-tinta':I,'viola-pieno':h(.75,.12,VIO),'viola-su':k,'oro':h(.83,.135,GIA)})
-    for n,L,C,hh in(('basso',.69,.17,ROS),('medio',.84,.15,GIA),('alto',.76,.165,VER),('errore',.69,.17,ROS)):
+    for n,L,C,hh in(('basso',.69,.17,ROS),('medio',.82,.15,AMB),('alto',.76,.165,VER),('errore',.69,.17,ROS)):
         p=h(L,C,hh); d.update({n:p,n+'-chiaro':h(.86,.07,hh),n+'-testo':h(.79 if n in('basso','errore') else .84,.115,hh),n+'-tinta':I,n+'-su':k}); 
         if n!='errore': d.update({n+'-numero':p,n+'-pieno':p})
     d['medio-barra']=d['medio']
     l={k:h(L,C,H) for k,L,C in(('fondo',.972,.004),('superficie-2',.953,.005),('linea',.918,.006),('tacca',.87,.008),('testo-tenue',.51,.015),('testo',.24,.02),('bordo-campo',.60,.012))}; l['superficie']='#FFFFFF'
     l.update({'azione':h(.55,.195,BLU),'azione-scuro':h(.49,.18,BLU),'azione-testo':h(.49,.18,BLU),'azione-tinta':h(.945,.028,BLU),'azione-tinta-scura':h(.38,.13,BLU),'azione-da':h(.56,.19,BLU),'azione-a':h(.52,.19,BLU),'marchio':h(.55,.195,BLU),'oro':h(.63,.125,GIA-8)})
-    for n,L,C,hh in(('basso',.58,.20,ROS),('medio',.82,.165,GIA),('alto',.63,.17,VER),('errore',.58,.20,ROS)):
+    for n,L,C,hh in(('basso',.58,.20,ROS),('medio',.66,.17,60),('alto',.63,.17,VER),('errore',.58,.20,ROS)):
         l.update({n:h(L,C,hh),n+'-chiaro':h(.83,.08,hh),n+'-testo':h(.47,.13 if n!='alto' else .11,hh),n+'-tinta':h(.965,.018 if n!='medio' else .035,hh)})
         if n!='errore': l.update({n+'-numero':h(.56,.20,hh) if n=='basso' else h(.52,.14,hh),n+'-pieno':h(.58,.20,hh) if n=='basso' else h(.53,.145,hh)})
-    l.update({'medio-testo':l['testo'],'medio-numero':l['testo'],'medio-pieno':l['medio'],'medio-su':l['testo'],'medio-barra':h(.80,.165,GIA-3)})
+    l.update({'medio-testo':l['testo'],'medio-numero':l['testo'],'medio-pieno':l['medio'],'medio-su':l['testo'],'medio-barra':h(.66,.17,60)})
     if ess:
         for x in(d,l):
             for n in('basso','medio','alto'): x[n]=x[n+'-numero']=x['azione']

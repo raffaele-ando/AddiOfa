@@ -122,7 +122,7 @@ function Svolta({ chiave }: { chiave: string }) {
             </StatoVuoto>
           )}
           {corr.fase === 'assenti' && (
-            <StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Correzioni non salvate" testo="Questa simulazione è di una versione precedente." />
+            <StatoVuoto illustrazione={{ nome: 'documento-in-corso' }} titolo="Correzioni non salvate" testo="Questa simulazione è di una versione precedente." />
           )}
           {corr.fase === 'ok' && <CorrezioniComplete questions={corr.domande} perQuestion={corr.perQ} answers={corr.risposte} onOpenTheory={apriTeoria} onSegnala={id => vai('segnala', { domanda: id })} senzaLettere />}
         </div>

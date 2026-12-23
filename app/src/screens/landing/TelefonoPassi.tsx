@@ -88,7 +88,7 @@ export function SchermoEsito() {
       <p className="text-s5 font-extrabold leading-none tracking-[-0.03em] text-testo">27<span className="text-s2 text-testo-tenue">/{EXAM.questions}</span></p>
       <span className="flex items-center gap-1 rounded-full bg-alto-tinta px-3 py-1 text-s1 font-extrabold text-alto-testo"><Icona nome="stato-ok" size={16} />Soglia raggiunta</span>
       <div className="mt-2 grid w-full grid-cols-3 gap-2">
-        {[['27', 'stato-risposta-giusta'], ['3', 'stato-risposta-sbagliata'], ['0', 'stato-risposta-omessa']].map(([n, ic]) => (
+        {[['27', 'stato-risposta-giusta'], ['3', 'chiudi'], ['0', 'stato-risposta-omessa']].map(([n, ic]) => (
           <div key={ic} className="flex flex-col items-center gap-1 rounded-xl bg-superficie-2 py-2 text-s2 font-extrabold text-testo"><Icona nome={ic as NomeIcona} size={16} className="text-testo-tenue" />{n}</div>
         ))}
       </div>

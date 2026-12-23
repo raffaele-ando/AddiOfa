@@ -47,7 +47,7 @@ export function Sezione({ id, titolo, children, className }: { id: string; titol
 /** Nota informativa: icona e testo, tinta del tono (neutro, azione, attenzione = ambra, riuscito = verde, rischio = corallo). Mai solo colore: il testo dice tutto.
  *  In scuro la nota ha la superficie con un bordo nel colore del tono, non un fondo colorato. */
 export function Nota({ children, tono = 'neutro', className }: { children: ReactNode; tono?: 'neutro' | 'azione' | 'attenzione' | 'riuscito' | 'rischio'; className?: string }) {
-  const tinta = tono === 'azione' ? 'bg-azione-tinta border-azione/25 dark:bg-superficie dark:border-azione/45'
+  const tinta = tono === 'azione' ? 'bg-azione-tinta border-azione/25 dark:bg-superficie dark:border-linea'
     : 'bg-superficie border-linea';
   const icona = tono === 'azione' ? 'text-azione-testo' : tono === 'attenzione' ? 'text-medio-numero' : tono === 'riuscito' ? 'text-alto-numero' : tono === 'rischio' ? 'text-basso-numero' : 'text-testo-tenue';
   return (

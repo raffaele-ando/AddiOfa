@@ -9,7 +9,7 @@ export interface Conseguenza { icona: NomeIcona; valore: string; etichetta: stri
 
 /** «Se non superi»: tre fatti veri (config/offer.ts), ciascuno icona + numero. */
 export const CONSEGUENZE: Conseguenza[] = [
-  { icona: 'stato-risposta-sbagliata', valore: `<${EXAM.passMark}/${EXAM.questions}`, etichetta: 'Non superi', tono: 'basso' },
+  { icona: 'chiudi', valore: `<${EXAM.passMark}/${EXAM.questions}`, etichetta: 'Non superi', tono: 'basso' },
   { icona: 'costo', valore: `~${RETAKE_COST_EUR} €`, etichetta: 'Ogni tentativo', tono: 'basso' },
   { icona: 'blocco', valore: '1° anno', etichetta: 'Solo esami', tono: 'basso' },
 ];

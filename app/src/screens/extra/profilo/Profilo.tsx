@@ -120,7 +120,7 @@ export default function Profilo() {
           {prossimo ? (
             <RigaAvanzamento nome={livello.livello ? `Livello ${livello.livello}: verso ${prossimo.livello}` : `Livello: verso ${prossimo.livello}`} valore={`${Math.min(prossimo.imparate, necessarie)} di ${necessarie}`}
               nota={`Per il livello serve il ${Math.round(SOGLIA_LIVELLO * 100)} % delle ${prossimo.totale} domande ${prossimo.livello}.`}
-              quota={necessarie ? Math.min(1, prossimo.imparate / necessarie) : 0} tono="viola" />
+              quota={necessarie ? Math.min(1, prossimo.imparate / necessarie) : 0} tono="azione" />
           ) : livello.livello ? (
             <p className="flex items-center gap-2 text-s2 font-semibold text-testo"><Icona nome="livello" size={20} className="text-viola" />Livello {livello.livello} raggiunto</p>
           ) : null}

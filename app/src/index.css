@@ -10,60 +10,60 @@
    Valori e contrasti: docs/design/COLORI-PROPOSTA.md (sezioni 3 e 4). Il sistema è una ruota di sei tinte OKLCH: errore 14, corallo 38, ambra 84, verde-acqua 170, blu 263, viola 300. */
 @theme static {
   /* sfondi e testo */
-  --color-fondo: #F7F9FD;
+  --color-fondo: #F5F6F8;
   --color-superficie: #FFFFFF;
-  --color-superficie-2: #F2F5FB;
-  --color-testo: #0E1B3F;
-  --color-testo-tenue: #566279;
-  --color-linea: #E6EBF5;
-  --color-tacca: #D3DAE6;
+  --color-superficie-2: #EEEFF3;
+  --color-testo: #1B1F29;
+  --color-testo-tenue: #63666F;
+  --color-linea: #E2E4E8;
+  --color-tacca: #D2D4DA;
 
   /* azione (blu): azione-testo = testo blu su azione-tinta o su bianco; azione-tinta-scura = solo fondo di blocco con testo chiaro; bordo-campo = bordo di campi di testo, caselle, interruttori (≥3:1: linea e tacca restano per divisori e tracce) */
-  --color-azione: #2563EB;
-  --color-azione-scuro: #1D4ED8;
-  --color-azione-testo: #1D4ED8;
-  --color-azione-tinta: #DFEAFE;
-  --color-azione-tinta-scura: #1E3A8A;
+  --color-azione: #2B68E1;
+  --color-azione-scuro: #2057C4;
+  --color-azione-testo: #2057C4;
+  --color-azione-tinta: #E3EDFF;
+  --color-azione-tinta-scura: #183D86;
   --color-azione-chiaro: #70A0F8;
-  --color-azione-da: #2D6BEC;
-  --color-azione-a: #2657D4;
+  --color-azione-da: #306CE2;
+  --color-azione-a: #245FD4;
   --color-azione-su: #FFFFFF;
-  --color-marchio: #2563EB;
-  --color-bordo-campo: #778193;
+  --color-marchio: #2B68E1;
+  --color-bordo-campo: #7D8088;
 
   /* rosso: risposta sbagliata, campo non valido, azione che cancella. Stesso rosso del risultato sotto la soglia (basso*): la parola e l’icona dicono la differenza. -su = testo sul fondo pieno `errore` */
-  --color-errore: #D92D20;
-  --color-errore-chiaro: #FDA29B;
-  --color-errore-testo: #B42318;
-  --color-errore-tinta: #FEF1F0;
+  --color-errore: #D73337;
+  --color-errore-chiaro: #F7B4AD;
+  --color-errore-testo: #B42A2D;
+  --color-errore-tinta: #FEF0EE;
   --color-errore-su: #FFFFFF;
 
   /* esiti: rosso (basso), giallo (medio), verde (alto). SOLO dove c’è un esito (probabilità, punteggio di una simulazione, risposta giusta o sbagliata): le barre di avanzamento e di accuratezza sono blu. Il giallo non fa mai da testo: medio-testo e medio-numero sono il colore del testo; il giallo pieno ha sempre accanto numero o parola. -pieno = fondo con il testo -su sopra. */
-  --color-basso: #D92D20;
-  --color-basso-chiaro: #FDA29B;
-  --color-basso-testo: #B42318;
-  --color-basso-numero: #D92D20;
-  --color-basso-tinta: #FEF1F0;
-  --color-basso-pieno: #D92D20;
+  --color-basso: #D73337;
+  --color-basso-chiaro: #F7B4AD;
+  --color-basso-testo: #B42A2D;
+  --color-basso-numero: #D02B31;
+  --color-basso-tinta: #FEF0EE;
+  --color-basso-pieno: #D73337;
   --color-basso-su: #FFFFFF;
-  --color-medio: #F5B400;
-  --color-medio-chiaro: #FBDC85;
-  --color-medio-testo: #0E1B3F;
-  --color-medio-numero: #0E1B3F;
-  --color-medio-barra: #F5B400;
-  --color-medio-tinta: #FFF8E1;
-  --color-medio-pieno: #F5B400;
-  --color-medio-su: #0E1B3F;
-  --color-alto: #16A34A;
-  --color-alto-chiaro: #9BE5B4;
-  --color-alto-testo: #15803D;
-  --color-alto-numero: #15803D;
-  --color-alto-tinta: #F0FAF3;
-  --color-alto-pieno: #15803D;
+  --color-medio: #D57703;
+  --color-medio-chiaro: #EFBC93;
+  --color-medio-testo: #1B1F29;
+  --color-medio-numero: #1B1F29;
+  --color-medio-barra: #D57703;
+  --color-medio-tinta: #FFF1E6;
+  --color-medio-pieno: #D57703;
+  --color-medio-su: #1B1F29;
+  --color-alto: #00A453;
+  --color-alto-chiaro: #A1D7AE;
+  --color-alto-testo: #1B6C3A;
+  --color-alto-numero: #037E3F;
+  --color-alto-tinta: #EBF7EE;
+  --color-alto-pieno: #018241;
   --color-alto-su: #FFFFFF;
 
   /* oro: medaglia, coppa, primo posto e il bordo «saltata» (3:1 sulla carta) */
-  --color-oro: #B98000;
+  --color-oro: #B47D19;
 
   /* viola: solo il livello (icona e tappe dei livelli), non badge né quiz (al massimo un elemento per schermata). Tinta, icona, testo (≥4,5:1 sulla tinta), pieno (testo viola-su sopra). */
   --color-viola: #8C5AD3;
@@ -85,62 +85,62 @@
 /* Tema scuro: grigi neutri, mai blu nei fondi. Le tinte dei riquadri sono lo stesso grigio delle superfici interne: il colore sta in icone, bordi e testi. */
 .dark {
   color-scheme: dark;
-  --color-fondo: #121212;
-  --color-superficie: #1C1C1E;
-  --color-superficie-2: #2A2A2D;
-  --color-testo: #F5F5F7;
-  --color-testo-tenue: #A9A9B0;
-  --color-linea: #2E2E31;
-  --color-tacca: #3D3D41;
+  --color-fondo: #1B1C1D;
+  --color-superficie: #272829;
+  --color-superficie-2: #353537;
+  --color-testo: #F1F2F4;
+  --color-testo-tenue: #B4B6B9;
+  --color-linea: #3C3D3F;
+  --color-tacca: #525254;
 
-  --color-azione: #6EA2FF;
-  --color-azione-scuro: #8DB6FF;
-  --color-azione-testo: #8DB6FF;
-  --color-azione-tinta: #2A2A2D;
-  --color-azione-tinta-scura: #2A2A2D;
-  --color-azione-chiaro: #A9C7FF;
-  --color-azione-da: #7FADFF;
-  --color-azione-a: #6398FA;
-  --color-azione-su: #121212;
-  --color-marchio: #6EA2FF;
-  --color-bordo-campo: #7C7C84;
+  --color-azione: #78A7FC;
+  --color-azione-scuro: #95BBFF;
+  --color-azione-testo: #9BBEFE;
+  --color-azione-tinta: #353537;
+  --color-azione-tinta-scura: #353537;
+  --color-azione-chiaro: #B4CFFF;
+  --color-azione-da: #87B1FD;
+  --color-azione-a: #6D9DF5;
+  --color-azione-su: #1B1C1D;
+  --color-marchio: #78A7FC;
+  --color-bordo-campo: #858688;
 
-  --color-errore: #FF6B60;
-  --color-errore-chiaro: #FFA39B;
-  --color-errore-testo: #FF8A80;
-  --color-errore-tinta: #2A2A2D;
-  --color-errore-su: #121212;
+  --color-errore: #F26A64;
+  --color-errore-chiaro: #FCC0BA;
+  --color-errore-testo: #FC9D95;
+  --color-errore-tinta: #353537;
+  --color-errore-su: #1B1C1D;
 
-  --color-basso: #FF6B60;
-  --color-basso-chiaro: #FFA39B;
-  --color-basso-testo: #FF8A80;
-  --color-basso-numero: #FF6B60;
-  --color-basso-tinta: #2A2A2D;
-  --color-basso-pieno: #FF6B60;
-  --color-basso-su: #121212;
-  --color-medio: #FFC94D;
-  --color-medio-chiaro: #FFE1A0;
-  --color-medio-testo: #F5F5F7;
-  --color-medio-numero: #F5F5F7;
-  --color-medio-barra: #FFC94D;
-  --color-medio-tinta: #2A2A2D;
-  --color-medio-pieno: #FFC94D;
-  --color-medio-su: #121212;
-  --color-oro: #FFC94D;
-  --color-alto: #3DD17F;
-  --color-alto-chiaro: #9BE5B4;
-  --color-alto-testo: #6FE0A0;
-  --color-alto-numero: #3DD17F;
-  --color-alto-tinta: #2A2A2D;
-  --color-alto-pieno: #3DD17F;
-  --color-alto-su: #121212;
+  --color-basso: #F26A64;
+  --color-basso-chiaro: #FCC0BA;
+  --color-basso-testo: #FC9D95;
+  --color-basso-numero: #F26A64;
+  --color-basso-tinta: #353537;
+  --color-basso-pieno: #F26A64;
+  --color-basso-su: #1B1C1D;
+  --color-medio: #FDB443;
+  --color-medio-chiaro: #EDCB9E;
+  --color-medio-testo: #F7BF72;
+  --color-medio-numero: #FDB443;
+  --color-medio-barra: #FDB443;
+  --color-medio-tinta: #353537;
+  --color-medio-pieno: #FDB443;
+  --color-medio-su: #1B1C1D;
+  --color-oro: #F1BF55;
+  --color-alto: #4CCE7B;
+  --color-alto-chiaro: #AFDFBB;
+  --color-alto-testo: #8FE0A5;
+  --color-alto-numero: #4CCE7B;
+  --color-alto-tinta: #353537;
+  --color-alto-pieno: #4CCE7B;
+  --color-alto-su: #1B1C1D;
 
-  --color-viola: #B28FEF;
+  --color-viola: #BA9CEF;
   --color-viola-chiaro: #D2BFF8;
-  --color-viola-testo: #D5C3F8;
-  --color-viola-tinta: #2A2A2D;
-  --color-viola-pieno: #B28FEF;
-  --color-viola-su: #121212;
+  --color-viola-testo: #CFBCF4;
+  --color-viola-tinta: #353537;
+  --color-viola-pieno: #BA9CEF;
+  --color-viola-su: #1B1C1D;
 }
 
 @layer base {
@@ -182,44 +182,44 @@ input:not([type='checkbox']):not([type='radio']):not(.bg-transparent):focus-visi
   --landing-vetro-forte: rgba(255, 255, 255, 0.78);
   --landing-vetro-bordo: rgba(255, 255, 255, 0.9);
   --landing-vetro-ombra: 0 1px 2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --landing-barra: rgba(247, 249, 253, 0.72);
+  --landing-barra: rgba(245, 246, 248, 0.72);
   --landing-fascia: rgba(255, 255, 255, 0.82);
-  --landing-pagina-da: #EEF5FF;
+  --landing-pagina-da: #EEEFF3;
   --landing-blocco-scuro-da: #0E1B3F;
   --landing-blocco-scuro-a: #1B2F73;
   --landing-blocco-blu-da: #2358D6;
   --landing-blocco-blu-a: #123EA8;
-  --landing-corallo-linea: #D92D20;
+  --landing-corallo-linea: #D73337;
   --landing-luce-ombra: #E49B2E;
   --landing-lastra-ombra: #0B1F66;
 }
 .dark {
-  --landing-cielo-alto: #121212;
-  --landing-cielo-medio: #1C1C1E;
-  --landing-cielo-basso: #2A2A2D;
+  --landing-cielo-alto: #1B1C1D;
+  --landing-cielo-medio: #272829;
+  --landing-cielo-basso: #353537;
   --landing-lastra-1: #568EF9;
   --landing-lastra-2: #2B5BC2;
   --landing-lastra-3: #183680;
   --landing-lastra-fianco: #183680;
   --landing-gradino-sopra: #E3E3E6;
   --landing-gradino-fronte: #5A5A60;
-  --landing-gradino-ombra: #3D3D41;
-  --landing-muro-1: #1C1C1E;
-  --landing-muro-2: #3D3D41;
+  --landing-gradino-ombra: #525254;
+  --landing-muro-1: #272829;
+  --landing-muro-2: #525254;
   --landing-luce: #F9E7B3;
   --landing-luce-bordo: #EFB146;
-  --landing-vetro: rgba(42, 42, 45, 0.62);
-  --landing-vetro-forte: rgba(42, 42, 45, 0.80);
+  --landing-vetro: rgba(53, 53, 55, 0.62);
+  --landing-vetro-forte: rgba(53, 53, 55, 0.80);
   --landing-vetro-bordo: rgba(255, 255, 255, 0.14);
   --landing-vetro-ombra: 0 1px 2px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  --landing-barra: rgba(18, 18, 18, 0.72);
-  --landing-fascia: rgba(28, 28, 30, 0.82);
-  --landing-pagina-da: #1C1C1E;
-  --landing-blocco-scuro-da: #2A2A2D;
-  --landing-blocco-scuro-a: #1C1C1E;
+  --landing-barra: rgba(27, 28, 29, 0.72);
+  --landing-fascia: rgba(39, 40, 41, 0.82);
+  --landing-pagina-da: #272829;
+  --landing-blocco-scuro-da: #353537;
+  --landing-blocco-scuro-a: #272829;
   --landing-blocco-blu-da: #204FB5;
   --landing-blocco-blu-a: #173888;
-  --landing-corallo-linea: #FF6B60;
+  --landing-corallo-linea: #F26A64;
   --landing-luce-ombra: #C9892B;
   --landing-lastra-ombra: #0B1C58;
 }

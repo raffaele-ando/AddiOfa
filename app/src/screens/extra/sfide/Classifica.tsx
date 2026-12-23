@@ -90,7 +90,7 @@ export default function Classifica() {
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-s2 font-bold text-testo">{r.io ? `${r.nome} (tu)` : r.nome}</span>
                       <span className="flex items-center gap-3 text-s1 tabular-nums text-testo-tenue">
-                        <span role="img" aria-label={`${r.duelli} duelli`} className="inline-flex items-center gap-1"><Icona nome="duello" size={16} />{r.duelli} {r.duelli === 1 ? 'duello' : 'duelli'}</span>
+                        <span role="img" aria-label={`${r.duelli} duelli`} className="inline-flex items-center gap-1"><Icona nome="sfide" size={16} />{r.duelli} {r.duelli === 1 ? 'duello' : 'duelli'}</span>
                         <span role="img" aria-label={`Tempo medio ${tempoBreve(r.secondiMedi)}`} className="inline-flex items-center gap-1 text-medio-testo"><Icona nome="tempo" size={16} />{tempoBreve(r.secondiMedi)}</span>
                       </span>
                     </span>

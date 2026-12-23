@@ -36,3 +36,40 @@ test('i colori delle fasce non decorano: tempo, badge e modi di studio sono blu'
   zero('tempo', trova(/icona(=|: )["']tempo["'],? (tono(=|: )["'](medio|alto|basso))/));
   zero('livelli', trova(/B1: 'medio'/));
 });
+
+// ---- Colori: i valori di index.css rispettano le regole scritte in docs/design/SISTEMA.md ----
+const css = readFileSync(join(SRC, 'index.css'), 'utf8');
+const taglio = css.indexOf('\n.dark {');
+const leggi = (s: string) => Object.fromEntries([...s.matchAll(/--color-([\w-]+): (#[0-9A-F]{6});/gi)].map(m => [m[1], m[2]]));
+const chiaro = leggi(css.slice(0, taglio)), scuro = { ...chiaro, ...leggi(css.slice(taglio)) };
+const lineare = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+const luce = (h: string) => { const [r, g, b] = lineare(h); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrasto = (a: string, b: string) => { const [x, y] = [luce(a), luce(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+/** Intensità percepita (croma OKLCH). */
+function croma(h: string): number {
+  const [r, g, b] = lineare(h);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return Math.hypot(1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s);
+}
+for (const [tema, c] of [['chiaro', chiaro], ['scuro', scuro]] as const) {
+  test(`colori, tema ${tema}: contrasti WCAG (testo 4,5:1; barre, punti e icone 3:1)`, () => {
+    const sotto: string[] = [];
+    const prova = (a: string, b: string, min: number) => { const v = contrasto(c[a], c[b]); if (v < min) sotto.push(`${a} su ${b}: ${v.toFixed(2)}`); };
+    for (const f of ['fondo', 'superficie', 'superficie-2']) {
+      for (const t of ['testo', 'testo-tenue', 'azione-testo', 'basso-testo', 'alto-testo', 'medio-testo', 'errore-testo']) prova(t, f, 4.5);
+    }
+    for (const f of ['fondo', 'superficie']) for (const t of ['azione', 'basso', 'medio-barra', 'alto', 'errore', 'oro', 'bordo-campo']) prova(t, f, 3);
+    for (const t of ['basso', 'medio', 'alto']) prova(`${t}-su`, `${t}-pieno`, 4.5);
+    prova('azione-su', 'azione', 4.5); prova('errore-su', 'errore', 4.5);
+    zero('contrasti', sotto);
+  });
+  test(`colori, tema ${tema}: gli esiti sono una famiglia e i grigi restano grigi`, () => {
+    const esiti = ['basso', 'medio', 'alto'].map(n => croma(c[n]));
+    assert.ok(Math.max(...esiti) - Math.min(...esiti) <= 0.05, `intensità ${esiti.map(v => v.toFixed(3))}`);
+    for (const n of ['fondo', 'superficie', 'superficie-2', 'linea', 'tacca']) assert.ok(croma(c[n]) <= 0.012, `${n} è colorato: ${croma(c[n]).toFixed(3)}`);
+    assert.equal(c.basso, c.errore, 'un solo rosso');
+  });
+}
+test('colori, tema scuro: ogni superficie stacca da quella sotto', () => {
+  assert.ok(contrasto(scuro.superficie, scuro.fondo) >= 1.14); assert.ok(contrasto(scuro['superficie-2'], scuro.superficie) >= 1.18);
+});

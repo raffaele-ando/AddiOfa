@@ -84,7 +84,7 @@ export function Carta({ children, className, tono = 'neutro', as: Tag = 'div' }:
 }) {
   const stile = {
     neutro: 'border-linea bg-superficie',
-    azione: 'border-azione/25 bg-azione-tinta dark:bg-superficie dark:border-azione/45',
+    azione: 'border-azione/25 bg-azione-tinta dark:bg-superficie dark:border-linea',
     alto: 'border-linea bg-superficie',
     medio: 'border-linea bg-superficie',
     basso: 'border-linea bg-superficie',
