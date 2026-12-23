@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { AttesaDiscreta } from '../../../components/AttesaDiscreta';
 import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
+import { GruppoRighe, Riga } from '../ui';
 import { BottoneAzione, BottoneRiga, BottoneSecondario, Etichetta, Nota, Pagina, RigaDato, Sezione, copiaTesto, type TonoStato } from './comuni';
 import { useAccesso, useInvio, useRitornoVerifica, useSincronizzaCollegamento } from './hooks';
 import { atlas, type MeRisposta } from '../../../lib/atlas';
@@ -147,8 +148,10 @@ export default function ProjectId() {
       <Sezione id="pid-dati" titolo="Esporta e cancella">
         <p data-testo-ok className="-mt-1 text-s2 text-testo-tenue">Si fanno dalle Impostazioni, insieme ai progressi: la copia e la cancellazione comprendono anche l&apos;iscrizione e il collegamento.</p>
         <div className="flex flex-col gap-2">
-          <BottoneRiga icona="impostazioni" onClick={() => apriImpostazioni()}>Esporta o cancella i tuoi dati</BottoneRiga>
-          <BottoneRiga icona="privacy" onClick={() => apriLegale('privacy')}>Informativa privacy</BottoneRiga>
+          <GruppoRighe etichetta="Esporta e cancella">
+            <Riga icona="impostazioni" titolo="Esporta o cancella i tuoi dati" onClick={() => apriImpostazioni()} />
+            <Riga icona="privacy" titolo="Informativa privacy" onClick={() => apriLegale('privacy')} />
+          </GruppoRighe>
         </div>
       </Sezione>
     </Pagina>

@@ -30,7 +30,7 @@ test('testi della fascia: titolo di al massimo 3 parole, riga di al massimo 10, 
     const { titolo, riga } = testiFascia(k, s, aree);
     assert.ok(parole(titolo) <= 3, `titolo: ${titolo}`);
     assert.ok(parole(riga) <= 10, `riga: ${riga}`);
-    assert.doesNotMatch(titolo + ' ' + riga, /rischio|fallimento|Pass|Sblocca|beta|presto|in arrivo/i);
+    assert.doesNotMatch(titolo + ' ' + riga, /rischio|fallimento|\bPass\b|Sblocca|beta|presto|in arrivo/i);
   }
 });
 

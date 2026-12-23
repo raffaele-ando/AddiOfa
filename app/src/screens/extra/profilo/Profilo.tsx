@@ -151,7 +151,7 @@ export default function Profilo() {
             <div className="mt-3 flex items-center justify-between gap-3">
               <p data-testo-ok className="min-w-0 flex-1 text-s2 text-testo-tenue">Non c'è ancora una stima. Si calcola dal test di livello.</p>
               <button type="button" onClick={() => { playTapSound(); avviaDiagnostico(); }}
-                className="brand-premibile inline-flex min-h-11 shrink-0 items-center rounded-xl border border-tacca bg-superficie px-4 text-s2 font-bold text-azione-testo">Fai il test di livello</button>
+                className="brand-premibile inline-flex min-h-11 shrink-0 items-center rounded-xl border border-tacca bg-superficie px-4 text-s2 font-bold text-testo">Fai il test di livello</button>
             </div>
           )}
         </Carta>

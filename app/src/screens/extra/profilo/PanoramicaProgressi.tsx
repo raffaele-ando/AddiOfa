@@ -98,7 +98,7 @@ function TreNumeri() {
       {voci.map(v => (
         <li key={v.nome} className="flex min-w-0 flex-col items-center rounded-2xl border border-linea bg-superficie px-1 py-3 text-center">
           <IconaTono tono={v.tono} lato={40}><Icona nome={v.icona} size={20} /></IconaTono>
-          <span className="mt-2 text-s3 font-extrabold tabular-nums text-testo whitespace-nowrap">{v.valore}</span>
+          <span className="mt-2 text-s3 font-extrabold tabular-nums text-testo whitespace-nowrap max-[389px]:text-s2 max-[389px]:leading-6">{v.valore}</span>
           <span className="mt-1 text-s1 font-medium text-testo-tenue">{v.nome}</span>
         </li>
       ))}

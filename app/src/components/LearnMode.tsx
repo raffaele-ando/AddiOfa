@@ -579,7 +579,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
       )}
 
       {/* Piè di pagina: prima della risposta «Quanto sei sicuro?» (è anche il modo di controllare); dopo, l'esito con la spiegazione */}
-      <div className={cn('shrink-0 border-t transition-colors duration-100', hasChecked ? (isCorrect ? 'border-alto/50 bg-alto-tinta/60' : 'border-errore/50 bg-errore-tinta/60') : 'border-linea bg-superficie')}>
+      <div className={cn('shrink-0 border-t transition-colors duration-100', hasChecked ? (isCorrect ? 'border-alto/50 bg-alto-tinta/60' : 'border-errore/50 bg-errore-tinta/60') : 'border-linea bg-fondo')}>
         <div className="contenuto-stretto flex flex-col gap-3 px-4 pb-4 pt-3">
           {!hasChecked ? (
             <>
@@ -623,7 +623,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
               <div className="flex gap-3">
                 {result?.theoryId && onOpenTheory && (
                   <button type="button" onClick={() => { playTapSound(); onOpenTheory(result.theoryId!); }}
-                    className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
+                    className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 text-s2 font-bold text-testo transition-colors duration-100 hover:bg-azione-tinta">
                     <Icona nome="teoria" size={20} />Rivedi la teoria
                   </button>
                 )}
@@ -773,7 +773,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
               {daRiprendere.length > 5 && <p className="mt-2 text-s1 font-semibold text-testo-tenue tabular-nums">e altre {daRiprendere.length - 5}</p>}
               {regola && onOpenTheory && (
                 <button type="button" onClick={() => { playTapSound(); onOpenTheory(regola.theoryId); }}
-                  className="mt-3 w-full inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-tacca px-3 text-azione-testo font-bold text-s2 hover:bg-azione-tinta transition-colors duration-100">
+                  className="mt-3 w-full inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-tacca px-3 text-testo font-bold text-s2 hover:bg-azione-tinta transition-colors duration-100">
                   <Icona nome="teoria" size={20} /><span data-testo-ok>Rivedi la teoria: {regola.nome}</span>
                 </button>
               )}
@@ -789,7 +789,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
             <Icona nome="studia" size={20} />Altre {QUANTE} domande
           </button>
           <button type="button" onClick={() => { playTapSound(); onExit(); }}
-            className="w-full inline-flex h-12 items-center justify-center gap-2 bg-superficie border border-tacca text-azione-testo font-bold text-s2 rounded-xl transition-colors duration-100 hover:bg-azione-tinta">
+            className="w-full inline-flex h-12 items-center justify-center gap-2 bg-superficie border border-tacca text-testo font-bold text-s2 rounded-xl transition-colors duration-100 hover:bg-azione-tinta">
             <Icona nome="home" size={20} />Torna alla Home
           </button>
         </div>

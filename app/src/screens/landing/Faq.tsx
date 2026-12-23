@@ -44,7 +44,7 @@ function Domanda({ voce, aperta, onToggle, onOpenLegal }: { voce: Voce; aperta: 
           aria-controls={`${id}-p`}
           id={`${id}-b`}
           onClick={onToggle}
-          className={cn('flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left text-s2 font-bold text-testo sm:px-6', FOCUS)}
+          className={cn('flex w-full items-center justify-between gap-4 rounded-2xl px-4 py-4 text-left text-s2 font-bold text-testo sm:px-6', FOCUS)}
         >
           <span data-testo-ok>{voce.d}</span>
           <Icona nome="espandi" size={20} className={cn('text-azione', aperta && 'rotate-180')} />
@@ -59,7 +59,7 @@ function Domanda({ voce, aperta, onToggle, onOpenLegal }: { voce: Voce; aperta: 
         className={cn('grid', aperta ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}
       >
         <div className="overflow-hidden">
-          <div className="px-5 pb-5 sm:px-6">
+          <div className="px-4 pb-4 sm:px-6">
             <p data-testo-ok className="text-s2 leading-6 text-testo">{voce.r}</p>
             {voce.legale && (
               <button type="button" onClick={() => onOpenLegal(voce.legale!.sezione)} className={cn('mt-1 inline-flex min-h-11 items-center gap-2 rounded-xl text-s2 font-bold text-azione-testo underline underline-offset-2', FOCUS)}>

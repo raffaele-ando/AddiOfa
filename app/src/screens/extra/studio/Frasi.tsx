@@ -98,7 +98,7 @@ export default function Frasi() {
               </StatoVuoto>
             )
         ) : (
-          <ul className="flex flex-col gap-2" aria-label="Frasi">
+          <ul className="flex flex-col gap-3" aria-label="Frasi">
             {visibili.map(f => {
               const pref = preferite.has(f.id);
               const apertaOra = aperta === f.id;

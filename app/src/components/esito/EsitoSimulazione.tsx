@@ -83,7 +83,7 @@ export default function EsitoSimulazione({ format, result, questions, answers, e
 
           <ComeSeiAndato righe={righe} />
 
-          <div ref={correzioniRef} className="scroll-mt-3 pb-4">
+          <div ref={correzioniRef} className="mt-4 scroll-mt-3 pb-4">
             <CorrezioniComplete questions={questions} perQuestion={perQ} answers={answers} onOpenTheory={onOpenTheory} onSegnala={onSegnala} />
           </div>
         </div>

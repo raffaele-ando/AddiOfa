@@ -145,8 +145,8 @@ export function CampoEmail({ form, onChange, provato, verificata, onInviaVerific
       </Campo>
 
       {e.ok && derivato && !correggi && (
-        <div className="flex items-center justify-between gap-3 rounded-2xl bg-superficie-2 pl-4 pr-1 py-1 min-h-14" role="status">
-          <span className="min-w-0 text-s3 font-semibold text-testo"><span className="break-words">{nomeEffettivo(form)}</span></span>
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-linea bg-superficie pl-4 pr-1 min-h-12" role="status">
+          <span className="min-w-0 text-s2 font-semibold text-testo"><span className="break-words">{nomeEffettivo(form)}</span></span>
           <button type="button" onClick={() => { playTapSound(); setCorreggi(true); }} aria-label="Correggi il nome"
             className="brand-premibile grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo"><Icona nome="modifica" size={20} /></button>
         </div>
@@ -356,7 +356,7 @@ export function CasellaConsenso({ spuntata, onChange, titolo, testo }: { spuntat
       onClick={() => { playTapSound(); onChange(!spuntata); }}
       className={cn('brand-premibile flex w-full min-h-16 items-start gap-4 rounded-2xl border p-4 text-left transition-colors duration-100',
         spuntata ? 'border-azione ring-1 ring-azione bg-azione-tinta' : 'border-tacca bg-superficie')}>
-      <span aria-hidden="true" className={cn('mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-xl border-2 transition-colors duration-100',
+      <span aria-hidden="true" className={cn('mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 transition-colors duration-100',
         spuntata ? 'border-azione bg-azione text-azione-su' : 'border-bordo-campo bg-superficie')}>
         {spuntata && (
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.6 12.8 4.6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>

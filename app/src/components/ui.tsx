@@ -145,14 +145,14 @@ export function ChoiceCard({ selected, onClick, title, subtitle, avanza }: {
       aria-pressed={selected}
       onClick={() => { playTapSound(); onClick(); }}
       className={cn(
-        'w-full min-h-16 text-left px-4 py-3 rounded-2xl border flex items-center gap-3 transition-colors duration-100',
+        'w-full min-h-14 text-left px-4 py-3 rounded-2xl border flex items-center gap-3 transition-colors duration-100',
         selected
           ? 'border-azione ring-1 ring-azione bg-azione-tinta'
           : 'border-tacca bg-superficie hover:bg-linea',
       )}
     >
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-s3 font-semibold text-testo">{title}</span>
+        <span className="text-s2 font-semibold text-testo">{title}</span>
         {subtitle && <span className="text-s2 font-medium text-testo-tenue">{subtitle}</span>}
       </span>
       {selected

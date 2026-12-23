@@ -30,7 +30,7 @@ function Riga({ l, prossima, onApri }: { l: LezionePercorso; prossima: boolean; 
         {/* Il numero della lezione: ogni riga è diversa dalle altre, niente miniature che si ripetono */}
         <TesseraLezione numero={l.numero} tono={prossima ? 'azione' : 'neutra'} />
         <span className="flex-1 min-w-0">
-          <span className="block text-s2 font-bold text-testo break-words">{titolo}</span>
+          <span className="block text-s2 font-semibold text-testo break-words">{titolo}</span>
           {prossima && <span className="mt-1 block text-s1 font-bold text-azione-testo">Prossima</span>}
           {/* lo stesso contatore per tutte le lezioni (come nella scheda della lezione): domande imparate su quelle della lezione */}
           {totale > 0 && (
@@ -41,7 +41,7 @@ function Riga({ l, prossima, onApri }: { l: LezionePercorso; prossima: boolean; 
           )}
         </span>
         <span className="shrink-0 text-s1 tabular-nums text-testo-tenue">{l.minuti.totale} min</span>
-        <span aria-hidden="true" className={cn('shrink-0', st.colore)}><Icona nome={st.icona} size={20} /></span>
+        <span aria-hidden="true" className={cn('grid shrink-0', st.colore)}><Icona nome={st.icona} size={20} /></span>
       </button>
     </li>
   );

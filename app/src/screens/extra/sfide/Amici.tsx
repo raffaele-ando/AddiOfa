@@ -31,16 +31,16 @@ function Saldo({ r }: { r: Rivale }) {
 function RigaRivale({ r, aperto, onToggle, onRimuovi, onApri }: { r: Rivale; aperto: boolean; onToggle: () => void; onRimuovi: () => void; onApri: (id: string) => void }) {
   return (
     <li className="overflow-hidden rounded-2xl border border-linea bg-superficie">
-      <button type="button" aria-expanded={aperto} aria-label={r.nome} onClick={() => { playTapSound(); onToggle(); }} className="brand-premibile flex w-full items-center gap-3 p-3 text-left">
+      <button type="button" aria-expanded={aperto} aria-label={r.nome} onClick={() => { playTapSound(); onToggle(); }} className="brand-premibile flex w-full items-center gap-3 p-4 text-left">
         <Avatar nome={r.nome} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-s2 font-bold text-testo">{r.nome}</span>
+          <span className="block truncate text-s2 font-semibold text-testo">{r.nome}</span>
           <Saldo r={r} />
         </span>
         <Icona nome="espandi" size={20} className={cn('shrink-0 text-testo-tenue', aperto && 'rotate-180')} />
       </button>
       {aperto && (
-        <div className="border-t border-linea px-3 pb-3 pt-1">
+        <div className="border-t border-linea px-4 pb-3 pt-1">
           <ul className="flex flex-col">
             {r.voci.map(v => (
               <li key={v.id}>

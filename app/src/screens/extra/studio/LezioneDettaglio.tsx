@@ -23,7 +23,7 @@ function PassoAzione({ icona, tono, nome, minuti, fatto, fine, onClick }: {
       <button type="button" onClick={() => { playTapSound(); onClick(); }} className={cn(CLASSE_RIGA, 'brand-premibile')}>
         <IconaTono tono={fatto ? 'alto' : tono} lato={40}><Icona nome={fatto ? 'stato-imparata' : icona} size={20} /></IconaTono>
         {/* il nome accessibile è il testo visibile («Esercizi 5 min»), più «fatto» per chi legge a voce */}
-        <span className="flex-1 min-w-0 text-s2 font-bold text-testo">{nome}{fatto && <span className="sr-only">, fatto</span>}</span>
+        <span className="flex-1 min-w-0 text-s2 font-semibold text-testo">{nome}{fatto && <span className="sr-only">, fatto</span>}</span>
         {minuti !== undefined && minuti > 0 && <Minuti n={minuti} />}
         {fine}
       </button>

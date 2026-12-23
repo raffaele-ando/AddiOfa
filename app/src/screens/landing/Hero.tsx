@@ -21,8 +21,8 @@ export default function Hero({ onStart, onSkip }: { onStart(): void; onSkip(): v
 
       {/* telefoni d'esempio (da 1024 px): uno dietro, uno davanti, schermate vere dell'app */}
       <div aria-hidden className="pointer-events-none absolute inset-y-0 inset-x-0 mx-auto hidden max-w-[1280px] lg:block">
-        <Telefono larghezza={232} altezzaSchermo={316} scheda="home" className="absolute right-[8.5rem] top-[4.75rem] -rotate-[5deg]"><SchermoSimulazione /></Telefono>
-        <Telefono larghezza={248} altezzaSchermo={366} scheda="home" className="absolute right-6 top-[6.5rem] rotate-[3deg]"><SchermoTest /></Telefono>
+        <Telefono larghezza={232} altezzaSchermo={316} scheda="home" className="absolute right-[11.5rem] top-[4.75rem] -rotate-[5deg]"><SchermoSimulazione /></Telefono>
+        <Telefono larghezza={248} altezzaSchermo={366} scheda="home" className="absolute right-[4.5rem] top-[6.5rem] rotate-[3deg]"><SchermoTest /></Telefono>
       </div>
 
       <Colonna className="relative z-10 pb-12 pt-[21.5rem] lg:pb-32 lg:pt-36">

@@ -57,7 +57,7 @@ function RigaTesto({ icona, tono, nome, riga, onClick }: { icona: NomeIcona; ton
       className="brand-premibile flex w-full items-center gap-3 rounded-2xl border border-linea bg-superficie p-4 text-left">
       <IconaTono tono={tono} lato={40}><Icona nome={icona} size={20} /></IconaTono>
       <span className="flex-1 min-w-0">
-        <span className="block text-s2 font-bold text-testo">{nome}</span>
+        <span className="block text-s2 font-semibold text-testo">{nome}</span>
         <span data-testo-ok className="block text-s1 text-testo-tenue">{riga}</span>
       </span>
       <span aria-hidden="true" className="grid shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>
@@ -106,7 +106,7 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
               <Arte nome="quiz-test-lista" lato={72} />
             </div>
             <button type="button" onClick={() => { playTapSound(); avvia('smart'); }}
-              className="brand-premibile mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro">
+              className="brand-premibile mt-4 flex h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro">
               {/* la stessa etichetta del pulsante della Home */}
               <Icona nome="studia" size={20} />{conStima ? 'Continua l’allenamento' : 'Inizia ad allenarti'}
             </button>
@@ -117,14 +117,14 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
             {MODI.map(m => (
               <button key={m.id} type="button" onClick={() => { playTapSound(); avvia(m.id); }} className={TESSERA}>
                 <IconaTono tono={m.tono} lato={40} className="mb-2"><Icona nome={m.icona} size={20} /></IconaTono>
-                <span className="text-s2 font-bold text-testo">{m.nome}</span>
+                <span className="text-s2 font-semibold text-testo">{m.nome}</span>
                 <span className="text-s1 text-testo-tenue">{m.id === 'weakness' && daRipassare > 0 ? `${daRipassare} da ripassare` : m.riga}</span>
               </button>
             ))}
             <button type="button" aria-pressed={sceltaArgomento} onClick={() => { playTapSound(); setSceltaArgomento(v => !v); }}
               className={cn(TESSERA, sceltaArgomento && 'border-azione ring-1 ring-azione')}>
               <IconaTono tono="azione" lato={40} className="mb-2"><Icona nome="modo-argomento" size={20} /></IconaTono>
-              <span className="text-s2 font-bold text-testo">Per argomento</span>
+              <span className="text-s2 font-semibold text-testo">Per argomento</span>
               <span className="text-s1 text-testo-tenue">Scegli tu cosa studiare</span>
             </button>
           </div>
@@ -159,7 +159,7 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
           </div>
         </div>
       </div>
-      {onNaviga && <Navigazione attiva="esercizi" onVai={onNaviga} />}
+      {onNaviga && <Navigazione attiva="esercizi" onVai={onNaviga} onProfilo={() => (onOpenProfilo ? onOpenProfilo() : onOpenExtra?.('profilo'))} />}
     </div>
   );
 }

@@ -56,7 +56,7 @@ export function StatoVuoto({ titolo, testo, illustrazione, children, pagina }: {
 export function TestoDomanda({ testo }: { testo: string }) {
   const pezzi = testo.split(/(_{2,})/);
   return <>{pezzi.map((p, i) => /^_{2,}$/.test(p)
-    ? <span key={i} role="img" aria-label="spazio da completare" className="mx-1 inline-block h-[3px] w-12 translate-y-[-0.2em] rounded-full bg-azione align-middle" />
+    ? <span key={i} role="img" aria-label="spazio da completare" className="mx-1 inline-block h-0.5 w-12 rounded-full bg-azione align-baseline" />
     : <span key={i}>{p}</span>)}</>;
 }
 

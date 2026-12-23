@@ -17,7 +17,7 @@ function Anello() {
         <circle cx="80" cy="80" r={R} fill="none" stroke="var(--color-azione)" strokeWidth="14" strokeLinecap="round" strokeDasharray={`${C * f} ${C}`} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-s4 font-extrabold leading-none tracking-tight text-testo sm:text-s5">{EXAM.passMark}/{EXAM.questions}</span>
+        <span className="text-s3 font-extrabold leading-none tracking-tight text-testo sm:text-s4">{EXAM.passMark}/{EXAM.questions}</span>
         <span className="mt-1 text-s1 font-bold uppercase tracking-[0.08em] text-testo-tenue">soglia</span>
       </div>
     </div>
@@ -28,7 +28,7 @@ export default function Perche({ onOpenLegal }: { onOpenLegal(s: LegalSection): 
   return (
     <Sezione id="perche" titoloId="t-perche">
       <div className="grid gap-4 lg:grid-cols-[0.85fr_1.15fr] lg:gap-6">
-        <div className="flex items-center gap-5 rounded-2xl border border-linea bg-superficie p-5 sm:gap-8 sm:p-8">
+        <div className="flex items-center gap-4 rounded-2xl border border-linea bg-superficie p-4 sm:gap-8 sm:p-8">
           <Anello />
           <div data-testo-ok>
             <Occhiello>Il test in cifre</Occhiello>
@@ -46,7 +46,7 @@ export default function Perche({ onOpenLegal }: { onOpenLegal(s: LegalSection): 
           <div aria-hidden className="landing-notte landing-notte-banner pointer-events-none relative h-36 sm:absolute sm:inset-y-0 sm:right-0 sm:h-full sm:w-[58%]">
             <img src={bannerEdificio} alt="" draggable={false} className="h-full w-full select-none object-cover object-[70%_40%]" />
           </div>
-          <div data-testo-ok className="relative z-10 flex flex-col gap-3 p-6 sm:max-w-[24rem] sm:p-8">
+          <div data-testo-ok className="relative z-10 flex flex-col gap-3 p-4 sm:max-w-[24rem] sm:p-8">
             <h3 className="text-s4 font-extrabold tracking-tight sm:text-s5">Un progetto studentesco, indipendente dal Politecnico.</h3>
             <p className="text-s2 leading-6 text-white/90">Le {questions.length} domande hanno la spiegazione in italiano e i tuoi progressi restano sul tuo dispositivo.</p>
             <button type="button" onClick={() => onOpenLegal('privacy')}

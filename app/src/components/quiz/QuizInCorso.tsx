@@ -57,7 +57,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
               <Icona nome="tempo" size={20} /> {tempo}
             </div>
             <button type="button" onClick={onConsegna}
-              className="inline-flex h-11 items-center rounded-xl border border-tacca px-4 text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
+              className="inline-flex h-11 items-center rounded-xl border border-tacca px-4 text-s2 font-bold text-testo transition-colors duration-100 hover:bg-azione-tinta">
               Consegna
             </button>
           </div>
@@ -127,7 +127,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
           })}
         </div>
         <button type="button" onClick={() => { setGriglia(false); onConsegna(); }}
-          className="mt-6 flex h-12 w-full items-center justify-center rounded-xl border border-tacca text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
+          className="mt-6 flex h-12 w-full items-center justify-center rounded-xl border border-tacca text-s2 font-bold text-testo transition-colors duration-100 hover:bg-azione-tinta">
           Consegna
         </button>
       </FoglioInfo>

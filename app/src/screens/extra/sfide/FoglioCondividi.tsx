@@ -26,15 +26,15 @@ export function linkCondivisione(testo: string, url: string): LinkCondivisione[]
 
 const ICONE: Record<string, NomeIcona> = { whatsapp: 'whatsapp', telegram: 'telegram', messaggi: 'messaggi' };
 
-const piastrella = 'brand-premibile flex w-full min-h-24 flex-col items-center gap-1 rounded-2xl bg-superficie border border-linea px-1 py-3 text-center text-s1 font-semibold text-testo';
-const cerchio = 'w-11 h-11 rounded-full flex items-center justify-center';
-// Colore dove c'è un significato: WhatsApp verde, Telegram blu. «Messaggi», «Altre» e «Copia» restano neutri (il viola è solo dei livelli).
+const piastrella = 'brand-premibile flex w-full min-h-24 flex-col items-center gap-2 rounded-2xl bg-superficie border border-linea px-1 py-3 text-center text-s1 font-semibold text-testo';
+const cerchio = 'w-10 h-10 rounded-xl flex items-center justify-center';
+// Tutti i canali uguali: il nome e l'icona li distinguono, non il colore.
 const COLORE_CANALE: Record<string, string> = {
   whatsapp: 'bg-azione-tinta text-azione-testo dark:bg-superficie-2',
   telegram: 'bg-azione-tinta text-azione-testo dark:bg-superficie-2',
-  messaggi: 'bg-superficie-2 text-testo-tenue border border-linea',
+  messaggi: 'bg-azione-tinta text-azione-testo dark:bg-superficie-2',
 };
-const NEUTRO = 'bg-superficie-2 text-testo-tenue border border-linea';
+const NEUTRO = 'bg-azione-tinta text-azione-testo dark:bg-superficie-2';
 
 export function OpzioniCondivisione({ testo, url, mostraAnteprima = true }: { testo: string; url: string; mostraAnteprima?: boolean }) {
   const [stato, setStato] = useState<string | null>(null);
@@ -64,20 +64,20 @@ export function OpzioniCondivisione({ testo, url, mostraAnteprima = true }: { te
     <div className="flex flex-col gap-4">
       {mostraAnteprima && (
         // il messaggio che parte è contenuto, non una spiegazione dell'app
-        <p data-testo-ok className="rounded-2xl bg-superficie border border-linea p-3 text-s2 text-testo whitespace-pre-line break-words">{testo}</p>
+        <p data-testo-ok className="rounded-2xl bg-superficie border border-linea p-4 text-s2 text-testo whitespace-pre-line break-words">{testo}</p>
       )}
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(78px,1fr))] gap-3">
         {linkCondivisione(testo, url).map(l => (
           <li key={l.id}>
             <button type="button" onClick={() => { playTapSound(); apriLink(l); }} className={piastrella}>
-              <span className={cn(cerchio, COLORE_CANALE[l.id] ?? NEUTRO)} aria-hidden><Icona nome={ICONE[l.id]} size={24} /></span>{l.nome}
+              <span className={cn(cerchio, COLORE_CANALE[l.id] ?? NEUTRO)} aria-hidden><Icona nome={ICONE[l.id]} size={20} /></span>{l.nome}
             </button>
           </li>
         ))}
         {puoCondividere && (
           <li>
             <button type="button" onClick={() => { playTapSound(); void condividiAltro(); }} className={piastrella}>
-              <span className={cn(cerchio, NEUTRO)} aria-hidden><Icona nome="condividi" size={24} /></span>Altre
+              <span className={cn(cerchio, NEUTRO)} aria-hidden><Icona nome="condividi" size={20} /></span>Altre
             </button>
           </li>
         )}
@@ -90,7 +90,7 @@ export function OpzioniCondivisione({ testo, url, mostraAnteprima = true }: { te
           className="brand-premibile flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su">
           <Icona nome="copia" size={20} />Copia il link
         </button>
-        <p role="status" className="min-h-[18px] text-s1 font-bold text-alto-testo">{stato}</p>
+        <p role="status" className="min-h-4 text-s1 font-bold text-alto-testo">{stato}</p>
       </div>
     </div>
   );

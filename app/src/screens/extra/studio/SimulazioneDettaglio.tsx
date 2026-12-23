@@ -110,7 +110,7 @@ function Svolta({ chiave }: { chiave: string }) {
         <div className="mt-3"><TessereEsito giuste={s.esatte} sbagliate={s.sbagliate} vuote={s.omesse} /></div>
         {prima && <div className="mt-3"><ConfrontoPrecedente prima={{ esatte: prima.esatte, totale: prima.totale }} dopo={{ esatte: s.esatte, totale: s.totale }} /></div>}
 
-        <div className="mt-4"><AzioniEsito onCorrezioni={() => correzioniRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' })} onNuova={avviaSimulazione} /></div>
+        <div className="mt-4"><AzioniEsito onCorrezioni={corr.fase === 'assenti' ? undefined : () => correzioniRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' })} onNuova={avviaSimulazione} /></div>
 
         <div className="mt-4"><ComeSeiAndato righe={righeProva(entrata)} /></div>
 

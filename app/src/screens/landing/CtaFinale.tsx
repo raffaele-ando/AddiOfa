@@ -14,7 +14,7 @@ export default function CtaFinale({ onStart, onSkip }: { onStart(): void; onSkip
           <div aria-hidden className="landing-notte landing-notte-cta pointer-events-none order-2 -mt-14 h-56 w-full sm:absolute sm:inset-y-0 sm:right-0 sm:z-0 sm:order-none sm:mt-0 sm:h-full sm:w-[42%] lg:w-[68%]">
             <img src={ctaFondo} alt="" draggable={false} className="h-full w-full select-none object-cover object-[66%_50%]" />
           </div>
-          <div data-testo-ok className="relative z-10 flex max-w-[34rem] flex-col p-6 pb-0 sm:max-w-[58%] sm:p-12 lg:max-w-[34rem]">
+          <div data-testo-ok className="relative z-10 flex max-w-[34rem] flex-col p-4 pb-0 sm:max-w-[58%] sm:p-12 lg:max-w-[34rem]">
             <p className="text-s1 font-bold uppercase tracking-[0.08em] text-white/85">Parti dal test di livello</p>
             <h2 id="t-fine" className="mt-2 text-s5 font-extrabold tracking-tight lg:text-s6">Quanto sai davvero?</h2>
             <p className="mt-3 max-w-sm text-s2 leading-6 text-white/90">{DIAGNOSTIC_QUESTIONS} domande, 3 minuti, nessuna password. Poi scegli tu cosa ripassare.</p>

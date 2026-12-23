@@ -175,15 +175,15 @@ function Dettaglio({ topic, numero, prec, succ, titoloRef, onList, onGo }: {
                 <li key={i} className="rounded-2xl border border-linea bg-superficie p-4 flex flex-col gap-3">
                   <h3 className="sr-only">Errore {i + 1}</h3>
                   <p className="flex gap-3 items-start">
-                    <span role="img" aria-label="Sbagliato" className="mt-0.5 inline-flex items-center shrink-0 rounded-full bg-errore-tinta text-errore-testo p-1"><Icona nome="chiudi" size={16} /></span>
-                    <span lang="en" className="font-semibold text-testo line-through decoration-errore/60 break-words min-w-0">{e.sbagliato}</span>
+                    <span role="img" aria-label="Sbagliato" className="inline-flex items-center shrink-0 rounded-full bg-errore-tinta text-errore-testo p-1"><Icona nome="chiudi" size={16} /></span>
+                    <span lang="en" className="text-s2 leading-6 font-semibold text-testo line-through decoration-errore/60 break-words min-w-0">{e.sbagliato}</span>
                   </p>
                   <p className="flex gap-3 items-start">
-                    <span role="img" aria-label="Giusto" className="mt-0.5 inline-flex items-center shrink-0 rounded-full bg-alto-tinta text-alto-testo p-1"><Icona nome="stato-risposta-giusta" size={16} /></span>
-                    <span lang="en" className="font-bold text-testo break-words min-w-0">{e.giusto}</span>
+                    <span role="img" aria-label="Giusto" className="inline-flex items-center shrink-0 rounded-full bg-alto-tinta text-alto-testo p-1"><Icona nome="stato-risposta-giusta" size={16} /></span>
+                    <span lang="en" className="text-s2 leading-6 font-bold text-testo break-words min-w-0">{e.giusto}</span>
                   </p>
                   <p className="flex gap-3 items-start text-s2 font-medium text-testo-tenue leading-6">
-                    <span role="img" aria-label="Perché" className="grid mt-0.5 shrink-0 text-azione-testo"><Icona nome="spiegazioni" size={20} /></span>
+                    <span role="img" aria-label="Perché" className="grid shrink-0 p-0.5 text-azione-testo"><Icona nome="spiegazioni" size={20} /></span>
                     <span className="min-w-0"><RichText text={e.perche} negate /></span>
                   </p>
                 </li>

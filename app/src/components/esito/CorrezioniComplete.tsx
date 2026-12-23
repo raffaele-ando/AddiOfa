@@ -164,7 +164,7 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
               )}
               {onSegnala && (
                 <button type="button" onClick={() => { playTapSound(); onSegnala(q.id); }} aria-label={`Segnala un errore nella domanda ${n}`}
-                  className="mt-1 inline-flex min-h-11 items-center gap-1 text-s1 font-semibold text-testo-tenue hover:text-testo">
+                  className="mt-1 flex min-h-11 items-center gap-1 text-s1 font-semibold text-testo-tenue hover:text-testo">
                   <Icona nome="segnala" size={16} />Segnala un errore in questa domanda
                 </button>
               )}

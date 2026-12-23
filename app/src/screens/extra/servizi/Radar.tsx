@@ -6,8 +6,8 @@ import { TESTO_TONO, VAR_TONO, tonoAccuratezza } from './tono';
 export interface AsseRadar { nome: string; valore: number }
 
 const C = 50;       // centro, in unità di viewBox (0-100)
-const R = 29;       // raggio del 100 %
-const R_ETICHETTE = 38.5;
+const R = 25;       // raggio del 100 %
+const R_ETICHETTE = 38;
 
 const punto = (i: number, n: number, r: number): [number, number] => {
   const a = (-90 + (360 * i) / n) * (Math.PI / 180);

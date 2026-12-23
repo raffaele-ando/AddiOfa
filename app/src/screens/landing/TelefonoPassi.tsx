@@ -1,3 +1,4 @@
+import { TestoDomanda } from '../extra/studio/comune';
 import type { ReactNode } from 'react';
 import { Icona, type NomeIcona } from '../../brand/icone/Icona';
 import { Illustrazione } from '../../brand/Illustrazione';
@@ -24,7 +25,7 @@ export function SchermoTest() {
     <div className="flex h-full flex-col gap-3">
       <Dash pieni={3} di={10} />
       <p className="text-s1 font-semibold text-testo-tenue">3/10</p>
-      <p className="text-s2 font-extrabold text-testo">She _____ to Milan every day.</p>
+      <p className="text-s2 font-extrabold text-testo"><TestoDomanda testo="She _____ to Milan every day." /></p>
       <ul className="flex flex-col gap-2">
         {OPZIONI.map((o, i) => (
           <li key={o} className={cn('flex items-center gap-3 rounded-xl border px-3 py-2 text-s1 font-bold', i === 1 ? 'border-azione bg-azione-tinta text-azione-testo' : 'border-linea bg-superficie text-testo')}>
@@ -63,11 +64,11 @@ export function SchermoSimulazione() {
   return (
     <div className="flex h-full flex-col gap-3">
       <div className="flex items-center gap-2">
-        <span className="flex items-center gap-1 rounded-full bg-medio-tinta px-2 py-1 text-s1 font-extrabold text-medio-testo"><Icona nome="tempo" size={16} />14:32</span>
+        <span className="flex items-center gap-1 rounded-full bg-superficie-2 px-2 py-1 text-s1 font-bold text-testo"><Icona nome="tempo" size={16} />14:32</span>
         <span className="ml-auto text-s1 font-semibold text-testo-tenue">12/{EXAM.questions}</span>
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-linea"><div className="h-full w-[40%] rounded-full bg-azione" /></div>
-      <p className="text-s2 font-extrabold text-testo">I have _____ finished my dinner.</p>
+      <p className="text-s2 font-extrabold text-testo"><TestoDomanda testo="I have _____ finished my dinner." /></p>
       <ul className="flex flex-col gap-2">
         {['ever', 'already', 'yet', 'since'].map((o, i) => (
           <li key={o} className={cn('flex items-center gap-3 rounded-xl border px-3 py-2 text-s1 font-bold', i === 1 ? 'border-azione bg-azione-tinta text-azione-testo' : 'border-linea bg-superficie text-testo')}>

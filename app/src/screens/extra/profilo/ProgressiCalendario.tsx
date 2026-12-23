@@ -25,7 +25,7 @@ function Numeri({ voci }: { voci: { icona: 'risposte' | 'tempo' | 'simulazioni' 
       {voci.map(v => (
         <div key={v.nome} className="rounded-2xl border border-linea bg-superficie px-1 py-3">
           <Icona nome={v.icona} size={20} className={cn('mx-auto', TONI[v.tono].icona)} />
-          <dd className="mt-1 text-s3 font-extrabold text-testo tabular-nums whitespace-nowrap">{v.valore}</dd>
+          <dd className="mt-1 text-s3 font-extrabold text-testo tabular-nums whitespace-nowrap max-[389px]:text-s2 max-[389px]:leading-6">{v.valore}</dd>
           <dt className="text-s1 font-medium text-testo-tenue">{v.nome}</dt>
         </div>
       ))}

@@ -2,7 +2,6 @@
 // l'esito scritto sotto il numero del misuratore (verde «Superata»; ambra «Sotto la soglia» a 5 o meno dalla soglia; corallo sotto), quanto manca, soglia e tempo a parole,
 // e, solo se ci sono domande vuote, una riga che dice che contano come errori. Niente illustrazione con la X sopra il misuratore.
 import type { ReactNode } from 'react';
-import { Icona } from '../../brand/icone/Icona';
 import MisuratoreEsito from './MisuratoreEsito';
 import { RigaTempo } from './TessereEsito';
 
@@ -26,11 +25,8 @@ export default function RiepilogoEsito({ giuste, totale, soglia, superata, vuote
           {mancano === 1 ? 'Ti manca 1 risposta esatta' : `Ti mancano ${mancano} risposte esatte`}
         </p>
       )}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-        {data && <span className="text-s1 font-bold tabular-nums text-testo-tenue">{data}</span>}
-        <span role="img" aria-label={`Soglia ${soglia} su ${totale}`} className="inline-flex items-center gap-2 text-s2 font-bold text-testo">
-          <Icona nome="soglia" size={16} className="text-testo-tenue" />Soglia <span className="tabular-nums">{soglia} su {totale}</span>
-        </span>
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        {data && <span className="text-s2 font-semibold tabular-nums text-testo-tenue">{data}</span>}
         <RigaTempo secondi={secondi} minuti={minuti} scaduto={scaduto} />
       </div>
       {vuote !== null && vuote > 0 && (

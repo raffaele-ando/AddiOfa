@@ -8,7 +8,7 @@ export const VICINO = 5;
 export default function MisuratoreEsito({ giuste, totale, soglia, superata }: { giuste: number; totale: number; soglia: number; superata: boolean }) {
   const vicino = !superata && giuste >= soglia - VICINO;
   return (
-    <div className="mx-auto w-full max-w-[300px]">
+    <div className="mx-auto w-full max-w-64">
       <Misuratore percento={totale > 0 ? (giuste / totale) * 100 : 0} livello={superata ? 'alto' : vicino ? 'medio' : 'basso'}
         testo={`${giuste}/${totale}`} etichetta={superata ? 'Superata' : 'Sotto la soglia'} sotto="risposte esatte"
         soglia={{ percento: (soglia / totale) * 100, etichetta: `Soglia ${soglia}` }}

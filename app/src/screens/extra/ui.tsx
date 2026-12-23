@@ -95,7 +95,7 @@ export function Carta({ children, className, tono = 'neutro', as: Tag = 'div' }:
 
 export type VariantePulsante = 'primario' | 'secondario' | 'tinta' | 'testo';
 
-/** IL pulsante dell'app: 48 px, raggio 12, testo 15/700, sempre con un verbo; l'icona (20 px) è facoltativa, a sinistra. Uno solo `primario` per schermata.
+/** IL pulsante dell'app: 48 px (al massimo 360 di larghezza da tablet in su), raggio 12, testo 15/700, sempre con un verbo; l'icona (20 px) è facoltativa, a sinistra. Uno solo `primario` per schermata.
  *  Spento = superficie tenue e testo tenue, leggibile (mai il blu sbiadito). Il solo pulsante più alto è PrimaryButton (56 px, passi a tutto schermo). */
 export function Pulsante({ children, onClick, variante = 'primario', disabled, className, icona, type = 'button' }: {
   children: ReactNode; onClick?: () => void; variante?: VariantePulsante; disabled?: boolean; className?: string; icona?: ReactNode; type?: 'button' | 'submit';
@@ -108,7 +108,7 @@ export function Pulsante({ children, onClick, variante = 'primario', disabled, c
   } as const;
   return (
     <button type={type} disabled={disabled} onClick={onClick ? () => { playTapSound(); onClick(); } : undefined}
-      className={cn('brand-premibile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-s2 font-bold transition-colors duration-100',
+      className={cn('brand-premibile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-s2 font-bold transition-colors duration-100 sm:max-w-[360px]',
         'disabled:pointer-events-none disabled:border disabled:border-linea disabled:bg-superficie-2 disabled:text-testo-tenue', v[variante], className)}>
       {icona}{children}
     </button>
@@ -133,11 +133,11 @@ export function Vuoto({ illustrazione, titolo, causa, azioni, pagina, className 
 /** Titolo di sezione 19/700, con a destra un'azione scritta («Vedi tutti») o un'indicazione breve. */
 export function TitoloSezione({ id, children, azione, destra }: { id?: string; children: ReactNode; azione?: { testo: string; onClick: () => void }; destra?: ReactNode }) {
   return (
-    <div className="flex min-h-8 items-center justify-between gap-3">
+    <div className="flex min-h-6 items-center justify-between gap-3">
       <h2 id={id} className="text-s3 font-bold text-testo">{children}</h2>
       {azione ? (
         <button type="button" onClick={() => { playTapSound(); azione.onClick(); }}
-          className="brand-premibile -my-2 -mr-2 inline-flex min-h-11 items-center gap-1 rounded-xl px-2 text-s2 font-bold text-azione-testo">
+          className="brand-premibile -my-3 -mr-2 inline-flex min-h-11 items-center gap-1 rounded-xl px-2 text-s2 font-bold text-azione-testo">
           {azione.testo}<Icona nome="avanti" size={16} />
         </button>
       ) : destra}

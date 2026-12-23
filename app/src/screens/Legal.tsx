@@ -36,7 +36,7 @@ export default function Legal({ section, onBack, onSection }: {
   const sid = (i: number) => `${section}-s${i}`;
 
   return (
-    <Screen testata={<TopBar onBack={onBack} centro={<span className="truncate text-s2 font-bold text-testo">{doc.titolo}</span>} />}>
+    <Screen testata={<TopBar onBack={onBack} />}>
       <div ref={cima} aria-hidden="true" className="-mt-4" />
       <div className={cn(MISURA, 'flex flex-col gap-4 pb-6')}>
         <div role="tablist" aria-label="Documenti legali" className="grid grid-cols-3 gap-1 rounded-xl border border-linea bg-superficie-2 p-1 dark:bg-fondo">

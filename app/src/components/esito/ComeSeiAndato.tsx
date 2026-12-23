@@ -1,5 +1,6 @@
 // «Come sei andato»: la stessa sezione nell'esito appena consegnato e nel dettaglio di una simulazione svolta (una sola struttura).
 // Per livello (A1, A2, B1) e per argomento (dal più debole), con barra e «esatte/totale». Le azioni comuni: «Vedi le correzioni» e «Fai un'altra simulazione».
+import { cn } from '../../lib/utils';
 import { useState } from 'react';
 import { Icona } from '../../brand/icone/Icona';
 import { playTapSound } from '../../lib/audio';
@@ -75,16 +76,16 @@ export default function ComeSeiAndato({ righe }: { righe: RigaProva[] }) {
 }
 
 /** Le due azioni sotto il risultato, uguali nell'esito e nel dettaglio: le correzioni (sotto, a un tocco) e una nuova prova. */
-export function AzioniEsito({ onCorrezioni, onNuova }: { onCorrezioni: () => void; onNuova?: () => void }) {
+export function AzioniEsito({ onCorrezioni, onNuova }: { onCorrezioni?: () => void; onNuova?: () => void }) {
   return (
-    <div className="flex flex-col gap-3">
-      <button type="button" onClick={() => { playTapSound(); onCorrezioni(); }}
+    <div className={cn('grid gap-3', onCorrezioni && onNuova && 'sm:grid-cols-2')}>
+      {onCorrezioni && <button type="button" onClick={() => { playTapSound(); onCorrezioni(); }}
         className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro">
         <Icona nome="correzioni" size={20} />Vedi le correzioni
-      </button>
+      </button>}
       {onNuova && (
         <button type="button" onClick={() => { playTapSound(); onNuova(); }}
-          className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
+          className={cn('flex min-h-12 items-center justify-center gap-2 rounded-xl text-s2 font-bold transition-colors duration-100', onCorrezioni ? 'border border-tacca bg-superficie text-testo hover:bg-superficie-2' : 'bg-azione text-azione-su hover:bg-azione-scuro')}>
           <Icona nome="riprova" size={20} />Fai un'altra simulazione
         </button>
       )}

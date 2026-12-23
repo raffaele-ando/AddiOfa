@@ -34,8 +34,8 @@ export function RigaTempo({ secondi, minuti, scaduto }: { secondi: number; minut
   if (!(secondi > 0)) return null;
   return (
     <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-      <span className="inline-flex items-center gap-2 text-s2 font-bold text-testo" role="img" aria-label={`Tempo usato: ${minSec(secondi)} su ${minuti} minuti${scaduto ? '. Tempo scaduto' : ''}`}>
-        <Icona nome="tempo" size={16} className="text-testo-tenue" />Tempo <span className="tabular-nums">{minSec(secondi)}</span><span className="text-s1 font-semibold text-testo-tenue">su {minuti} min</span>
+      <span className="inline-flex items-center gap-2 text-s2 font-semibold text-testo" role="img" aria-label={`Tempo usato: ${minSec(secondi)} su ${minuti} minuti${scaduto ? '. Tempo scaduto' : ''}`}>
+        <Icona nome="tempo" size={16} className="text-testo-tenue" />Tempo <span className="tabular-nums">{minSec(secondi)}</span><span className="text-testo-tenue">su {minuti} min</span>
       </span>
       {scaduto && <span aria-hidden="true" className="inline-flex items-center rounded-full bg-basso-tinta px-2 py-0.5 text-s1 font-extrabold text-basso-testo">Scaduto</span>}
     </span>

@@ -98,13 +98,13 @@ export default function Segnala() {
         </div>
       ) : (
         <>
-          <div role="radiogroup" aria-label="Di cosa vuoi parlare" className="mt-3 grid grid-cols-4 gap-2">
+          <div role="radiogroup" aria-label="Di cosa vuoi parlare" className="mt-3 grid grid-cols-4 gap-2 max-[389px]:grid-cols-2">
             {TIPI_SEGNALAZIONE.map(t => {
               const on = tipo === t.id;
               const st = STILE_TIPO[t.id];
               return (
                 <button key={t.id} type="button" role="radio" aria-checked={on} onClick={() => { playTapSound(); setTipo(t.id); }}
-                  className={cn('brand-premibile flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl border px-1 py-2', on ? 'border-azione ring-1 ring-azione bg-azione-tinta text-azione-testo' : 'border-linea bg-superficie text-testo-tenue')}>
+                  className={cn('brand-premibile flex min-h-20 max-[389px]:min-h-16 flex-col items-center justify-center gap-2 rounded-xl border px-1 py-2', on ? 'border-azione ring-1 ring-azione bg-azione-tinta text-azione-testo' : 'border-linea bg-superficie text-testo-tenue')}>
                   <Icona nome={st.icona} size={20} />
                   <span className={cn('text-s1', on ? 'font-bold text-azione-testo' : 'font-semibold text-testo')}>{st.parola}</span>
                 </button>
@@ -155,7 +155,7 @@ export default function Segnala() {
                 <p data-testo-ok className="mt-1 text-s1 text-testo break-words">{accorcia(s.testo, 140)}</p>
                 <div className="mt-2 flex gap-2">
                   <button type="button" onClick={() => { playTapSound(); setFatta(s); }}
-                    className="brand-premibile inline-flex min-h-11 items-center gap-2 rounded-xl border border-tacca px-4 text-s2 font-bold text-azione-testo"><Icona nome="copia" size={20} />Rivedi e copia</button>
+                    className="brand-premibile inline-flex min-h-11 items-center gap-2 rounded-xl border border-tacca px-4 text-s2 font-bold text-testo"><Icona nome="copia" size={20} />Rivedi e copia</button>
                   {daEliminare === s.id ? (
                     <>
                       <button type="button" onClick={() => { playTapSound(); salva(prec => rimuovi(leggiSalvate(prec), s.id)); setDaEliminare(null); }}

@@ -62,7 +62,7 @@ export function BannerStato({ chiave, stima = null, areeConDati = false, variazi
 /** Titolo di sezione 19/700, uguale a TitoloSezione di screens/extra/ui.tsx. Con un elemento a destra (link o niente). */
 export function TitoloSezione({ children, destra, id }: { children: ReactNode; destra?: ReactNode; id?: string }) {
   return (
-    <div className="flex min-h-8 items-center justify-between gap-3">
+    <div className="flex min-h-6 items-center justify-between gap-3">
       <h2 id={id} className="text-s3 font-bold text-testo">{children}</h2>
       {destra}
     </div>
