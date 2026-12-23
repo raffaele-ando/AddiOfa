@@ -18,3 +18,6 @@ Chiesta dall'utente il 23/12/2026. Il sito pubblico è ancora la versione preced
 5. Correggere i difetti alti e medi, aggiornare `REGISTRO.md`, ripetere con revisori nuovi finché restano zero alti e medi.
 6. `npm run check`, unione a `main` (già autorizzata), attesa di Cloudflare, prova sul sito.
 7. Artifact con prima e dopo delle schermate, tavola dei componenti e delle illustrazioni.
+
+## Aggiornamento: ripresa
+Prima del giro 2 è cambiato il colore: tema scuro grigio, un solo rosso, giallo e verde puliti, barre dei dati in blu (regole in `docs/design/SISTEMA.md`). Le catture si fanno una volta sola, una larghezza per volta: il «non raggiunta» veniva da più catture insieme.
