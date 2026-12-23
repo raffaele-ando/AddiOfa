@@ -35,7 +35,7 @@ export default function CalcoloRisultato({ dati, onFine }: { dati: DatiCalcolo; 
       </div>
       <ol className="flex flex-col gap-3" aria-label="Tre tappe del calcolo">
         {tappe.map((x, i) => (
-          <li key={x.etichetta} className="flex items-center gap-3 rounded-2xl bg-superficie-2 border border-linea px-4 py-3 min-h-[68px]">
+          <li key={x.etichetta} className="flex items-center gap-3 rounded-2xl bg-superficie border border-linea px-4 py-3 min-h-16">
             <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${TONI[x.tono].tinta} ${TONI[x.tono].icona}`} aria-hidden>
               <Icona nome={x.icona} size={24} />
             </span>

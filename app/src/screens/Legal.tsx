@@ -65,7 +65,7 @@ export default function Legal({ section, onBack, onSection }: {
           <h1 className="flex min-h-11 items-center text-s4 font-extrabold text-testo">{doc.titolo}</h1>
           <p className="text-s1 text-testo-tenue">Aggiornato il {doc.aggiornato}</p>
 
-          <nav aria-label="Indice della pagina" className="rounded-xl bg-superficie-2">
+          <nav aria-label="Indice della pagina" className="rounded-2xl border border-linea bg-superficie">
             <details className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 p-3 text-s2 font-bold text-testo [&::-webkit-details-marker]:hidden">
                 <h2 className="flex items-center gap-2 text-s2 font-bold"><Icona nome="indice" size={20} />Indice <span className="font-normal text-testo-tenue">{doc.sezioni.length}</span></h2>

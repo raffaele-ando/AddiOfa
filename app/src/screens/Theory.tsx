@@ -37,8 +37,8 @@ function Cornice({ titolo, titoloRef, onBack, children, intestazione, arte }: {
               <Icona nome="indietro" size={24} />
             </button>
             <div className="min-w-0 flex-1">
-              {intestazione}
               <h1 ref={titoloRef} tabIndex={-1} className="text-s4 font-extrabold tracking-[-0.02em] text-testo outline-none break-words min-h-11 flex items-center">{titolo}</h1>
+              {intestazione}
             </div>
             {arte && <div className="shrink-0 pt-1">{arte}</div>}
           </header>
@@ -96,11 +96,11 @@ export default function Theory({ onBack, initialTopicId }: TheoryProps) {
         if (lista.length === 0) return null;
         const idTitolo = `liv-${l.id}`;
         return (
-          <section key={l.id} aria-labelledby={idTitolo} className="mt-6 flex flex-col gap-3">
+          <section key={l.id} aria-labelledby={idTitolo} className="mt-8 flex flex-col gap-3">
             <h2 id={idTitolo} className="inline-flex items-center gap-2">
-              <ChipLivello livello={l.id} className="text-s2 px-2 py-1" /><span className="sr-only">Livello {l.id}</span>
+              <ChipLivello livello={l.id} className="text-s2 px-3 py-1" /><span className="sr-only">Livello {l.id}</span>
             </h2>
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-3">
               {lista.map(t => <Riga key={t.id} t={t} onOpen={apri} />)}
             </ul>
           </section>
@@ -117,16 +117,16 @@ function Riga({ t, onOpen }: { t: TheoryTopic; onOpen: (t: TheoryTopic) => void 
         type="button"
         onClick={() => { playTapSound(); onOpen(t); }}
         className={cn(
-          'w-full text-left rounded-xl px-3 py-2 min-h-14 flex items-center gap-3',
-          'bg-superficie-2 hover:bg-linea transition-colors duration-100',
+          'w-full text-left rounded-2xl border border-linea px-4 py-3 min-h-16 flex items-center gap-3',
+          'bg-superficie hover:bg-superficie-2 transition-colors duration-100',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azione',
         )}
       >
-        <TesseraLezione numero={numeroLezione(t)} lato={44} tono="carta" />
+        <TesseraLezione numero={numeroLezione(t)} tono="neutra" />
         <span className="min-w-0 flex-1">
-          <span className="block font-bold leading-snug break-words text-testo">{titoloBreve(t)}</span>
+          <span className="block text-s2 font-bold break-words text-testo">{titoloBreve(t)}</span>
         </span>
-        <span aria-hidden="true" className="shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>
+        <span aria-hidden="true" className="grid shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>
       </button>
     </li>
   );
@@ -141,25 +141,25 @@ function Dettaglio({ topic, numero, prec, succ, titoloRef, onList, onGo }: {
   onList: () => void;
   onGo: (t: TheoryTopic) => void;
 }) {
-  const h2 = 'flex items-center gap-2 text-s2 font-bold text-testo';
+  const h2 = 'text-s3 font-bold text-testo';
   const corpo = 'text-s2 font-medium text-testo leading-6';
   return (
     <Cornice titoloRef={titoloRef} titolo={titoloBreve(topic)} onBack={onList}
-      intestazione={<p className="flex items-center gap-2 pt-1"><ChipLivello livello={topic.livello} /><span className="sr-only">Livello {topic.livello}</span><span className="text-s1 font-semibold tabular-nums text-testo-tenue">Lezione {numero} di {pronti.length}</span></p>}>
+      intestazione={<p className="flex items-center gap-2"><ChipLivello livello={topic.livello} /><span className="sr-only">Livello {topic.livello}</span><span className="text-s1 font-semibold tabular-nums text-testo-tenue">Lezione {numero} di {pronti.length}</span></p>}>
       {/* Il testo della scheda è contenuto (esente dal controllo di testo): attorno non c'è nessuna introduzione. */}
-      <article data-testo-ok className="mt-6 flex flex-col gap-6">
+      <article data-testo-ok className="mt-4 flex flex-col gap-8">
         <section aria-labelledby="t-regola" className="flex flex-col gap-3">
-          <h2 id="t-regola" className={h2}><span aria-hidden="true" className="text-azione-testo"><Icona nome="teoria-regola" size={20} /></span>Regola</h2>
+          <h2 id="t-regola" className={h2}>Regola</h2>
           {topic.regola.map((r, i) => <p key={i} className={corpo}><RichText text={r} /></p>)}
         </section>
 
         {topic.esempi.length > 0 && (
           <section aria-labelledby="t-esempi">
-            <h2 id="t-esempi" className={h2}><span aria-hidden="true" className="text-azione-testo"><Icona nome="teoria-esempi" size={20} /></span>Esempi</h2>
-            <ul className="mt-2 flex flex-col gap-3">
+            <h2 id="t-esempi" className={h2}>Esempi</h2>
+            <ul className="mt-3 flex flex-col gap-3">
               {topic.esempi.map((e, i) => (
-                <li key={i} className="border-l-[3px] border-azione pl-3">
-                  <p lang="en" className="font-bold text-testo leading-snug"><RichText text={e.en} /></p>
+                <li key={i} className="border-l-2 border-azione pl-3">
+                  <p lang="en" className="text-s2 font-bold text-testo"><RichText text={e.en} /></p>
                   <p className="mt-1 text-s2 font-medium text-testo-tenue"><RichText text={e.it} /></p>
                 </li>
               ))}
@@ -169,21 +169,21 @@ function Dettaglio({ topic, numero, prec, succ, titoloRef, onList, onGo }: {
 
         {topic.errori.length > 0 && (
           <section aria-labelledby="t-errori">
-            <h2 id="t-errori" className={h2}><span aria-hidden="true" className="text-errore"><Icona nome="stato-risposta-sbagliata" size={20} /></span>Errori</h2>
-            <ul className="mt-2 flex flex-col gap-3">
+            <h2 id="t-errori" className={h2}>Errori</h2>
+            <ul className="mt-3 flex flex-col gap-3">
               {topic.errori.map((e, i) => (
-                <li key={i} className="rounded-xl bg-superficie-2 p-4 flex flex-col gap-3">
+                <li key={i} className="rounded-2xl border border-linea bg-superficie p-4 flex flex-col gap-3">
                   <h3 className="sr-only">Errore {i + 1}</h3>
                   <p className="flex gap-3 items-start">
                     <span role="img" aria-label="Sbagliato" className="mt-0.5 inline-flex items-center shrink-0 rounded-full bg-errore-tinta text-errore-testo p-1"><Icona nome="stato-risposta-sbagliata" size={16} /></span>
-                    <span lang="en" className="font-semibold text-testo line-through decoration-errore/60 leading-snug break-words min-w-0">{e.sbagliato}</span>
+                    <span lang="en" className="font-semibold text-testo line-through decoration-errore/60 break-words min-w-0">{e.sbagliato}</span>
                   </p>
                   <p className="flex gap-3 items-start">
                     <span role="img" aria-label="Giusto" className="mt-0.5 inline-flex items-center shrink-0 rounded-full bg-alto-tinta text-alto-testo p-1"><Icona nome="stato-risposta-giusta" size={16} /></span>
-                    <span lang="en" className="font-bold text-testo leading-snug break-words min-w-0">{e.giusto}</span>
+                    <span lang="en" className="font-bold text-testo break-words min-w-0">{e.giusto}</span>
                   </p>
                   <p className="flex gap-3 items-start text-s2 font-medium text-testo-tenue leading-6">
-                    <span role="img" aria-label="Perché" className="mt-0.5 shrink-0 text-azione-testo"><Icona nome="spiegazioni" size={20} /></span>
+                    <span role="img" aria-label="Perché" className="grid mt-0.5 shrink-0 text-azione-testo"><Icona nome="spiegazioni" size={20} /></span>
                     <span className="min-w-0"><RichText text={e.perche} /></span>
                   </p>
                 </li>
@@ -192,18 +192,18 @@ function Dettaglio({ topic, numero, prec, succ, titoloRef, onList, onGo }: {
           </section>
         )}
 
-        {/* L'avviso del test: l'unico blocco tinto della scheda, ambra (attenzione) */}
+        {/* Il consiglio per il test: l'unico blocco tinto della scheda */}
         {topic.consiglio && (
-          <section aria-label="Per il test" className="rounded-xl bg-medio-tinta p-4">
+          <section aria-label="Per il test" className="rounded-2xl bg-azione-tinta p-4">
             <p className="flex gap-3 items-start text-s2 font-medium text-testo leading-6">
-              <span aria-hidden="true" className="mt-0.5 shrink-0 text-medio-testo"><Icona nome="suggerimento" size={20} /></span>
+              <span aria-hidden="true" className="grid mt-0.5 shrink-0 text-azione-testo"><Icona nome="suggerimento" size={20} /></span>
               <span className="min-w-0"><RichText text={topic.consiglio} /></span>
             </p>
           </section>
         )}
       </article>
 
-      <nav aria-label="Altre lezioni" className="mt-6 flex flex-col gap-2">
+      <nav aria-label="Altre lezioni" className="mt-8 flex flex-col gap-3">
         {prec && <Vicino t={prec} verso="prec" onGo={onGo} />}
         {succ && <Vicino t={succ} verso="succ" onGo={onGo} />}
       </nav>
@@ -217,14 +217,14 @@ function Vicino({ t, verso, onGo }: { t: TheoryTopic; verso: 'prec' | 'succ'; on
     <button
       type="button"
       onClick={() => { playTapSound(); onGo(t); }}
-      className="w-full flex items-center gap-3 rounded-xl bg-superficie-2 px-4 py-3 text-left transition-colors duration-100 hover:bg-linea focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azione"
+      className="w-full flex items-center gap-3 rounded-2xl border border-linea bg-superficie px-4 py-3 text-left transition-colors duration-100 hover:bg-superficie-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azione"
     >
-      {!succ && <span aria-hidden="true" className="shrink-0 text-testo-tenue"><Icona nome="indietro" size={20} /></span>}
+      {!succ && <span aria-hidden="true" className="grid shrink-0 text-testo-tenue"><Icona nome="indietro" size={20} /></span>}
       <span className="block min-w-0 flex-1">
         <span className="block text-s1 font-semibold text-testo-tenue">{succ ? 'Successiva' : 'Precedente'}</span>
-        <span className="block font-bold leading-snug text-testo break-words">{titoloBreve(t)}</span>
+        <span className="block font-bold text-testo break-words">{titoloBreve(t)}</span>
       </span>
-      {succ && <span aria-hidden="true" className="shrink-0 text-azione-testo"><Icona nome="avanti" size={20} /></span>}
+      {succ && <span aria-hidden="true" className="grid shrink-0 text-azione-testo"><Icona nome="avanti" size={20} /></span>}
     </button>
   );
 }

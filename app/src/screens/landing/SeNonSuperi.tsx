@@ -6,7 +6,7 @@ import { TestoOfa } from './dati';
 
 // «Cos’è l’OFA di inglese?»: titolo e due righe in alto, poi quattro conseguenze (cifre vere da config/offer.ts, tutte diritte) e la carta blu che porta al test.
 // Telefono 2x2 con la carta blu a tutta larghezza; da 1024 px cinque carte in fila, la blu staccata da un segno di passaggio.
-// Ogni conseguenza ha la sua illustrazione (una per significato, 64 px di altezza): spiega il fatto prima del testo.
+// Ogni conseguenza ha la sua illustrazione (una per significato, 80 px): spiega il fatto prima del testo.
 const CARTE: { arte: string; titolo: string; sotto: string }[] = [
   { arte: 'mancato-superamento', titolo: `Sotto ${EXAM.passMark} su ${EXAM.questions}`, sotto: 'il test non è superato' },
   { arte: 'rischio-economico-ali', titolo: `Circa ${RETAKE_COST_EUR} € a tentativo`, sotto: 'presso gli enti convenzionati' },
@@ -47,7 +47,7 @@ export default function SeNonSuperi({ onStart }: { onStart(): void }) {
       <ol data-testo-ok className="mt-6 grid grid-cols-2 gap-3 lg:mt-10 lg:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.25fr)] lg:gap-4">
         {CARTE.map(c => (
           <li key={c.titolo} className="flex flex-col justify-start rounded-2xl border border-linea bg-superficie p-4">
-            <span aria-hidden="true" className="mb-3 flex h-16 items-center [&_img]:h-16 [&_img]:w-auto"><Illustrazione nome={c.arte} /></span>
+            <span aria-hidden="true" className="mb-3 flex h-[72px] items-center"><Illustrazione nome={c.arte} lato={80} /></span>
             <span className="block text-s2 font-bold text-testo">{c.titolo}</span>
             <span className="mt-1 block text-s1 font-medium text-testo-tenue">{c.sotto}</span>
           </li>

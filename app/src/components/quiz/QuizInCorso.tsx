@@ -46,9 +46,9 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden bg-fondo transition-colors duration-100">
       <header className="shrink-0 border-b border-linea">
-        <div className="contenuto-stretto flex flex-col gap-2 px-2 pb-3 pt-2 sm:px-4">
+        <div className="contenuto-stretto flex flex-col gap-2 px-4 pb-3 pt-2">
           <div className="flex items-center justify-between">
-            <button type="button" onClick={onEsci} aria-label={etichettaEsci} className="grid h-11 w-11 place-items-center rounded-full text-testo-tenue transition-colors duration-100 hover:text-testo">
+            <button type="button" onClick={onEsci} aria-label={etichettaEsci} className="-ml-3 grid h-11 w-11 place-items-center rounded-full text-testo-tenue transition-colors duration-100 hover:text-testo">
               <Icona nome="chiudi" size={24} />
             </button>
             <div role="timer" aria-label="Tempo rimasto"
@@ -57,12 +57,12 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
               <Icona nome="tempo" size={20} /> {tempo}
             </div>
             <button type="button" onClick={onConsegna}
-              className="inline-flex h-11 items-center rounded-xl border border-azione/60 px-4 text-s1 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
+              className="inline-flex h-11 items-center rounded-xl border border-tacca px-4 text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
               Consegna
             </button>
           </div>
-          <div className="flex items-center gap-3 px-1">
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-tacca" role="presentation">
+          <div className="flex items-center gap-3">
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-tacca" role="presentation">
               <div className="h-full rounded-full bg-azione" style={{ width: `${(date / domande.length) * 100}%` }} />
             </div>
             <span className="shrink-0 text-s1 font-semibold tabular-nums text-testo-tenue">{date === 1 ? '1 risposta' : `${date} risposte`} su {domande.length}</span>
@@ -71,7 +71,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
       </header>
 
       <main className="min-h-0 flex-1 overflow-y-auto scrollbar-hide">
-        <div className="contenuto-stretto flex flex-col px-4 pb-4 pt-5">
+        <div className="contenuto-stretto flex flex-col px-4 pb-4 pt-4">
           {etichetta && <div className="mb-2 text-s1 font-semibold text-testo-tenue">{etichetta}</div>}
           <h2 data-testo-ok aria-label={`Domanda ${indice + 1} di ${domande.length}: ${domanda.prompt}`} className="mb-5 text-s3 font-bold text-testo sm:text-s4">
             <TestoDomanda testo={domanda.prompt} />
@@ -127,7 +127,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
           })}
         </div>
         <button type="button" onClick={() => { setGriglia(false); onConsegna(); }}
-          className="mt-6 flex h-12 w-full items-center justify-center rounded-xl border border-azione/60 text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
+          className="mt-6 flex h-12 w-full items-center justify-center rounded-xl border border-tacca text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
           Consegna
         </button>
       </FoglioInfo>

@@ -21,9 +21,9 @@ const nomeGiorno = (data: string) => { const d = leggiData(data)!; return `${GIO
 /** Tre numeri, ognuno con icona, valore e il suo nome scritto (risposte, tempo, simulazioni o giorni). */
 function Numeri({ voci }: { voci: { icona: 'risposte' | 'tempo' | 'simulazioni' | 'giorni-studio'; valore: string; nome: string; tono: Tono }[] }) {
   return (
-    <dl className="grid grid-cols-3 gap-2 text-center">
+    <dl className="grid grid-cols-3 gap-3 text-center">
       {voci.map(v => (
-        <div key={v.nome} className="rounded-xl bg-superficie-2 px-1 py-3">
+        <div key={v.nome} className="rounded-2xl border border-linea bg-superficie px-1 py-3">
           <Icona nome={v.icona} size={20} className={cn('mx-auto', TONI[v.tono].icona)} />
           <dd className="mt-1 text-s3 font-extrabold text-testo tabular-nums whitespace-nowrap">{v.valore}</dd>
           <dt className="text-s1 font-medium text-testo-tenue">{v.nome}</dt>
@@ -82,8 +82,8 @@ export default function ProgressiCalendario() {
   const haAttivita = giorni.some(g => giornoStudiato(g) || g.secondi > 0);
 
   return (
-    <div className="flex flex-col gap-3">
-      <Carta className="p-4">
+    <div className="mt-4 flex flex-col gap-3">
+      <Carta>
         <div className="flex items-center justify-between">
           <button type="button" onClick={() => sposta(-1)} aria-label="Mese precedente" className="brand-premibile w-11 h-11 rounded-full grid place-items-center text-azione-testo"><Icona nome="indietro" size={24} /></button>
           <h3 className="text-s2 font-bold text-testo" aria-live="polite">{mese.etichetta}</h3>
@@ -97,7 +97,7 @@ export default function ProgressiCalendario() {
             <button key={c.data} type="button" aria-pressed={scelto === c.data}
               aria-label={`${nomeGiorno(c.data)}${c.studiato ? ', hai studiato' : ''}${c.oggi ? ', oggi' : ''}${c.test ? ', data del test' : ''}`}
               onClick={() => { playTapSound(); setScelto(c.data); }}
-              className="relative h-11 grid place-items-center">
+              className="relative grid h-11 place-items-center">
               <span className={cn('w-10 h-10 rounded-full grid place-items-center text-s2 tabular-nums',
                 c.studiato ? 'bg-azione-tinta text-azione-testo font-bold' : c.futuro ? 'text-testo-tenue' : 'text-testo',
                 c.oggi && !c.studiato && 'border-2 border-azione font-bold',
@@ -114,7 +114,7 @@ export default function ProgressiCalendario() {
       <Carta>
         <h3 className="flex items-center gap-2 text-s2 font-bold text-testo" aria-live="polite">
           {nomeGiorno(scelto)}{scelto === chiaveOggi ? ' (oggi)' : ''}
-          {eTest && <span role="img" aria-label="Data del test" className="text-azione-testo"><Icona nome="data-test" size={20} /></span>}
+          {eTest && <span role="img" aria-label="Data del test" className="grid text-azione-testo"><Icona nome="data-test" size={20} /></span>}
         </h3>
         <div className="mt-2">
           <Numeri voci={[

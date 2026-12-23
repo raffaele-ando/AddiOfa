@@ -60,7 +60,7 @@ function RigaTesto({ icona, tono, nome, riga, onClick }: { icona: NomeIcona; ton
         <span className="block text-s2 font-bold text-testo">{nome}</span>
         <span data-testo-ok className="block text-s1 text-testo-tenue">{riga}</span>
       </span>
-      <span aria-hidden="true" className="shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>
+      <span aria-hidden="true" className="grid shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>
     </button>
   );
 }

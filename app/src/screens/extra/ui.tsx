@@ -47,7 +47,7 @@ export function Pagina({ titolo, sottotitolo, onBack, destra, velata, piede, chi
               <h1 className="flex min-h-11 items-center text-s4 font-extrabold tracking-[-0.02em] text-testo">{titolo}</h1>
               {sottotitolo && <p data-testo-ok className="-mt-1 text-s2 text-testo-tenue">{sottotitolo}</p>}
             </div>
-            {destra && <div className="shrink-0 pt-0.5">{destra}</div>}
+            {destra && <div className="flex min-h-11 shrink-0 items-center">{destra}</div>}
           </header>
           {children}
           {/* su tablet e computer alti il pulsante segue il contenuto (non resta fisso in fondo, lontano dai campi) */}
@@ -293,7 +293,7 @@ export function TestataScheda({ titolo, onProfilo, destra }: { titolo: string; o
     <header className="flex items-center justify-between gap-3">
       <h1 className="flex min-h-11 items-center text-s4 font-extrabold tracking-[-0.02em] text-testo">{titolo}</h1>
       <div className="flex items-center gap-2">
-        {destra}
+        {destra && <span className="mr-2 lg:mr-0">{destra}</span>}
         {/* da 1024 px il profilo sta nella barra delle sezioni in alto */}
         <button type="button" onClick={() => { playTapSound(); onProfilo(); }} aria-label="Profilo"
           className="brand-premibile -m-1 grid h-11 w-11 place-items-center rounded-full lg:hidden">
@@ -309,7 +309,7 @@ export function TestataScheda({ titolo, onProfilo, destra }: { titolo: string; o
 export function PulsanteInfo({ onClick, etichetta = 'Informazioni', className }: { onClick: () => void; etichetta?: string; className?: string }) {
   return (
     <button type="button" onClick={() => { playTapSound(); onClick(); }} aria-label={etichetta}
-      className={cn('brand-premibile grid h-11 w-11 place-items-center rounded-full text-testo-tenue hover:text-testo', className)}>
+      className={cn('brand-premibile -mr-2 grid h-11 w-11 place-items-center rounded-full text-testo-tenue hover:text-testo', className)}>
       <Icona nome="info" size={20} />
     </button>
   );

@@ -90,7 +90,7 @@ export default function Noi() {
                   <span className={cn('grid h-8 w-8 shrink-0 place-items-center rounded-full text-s2 font-bold tabular-nums', e.rank <= 3 ? MEDAGLIA[e.rank - 1] : 'bg-superficie-2 text-testo-tenue')}>{e.rank}</span>
                   {/* solo il @nome utente: è ciò che il consenso dice che si vede */}
                   <span data-testo-ok className="min-w-0 flex-1 truncate text-s2 font-bold text-testo">@{e.handle}</span>
-                  <span className="text-right leading-tight"><span className="block font-bold tabular-nums text-alto-testo">{e.mastered}</span><span className="block text-s1 font-semibold text-testo-tenue tabular-nums">imparate · {e.bestSim}/30</span></span>
+                  <span className="text-right"><span className="block font-bold tabular-nums text-alto-testo">{e.mastered}</span><span className="block text-s1 font-semibold text-testo-tenue tabular-nums">imparate · {e.bestSim}/30</span></span>
                 </li>
               ))}
             </ol>

@@ -63,7 +63,7 @@ EXTRA = [
     v('teoria-lezione', ('vai', '/?vista=lezione-dettaglio&id=present-simple'), ('clicca_contiene', 'Teoria')),
     v('risposta-data', ('vai', '/'), ('clicca', 'Esercizi'), ('clicca_contiene', 'Continua l’allenamento'), ('attendi', 700), ('rispondi',)),
     v('sfida-gioco', ('vai', '/'), ('clicca', 'Sfide'), ('clicca_contiene', 'Gioca la sfida'), ('attendi', 700), seme='pieno'),
-    v('conferma-uscita', ('vai', '/'), ('clicca_contiene', 'Fai un’altra simulazione'), ('attendi', 1200), ('etichetta', 'Esci|Chiudi|Interrompi|Abbandona'), seme='pieno'),
+    v('conferma-uscita', ('vai', '/'), ('clicca_contiene', 'Fai un’altra simulazione'), ('attendi', 1200), ('rispondi_uno',), ('etichetta', '^(Esci|Chiudi|Interrompi|Abbandona)'), seme='pieno'),
     v('onboarding-2', ('vai', '/?landing'), ('clicca_contiene', 'Inizia il test'), ('attendi', 400), ('clicca_contiene', 'Continua|Inizia|Avanti'), seme=None),
 ]
 SCHERMI = [s for s in S.SCHERMI if not s['nome'].endswith('-scorrimento') and s['nome'] != 'teoria'] + EXTRA
@@ -103,11 +103,13 @@ JS = r"""() => {
  const xs=[...document.querySelectorAll('h1,h2,[data-visto]')].filter(vis).map(e=>Math.round(e.getBoundingClientRect().x));if(xs.length)m('margine-pagina',Math.min(...xs),document.querySelector('h1,h2')||document.body);
  if(document.documentElement.scrollWidth>innerWidth)d('scorrimento-orizzontale',document.documentElement.scrollWidth,document.body);
  let fine=0;for(const e of document.querySelectorAll('#root *')){if(!vis(e))continue;const t=e.children.length===0?e.getBoundingClientRect():null;if(t&&t.bottom<innerHeight-90)fine=Math.max(fine,t.bottom)}
- return {M,D,E,fine:Math.min(innerHeight,Math.max(500,Math.ceil(fine)+30))};
+ return {M,D,E,fine:innerHeight<1000?innerHeight:Math.min(innerHeight,Math.max(500,Math.ceil(fine)+30))};
 }"""
 
 
 BR = []
+# schermate a tutta altezza (pulsante in fondo, illustrazione che riempie): si guardano alla misura vera del telefono
+INTERE = {'test-iniziale', 'completa-profilo', 'allenamento', 'risposta-data', 'sfida-gioco', 'simulazione-esame', 'conferma-uscita', 'stato-vuoto', 'offline', 'avvio', 'onboarding-2', 'foglio-stima', 'foglio-sfide'}
 
 
 def esegui(a):
@@ -118,7 +120,7 @@ def esegui(a):
         BR.append(sync_playwright().start().chromium.launch(executable_path=S.ESEGUIBILE, args=['--no-sandbox']))
     b = BR[0]
     if True:
-        ctx = b.new_context(viewport={'width': larg, 'height': 2600 if larg < 700 else 1900}, device_scale_factor=2)
+        ctx = b.new_context(viewport={'width': larg, 'height': (844 if larg < 700 else 900) if sc['nome'] in INTERE else (2600 if larg < 700 else 1900)}, device_scale_factor=2)
         seme = S.SEMI.get(sc['seme'])
         ctx.add_init_script(f"try{{localStorage.setItem('theme','{tema}');" + (f"if(!localStorage.getItem('{S.CHIAVE_STATO}'))localStorage.setItem('{S.CHIAVE_STATO}',{json.dumps(json.dumps(seme))});" if seme else '') + "}catch(e){}")
         ctx.add_init_script(f"document.addEventListener('DOMContentLoaded',()=>{{const s=document.createElement('style');s.textContent={json.dumps(S.STILE_FERMO)};document.head.appendChild(s)}})")
@@ -131,6 +133,7 @@ def esegui(a):
                 elif x[0] == 'scheda': p.get_by_text(x[1], exact=True).first.click(); p.wait_for_timeout(400)
                 elif x[0] == 'etichetta': p.get_by_role('button', name=re.compile(x[1], re.I)).filter(visible=True).first.click(timeout=4000); p.wait_for_timeout(500)
                 elif x[0] == 'clicca_contiene' and '|' in x[1]: p.get_by_role('button', name=re.compile(x[1], re.I)).filter(visible=True).first.click(timeout=4000); p.wait_for_timeout(500)
+                elif x[0] == 'rispondi_uno': p.locator('main button').filter(visible=True).first.click(timeout=4000); p.wait_for_timeout(300)
                 elif x[0] == 'rispondi':
                     p.locator('button', has_text=re.compile('^A')).filter(visible=True).first.click(timeout=4000); p.wait_for_timeout(200)
                     p.get_by_role('button', name=re.compile('Sicuro')).first.click(timeout=4000); p.wait_for_timeout(500)

@@ -57,10 +57,10 @@ export default function Frasi() {
   return (
     <Pagina titolo="Frasi utili" onIndietro={indietro}>
       <div className="mt-4 relative">
-        <span aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-testo-tenue pointer-events-none"><Icona nome="cerca" size={20} /></span>
+        <span aria-hidden="true" className="grid absolute left-3 top-1/2 -translate-y-1/2 text-testo-tenue pointer-events-none"><Icona nome="cerca" size={20} /></span>
         <input type="search" value={testo} onChange={e => { setTesto(e.target.value); setQuante(PAGINA); }}
           aria-label="Cerca una frase" placeholder="Cerca una frase" autoComplete="off" spellCheck={false}
-          className="w-full h-12 rounded-xl border border-bordo-campo bg-superficie-2 pl-10 pr-10 text-s2 text-testo placeholder:text-testo-tenue outline-none focus:border-azione [&::-webkit-search-cancel-button]:hidden" />
+          className="w-full h-12 rounded-xl border border-bordo-campo bg-superficie pl-10 pr-10 text-s2 text-testo placeholder:text-testo-tenue outline-none focus:border-azione [&::-webkit-search-cancel-button]:hidden" />
         {testo && (
           <button type="button" onClick={() => { setTesto(''); setQuante(PAGINA); }} aria-label="Cancella"
             className="absolute right-0.5 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full text-testo-tenue hover:text-testo">
@@ -138,7 +138,7 @@ export default function Frasi() {
                     <div className="px-4 pb-4 pt-0.5">
                       {f.itTipo === 'traduzione' && f.spiegazione && (
                         <p data-testo-ok className="flex gap-2 text-s1 text-testo">
-                          <span aria-hidden="true" className="mt-0.5 shrink-0 text-azione-testo"><Icona nome="spiegazioni" size={16} /></span>{tipografiche(f.spiegazione)}
+                          <span aria-hidden="true" className="grid mt-0.5 shrink-0 text-azione-testo"><Icona nome="spiegazioni" size={16} /></span>{tipografiche(f.spiegazione)}
                         </p>
                       )}
                       {f.itTipo === 'regola' && f.spiegazione && f.spiegazione !== f.it && (

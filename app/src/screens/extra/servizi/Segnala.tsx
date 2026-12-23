@@ -40,7 +40,7 @@ function BloccoTesto({ testo, id }: { testo: string; id: string }) {
     <div>
       <label htmlFor={id} className="sr-only">Testo da copiare</label>
       <textarea id={id} data-testo-ok readOnly value={testo} rows={Math.min(9, testo.split('\n').length + 1)} onFocus={e => e.currentTarget.select()}
-        className="w-full resize-none rounded-xl border border-bordo-campo bg-superficie-2 p-3 text-s1 text-testo outline-none focus:outline focus:outline-2 focus:outline-azione" />
+        className="w-full resize-none rounded-xl border border-bordo-campo bg-superficie p-3 text-s1 text-testo outline-none focus:outline focus:outline-2 focus:outline-azione" />
       <button type="button" onClick={async () => { playTapSound(); setEsito((await copiaTesto(testo)) ? 'ok' : 'no'); }}
         className="brand-premibile mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su">
         <Icona nome={esito === 'ok' ? 'stato-ok' : 'copia'} size={20} />{esito === 'ok' ? 'Copiato' : 'Copia il testo'}

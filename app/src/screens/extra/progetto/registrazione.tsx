@@ -66,7 +66,7 @@ export function campiPercorso(s: ScelteCorso, fonte: FonteCorsi = fonteCorsi): {
 }
 
 // segnaposto più tenue del testo vero (non deve sembrare un valore già scritto); campo non valido = bordo e anello d'errore
-const CAMPO = 'w-full min-h-12 rounded-2xl border border-bordo-campo bg-superficie-2 px-4 py-3 text-s3 text-testo placeholder:text-testo-tenue/60 focus:outline focus:outline-2 focus:outline-azione aria-[invalid=true]:border-errore aria-[invalid=true]:focus:outline-errore';
+const CAMPO = 'w-full min-h-12 rounded-xl border border-bordo-campo bg-superficie px-4 py-3 text-s3 text-testo placeholder:text-testo-tenue/60 focus:outline focus:outline-2 focus:outline-azione aria-[invalid=true]:border-errore aria-[invalid=true]:focus:outline-errore';
 
 function Campo({ id, etichetta, destra, errore, children }: { id: string; etichetta: string; destra?: ReactNode; errore?: string; children: ReactNode }) {
   return (
@@ -146,7 +146,7 @@ export function CampoEmail({ form, onChange, provato, verificata, onInviaVerific
 
       {e.ok && derivato && !correggi && (
         <div className="flex items-center justify-between gap-3 rounded-2xl bg-superficie-2 pl-4 pr-1 py-1 min-h-14" role="status">
-          <span className="min-w-0 text-s3 font-semibold text-testo">Ciao <span className="break-words">{nomeEffettivo(form)}</span></span>
+          <span className="min-w-0 text-s3 font-semibold text-testo"><span className="break-words">{nomeEffettivo(form)}</span></span>
           <button type="button" onClick={() => { playTapSound(); setCorreggi(true); }} aria-label="Correggi il nome"
             className="brand-premibile grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo"><Icona nome="modifica" size={20} /></button>
         </div>
@@ -221,7 +221,7 @@ export function ElencoCorsi({ scelte, onScelto, fonte = fonteCorsi, className }:
     <div className={cn('flex flex-col gap-3', className)}>
       {conRicerca && (
         <div className="sticky top-0 z-10 -mx-1 bg-superficie px-1 pb-1">
-          <div className="flex items-center gap-2 rounded-2xl border border-bordo-campo bg-superficie-2 px-4 min-h-12 focus-within:outline focus-within:outline-2 focus-within:outline-azione">
+          <div className="flex items-center gap-2 rounded-xl border border-bordo-campo bg-superficie px-4 min-h-12 focus-within:outline focus-within:outline-2 focus-within:outline-azione">
             <Icona nome="cerca" size={20} className="shrink-0 text-testo-tenue" />
             <input type="search" value={ricerca} onChange={ev => setRicerca(ev.target.value)} placeholder="Cerca il tuo corso" aria-label="Cerca il tuo corso" autoComplete="off" maxLength={60}
               className="w-full bg-transparent py-3 text-s3 text-testo placeholder:text-testo-tenue focus:outline-none" />
@@ -308,7 +308,7 @@ export function PassoPercorso({ scelte, onChange, onFine, fonte = fonteCorsi, fi
         <>
           <h3 data-testo-ok className="text-s3 font-semibold text-testo">{TITOLO_PASSO[stato.passo]}</h3>
           {conRicerca && (
-            <div className="flex items-center gap-2 rounded-2xl border border-bordo-campo bg-superficie-2 px-4 min-h-12 focus-within:outline focus-within:outline-2 focus-within:outline-azione">
+            <div className="flex items-center gap-2 rounded-xl border border-bordo-campo bg-superficie px-4 min-h-12 focus-within:outline focus-within:outline-2 focus-within:outline-azione">
               <Icona nome="cerca" size={20} className="shrink-0 text-testo-tenue" />
               <input type="search" value={ricerca} onChange={ev => setRicerca(ev.target.value)} placeholder="Cerca il tuo corso" aria-label="Cerca il corso" autoComplete="off" maxLength={60}
                 className="w-full bg-transparent py-3 text-s3 text-testo placeholder:text-testo-tenue focus:outline-none" />

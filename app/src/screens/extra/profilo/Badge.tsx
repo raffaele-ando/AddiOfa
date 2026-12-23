@@ -52,7 +52,7 @@ export default function Badge() {
 
   return (
     <Pagina titolo="Badge" indietro={indietro} destra={
-      <span className="inline-flex mt-2 h-8 items-center rounded-full bg-azione-tinta px-4 text-s2 font-bold tabular-nums text-azione-testo dark:bg-superficie-2" role="img" aria-label={`${ottenuti.length} su ${badge.length} ottenuti`}>
+      <span className="inline-flex h-8 items-center rounded-full bg-azione-tinta px-4 text-s2 font-bold tabular-nums text-azione-testo dark:bg-superficie-2" role="img" aria-label={`${ottenuti.length} su ${badge.length} ottenuti`}>
         {ottenuti.length} di {badge.length}
       </span>
     }>

@@ -49,17 +49,17 @@ export default function Simulazioni() {
         <Bottone className="mt-4" icona={<Icona nome="simulazioni" size={20} />} onClick={avviaSimulazione}>Inizia la simulazione</Bottone>
       </Carta>
 
-      <section aria-labelledby="titolo-svolte" className="mt-6 flex flex-col gap-3">
+      <section aria-labelledby="titolo-svolte" className="mt-8 flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 id="titolo-svolte" className="flex items-center gap-2 text-s2 font-bold text-testo"><Icona nome="storico" size={20} className="text-testo-tenue" />Svolte</h2>
+          <h2 id="titolo-svolte" className="text-s3 font-bold text-testo">Svolte</h2>
           {migliore !== null && (
-            <span role="img" aria-label={`Migliore: ${migliore} su ${f.questions}`} className="inline-flex items-center gap-2 text-s2 font-extrabold tabular-nums text-medio-testo">
+            <span role="img" aria-label={`Migliore: ${migliore} su ${f.questions}`} className="inline-flex items-center gap-2 text-s2 font-semibold tabular-nums text-testo-tenue">
               <Icona nome="stato-primo" size={20} className="text-medio-numero" />Migliore {migliore}/{f.questions}
             </span>
           )}
         </div>
         {elenco.length === 0 ? (
-          <p data-testo-ok className="rounded-2xl border border-linea bg-superficie px-4 py-5 text-center text-s2 leading-6 text-testo-tenue">Non hai ancora svolto simulazioni.</p>
+          <p data-testo-ok className="rounded-2xl border border-linea bg-superficie p-4 text-center text-s2 leading-6 text-testo-tenue">Non hai ancora svolto simulazioni.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {elenco.map(s => {

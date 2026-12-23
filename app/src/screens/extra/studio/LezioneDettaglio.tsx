@@ -71,12 +71,12 @@ export default function LezioneDettaglio() {
       <ol className="mt-6 flex flex-col gap-3" aria-label="Passi della lezione">
         <PassoAzione icona="teoria" tono="azione" nome="Teoria" minuti={l.minuti.teoria}
           onClick={apriLaTeoria}
-          fine={<span className="shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>} />
+          fine={<span className="grid shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>} />
 
         <PassoAzione icona="esercizi" tono="azione" nome="Esercizi" minuti={l.minuti.esercizi}
           fatto={l.intere > 0 && l.viste >= l.intere}
           onClick={esercitati}
-          fine={<span className="shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>} />
+          fine={<span className="grid shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>} />
 
         {/* la verifica è una misura, non un pulsante: riquadro senza fondo, con la parola dell'unità */}
         <li className="w-full flex items-center gap-3 rounded-2xl border border-linea bg-superficie p-4 text-left" aria-label={`Verifica: ${l.imparate} domande imparate su ${totaleDomande}${imparata ? ', lezione imparata' : ''}`}>
@@ -110,7 +110,7 @@ export default function LezioneDettaglio() {
             <span className="block text-s1 font-semibold text-testo-tenue">Lezione successiva</span>
             <span className="block text-s2 font-bold text-testo break-words">{titoloBreve(successiva.topic)}</span>
           </span>
-          <span aria-hidden="true" className="shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>
+          <span aria-hidden="true" className="grid shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>
         </button>
       )}
     </Pagina>

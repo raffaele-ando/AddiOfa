@@ -24,11 +24,14 @@ Pesi: 400 prosa, 600 etichette e righe, 700 titoli e pulsanti, 800 titolo di pag
 - Card 16, controlli e tessere 12, pillole e avatar tondi. Raggio interno = esterno meno il passo (16 → 12 → 8).
 - Una sola cornice: superficie, filo di 1 px `linea`, nessuna ombra. L'ombra è solo di ciò che sta sopra la pagina (fogli, avvisi, linguetta scelta).
 - Tessera dell'icona 40 px con icona 20 px; badge 56 px con icona 24. Icone 16 (con s1), 20 (con s2), 24 (azioni e navigazione).
+- Campi: 48 px, fondo bianco, bordo `bordo-campo`, testo 16 px (sotto, iPhone ingrandisce la pagina).
+- Titoli di sezione e di card: s3/700 senza icona davanti.
 - Pulsanti: 48 px con testo s2; 56 px con testo s3 solo per l'azione unica di una schermata intera. Area di tocco mai sotto 44 px.
 
 ## Colore: un ruolo, un colore
 - **Blu**: azioni, scelta, avanzamento e dati neutri (tempo, risposte).
 - **Corallo, ambra, verde-acqua**: solo la fascia di un risultato, con parola e forma accanto. Mai per decorare o distinguere categorie. Due scale, uguali ovunque: probabilità di superare il test 40 e 70 (`livelloDi`); accuratezza su un argomento o un'area 50 e 85 (`tonoAccuratezza`).
+- **Oro** (l'ambra piena): anche il premio, cioè coppa, medaglia e primo posto. Nient'altro.
 - **Cremisi**: risposta sbagliata, errore, azione che cancella. **Viola**: solo il livello A1/A2/B1.
 - Contrasto: testo 4,5:1; testo grande, icone e segni dei grafici 3:1. Sopra una tinta la tessera è bianca (`superficie`).
 

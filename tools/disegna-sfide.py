@@ -18,7 +18,7 @@ def stella(cx, cy, r, col):
 def persona(cx, cy, r, disco, corpo, k, id):
     """Mezzo busto in un disco: testa e spalle ritagliate dal bordo."""
     return (f'<clipPath id="{id}"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath><circle cx="{cx}" cy="{cy}" r="{r}" fill="{disco}"/>'
-            f'<g clip-path="url(#{id})"><circle cx="{cx}" cy="{cy - r * .2:.1f}" r="{r * .34:.1f}" fill="{corpo}"/><ellipse cx="{cx}" cy="{cy + r * .88:.1f}" rx="{r * .66:.1f}" ry="{r * .62:.1f}" fill="{corpo}"/></g>')
+            f'<g clip-path="url(#{id})"><circle cx="{cx}" cy="{cy - r * .2:.1f}" r="{r * .34:.1f}" fill="{corpo}"/><ellipse cx="{cx}" cy="{cy + r * .88:.1f}" rx="{r * .66:.1f}" ry="{r * .62:.1f}" fill="{corpo}"/></g><circle cx="{cx}" cy="{cy}" r="{r - 1.5}" fill="none" stroke="{disco}" stroke-width="3"/>')
 
 
 def raggi(cx, y, k):

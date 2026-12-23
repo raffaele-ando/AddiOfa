@@ -126,12 +126,13 @@ function RisultatiSimulazioni() {
             <div aria-hidden="true" className="absolute inset-y-0 left-0 right-[68px] flex items-end gap-2">
               {punti.map(p => {
                 const alt = Math.max(4, (p.esatte / totali) * 100);
+                // il numero sta sempre dentro la colonna (testo scuro su ambra e verde, ≥ 4,5:1); solo le colonne bassissime lo portano sopra
                 const ok = p.esatte >= REAL_TEST_PASS_MARK;
                 return (
                   <div key={p.numero} className="relative h-full min-w-0 flex-1">
                     <div className={cn('absolute bottom-0 left-1/2 w-full max-w-8 -translate-x-1/2 rounded-t-lg', ok ? 'bg-alto' : 'bg-medio-barra')} style={{ height: `${alt}%` }} />
-                    <span className={cn('absolute left-1/2 -translate-x-1/2 text-s1 font-bold tabular-nums', 'rounded-full bg-superficie px-1 text-testo')}
-                      style={{ bottom: `calc(${alt}% + 4px)` }}>{p.esatte}</span>
+                    <span className={cn('absolute left-1/2 -translate-x-1/2 text-s1 font-bold tabular-nums', alt > 20 ? 'text-medio-su' : 'text-testo')}
+                      style={{ bottom: alt > 20 ? `calc(${alt}% - 22px)` : `calc(${alt}% + 4px)` }}>{p.esatte}</span>
                   </div>
                 );
               })}

@@ -64,7 +64,7 @@ export default function Obiettivi() {
             <h2 className="text-s3 font-bold text-testo">Superare il test</h2>
             <p className="text-s1 text-testo-tenue">{SOGLIA_TEST} risposte giuste su {DOMANDE_TEST}</p>
           </div>
-          {av.raggiunto && <span role="img" aria-label="Raggiunto" className="text-alto-numero"><Icona nome="stato-ok" size={24} /></span>}
+          {av.raggiunto && <span role="img" aria-label="Raggiunto" className="grid text-alto-numero"><Icona nome="stato-ok" size={24} /></span>}
         </div>
         {av.corrente !== null ? (
           <>
@@ -72,7 +72,7 @@ export default function Obiettivi() {
               <p className="text-s5 font-extrabold tabular-nums text-testo">{n.probabilitaTesto}<span className="ml-2 text-s2 font-semibold text-testo-tenue">probabilità ora</span></p>
               <p className="text-s2 font-bold tabular-nums text-testo">Obiettivo {av.target}%</p>
             </div>
-            <BarraTono className="mt-2.5" tono={av.raggiunto ? 'alto' : 'azione'} valore={av.quota * 100} />
+            <BarraTono className="mt-2" tono={av.raggiunto ? 'alto' : 'azione'} valore={av.quota * 100} />
             <p className="mt-2 text-s1 text-testo-tenue">{av.raggiunto ? 'Obiettivo raggiunto.' : `Mancano ${av.mancano} punti percentuali.`}</p>
           </>
         ) : (
@@ -106,7 +106,7 @@ export default function Obiettivi() {
           <div>
             <div className="flex items-center justify-between gap-3 text-s2">
               <span className="font-semibold text-testo">Oggi {formatoDurata(giorno.secondi)} · obiettivo {ob.minutiGiorno} min</span>
-              {giorno.raggiunto && <span role="img" aria-label="Raggiunto" className="text-alto-numero"><Icona nome="stato-ok" size={20} /></span>}
+              {giorno.raggiunto && <span role="img" aria-label="Raggiunto" className="grid text-alto-numero"><Icona nome="stato-ok" size={20} /></span>}
             </div>
             <BarraTono className="mt-2" tono="azione" valore={giorno.quota * 100} />
             <p className="mt-2 text-s1 tabular-nums text-testo-tenue">Obiettivo raggiunto {settimana.raggiunti === 1 ? '1 giorno' : `${settimana.raggiunti} giorni`} su {settimana.giorni} questa settimana</p>

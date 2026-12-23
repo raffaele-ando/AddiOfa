@@ -16,10 +16,10 @@ export default function CheatSheet({ onBack }: { onBack: () => void }) {
   return (
     <Pagina titolo="Riepilogo di grammatica" sottotitolo={<span data-testo-ok>Le regole che tornano più spesso</span>} onBack={onBack}>
       <div className="mt-4 relative">
-        <span aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-testo-tenue pointer-events-none"><Icona nome="cerca" size={20} /></span>
+        <span aria-hidden="true" className="grid absolute left-3 top-1/2 -translate-y-1/2 text-testo-tenue pointer-events-none"><Icona nome="cerca" size={20} /></span>
         <input type="search" value={query} onChange={e => setQuery(e.target.value)} aria-label="Cerca una regola"
           placeholder="Cerca una regola" autoComplete="off" spellCheck={false}
-          className="w-full h-12 rounded-xl border border-bordo-campo bg-superficie-2 pl-10 pr-10 text-s2 text-testo placeholder:text-testo-tenue outline-none focus:border-azione [&::-webkit-search-cancel-button]:hidden" />
+          className="w-full h-12 rounded-xl border border-bordo-campo bg-superficie pl-10 pr-10 text-s2 text-testo placeholder:text-testo-tenue outline-none focus:border-azione [&::-webkit-search-cancel-button]:hidden" />
         {query && (
           <button type="button" onClick={() => setQuery('')} aria-label="Cancella"
             className="absolute right-0.5 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full text-testo-tenue hover:text-testo">
@@ -30,14 +30,14 @@ export default function CheatSheet({ onBack }: { onBack: () => void }) {
 
       <div className="mt-4 flex flex-col gap-3">
         {rules.map(r => (
-          <div key={r.topic} data-testo-ok className="bg-superficie-2 rounded-xl p-4">
+          <div key={r.topic} data-testo-ok className="rounded-2xl border border-linea bg-superficie p-4">
             <div className="text-s1 font-bold text-azione-testo">{r.topic}</div>
             <p className="mt-2 text-s2 font-medium text-testo leading-6">
               <RichText text={r.rule} />
             </p>
             {r.trap && (
-              <p className="mt-2 flex gap-2 border-l-[3px] border-errore pl-3 text-s2 leading-6 text-testo">
-                <span aria-hidden="true" className="mt-0.5 shrink-0 text-errore"><Icona nome="stato-risposta-sbagliata" size={16} /></span>
+              <p className="mt-2 flex gap-2 border-l-2 border-errore pl-3 text-s2 leading-6 text-testo">
+                <span aria-hidden="true" className="grid mt-0.5 shrink-0 text-errore"><Icona nome="stato-risposta-sbagliata" size={16} /></span>
                 <span><span className="sr-only">Da evitare: </span><RichText text={r.trap} errore /></span>
               </p>
             )}

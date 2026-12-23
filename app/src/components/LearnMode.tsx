@@ -450,11 +450,11 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
         confirmLabel="Esci" cancelLabel="Resta" onConfirm={() => { setChiediUscita(false); onExit(); }} onCancel={() => setChiediUscita(false)} />
       {/* Testata: esci, avanzamento, serie, tempo (con unità) e, sotto, il consumo del tempo */}
       <header className="relative shrink-0 border-b border-linea">
-        <div className="mx-auto flex h-14 w-full max-w-[520px] items-center gap-2 px-2 sm:px-4">
-          <button onClick={() => { playTapSound(); esci(); }} aria-label="Esci" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo transition-colors duration-100">
+        <div className="contenuto-stretto flex h-14 items-center gap-2 px-4">
+          <button onClick={() => { playTapSound(); esci(); }} aria-label="Esci" className="-ml-3 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo transition-colors duration-100">
             <Icona nome="chiudi" size={24} />
           </button>
-          <div className="flex-1 bg-superficie-2 h-2 rounded-full overflow-hidden" role="progressbar" aria-label="Avanzamento" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={currentIndex}>
+          <div className="flex-1 bg-tacca h-2 rounded-full overflow-hidden" role="progressbar" aria-label="Avanzamento" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={currentIndex}>
             <div className="bg-azione h-full rounded-full" style={{ width: `${progress}%` }} />
           </div>
           {streak > 1 && (
@@ -470,8 +470,8 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
           </div>
         </div>
         {timerAttivo && (
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px]">
-            <div className={cn('h-full', inAllarmeForte ? 'bg-basso' : inAllarme ? 'bg-medio-numero' : 'bg-azione')} style={{ width: `${Math.max(0, Math.min(100, (timeLeft / timeLimit) * 100))}%` }} />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1">
+            <div className={cn('h-full', inAllarmeForte ? 'bg-basso' : inAllarme ? 'bg-medio-barra' : 'bg-azione')} style={{ width: `${Math.max(0, Math.min(100, (timeLeft / timeLimit) * 100))}%` }} />
           </div>
         )}
       </header>
@@ -623,7 +623,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
               <div className="flex gap-3">
                 {result?.theoryId && onOpenTheory && (
                   <button type="button" onClick={() => { playTapSound(); onOpenTheory(result.theoryId!); }}
-                    className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-azione/60 bg-superficie px-4 text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
+                    className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
                     <Icona nome="teoria" size={20} />Rivedi la teoria
                   </button>
                 )}
@@ -740,7 +740,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
           {gruppo > 0 && (
             <section aria-label={`Domande imparate: prima ${prima}, ora ${dopo}, su ${gruppo}`} className="rounded-2xl border border-linea bg-superficie p-4">
               <div className="flex items-center justify-between gap-3">
-                <h3 className="flex items-center gap-2 text-s2 font-bold text-testo"><span className="text-alto-numero"><Icona nome="stato-imparata" size={20} /></span>Domande imparate</h3>
+                <h3 className="flex items-center gap-2 text-s2 font-bold text-testo"><span className="grid text-alto-numero"><Icona nome="stato-imparata" size={20} /></span>Domande imparate</h3>
                 {differenza !== 0 && (
                   <span className={cn('inline-flex items-center rounded-full text-s1 font-bold px-2 py-1 tabular-nums', differenza > 0 ? 'bg-alto-tinta text-alto-testo' : 'bg-basso-tinta text-basso-testo')}>
                     {differenza > 0 ? '+' : '−'}{Math.abs(differenza)}
@@ -749,7 +749,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
               </div>
               <div className="mt-3 flex items-end justify-center gap-5 tabular-nums">
                 <div className="text-center"><div className="text-s5 font-extrabold leading-none text-testo-tenue">{prima}</div><div className={cn(parola, 'mt-1')}>Prima</div></div>
-                <span className="mb-5 text-testo-tenue"><Icona nome="avanti" size={24} /></span>
+                <span className="grid mb-5 text-testo-tenue"><Icona nome="avanti" size={24} /></span>
                 <div className="text-center"><div className="text-s5 font-extrabold leading-none text-alto-numero">{dopo}</div><div className={cn(parola, 'mt-1')}>Ora, su {gruppo}</div></div>
               </div>
               <div className="mt-3 relative h-3 rounded-full bg-tacca overflow-hidden" role="presentation">
@@ -761,7 +761,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
 
           {daRiprendere.length > 0 && (
             <section aria-labelledby="titolo-da-riprendere" className="rounded-2xl border border-linea bg-superficie p-4 text-left">
-              <h3 id="titolo-da-riprendere" className="mb-2 flex items-center gap-2 text-s2 font-bold text-testo"><span className="text-basso-numero"><Icona nome="stato-da-ripassare" size={20} /></span>Da riprendere</h3>
+              <h3 id="titolo-da-riprendere" className="mb-2 flex items-center gap-2 text-s2 font-bold text-testo"><span className="grid text-basso-numero"><Icona nome="stato-da-ripassare" size={20} /></span>Da riprendere</h3>
               <ul data-testo-ok className="divide-y divide-linea">
                 {daRiprendere.slice(0, 5).map(d => (
                   <li key={d.id} className="py-2 first:pt-0 last:pb-0">
@@ -773,7 +773,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
               {daRiprendere.length > 5 && <p className="mt-2 text-s1 font-semibold text-testo-tenue tabular-nums">e altre {daRiprendere.length - 5}</p>}
               {regola && onOpenTheory && (
                 <button type="button" onClick={() => { playTapSound(); onOpenTheory(regola.theoryId); }}
-                  className="mt-3 w-full inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-azione/60 px-3 text-azione-testo font-bold text-s2 hover:bg-azione-tinta transition-colors duration-100">
+                  className="mt-3 w-full inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-tacca px-3 text-azione-testo font-bold text-s2 hover:bg-azione-tinta transition-colors duration-100">
                   <Icona nome="teoria" size={20} /><span data-testo-ok>Rivedi la teoria: {regola.nome}</span>
                 </button>
               )}
@@ -789,7 +789,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
             <Icona nome="studia" size={20} />Altre {QUANTE} domande
           </button>
           <button type="button" onClick={() => { playTapSound(); onExit(); }}
-            className="w-full inline-flex h-12 items-center justify-center gap-2 bg-superficie border border-azione/60 text-azione-testo font-bold text-s2 rounded-xl transition-colors duration-100 hover:bg-azione-tinta">
+            className="w-full inline-flex h-12 items-center justify-center gap-2 bg-superficie border border-tacca text-azione-testo font-bold text-s2 rounded-xl transition-colors duration-100 hover:bg-azione-tinta">
             <Icona nome="home" size={20} />Torna alla Home
           </button>
         </div>

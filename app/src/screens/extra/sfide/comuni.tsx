@@ -76,13 +76,12 @@ export function PillolaEsito({ esito, className }: { esito: Esito; className?: s
   );
 }
 
-// Toni stabili per persona: l'avatar con l'iniziale prende un tono dal nome (sempre lo stesso per la stessa persona), mai il blu,
-// che è riservato a «tu». Le classi sono scritte intere perché Tailwind le trovi.
-const AVATAR: readonly string[] = [
-  'bg-viola-tinta text-viola-testo',
-  'bg-alto-tinta text-alto-testo',
-  'bg-medio-tinta text-medio-testo',
-  'bg-basso-tinta text-basso-testo',
+// Toni stabili per persona: l'avatar con l'iniziale prende un tono dal nome (sempre lo stesso per la stessa persona), mai il blu pieno,
+// che è riservato a «tu»; mai i colori dei risultati. Le classi sono scritte intere perché Tailwind le trovi.
+const AVATAR = [
+  'bg-azione-tinta text-azione-testo',
+  'bg-superficie-2 text-testo-tenue',
+  'bg-azione-chiaro text-medio-su',
 ];
 export function tonoAvatar(nome: string): string {
   let h = 0;

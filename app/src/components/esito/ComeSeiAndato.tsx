@@ -35,7 +35,7 @@ function Righe({ gruppi, nome }: { gruppi: Gruppo[]; nome: (g: Gruppo) => string
             <span className="shrink-0 font-bold tabular-nums text-testo">{g.esatte}/{g.totale}</span>
           </div>
           <div className="mt-2" role="progressbar" aria-valuemin={0} aria-valuemax={g.totale} aria-valuenow={g.esatte} aria-label={`${nome(g)}: ${g.esatte} su ${g.totale}`}>
-            <Barra valore={g.percento} colore={coloreValore(g.percento)} alta={7} />
+            <Barra valore={g.percento} colore={coloreValore(g.percento)} alta={8} />
           </div>
         </li>
       ))}
@@ -51,7 +51,7 @@ export default function ComeSeiAndato({ righe }: { righe: RigaProva[] }) {
   const visibili = tutti ? argomenti : argomenti.slice(0, ARGOMENTI_VISIBILI);
   return (
     <section aria-labelledby="titolo-come" className="flex flex-col gap-3 rounded-2xl border border-linea bg-superficie p-4 text-left">
-      <h3 id="titolo-come" className="flex items-center gap-2 text-s2 font-bold text-testo"><Icona nome="argomenti" size={20} className="text-azione-testo" />Come sei andato</h3>
+      <h3 id="titolo-come" className="text-s3 font-bold text-testo">Come sei andato</h3>
       {livelli.length > 0 && (
         <div className="flex flex-col gap-3">
           <h4 className="text-s1 font-semibold text-testo-tenue">Per livello</h4>
@@ -84,7 +84,7 @@ export function AzioniEsito({ onCorrezioni, onNuova }: { onCorrezioni: () => voi
       </button>
       {onNuova && (
         <button type="button" onClick={() => { playTapSound(); onNuova(); }}
-          className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-azione/60 bg-superficie text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
+          className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
           <Icona nome="riprova" size={20} />Fai un'altra simulazione
         </button>
       )}
