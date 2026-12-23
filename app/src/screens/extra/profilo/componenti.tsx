@@ -104,7 +104,7 @@ export const TONO_GRUPPO: Record<GruppoBadge, Tono> = { studio: 'azione', simula
 export function IconaBadge({ b, lato = 56 }: { b: Pick<BadgeValutato, 'icona' | 'gruppo' | 'sbloccato'>; lato?: number }) {
   return (
     <IconaTono tono={TONO_GRUPPO[b.gruppo]} lato={lato} className={cn(!b.sbloccato && 'bg-superficie-2 text-testo-tenue')}>
-      <Icona nome={b.icona} size={lato >= 56 ? 24 : 20} />
+      <Icona nome={b.icona} size={lato >= 48 ? 24 : 20} />
     </IconaTono>
   );
 }

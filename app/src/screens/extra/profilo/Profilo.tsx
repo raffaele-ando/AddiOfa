@@ -177,7 +177,7 @@ export default function Profilo() {
           <ul className="mt-3 flex items-start justify-between gap-2" aria-label="Badge in vista">
             {inVista.map(b => (
               <li key={b.id} className="flex justify-center" title={b.titolo}>
-                <span role="img" aria-label={`${b.titolo}: ${b.sbloccato ? 'ottenuto' : b.avanzamento}`}><IconaBadge b={b} lato={56} /></span>
+                <span role="img" aria-label={`${b.titolo}: ${b.sbloccato ? 'ottenuto' : b.avanzamento}`}><IconaBadge b={b} lato={48} /></span>
               </li>
             ))}
           </ul>

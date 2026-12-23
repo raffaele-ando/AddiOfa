@@ -16,7 +16,7 @@ function SchedaBadge({ b, onApri }: { b: BadgeValutato; onApri: () => void }) {
   return (
     <li>
       <button type="button" onClick={() => { playTapSound(); onApri(); }} aria-label={`${b.titolo}: ${b.sbloccato ? 'ottenuto' : b.avanzamento}`}
-        className={cn('brand-premibile flex h-40 w-full flex-col items-center rounded-2xl border bg-superficie px-2 pb-3 pt-3 text-center', b.sbloccato ? TONI[tono].bordo : 'border-linea')}>
+        className={cn('brand-premibile flex h-40 w-full flex-col items-center rounded-2xl border bg-superficie px-1 pb-3 pt-3 text-center', b.sbloccato ? TONI[tono].bordo : 'border-linea')}>
         <span className="relative grid h-16 w-16 shrink-0 place-items-center" aria-hidden="true">
           <IconaBadge b={b} lato={56} />
           {b.sbloccato
@@ -24,7 +24,7 @@ function SchedaBadge({ b, onApri }: { b: BadgeValutato; onApri: () => void }) {
             : null}
         </span>
         <h3 className="mt-1 line-clamp-2 text-s1 font-bold text-testo">{b.titolo}</h3>
-        <span className="mt-auto flex w-full flex-col items-center gap-1">
+        <span className="mt-auto flex w-full flex-col items-center gap-1 px-1">
           {b.sbloccato ? (
             <span className={cn('text-s1 font-bold', TONI[tono].testo)}>Ottenuto</span>
           ) : (

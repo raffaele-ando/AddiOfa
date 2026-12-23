@@ -69,8 +69,8 @@ export default function Obiettivi() {
         {av.corrente !== null ? (
           <>
             <div className="mt-4 flex items-baseline justify-between gap-3">
-              <p className="text-s5 font-extrabold tabular-nums text-testo">{n.probabilitaTesto}<span className="ml-2 text-s2 font-semibold text-testo-tenue">probabilità ora</span></p>
-              <p className="text-s2 font-bold tabular-nums text-testo">Obiettivo {av.target}%</p>
+              <p className="text-s5 font-extrabold tabular-nums text-testo">{n.probabilitaTesto}<span className="ml-2 text-s2 font-semibold text-testo-tenue"><span className="max-[379px]:sr-only">probabilità </span>ora</span></p>
+              <p className="shrink-0 text-s2 font-bold tabular-nums text-testo">Obiettivo {av.target}%</p>
             </div>
             <BarraTono className="mt-2" tono={av.raggiunto ? 'alto' : 'azione'} valore={av.quota * 100} />
             <p className="mt-2 text-s1 text-testo-tenue">{av.raggiunto ? 'Obiettivo raggiunto.' : `Mancano ${av.mancano} punti percentuali.`}</p>

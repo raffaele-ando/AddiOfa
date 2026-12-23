@@ -83,7 +83,7 @@ export default function ProgressiCalendario() {
 
   return (
     <div className="mt-4 flex flex-col gap-3">
-      <Carta>
+      <Carta className="px-2">
         <div className="flex items-center justify-between">
           <button type="button" onClick={() => sposta(-1)} aria-label="Mese precedente" className="brand-premibile w-11 h-11 rounded-full grid place-items-center text-azione-testo"><Icona nome="indietro" size={24} /></button>
           <h3 className="text-s2 font-bold text-testo" aria-live="polite">{mese.etichetta}</h3>
