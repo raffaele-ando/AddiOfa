@@ -39,42 +39,42 @@ export function BannerStato({ chiave, stima = null, areeConDati = false, variazi
   const { titolo, riga } = testiFascia(chiave, stima, areeConDati);
   return (
     <div role="status" aria-label={`Stato: ${titolo}. ${riga}`} data-testo-ok
-      className={`w-full flex items-center gap-3 rounded-xl px-3 py-[10px] ${m.fondo}`}>
-      <span aria-hidden="true" className={`w-8 h-8 shrink-0 rounded-full grid place-items-center ${m.glifo}`}>
-        <Icona nome={m.icona} size={18} />
+      className={`w-full flex items-center gap-3 rounded-2xl px-4 py-3 ${m.fondo}`}>
+      <span aria-hidden="true" className={`w-10 h-10 shrink-0 rounded-full grid place-items-center ${m.glifo}`}>
+        <Icona nome={m.icona} size={20} />
       </span>
       <span className="flex-1 min-w-0">
         <span className="flex items-baseline justify-between gap-2">
-          <span className="text-s2 leading-[20px] font-bold text-testo">{titolo}</span>
+          <span className="text-s2 font-bold text-testo">{titolo}</span>
           {variazione && (
-            <span title={`Prima stima: ${variazione.da} %`} className={`shrink-0 inline-flex items-center gap-0.5 text-s1 leading-[18px] font-bold tabular-nums ${variazione.verso === 'su' ? 'text-alto-testo' : 'text-testo-tenue'}`}>
-              <Icona nome={variazione.verso === 'su' ? 'trend-su' : 'trend-giu'} size={14} />
+            <span title={`Prima stima: ${variazione.da} %`} className={`shrink-0 inline-flex items-center gap-1 text-s1 font-bold tabular-nums ${variazione.verso === 'su' ? 'text-alto-testo' : 'text-testo-tenue'}`}>
+              <Icona nome={variazione.verso === 'su' ? 'trend-su' : 'trend-giu'} size={16} />
               <span className="sr-only">Prima stima </span>da {variazione.da}%
             </span>
           )}
         </span>
-        <span className="block text-s1 leading-[17px] text-testo-tenue">{riga}</span>
+        <span className="block text-s1 text-testo-tenue">{riga}</span>
       </span>
     </div>
   );
 }
 
-/** Titolo di sezione: 18/24 extra-grassetto (20/26 sul desktop), chiaramente più grande del titolo di riga (15-16 px). Con un elemento a destra (link o niente). */
+/** Titolo di sezione 19/700, uguale a TitoloSezione di screens/extra/ui.tsx. Con un elemento a destra (link o niente). */
 export function TitoloSezione({ children, destra, id }: { children: ReactNode; destra?: ReactNode; id?: string }) {
   return (
-    <div className="flex items-center justify-between gap-3">
-      <h2 id={id} className="text-s3 leading-[24px] lg:text-s3 lg:leading-[26px] font-extrabold tracking-[-0.01em] text-testo">{children}</h2>
+    <div className="flex min-h-8 items-center justify-between gap-3">
+      <h2 id={id} className="text-s3 font-bold text-testo">{children}</h2>
       {destra}
     </div>
   );
 }
 
-/** «Tutte ›» a destra del titolo di una sezione: area di tocco di 44 px, colore tenue. `testo` dice cosa si apre. */
+/** «Tutte ›» a destra del titolo di una sezione: area di tocco di 44 px, blu come ogni azione. `testo` dice cosa si apre. */
 export function LinkTutte({ onClick, aria, testo = 'Tutte' }: { onClick: () => void; aria: string; testo?: string }) {
   return (
     <button type="button" onClick={() => { playTapSound(); onClick(); }} aria-label={aria}
-      className="brand-premibile -my-3 -mr-2 inline-flex min-h-[44px] items-center gap-0.5 rounded-xl pl-3 pr-2 text-s2 leading-[19px] font-semibold text-testo-tenue hover:text-testo">
-      {testo}<Icona nome="avanti" size={18} />
+      className="brand-premibile -my-3 -mr-2 inline-flex min-h-11 items-center gap-1 rounded-xl pl-3 pr-2 text-s2 font-bold text-azione-testo">
+      {testo}<Icona nome="avanti" size={16} />
     </button>
   );
 }

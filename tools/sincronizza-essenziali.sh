@@ -34,4 +34,6 @@ mkdir -p "$DEST/icone" && cp "$RADICE/app/public/favicon-64.png" "$DEST/icone/"
 # colori della proposta (docs/design/COLORI-PROPOSTA.md, sezione 6): ricolora le copie di disegni, glifi, hero e landing. Va SEMPRE per ultimo:
 # dopo la copia e dopo togli-nuvole, così `npm run grafica:sync` ridà lo stesso risultato. Le sorgenti in grafica/brand/ non si toccano.
 python3 "$RADICE/tools/ricolora-illustrazioni.py"
+# una sola tavolozza e fogli visibili (docs/design/SISTEMA.md)
+python3 "$RADICE/tools/armonizza-illustrazioni.py"
 du -sh "$DEST"; find "$DEST" -type f | wc -l

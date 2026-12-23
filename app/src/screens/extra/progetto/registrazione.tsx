@@ -66,17 +66,17 @@ export function campiPercorso(s: ScelteCorso, fonte: FonteCorsi = fonteCorsi): {
 }
 
 // segnaposto più tenue del testo vero (non deve sembrare un valore già scritto); campo non valido = bordo e anello d'errore
-const CAMPO = 'w-full min-h-[52px] rounded-2xl border border-bordo-campo bg-superficie-2 px-4 py-3 text-s3 leading-[24px] text-testo placeholder:text-testo-tenue/60 focus:outline focus:outline-2 focus:outline-azione aria-[invalid=true]:border-errore aria-[invalid=true]:focus:outline-errore';
+const CAMPO = 'w-full min-h-12 rounded-2xl border border-bordo-campo bg-superficie-2 px-4 py-3 text-s3 text-testo placeholder:text-testo-tenue/60 focus:outline focus:outline-2 focus:outline-azione aria-[invalid=true]:border-errore aria-[invalid=true]:focus:outline-errore';
 
 function Campo({ id, etichetta, destra, errore, children }: { id: string; etichetta: string; destra?: ReactNode; errore?: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-s2 leading-[20px] font-semibold text-testo">{etichetta}</label>
+        <label htmlFor={id} className="text-s2 font-semibold text-testo">{etichetta}</label>
         {destra}
       </div>
       {children}
-      {errore && <p id={`${id}-errore`} role="alert" data-testo-ok className="text-s1 leading-[18px] font-semibold text-errore-testo">{errore}</p>}
+      {errore && <p id={`${id}-errore`} role="alert" data-testo-ok className="text-s1 font-semibold text-errore-testo">{errore}</p>}
     </div>
   );
 }
@@ -119,17 +119,17 @@ export function CampoEmail({ form, onChange, provato, verificata, onInviaVerific
   };
 
   return (
-    <div className="flex flex-col gap-3.5">
+    <div className="flex flex-col gap-4">
       <Campo id={`${id}-email`} etichetta="Email PoliMi" errore={erroreEmail}
         destra={!e.ok ? undefined : verificata ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-alto-tinta px-2.5 py-1 text-s1 leading-[18px] font-semibold text-alto-testo"><Icona nome="stato-ok" size={14} />Verificata</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-alto-tinta px-2 py-1 text-s1 font-semibold text-alto-testo"><Icona nome="stato-ok" size={16} />Verificata</span>
         ) : (
           // «Da verificare» solo dopo aver scritto un indirizzo valido (mai a campo vuoto), in tono neutro: non è un rimprovero
           <InfoFoglio titolo="Email da verificare" etichetta="Perché da verificare"
             bottone={apri => (
               <button type="button" onClick={() => { playTapSound(); apri(); }} aria-label="Perché da verificare"
-                className="brand-premibile -my-2.5 inline-flex min-h-11 items-center gap-1 rounded-full bg-superficie-2 bg-clip-content py-2.5 text-s1 leading-[18px] font-semibold text-testo-tenue">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1"><Icona nome="info" size={14} />Da verificare</span>
+                className="brand-premibile -my-3 inline-flex min-h-11 items-center gap-1 rounded-full bg-superficie-2 bg-clip-content py-2 text-s1 font-semibold text-testo-tenue">
+                <span className="inline-flex items-center gap-1 px-3 py-1"><Icona nome="info" size={16} />Da verificare</span>
               </button>
             )}>
             <p data-testo-ok>Controlliamo che l&apos;indirizzo finisca con @polimi.it, @mail.polimi.it o un sottodominio di polimi.it. Questo non prova che sia tuo.</p>
@@ -141,12 +141,12 @@ export function CampoEmail({ form, onChange, provato, verificata, onInviaVerific
         <input id={`${id}-email`} type="email" inputMode="email" value={form.email} maxLength={254} autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="done"
           placeholder="nome.cognome@mail.polimi.it" aria-invalid={!!erroreEmail} aria-describedby={erroreEmail ? `${id}-email-errore` : undefined}
           onBlur={() => setToccato(true)} onChange={ev => onChange({ ...form, email: ev.target.value })} className={CAMPO} />
-        {!e.ok && !erroreEmail && <p data-testo-ok className="text-s1 leading-[18px] text-testo-tenue">Ricaviamo il tuo nome da qui.</p>}
+        {!e.ok && !erroreEmail && <p data-testo-ok className="text-s1 text-testo-tenue">Ricaviamo il tuo nome da qui.</p>}
       </Campo>
 
       {e.ok && derivato && !correggi && (
-        <div className="flex items-center justify-between gap-3 rounded-2xl bg-superficie-2 pl-4 pr-1.5 py-1.5 min-h-14" role="status">
-          <span className="min-w-0 text-s3 leading-[24px] font-semibold text-testo">Ciao <span className="break-words">{nomeEffettivo(form)}</span></span>
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-superficie-2 pl-4 pr-1 py-1 min-h-14" role="status">
+          <span className="min-w-0 text-s3 font-semibold text-testo">Ciao <span className="break-words">{nomeEffettivo(form)}</span></span>
           <button type="button" onClick={() => { playTapSound(); setCorreggi(true); }} aria-label="Correggi il nome"
             className="brand-premibile grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo"><Icona nome="modifica" size={20} /></button>
         </div>
@@ -168,10 +168,10 @@ export function CampoEmail({ form, onChange, provato, verificata, onInviaVerific
         <div className="flex flex-col gap-2">
           <button type="button" disabled={verifica.fase === 'invio'} onClick={() => { playTapSound(); void invia(); }}
             className="brand-premibile flex w-full min-h-12 items-center justify-center gap-2 rounded-2xl border border-bordo-campo px-4 py-3 text-s2 font-semibold text-testo disabled:opacity-50">
-            <Icona nome="email" size={18} className="text-azione-testo" />{verifica.fase === 'invio' ? 'Invio…' : 'Verifica con un link'}
+            <Icona nome="email" size={20} className="text-azione-testo" />{verifica.fase === 'invio' ? 'Invio…' : 'Verifica con un link'}
           </button>
-          {verifica.fase === 'inviato' && <p role="status" data-testo-ok className="text-s1 leading-[18px] font-semibold text-alto-testo">Link inviato. Aprilo dalla posta quando vuoi: intanto puoi continuare.</p>}
-          {verifica.fase === 'errore' && <p role="alert" data-testo-ok className="text-s1 leading-[18px] font-semibold text-errore-testo">{verifica.messaggio}</p>}
+          {verifica.fase === 'inviato' && <p role="status" data-testo-ok className="text-s1 font-semibold text-alto-testo">Link inviato. Aprilo dalla posta quando vuoi: intanto puoi continuare.</p>}
+          {verifica.fase === 'errore' && <p role="alert" data-testo-ok className="text-s1 font-semibold text-errore-testo">{verifica.messaggio}</p>}
         </div>
       )}
     </div>
@@ -232,7 +232,7 @@ export function ElencoCorsi({ scelte, onScelto, fonte = fonteCorsi, className }:
         {visibili.map(o => (
           <li key={o.id} data-testo-ok><ChoiceCard selected={scelte.corso === o.id} onClick={() => onScelto(o.id)} title={o.nome} /></li>
         ))}
-        {visibili.length === 0 && <li role="status" data-testo-ok className="px-1 py-2 text-s2 leading-[22px] text-testo-tenue">Nessun corso con queste parole.</li>}
+        {visibili.length === 0 && <li role="status" data-testo-ok className="px-1 py-2 text-s2 leading-6 text-testo-tenue">Nessun corso con queste parole.</li>}
         <li><ChoiceCard selected={scelte.corso === CORSO_ALTRO_ID} onClick={() => onScelto(CORSO_ALTRO_ID)} title="Non trovo il mio corso" subtitle="Puoi continuare lo stesso" /></li>
       </ul>
     </div>
@@ -289,10 +289,10 @@ export function PassoPercorso({ scelte, onChange, onFine, fonte = fonteCorsi, fi
       {crumbs.length > 0 && (
         <nav aria-label="Scelte fatte" className="flex flex-wrap gap-2">
           {crumbs.map(c => c.automatica ? (
-            <span key={c.passo} className="inline-flex max-w-full items-center rounded-full bg-superficie-2 px-3 py-1.5 text-s2 leading-[20px] font-medium text-testo-tenue"><span className="truncate">{nomeIntero(c.passo, c.id)}</span></span>
+            <span key={c.passo} className="inline-flex max-w-full items-center rounded-full bg-superficie-2 px-3 py-1 text-s2 font-medium text-testo-tenue"><span className="truncate">{nomeIntero(c.passo, c.id)}</span></span>
           ) : (
             <button key={c.passo} type="button" onClick={() => { playTapSound(); onChange(torna(stato.scelte, c.passo)); setRicerca(''); }} aria-label={`Cambia: ${nomeIntero(c.passo, c.id)}`}
-              className="brand-premibile inline-flex max-w-full items-center rounded-full bg-azione-tinta px-3 py-1.5 text-s2 leading-[20px] font-semibold text-azione-testo">
+              className="brand-premibile inline-flex max-w-full items-center rounded-full bg-azione-tinta px-3 py-1 text-s2 font-semibold text-azione-testo">
               <span className="truncate">{nomeIntero(c.passo, c.id)}</span>
             </button>
           ))}
@@ -301,12 +301,12 @@ export function PassoPercorso({ scelte, onChange, onFine, fonte = fonteCorsi, fi
 
       {stato.passo === null ? (
         <div className="flex flex-col gap-3">
-          <p role="status" data-testo-ok className="text-s2 leading-[22px] font-semibold text-testo">Percorso scelto</p>
+          <p role="status" data-testo-ok className="text-s2 leading-6 font-semibold text-testo">Percorso scelto</p>
           {fine}
         </div>
       ) : (
         <>
-          <h3 data-testo-ok className="text-s3 leading-[24px] font-semibold text-testo">{TITOLO_PASSO[stato.passo]}</h3>
+          <h3 data-testo-ok className="text-s3 font-semibold text-testo">{TITOLO_PASSO[stato.passo]}</h3>
           {conRicerca && (
             <div className="flex items-center gap-2 rounded-2xl border border-bordo-campo bg-superficie-2 px-4 min-h-12 focus-within:outline focus-within:outline-2 focus-within:outline-azione">
               <Icona nome="cerca" size={20} className="shrink-0 text-testo-tenue" />
@@ -324,7 +324,7 @@ export function PassoPercorso({ scelte, onChange, onFine, fonte = fonteCorsi, fi
                   <ChoiceCard avanza selected={false} onClick={() => scelto(stato.passo!, o.id)} title={o.nome} subtitle={stato.passo === 'scuola' && o.sigla ? o.sigla : undefined} />
                 </li>
               ))}
-              {corsi.length === 0 && <li role="status" data-testo-ok className="px-1 py-2 text-s2 leading-[22px] text-testo-tenue">Nessun corso con queste parole.</li>}
+              {corsi.length === 0 && <li role="status" data-testo-ok className="px-1 py-2 text-s2 leading-6 text-testo-tenue">Nessun corso con queste parole.</li>}
             </ul>
           )}
         </>
@@ -354,7 +354,7 @@ export function CasellaConsenso({ spuntata, onChange, titolo, testo }: { spuntat
   return (
     <button type="button" role="checkbox" aria-checked={spuntata} aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`}
       onClick={() => { playTapSound(); onChange(!spuntata); }}
-      className={cn('brand-premibile flex w-full min-h-16 items-start gap-3.5 rounded-2xl border p-4 text-left transition-colors duration-100',
+      className={cn('brand-premibile flex w-full min-h-16 items-start gap-4 rounded-2xl border p-4 text-left transition-colors duration-100',
         spuntata ? 'border-azione ring-1 ring-azione bg-azione-tinta' : 'border-tacca bg-superficie')}>
       <span aria-hidden="true" className={cn('mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-xl border-2 transition-colors duration-100',
         spuntata ? 'border-azione bg-azione text-azione-su' : 'border-bordo-campo bg-superficie')}>
@@ -363,8 +363,8 @@ export function CasellaConsenso({ spuntata, onChange, titolo, testo }: { spuntat
         )}
       </span>
       <span className="min-w-0">
-        <span id={`${id}-t`} data-testo-ok className="block text-s3 leading-[24px] font-semibold text-testo">{titolo}</span>
-        <span id={`${id}-d`} data-testo-ok className="mt-0.5 block text-s2 leading-[20px] text-testo-tenue">{testo}</span>
+        <span id={`${id}-t`} data-testo-ok className="block text-s3 font-semibold text-testo">{titolo}</span>
+        <span id={`${id}-d`} data-testo-ok className="mt-1 block text-s2 text-testo-tenue">{testo}</span>
       </span>
     </button>
   );
@@ -385,8 +385,8 @@ export function CampiConsensi({ consensi, onChange, onOpenLegal }: { consensi: C
       <div role="group" aria-label="Consenso obbligatorio" className="flex flex-col gap-3">
         <CasellaConsenso spuntata={consensoAccettato(consensi)} titolo={CONSENSO_UNICO.titolo} testo={CONSENSO_UNICO.testo} onChange={v => onChange(consensoTutto(v))} />
       </div>
-      <div className="flex flex-col items-start gap-0.5">
-        <p data-testo-ok className="text-s1 leading-[18px] text-testo-tenue">Nome, email, corso e provenienza servono a creare la tua iscrizione.</p>
+      <div className="flex flex-col items-start gap-1">
+        <p data-testo-ok className="text-s1 text-testo-tenue">Nome, email, corso e provenienza servono a creare la tua iscrizione.</p>
         <div className="flex flex-wrap gap-x-4">
           <InfoFoglio titolo="Come usiamo i tuoi dati" etichetta="Informativa breve"
             bottone={apri => (

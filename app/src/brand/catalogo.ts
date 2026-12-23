@@ -57,6 +57,9 @@ const VOCI: Voce[] = [
   g('kit-blu', 'progressi-statistiche-scheda', 'Progressi su scheda'),
   g('kit-blu', 'quiz-test-lista', 'Quiz con una risposta scelta'),
   g('kit-blu', 'cappello-laurea-orologio', 'Cappello di laurea e cronometro'),
+  g('kit-blu', 'sfida-giorno', 'Sfida del giorno'),
+  g('kit-blu', 'duello', 'Duello tra due persone'),
+  g('kit-blu', 'community', 'Community (tre persone)'),
   g('kit-blu', 'composizione-tre', 'Misuratore, globo e calendario'),
 
   // --- Kit blu: stati (ricavati dal kit rosso)

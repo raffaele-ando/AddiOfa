@@ -96,7 +96,7 @@ export default function ProjectId() {
           </>
         ) : (
           <>
-            <ul className="divide-y divide-linea overflow-hidden rounded-xl border border-linea bg-superficie shadow-sm dark:shadow-none">
+            <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-superficie">
               <RigaDato icona="email" etichetta="Email PoliMi" tono={profilo.emailVerificata ? 'alto' : 'medio'}
                 valore={<span className="flex flex-wrap items-center gap-2">{profilo.email}{profilo.emailVerificata ? <Etichetta tono="alto">Verificata</Etichetta> : <Etichetta tono="medio">Non verificata</Etichetta>}</span>} />
               <RigaDato icona="profilo" etichetta="Nome" valore={profilo.nome || 'Non indicato'} />
@@ -105,13 +105,13 @@ export default function ProjectId() {
                 : <RigaDato icona="percorso-corso" etichetta="Percorso di studi" valore="Non indicato" tono="alto" />}
               <RigaDato icona="provenienza" etichetta="Come ci hai conosciuto" valore={nomeProvenienza(profilo.provenienza) ?? 'Non indicato'} tono="viola" />
               <RigaDato icona={statoInvio.chiave === 'inviata' ? 'stato-ok' : statoInvio.chiave === 'rifiutata' ? 'stato-errore' : 'stato-attesa'} etichetta={`Invio ad ${ECOSYSTEM.engineName}`} tono={statoInvio.chiave === 'inviata' ? 'alto' : statoInvio.chiave === 'rifiutata' ? 'errore' : 'medio'}
-                valore={<span><Etichetta tono={TONO_INVIO[statoInvio.chiave]}>{statoInvio.titolo}</Etichetta><span className="mt-1 block text-s1 font-normal leading-[18px] text-testo-tenue">{statoInvio.dettaglio}</span></span>} />
+                valore={<span><Etichetta tono={TONO_INVIO[statoInvio.chiave]}>{statoInvio.titolo}</Etichetta><span className="mt-1 block text-s1 font-normal text-testo-tenue">{statoInvio.dettaglio}</span></span>} />
             </ul>
             <div className="flex flex-col gap-2">
               {!profilo.emailVerificata && (verificaDisponibile() || link.fase === 'errore') && (
                 <>
                   {verificaDisponibile() && <BottoneSecondario onClick={() => { void chiediLink(); }} disabled={link.fase === 'invio'} icona={<Icona nome="email" size={20} />}>{link.fase === 'invio' ? 'Invio…' : 'Verifica con un link'}</BottoneSecondario>}
-                  {link.fase === 'inviato' && <p role="status" data-testo-ok className="text-s1 leading-[18px] font-semibold text-alto-testo">Link inviato. Aprilo dalla posta: l&apos;email resta non verificata finché non lo fai.</p>}
+                  {link.fase === 'inviato' && <p role="status" data-testo-ok className="text-s1 font-semibold text-alto-testo">Link inviato. Aprilo dalla posta: l&apos;email resta non verificata finché non lo fai.</p>}
                   {link.fase === 'errore' && <ErroreRiga testo={link.messaggio ?? ''} />}
                 </>
               )}
@@ -145,7 +145,7 @@ export default function ProjectId() {
 
       {/* una sola esportazione e una sola cancellazione, nelle Impostazioni: comprendono anche iscrizione e collegamento */}
       <Sezione id="pid-dati" titolo="Esporta e cancella">
-        <p data-testo-ok className="-mt-1 text-s2 leading-[20px] text-testo-tenue">Si fanno dalle Impostazioni, insieme ai progressi: la copia e la cancellazione comprendono anche l&apos;iscrizione e il collegamento.</p>
+        <p data-testo-ok className="-mt-1 text-s2 text-testo-tenue">Si fanno dalle Impostazioni, insieme ai progressi: la copia e la cancellazione comprendono anche l&apos;iscrizione e il collegamento.</p>
         <div className="flex flex-col gap-2">
           <BottoneRiga icona="impostazioni" onClick={() => apriImpostazioni()}>Esporta o cancella i tuoi dati</BottoneRiga>
           <BottoneRiga icona="privacy" onClick={() => apriLegale('privacy')}>Informativa privacy</BottoneRiga>
@@ -184,7 +184,7 @@ function AccountBlocco({ acc, collegamento, profilo, onCollega, onPermesso, onSc
   const account = acc.me?.account;
   return (
     <>
-      <div className="flex items-center gap-3 rounded-xl border border-linea bg-superficie p-3.5 shadow-sm dark:shadow-none">
+      <div className="flex items-center gap-3 rounded-2xl border border-linea bg-superficie p-4">
         {u.photoURL
           ? <img src={u.photoURL} alt="" referrerPolicy="no-referrer" className="h-12 w-12 rounded-full" />
           : <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-full bg-azione-tinta text-s3 font-extrabold text-azione-testo">{(u.displayName || u.email || '?').charAt(0).toUpperCase()}</span>}
@@ -198,12 +198,12 @@ function AccountBlocco({ acc, collegamento, profilo, onCollega, onPermesso, onSc
       {!collegamento ? (
         <BottoneAzione onClick={onCollega}>Scegli cosa condividere</BottoneAzione>
       ) : (
-        <ul className="divide-y divide-linea overflow-hidden rounded-xl border border-linea bg-superficie shadow-sm dark:shadow-none" aria-label="Permessi">
+        <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-superficie" aria-label="Permessi">
           {SCOPES.map(s => (
-            <li key={s.id} className="flex items-start gap-3 p-3.5">
+            <li key={s.id} className="flex items-start gap-3 p-4">
               <span className="min-w-0 flex-1">
-                <span data-testo-ok className="flex items-center gap-2 text-s2 leading-[20px] font-bold text-testo">{s.title}</span>
-                <span data-testo-ok className="mt-0.5 block text-s1 leading-[18px] text-testo-tenue">{s.description}</span>
+                <span data-testo-ok className="flex items-center gap-2 text-s2 font-bold text-testo">{s.title}</span>
+                <span data-testo-ok className="mt-1 block text-s1 text-testo-tenue">{s.description}</span>
               </span>
               <Obbligatorio />
             </li>
@@ -222,7 +222,7 @@ function AccountBlocco({ acc, collegamento, profilo, onCollega, onPermesso, onSc
 }
 
 /** Il permesso senza il quale l'account non esiste: non è una scelta, quindi nessun interruttore. */
-const Obbligatorio = () => <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-superficie px-2.5 py-1 text-s1 font-semibold text-testo-tenue">Necessario</span>;
+const Obbligatorio = () => <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-superficie px-2 py-1 text-s1 font-semibold text-testo-tenue">Necessario</span>;
 
 const ErroreRiga = ({ testo }: { testo: string }) => <p role="alert" data-testo-ok className="rounded-xl border border-errore/30 bg-errore-tinta p-3 text-center text-s2 font-bold text-errore-testo dark:bg-superficie">{testo}</p>;
 
@@ -238,17 +238,17 @@ function Consenso({ profilo, acc, onAnnulla, onFatto }: {
   };
   return (
     <Pagina titolo={`Accedi con ${ECOSYSTEM.accountName}`} indietroA={onAnnulla}>
-      <div className="mt-4 flex items-center gap-3 rounded-xl border border-linea bg-superficie p-3.5 shadow-sm dark:shadow-none">
+      <div className="mt-4 flex items-center gap-3 rounded-2xl border border-linea bg-superficie p-4">
         <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-full bg-azione-tinta text-s3 font-extrabold text-azione-testo">{(u.displayName || u.email || '?').charAt(0).toUpperCase()}</span>
         <span className="min-w-0"><span className="block truncate font-bold text-testo">{u.displayName}</span><span className="block truncate text-s1 text-testo-tenue">{u.email}</span></span>
       </div>
       <Sezione id="cons-permessi" titolo="Cosa condividere">
-        <ul className="divide-y divide-linea overflow-hidden rounded-xl border border-linea bg-superficie shadow-sm dark:shadow-none">
+        <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-superficie">
           {SCOPES.map(s => (
-            <li key={s.id} className="flex items-start gap-3 p-3.5">
+            <li key={s.id} className="flex items-start gap-3 p-4">
               <span className="min-w-0 flex-1">
-                <span data-testo-ok className="flex items-center gap-2 text-s2 leading-[20px] font-bold text-testo">{s.title}</span>
-                <span data-testo-ok className="mt-0.5 block text-s1 leading-[18px] text-testo-tenue">{s.description}</span>
+                <span data-testo-ok className="flex items-center gap-2 text-s2 font-bold text-testo">{s.title}</span>
+                <span data-testo-ok className="mt-1 block text-s1 text-testo-tenue">{s.description}</span>
               </span>
               <Obbligatorio />
             </li>
@@ -256,9 +256,9 @@ function Consenso({ profilo, acc, onAnnulla, onFatto }: {
           
         </ul>
       </Sezione>
-      <p data-testo-ok className="mt-3 text-s1 leading-[18px] text-testo-tenue">Versione del consenso {CONSENT_VERSION}. Per ritirarlo elimina l&apos;account da questa pagina.</p>
+      <p data-testo-ok className="mt-3 text-s1 text-testo-tenue">Versione del consenso {CONSENT_VERSION}. Per ritirarlo elimina l&apos;account da questa pagina.</p>
       {acc.errore && <div className="mt-3"><ErroreRiga testo={acc.errore} /></div>}
-      <div className="mt-5 flex flex-col gap-2.5">
+      <div className="mt-6 flex flex-col gap-3">
         <BottoneAzione onClick={conferma} disabled={acc.occupato}>{acc.occupato ? 'Collego…' : 'Accetto e collego'}</BottoneAzione>
         <BottoneSecondario onClick={onAnnulla} disabled={acc.occupato}>Annulla</BottoneSecondario>
       </div>
@@ -271,11 +271,11 @@ function Conferma({ titolo, children, etichetta, onConferma, onAnnulla, occupato
 }) {
   return (
     <Pagina titolo={titolo} indietroA={onAnnulla}>
-      <div role="alertdialog" aria-label={titolo} className="mt-5 rounded-xl border border-errore/30 bg-errore-tinta p-4 text-s2 leading-[21px] text-testo dark:bg-superficie">{children}</div>
+      <div role="alertdialog" aria-label={titolo} className="mt-6 rounded-xl border border-errore/30 bg-errore-tinta p-4 text-s2 text-testo dark:bg-superficie">{children}</div>
       {errore && <div className="mt-3"><ErroreRiga testo={errore} /></div>}
-      <div className="mt-5 flex flex-col gap-2.5">
+      <div className="mt-6 flex flex-col gap-3">
         <button type="button" disabled={occupato} onClick={() => { playTapSound(); onConferma(); }}
-          className={cn('brand-premibile w-full min-h-[52px] rounded-xl bg-errore px-4 py-3 text-s2 font-bold text-errore-su disabled:opacity-45')}>{occupato ? 'Attendi…' : etichetta}</button>
+          className={cn('brand-premibile w-full min-h-12 rounded-xl bg-errore px-4 py-3 text-s2 font-bold text-errore-su disabled:opacity-50')}>{occupato ? 'Attendi…' : etichetta}</button>
         <BottoneSecondario onClick={onAnnulla} disabled={occupato}>Annulla</BottoneSecondario>
       </div>
     </Pagina>

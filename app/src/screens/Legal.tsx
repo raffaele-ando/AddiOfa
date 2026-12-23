@@ -7,7 +7,7 @@ import { LEGAL_DOCS, LEGAL_TABS } from '../legal';
 import { ICONE_LEGALI } from './Footer';
 
 const MISURA = 'mx-auto w-full max-w-[65ch]';
-const TESTO = 'text-s2 leading-[1.7] text-testo';
+const TESTO = 'text-s2 leading-6 text-testo';
 
 export default function Legal({ section, onBack, onSection }: {
   section: LegalSection;
@@ -49,7 +49,7 @@ export default function Legal({ section, onBack, onSection }: {
               aria-controls="legal-pannello"
               onClick={() => onSection(t.id)}
               className={cn(
-                'flex min-h-[52px] flex-col items-center justify-center rounded-xl px-1 py-2 text-s1 font-bold transition-colors duration-100',
+                'flex min-h-12 flex-col items-center justify-center rounded-xl px-1 py-2 text-s1 font-bold transition-colors duration-100',
                 t.id === section
                   ? 'bg-superficie text-testo shadow-sm dark:shadow-none'
                   : 'text-testo-tenue hover:text-testo'
@@ -62,22 +62,22 @@ export default function Legal({ section, onBack, onSection }: {
         </div>
 
         <article id="legal-pannello" data-testo-ok role="tabpanel" aria-labelledby={`tab-${section}`} className="flex flex-col gap-3">
-          <h1 className="text-s4 font-extrabold leading-tight text-testo">{doc.titolo}</h1>
+          <h1 className="flex min-h-11 items-center text-s4 font-extrabold text-testo">{doc.titolo}</h1>
           <p className="text-s1 text-testo-tenue">Aggiornato il {doc.aggiornato}</p>
 
           <nav aria-label="Indice della pagina" className="rounded-xl bg-superficie-2">
             <details className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 p-3 text-s2 font-bold text-testo [&::-webkit-details-marker]:hidden">
-                <h2 className="flex items-center gap-2 text-s2 font-bold"><Icona nome="indice" size={18} />Indice <span className="font-normal text-testo-tenue">{doc.sezioni.length}</span></h2>
+                <h2 className="flex items-center gap-2 text-s2 font-bold"><Icona nome="indice" size={20} />Indice <span className="font-normal text-testo-tenue">{doc.sezioni.length}</span></h2>
                 <Icona nome="espandi" size={20} className="shrink-0 text-testo-tenue group-open:rotate-180" />
               </summary>
-              <ol className="space-y-0.5 px-3 pb-3 text-s2">
+              <ol className="space-y-1 px-3 pb-3 text-s2">
                 {doc.sezioni.map((s, i) => (
                   <li key={sid(i)}>
                     <button
                       type="button"
                       onClick={() => vai(sid(i))}
-                      className="flex min-h-11 w-full items-center py-1.5 text-left font-semibold text-azione-testo hover:underline underline-offset-2"
+                      className="flex min-h-11 w-full items-center py-1 text-left font-semibold text-azione-testo hover:underline underline-offset-2"
                     >
                       {i + 1}. {s.titolo}
                     </button>
@@ -89,14 +89,14 @@ export default function Legal({ section, onBack, onSection }: {
 
           {doc.sezioni.map((s, i) => (
             <section key={sid(i)} id={sid(i)} className="scroll-mt-4 border-t border-linea pt-5 mt-2">
-              <h2 className="text-s3 font-extrabold leading-snug text-testo">
-                <span className="mr-1.5 text-azione-testo tabular-nums">{i + 1}.</span>{s.titolo}
+              <h2 className="text-s3 font-extrabold text-testo">
+                <span className="mr-2 text-azione-testo tabular-nums">{i + 1}.</span>{s.titolo}
               </h2>
               {s.paragrafi.map((p, j) => (
                 <p key={j} className={cn(TESTO, 'mt-2')}>{p}</p>
               ))}
               {s.elenco && (
-                <ul className={cn(TESTO, 'mt-2 list-disc space-y-1.5 pl-5 marker:text-testo-tenue')}>
+                <ul className={cn(TESTO, 'mt-2 list-disc space-y-2 pl-5 marker:text-testo-tenue')}>
                   {s.elenco.map((e, j) => <li key={j}>{e}</li>)}
                 </ul>
               )}

@@ -16,13 +16,13 @@ export default function CtaFinale({ onStart, onSkip }: { onStart(): void; onSkip
           </div>
           <div data-testo-ok className="relative z-10 flex max-w-[34rem] flex-col p-6 pb-0 sm:max-w-[58%] sm:p-12 lg:max-w-[34rem]">
             <p className="text-s1 font-bold uppercase tracking-[0.08em] text-white/85">Parti dal test di livello</p>
-            <h2 id="t-fine" className="mt-2 text-s5 font-extrabold leading-[1.1] tracking-tight lg:text-s6">Quanto sai davvero?</h2>
-            <p className="mt-3 max-w-sm text-s2 leading-relaxed text-white/90">{DIAGNOSTIC_QUESTIONS} domande, 3 minuti, nessuna password. Poi scegli tu cosa ripassare.</p>
+            <h2 id="t-fine" className="mt-2 text-s5 font-extrabold tracking-tight lg:text-s6">Quanto sai davvero?</h2>
+            <p className="mt-3 max-w-sm text-s2 leading-6 text-white/90">{DIAGNOSTIC_QUESTIONS} domande, 3 minuti, nessuna password. Poi scegli tu cosa ripassare.</p>
             <div className="mt-6 flex flex-col items-start gap-1 lg:flex-row lg:items-center lg:gap-4">
               <button
                 type="button"
                 onClick={() => { playTapSound(); onStart(); }}
-                className="inline-flex h-[52px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-7 text-s2 font-bold text-[var(--landing-blocco-blu-a)] transition-colors duration-100 hover:bg-azione-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto lg:h-12"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white px-6 text-s2 font-bold text-[var(--landing-blocco-blu-a)] transition-colors duration-100 hover:bg-azione-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto lg:h-12"
               >
                 Inizia il test di livello<Icona nome="avanti" size={20} />
               </button>

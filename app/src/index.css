@@ -49,14 +49,15 @@
   --color-medio: #F7BD36;
   --color-medio-chiaro: #FBDE9C;
   --color-medio-testo: #7A4C0D;
-  --color-medio-numero: #A97015;
+  --color-medio-numero: #94600F;
+  --color-medio-barra: #C2831B;
   --color-medio-tinta: #FFF7DE;
   --color-medio-pieno: #F7BD36;
   --color-medio-su: #0E1B3F;
   --color-alto: #0BA27F;
   --color-alto-chiaro: #98E8C9;
   --color-alto-testo: #03614B;
-  --color-alto-numero: #09896B;
+  --color-alto-numero: #087A5F;
   --color-alto-tinta: #E6FBF3;
   --color-alto-pieno: #007C60;
   --color-alto-su: #FFFFFF;
@@ -69,13 +70,13 @@
   --color-viola-pieno: #763EBD;
   --color-viola-su: #FFFFFF;
 
-  /* scala tipografica a sei passi: text-s1 (12 px) … text-s6 (40 px). Nessun font-size in px nel codice: si usano solo questi token (le classi text-xs…text-4xl di Tailwind non si usano più). */
-  --text-s1: 0.75rem;
-  --text-s2: 0.9375rem;
-  --text-s3: 1.1875rem;
-  --text-s4: 1.5rem;
-  --text-s5: 1.875rem;
-  --text-s6: 2.5rem;
+  /* scala tipografica a sei passi: text-s1 (12 px) … text-s6 (40 px). L'interlinea sta nel token (multipla di 4 px; la prosa in s2 usa leading-6): regole in docs/design/SISTEMA.md. Nessun font-size in px nel codice: si usano solo questi token (le classi text-xs…text-4xl di Tailwind non si usano più). */
+  --text-s1: 0.75rem; --text-s1--line-height: 1rem;
+  --text-s2: 0.9375rem; --text-s2--line-height: 1.25rem;
+  --text-s3: 1.1875rem; --text-s3--line-height: 1.5rem;
+  --text-s4: 1.5rem; --text-s4--line-height: 2rem;
+  --text-s5: 1.875rem; --text-s5--line-height: 2.25rem;
+  --text-s6: 2.5rem; --text-s6--line-height: 2.75rem;
 }
 
 /* Tema scuro: stessi nomi, valori desaturati. Le tinte dei banner sono tinte morbide sulla superficie, niente riquadri fangosi. */
@@ -118,6 +119,7 @@
   --color-medio-chiaro: #F2D89E;
   --color-medio-testo: #F0D08B;
   --color-medio-numero: #F1C364;
+  --color-medio-barra: #F1C364;
   --color-medio-tinta: #332606;
   --color-medio-pieno: #F1C364;
   --color-medio-su: #0A101F;
@@ -231,7 +233,7 @@
 .contenuto { width: 100%; margin-inline: auto; max-width: var(--contenuto); }
 .contenuto-stretto { width: 100%; margin-inline: auto; max-width: var(--contenuto-stretto); }
 /* centra senza un involucro (per le zone flessibili di Screen): il margine cresce quanto serve per stare in --contenuto-stretto */
-.px-centrato { padding-inline: max(20px, calc((100% - var(--contenuto-stretto)) / 2)); }
+.px-centrato { padding-inline: max(16px, calc((100% - var(--contenuto-stretto)) / 2)); }
 /* Le schermate che hanno ancora la cornice finta (angoli arrotondati, filo, altezza massima) la perdono dentro la colonna: la colonna è la cornice. */
 @media (min-width: 640px) {
   .guscio-colonna [class*="sm:rounded-2xl sm:border sm:border-linea"] { border-radius: 0; border-width: 0; box-shadow: none; }

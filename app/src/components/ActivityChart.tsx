@@ -40,26 +40,26 @@ export function ActivityChart({ dailyActivity }: ActivityChartProps) {
   };
 
   return (
-    <div className="h-full bg-superficie-2 rounded-xl sm:rounded-2xl p-2 sm:p-4 border border-linea  shadow-sm dark:shadow-none transition-colors duration-100 flex flex-col justify-between min-h-0">
+    <div className="h-full bg-superficie-2 rounded-xl sm:rounded-2xl p-2 sm:p-4 border border-linea  transition-colors duration-100 flex flex-col justify-between min-h-0">
       <div className="flex justify-between items-end mb-1 sm:mb-2 shrink-0">
         <div>
-          <h3 className="text-s1 sm:text-s2 font-black text-testo leading-tight">Costanza</h3>
-          <p className="text-s1 sm:text-s1 font-bold text-testo-tenue mt-0.5">Ultimi 28 giorni</p>
+          <h3 className="text-s1 sm:text-s2 font-extrabold text-testo">Costanza</h3>
+          <p className="text-s1 sm:text-s1 font-bold text-testo-tenue mt-1">Ultimi 28 giorni</p>
         </div>
         <div className="text-right">
-          <div className="text-s2 sm:text-s3 font-black text-alto-testo leading-none">{activeDays}</div>
-          <div className="text-s1 sm:text-s1 font-bold text-testo-tenue uppercase tracking-widest mt-0.5">Giorni attivi</div>
+          <div className="text-s2 sm:text-s3 font-extrabold text-alto-testo leading-none">{activeDays}</div>
+          <div className="text-s1 sm:text-s1 font-bold text-testo-tenue uppercase tracking-widest mt-1">Giorni attivi</div>
         </div>
       </div>
       
-      <div className="flex flex-col gap-0.5 sm:gap-1 flex-1 min-h-0 justify-center">
-        <div className="grid grid-cols-7 gap-0.5 sm:gap-1 shrink-0">
+      <div className="flex flex-col gap-1 sm:gap-1 flex-1 min-h-0 justify-center">
+        <div className="grid grid-cols-7 gap-1 sm:gap-1 shrink-0">
           {['L', 'M', 'M', 'G', 'V', 'S', 'D'].map((day, i) => (
-            <div key={i} className="text-center text-s1 sm:text-s1 font-black text-testo-tenue uppercase leading-none">{day}</div>
+            <div key={i} className="text-center text-s1 sm:text-s1 font-extrabold text-testo-tenue uppercase leading-none">{day}</div>
           ))}
         </div>
         
-        <div className="grid grid-cols-7 grid-rows-4 gap-0.5 sm:gap-1 flex-1 min-h-0">
+        <div className="grid grid-cols-7 grid-rows-4 gap-1 sm:gap-1 flex-1 min-h-0">
           {days.map((day, i) => (
             <div 
               key={day.date}

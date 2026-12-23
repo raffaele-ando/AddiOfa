@@ -12,13 +12,13 @@ export default function Cta({ onClick, children, sotto }: {
 }) {
   return (
     <button type="button" onClick={() => { playTapSound(); onClick(); }}
-      className="brand-premibile w-full min-h-[76px] flex items-center gap-4 rounded-2xl pl-4 pr-4 py-4 text-left bg-azione text-azione-su">
-      <span className="w-[44px] h-[44px] rounded-full bg-azione-su text-azione flex items-center justify-center shrink-0">
-        <Icona nome="studia" size={22} />
+      className="brand-premibile w-full min-h-20 flex items-center gap-4 rounded-2xl pl-4 pr-4 py-4 text-left bg-azione text-azione-su">
+      <span className="h-12 w-12 rounded-full bg-azione-su text-azione flex items-center justify-center shrink-0">
+        <Icona nome="studia" size={24} />
       </span>
       <span className="flex-1 min-w-0">
-        <span className="block text-s4 leading-[28px] font-extrabold tracking-[-0.01em]">{children}</span>
-        {sotto && <span className="mt-0.5 block text-s2 leading-[19px]">{sotto}</span>}
+        <span className="block text-s3 font-extrabold">{children}</span>
+        {sotto && <span className="block text-s2">{sotto}</span>}
       </span>
       <Icona nome="avanti" size={24} className="shrink-0" />
     </button>

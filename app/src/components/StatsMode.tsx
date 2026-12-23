@@ -51,9 +51,9 @@ function Intestazione({ onExit }: { onExit: () => void }) {
     <header className="flex items-start gap-1 shrink-0">
       <button type="button" onClick={() => { playTapSound(); onExit(); }} aria-label="Indietro"
         className="-ml-3 grid place-items-center w-10 h-10 shrink-0 rounded-full text-testo-tenue hover:text-testo">
-        <Icona nome="indietro" size={28} />
+        <Icona nome="indietro" size={24} />
       </button>
-      <h1 className="min-w-0 flex-1 text-s4 leading-[40px] font-extrabold tracking-[-0.02em] text-testo">Statistiche</h1>
+      <h1 className="min-w-0 flex-1 text-s4 font-extrabold tracking-[-0.02em] text-testo">Statistiche</h1>
     </header>
   );
 }
@@ -183,15 +183,15 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
 
   /** Pulsanti in fondo: il diagnostico è il solo pieno; il dettaglio delle domande è secondario. */
   const pulsanti = (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-3">
       {onDiagnostico && (
         <button type="button" onClick={() => { playTapSound(); onDiagnostico(); }}
-          className="brand-premibile w-full min-h-[52px] rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su flex items-center justify-center gap-2">
+          className="brand-premibile w-full min-h-12 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su flex items-center justify-center gap-2">
           <Icona nome="diagnostico" size={20} />Test di livello
         </button>
       )}
       <button type="button" onClick={() => { playTapSound(); setShowDetailedStats(true); }}
-        className="brand-premibile w-full min-h-[48px] rounded-xl bg-superficie-2 px-4 py-3 text-s2 font-bold text-testo flex items-center justify-center gap-2">
+        className="brand-premibile w-full min-h-12 rounded-xl bg-superficie-2 px-4 py-3 text-s2 font-bold text-testo flex items-center justify-center gap-2">
         <Icona nome="dettaglio" size={20} />Dettaglio
       </button>
     </div>
@@ -203,8 +203,8 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
       <AndamentoSimulazioni stato={appState} />
 
       {/* Progresso per livello: domande imparate e da imparare */}
-      <section aria-labelledby="titolo-livello" className="flex flex-col gap-2.5">
-        <h2 id="titolo-livello" className="text-s2 leading-[20px] font-bold text-testo flex items-center gap-2"><Icona nome="livello" size={20} className="text-viola" />Livelli</h2>
+      <section aria-labelledby="titolo-livello" className="flex flex-col gap-3">
+        <h2 id="titolo-livello" className="text-s2 font-bold text-testo flex items-center gap-2"><Icona nome="livello" size={20} className="text-viola" />Livelli</h2>
         <div className="rounded-xl border border-linea p-4 flex flex-col">
           <div className="w-full">
             <ResponsiveContainer width="100%" height={150}>
@@ -223,19 +223,19 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
       </section>
 
       {/* Errori frequenti */}
-      <section aria-labelledby="titolo-errori" className="flex flex-col gap-2.5">
-        <h2 id="titolo-errori" className="text-s2 leading-[20px] font-bold text-testo flex items-center gap-2"><Icona nome="errori" size={20} className="text-errore" />Errori</h2>
+      <section aria-labelledby="titolo-errori" className="flex flex-col gap-3">
+        <h2 id="titolo-errori" className="text-s2 font-bold text-testo flex items-center gap-2"><Icona nome="errori" size={20} className="text-errore" />Errori</h2>
         {topErrors.length === 0 ? (
-          <div role="status" className="rounded-xl border border-linea py-6 flex items-center justify-center text-testo-tenue"><Icona nome="stato-ok" size={26} /></div>
+          <div role="status" className="rounded-xl border border-linea py-6 flex items-center justify-center text-testo-tenue"><Icona nome="stato-ok" size={24} /></div>
         ) : (
           <div className="space-y-3">
             {topErrors.map(err => {
               const text = prompts[err.qId];
               const rightAnswer = answersText[err.qId];
               return (
-                <div key={err.qId} className="bg-superficie-2 rounded-xl border-l-[3px] border-errore p-3 sm:p-4 flex flex-col gap-2.5">
-                  <p data-testo-ok className="font-bold text-s2 sm:text-s2 text-testo line-clamp-2 leading-tight">{text ?? '…'}</p>
-                  <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <div key={err.qId} className="bg-superficie-2 rounded-xl border-l-[3px] border-errore p-3 sm:p-4 flex flex-col gap-3">
+                  <p data-testo-ok className="font-bold text-s2 sm:text-s2 text-testo line-clamp-2">{text ?? '…'}</p>
+                  <div className="flex items-center gap-2 sm:gap-2 flex-wrap">
                     <Conto tipo="giuste" n={err.correct} piccolo />
                     <Conto tipo="sbagliate" n={err.incorrect} piccolo />
                     <Conto tipo="omesse" n={err.omitted} piccolo />
@@ -258,15 +258,15 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
   // ================== Dettaglio delle domande ==================
   if (showDetailedStats) {
     return (
-      <div className="h-full w-full bg-fondo sm:rounded-2xl sm:border sm:border-linea overflow-hidden shadow-sm dark:shadow-none transition-colors duration-100 flex flex-col">
+      <div className="h-full w-full bg-fondo sm:rounded-2xl sm:border sm:border-linea overflow-hidden transition-colors duration-100 flex flex-col">
         <header className="flex items-center justify-between gap-3 p-4 border-b border-linea shrink-0 transition-colors duration-100">
           <button type="button" onClick={() => { playTapSound(); setShowDetailedStats(false); }} aria-label="Indietro"
-            className="grid h-10 w-10 place-items-center rounded-full text-testo-tenue hover:text-testo"><Icona nome="indietro" size={26} /></button>
-          <h2 className="flex items-center gap-2 text-s3 font-bold text-testo leading-tight"><Icona nome="dettaglio" size={20} /><span className="tabular-nums">{filteredAndSortedQuestions.length}</span></h2>
+            className="grid h-10 w-10 place-items-center rounded-full text-testo-tenue hover:text-testo"><Icona nome="indietro" size={24} /></button>
+          <h2 className="flex items-center gap-2 text-s3 font-bold text-testo"><Icona nome="dettaglio" size={20} /><span className="tabular-nums">{filteredAndSortedQuestions.length}</span></h2>
         </header>
         <div className="flex items-center justify-between gap-3 p-4 border-b border-linea shrink-0 transition-colors duration-100 bg-superficie-2">
           <div className="flex min-w-0 items-center gap-2">
-            <Icona nome="filtro" size={18} className="shrink-0 text-testo-tenue" />
+            <Icona nome="filtro" size={20} className="shrink-0 text-testo-tenue" />
             <select
               aria-label="Categoria"
               value={filterCategory}
@@ -281,17 +281,17 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
             onClick={() => setSortOrder(prev => prev === 'asc' ? 'desc' : 'asc')}
             className="flex shrink-0 items-center gap-2 text-s2 font-bold text-azione hover:text-azione-testo transition-colors duration-100"
           >
-            <Icona nome="ordina" size={18} />
+            <Icona nome="ordina" size={20} />
             {sortOrder === 'asc' ? 'Peggiori' : 'Migliori'}
           </button>
         </div>
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col gap-4">
           {promptsState === 'loading' && (
-            <p role="status" className="flex items-center gap-2 text-s2 font-bold text-testo-tenue"><Icona nome="stato-caricamento" size={18} className="animate-spin" /></p>
+            <p role="status" className="flex items-center gap-2 text-s2 font-bold text-testo-tenue"><Icona nome="stato-caricamento" size={20} className="animate-spin" /></p>
           )}
           {promptsState === 'error' && (
             <p role="alert" className="flex items-center gap-2 text-s2 font-bold text-errore-testo bg-errore-tinta rounded-xl px-3 py-2">
-              <Icona nome="stato-errore" size={18} />Domande non caricate
+              <Icona nome="stato-errore" size={20} />Domande non caricate
             </p>
           )}
           {filteredAndSortedQuestions.map((q, index) => {
@@ -312,7 +312,7 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
             return (
               <div key={q.id} className="bg-superficie-2 border border-linea p-4 rounded-xl flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
                 <div className="flex-1 flex gap-3 sm:gap-4 items-start">
-                  <span className="text-testo-tenue font-bold text-s2 sm:text-s2 mt-0.5 shrink-0 w-6 sm:w-8 text-right tabular-nums">{index + 1}</span>
+                  <span className="text-testo-tenue font-bold text-s2 sm:text-s2 mt-1 shrink-0 w-6 sm:w-8 text-right tabular-nums">{index + 1}</span>
                   <div className="flex-1">
                     <p data-testo-ok className="font-bold text-testo text-s2 sm:text-s2 mb-1">{prompts[q.id] ?? '…'}</p>
                     <p className="text-s1 text-testo-tenue font-bold flex items-center gap-2 flex-wrap">
@@ -331,13 +331,13 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
                       )}
                     </p>
 
-                    <div className="flex items-center gap-1.5 sm:gap-2 mt-2.5 flex-wrap">
+                    <div className="flex items-center gap-2 sm:gap-2 mt-2 flex-wrap">
                       <Conto tipo="giuste" n={correctCount} />
                       <Conto tipo="sbagliate" n={incorrectCount} />
                       <Conto tipo="omesse" n={omittedCount} />
                       {stat?.lastResponseTimeMs !== undefined && (
                         <span role="img" aria-label={`${(stat.lastResponseTimeMs / 1000).toFixed(1)} secondi`} className="inline-flex items-center gap-1 text-s1 font-bold px-2 py-0.5 rounded-xl bg-medio-tinta text-medio-testo border border-medio/30 tabular-nums">
-                            <Icona nome="tempo" size={12} />{(stat.lastResponseTimeMs / 1000).toFixed(1)}s
+                            <Icona nome="tempo" size={16} />{(stat.lastResponseTimeMs / 1000).toFixed(1)}s
                         </span>
                       )}
                     </div>
@@ -346,13 +346,13 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
                 <div className="flex flex-row sm:flex-col gap-4 sm:gap-2 items-center sm:items-end w-full sm:w-auto shrink-0">
                   {hasSeen ? (
                     <>
-                      <span role="img" aria-label={`Accuratezza ${accuracy}%`} className={cn('inline-flex items-center gap-1.5 text-s2 sm:text-s2 font-bold tabular-nums', accuracy > 70 ? 'text-alto-testo' : accuracy > 40 ? 'text-medio-testo' : 'text-basso-testo')}>
+                      <span role="img" aria-label={`Accuratezza ${accuracy}%`} className={cn('inline-flex items-center gap-2 text-s2 sm:text-s2 font-bold tabular-nums', accuracy > 70 ? 'text-alto-testo' : accuracy > 40 ? 'text-medio-testo' : 'text-basso-testo')}>
                         <Icona nome="accuratezza" size={16} />{accuracy}%
                       </span>
                       <div className="flex flex-col items-center sm:items-end w-full sm:w-24" role="img" aria-label={`Fiducia ${confidenceScore}%`}>
                         <div className="flex justify-between w-full mb-1 items-center">
                           <span className="inline-flex items-center gap-1 text-viola-testo">
-                            <Icona nome={trend === 'up' ? 'trend-su' : trend === 'down' ? 'trend-giu' : 'trend-uguale'} size={13} className={trend === 'up' ? 'text-alto-testo' : trend === 'down' ? 'text-basso-testo' : 'text-testo-tenue'} />
+                            <Icona nome={trend === 'up' ? 'trend-su' : trend === 'down' ? 'trend-giu' : 'trend-uguale'} size={16} className={trend === 'up' ? 'text-alto-testo' : trend === 'down' ? 'text-basso-testo' : 'text-testo-tenue'} />
                           </span>
                           <span className="text-s1 sm:text-s1 font-bold text-viola-testo tabular-nums">{confidenceScore}%</span>
                         </div>
@@ -362,7 +362,7 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
                       </div>
                     </>
                   ) : (
-                    <span role="img" aria-label="Mai vista" className="inline-flex items-center px-3 py-1 bg-tacca rounded-full text-testo-tenue"><Icona nome="stato-da-iniziare" size={14} /></span>
+                    <span role="img" aria-label="Mai vista" className="inline-flex items-center px-3 py-1 bg-tacca rounded-full text-testo-tenue"><Icona nome="stato-da-iniziare" size={16} /></span>
                   )}
                 </div>
               </div>
@@ -377,9 +377,9 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
   if (incorporata) return <div className="flex flex-col gap-6">{corpo}</div>;
 
   return (
-    <div className="h-full w-full bg-fondo sm:rounded-2xl sm:border sm:border-linea overflow-hidden shadow-sm dark:shadow-none transition-colors duration-100">
+    <div className="h-full w-full bg-fondo sm:rounded-2xl sm:border sm:border-linea overflow-hidden transition-colors duration-100">
       <div className="h-full overflow-y-auto scrollbar-hide">
-        <div className="mx-auto w-full max-w-[var(--contenuto)] px-6 lg:px-8 pt-[max(14px,env(safe-area-inset-top))] pb-8 flex flex-col gap-6">
+        <div className="mx-auto w-full max-w-[var(--contenuto)] px-4 sm:px-8 pt-[max(12px,env(safe-area-inset-top))] pb-8 flex flex-col gap-6">
           <Intestazione onExit={onExit} />
           {corpo}
         </div>

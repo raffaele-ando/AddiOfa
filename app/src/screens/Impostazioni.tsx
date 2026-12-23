@@ -36,10 +36,10 @@ const CHIAVI_DATI = ['ofa_polimi_app_state', 'addiofa_diagnostico_ultimo', 'addi
 function Interruttore({ acceso, onCambia, etichetta }: { acceso: boolean; onCambia: (v: boolean) => void; etichetta: string }) {
   return (
     <button type="button" role="switch" aria-checked={acceso} aria-label={etichetta} onClick={() => onCambia(!acceso)}
-      className="grid h-11 w-[51px] shrink-0 place-items-center">
+      className="grid h-11 w-12 shrink-0 place-items-center">
       {/* area di tocco 51x44, interruttore disegnato 51x31 */}
-      <span aria-hidden="true" className={cn('relative block w-[51px] h-[31px] rounded-full', acceso ? 'bg-azione' : 'bg-tacca ring-2 ring-inset ring-bordo-campo')}>
-        <span className={cn('absolute top-[2px] w-[27px] h-[27px] rounded-full bg-superficie dark:bg-testo shadow-[0_1px_3px_rgba(0,0,0,0.25)]', acceso ? 'left-[22px]' : 'left-[2px]')} />
+      <span aria-hidden="true" className={cn('relative block h-7 w-12 rounded-full', acceso ? 'bg-azione' : 'bg-tacca ring-2 ring-inset ring-bordo-campo')}>
+        <span className={cn('absolute top-0.5 h-6 w-6 rounded-full bg-superficie dark:bg-testo shadow-[0_1px_3px_rgba(0,0,0,0.25)]', acceso ? 'left-[22px]' : 'left-0.5')} />
       </span>
     </button>
   );
@@ -88,7 +88,7 @@ export default function Impostazioni({ onBack, onImport, onExport, onReset }: Pr
     <Pagina velata titolo="Impostazioni" onBack={onBack}>
       <Sezione id="imp-preferenze" titolo="Preferenze">
         <Carta as="section" className="flex flex-col gap-3">
-          <h3 className="text-s2 leading-[21px] font-semibold text-testo">Tema</h3>
+          <h3 className="text-s2 font-semibold text-testo">Tema</h3>
           <Segmenti<ModoTema> nome="Tema" voci={TEMI} valore={modo} onScegli={setModo} />
         </Carta>
         <GruppoRighe etichetta="Suoni">

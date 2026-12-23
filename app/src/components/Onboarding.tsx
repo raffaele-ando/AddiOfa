@@ -87,7 +87,7 @@ const TESTO_FASCIA: Record<Livello, string> = { alto: 'text-alto-numero', medio:
 
 
 /** Messaggio di una riga sotto un pulsante o nel piè di pagina. */
-const Micro = ({ children }: { children: ReactNode }) => <p data-testo-ok className="text-center text-s1 leading-[18px] text-testo-tenue">{children}</p>;
+const Micro = ({ children }: { children: ReactNode }) => <p data-testo-ok className="text-center text-s1 text-testo-tenue">{children}</p>;
 
 export default function Onboarding({ appState, onUpdateAppState, onFinish, soloRegistrazione = false, onOpenLegal, onEsci, daLanding = false }: OnboardingProps) {
   const ripreso = useRef(soloRegistrazione ? null : leggiInCorso());
@@ -294,38 +294,38 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
         {/* 2. Il punteggio probabile contro la soglia, e che cosa vuol dire */}
         <section aria-label="Punteggio probabile" className="flex flex-col gap-3 rounded-2xl border border-tacca bg-superficie p-4">
           <div className="flex items-baseline justify-between gap-3">
-            <span data-testo-ok className="text-s2 leading-[20px] font-semibold text-testo">Punteggio probabile</span>
-            <span className="text-s3 leading-[24px] font-bold tabular-nums text-testo">{min === max ? min : `${min}–${max}`} <span className="text-s2 font-medium text-testo-tenue">su {totale}</span></span>
+            <span data-testo-ok className="text-s2 font-semibold text-testo">Punteggio probabile</span>
+            <span className="text-s3 font-bold tabular-nums text-testo">{min === max ? min : `${min}–${max}`} <span className="text-s2 font-medium text-testo-tenue">su {totale}</span></span>
           </div>
           <div className="relative pt-6" role="img" aria-label={`Punteggio probabile da ${min} a ${max} su ${totale}; la soglia è ${REAL_TEST_PASS_MARK}`}>
-            <span data-testo-ok className="absolute top-0 -translate-x-1/2 whitespace-nowrap text-s1 leading-[16px] font-semibold text-testo" style={{ left: `${soglia}%` }}>soglia {REAL_TEST_PASS_MARK}</span>
+            <span data-testo-ok className="absolute top-0 -translate-x-1/2 whitespace-nowrap text-s1 font-semibold text-testo" style={{ left: `${soglia}%` }}>soglia {REAL_TEST_PASS_MARK}</span>
             <div className="relative h-3 rounded-full bg-testo-tenue/30">
               <div className="absolute inset-y-0 rounded-full bg-azione" style={{ left: `${da}%`, width: `max(${a - da}%, 8px)` }} />
               <div className="absolute -top-1.5 h-6 w-[3px] -translate-x-1/2 rounded-full bg-testo" style={{ left: `${soglia}%` }} />
             </div>
-            <div aria-hidden="true" className="mt-1.5 flex justify-between text-s1 leading-[16px] tabular-nums text-testo-tenue"><span>0</span><span>10</span><span>20</span><span>30</span></div>
+            <div aria-hidden="true" className="mt-1 flex justify-between text-s1 tabular-nums text-testo-tenue"><span>0</span><span>10</span><span>20</span><span>30</span></div>
           </div>
           <div className="flex items-start gap-3 border-t border-linea pt-3">
             <Icona nome={msg.icona} size={24} className={`mt-0.5 ${TESTO_FASCIA[livello]}`} />
             <div className="min-w-0">
-              <h3 data-testo-ok className="text-s3 leading-[24px] font-semibold text-testo">{msg.titolo}</h3>
-              <p data-testo-ok className="mt-0.5 text-s2 leading-[22px] text-testo-tenue">{msg.testo}</p>
+              <h3 data-testo-ok className="text-s3 font-semibold text-testo">{msg.titolo}</h3>
+              <p data-testo-ok className="mt-1 text-s2 leading-6 text-testo-tenue">{msg.testo}</p>
             </div>
           </div>
         </section>
 
         {/* 3. Da dove cominciare */}
         <section aria-label="Da dove cominciare" className="flex flex-col gap-2">
-          <h3 data-testo-ok className="text-s3 leading-[24px] font-semibold text-testo">Da dove cominciare</h3>
-          {argomenti.length > 0 && <p data-testo-ok className="-mt-1 text-s1 leading-[18px] text-testo-tenue">Tocca un argomento per aprire la sua lezione. Li ritrovi anche nella Home.</p>}
+          <h3 data-testo-ok className="text-s3 font-semibold text-testo">Da dove cominciare</h3>
+          {argomenti.length > 0 && <p data-testo-ok className="-mt-1 text-s1 text-testo-tenue">Tocca un argomento per aprire la sua lezione. Li ritrovi anche nella Home.</p>}
           {argomenti.length > 0 ? (
             <>
               <ul className="flex flex-col gap-2">
                 {argomenti.slice(0, tuttiArgomenti ? argomenti.length : 3).map(x => {
                   const lezione = theoryTopics.find(t => t.grammarTopic === x.nome && t.pronta)?.id;
                   const dentro = <>
-                    <span data-testo-ok className="min-w-0 flex-1 text-s2 leading-[22px] font-semibold text-testo">{nomeArgomento(x.nome)}</span>
-                    <span className="shrink-0 text-s2 leading-[20px] tabular-nums text-testo-tenue">{testoErrori(x.errori)}</span>
+                    <span data-testo-ok className="min-w-0 flex-1 text-s2 leading-6 font-semibold text-testo">{nomeArgomento(x.nome)}</span>
+                    <span className="shrink-0 text-s2 tabular-nums text-testo-tenue">{testoErrori(x.errori)}</span>
                   </>;
                   // toccare un argomento salva il risultato e apre la sua lezione
                   return (
@@ -333,7 +333,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
                       {lezione ? (
                         <button type="button" onClick={() => onFinish(result(), lezione)} aria-label={`${nomeArgomento(x.nome)}, ${testoErrori(x.errori)}: apri la lezione`}
                           className="brand-premibile flex w-full min-h-12 items-center gap-3 rounded-2xl border border-tacca bg-superficie px-4 py-2 text-left">
-                          {dentro}<Icona nome="avanti" size={18} className="shrink-0 text-testo-tenue" />
+                          {dentro}<Icona nome="avanti" size={20} className="shrink-0 text-testo-tenue" />
                         </button>
                       ) : (
                         <div className="flex min-h-12 items-center gap-3 rounded-2xl border border-tacca bg-superficie px-4 py-2">{dentro}</div>
@@ -350,7 +350,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
               )}
             </>
           ) : (
-            <p className="inline-flex items-center gap-2 text-s2 leading-[22px] font-semibold text-alto-testo"><Icona nome="stato-ok" size={22} />Nessun errore</p>
+            <p className="inline-flex items-center gap-2 text-s2 leading-6 font-semibold text-alto-testo"><Icona nome="stato-ok" size={20} />Nessun errore</p>
           )}
         </section>
         <FoglioStima aperto={foglio} onChiudi={() => setFoglio(false)} tipo="diagnostico" risposte={quiz.length} />
@@ -374,9 +374,9 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
     return (
       <Screen testata={barraTesta()} piede={<div className="flex justify-center"><TastoTesto onClick={() => rispondi(q, -1, ultima)}>Non lo so</TastoTesto></div>}>
         <div className="flex flex-col gap-2">
-          <p className="text-s1 leading-[18px] font-medium text-testo-tenue tabular-nums" aria-label={`Domanda ${indiceQ + 1} di ${n}`}>Domanda {indiceQ + 1} di {n}{tappa}</p>
+          <p className="text-s1 font-medium text-testo-tenue tabular-nums" aria-label={`Domanda ${indiceQ + 1} di ${n}`}>Domanda {indiceQ + 1} di {n}{tappa}</p>
           {/* la domanda e le opzioni sono contenuto del test */}
-          <h2 ref={titoloDomanda} tabIndex={-1} data-testo-ok className="text-s4 leading-[32px] font-semibold text-testo outline-none"><TestoDomanda testo={q.prompt} /></h2>
+          <h2 ref={titoloDomanda} tabIndex={-1} data-testo-ok className="text-s4 font-semibold text-testo outline-none"><TestoDomanda testo={q.prompt} /></h2>
         </div>
         {/* la stessa opzione dell'allenamento e della simulazione: cerchio con la lettera, riga da 56 px */}
         <div data-testo-ok className="flex flex-col gap-3">
@@ -396,8 +396,8 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           testata={<div className="flex h-14 shrink-0 items-center gap-1">
             {onEsci && (
               <button type="button" onClick={onEsci} aria-label="Indietro"
-                className="grid h-11 w-11 -ml-2.5 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo transition-colors duration-100">
-                <Icona nome="indietro" size={28} />
+                className="grid h-11 w-11 -ml-3 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo transition-colors duration-100">
+                <Icona nome="indietro" size={24} />
               </button>
             )}
             <Marchio disposizione="orizzontale" altezza={34} />
@@ -481,21 +481,21 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           <Eroe nome="studio-inglese" max={200} />
           <Titolo titolo="Da dove parti" />
           <div role="group" aria-labelledby="dom-ofa" className="flex flex-col gap-2">
-            <p id="dom-ofa" data-testo-ok className="text-s3 leading-[24px] font-semibold text-testo">Hai l'OFA di inglese?</p>
+            <p id="dom-ofa" data-testo-ok className="text-s3 font-semibold text-testo">Hai l'OFA di inglese?</p>
             <Segmenti<'yes' | 'no' | 'unknown'> etichetta="OFA di inglese" voci={[{ id: 'yes', nome: 'Sì' }, { id: 'no', nome: 'No' }, { id: 'unknown', nome: 'Non so' }]} valore={hasOfa} onChange={setHasOfa} />
-            <p data-testo-ok className="text-s2 leading-[20px] text-testo-tenue">Se non sei sicuro, scegli «Non so»: puoi prepararti lo stesso.</p>
+            <p data-testo-ok className="text-s2 text-testo-tenue">Se non sei sicuro, scegli «Non so»: puoi prepararti lo stesso.</p>
           </div>
           <div role="group" aria-labelledby="dom-cert" className="flex flex-col gap-2">
-            <p id="dom-cert" data-testo-ok className="text-s3 leading-[24px] font-semibold text-testo">Hai una certificazione d'inglese?</p>
+            <p id="dom-cert" data-testo-ok className="text-s3 font-semibold text-testo">Hai una certificazione d'inglese?</p>
             <Segmenti etichetta="Certificazione d'inglese" voci={[{ id: 'si', nome: 'Sì' }, { id: 'no', nome: 'No' }]} valore={hasCertification === null ? null : hasCertification ? 'si' : 'no'} onChange={id => setHasCertification(id === 'si')} />
-            <p data-testo-ok className="text-s2 leading-[20px] text-testo-tenue">Per esempio Cambridge, IELTS o TOEFL.</p>
+            <p data-testo-ok className="text-s2 text-testo-tenue">Per esempio Cambridge, IELTS o TOEFL.</p>
           </div>
           {esenteForse && (
             <div role="status" className="flex items-start gap-3 rounded-2xl bg-azione-tinta p-4">
               <Icona nome="certificazione" size={24} className="mt-0.5 text-azione-testo" />
               <div className="min-w-0">
-                <p data-testo-ok className="text-s3 leading-[24px] font-semibold text-testo">Forse non devi fare il test</p>
-                <p data-testo-ok className="mt-0.5 text-s2 leading-[22px] text-testo">Se la tua certificazione è tra quelle accettate dal Politecnico, potresti essere esentato. Controlla l'elenco e i livelli minimi sul sito del tuo corso.</p>
+                <p data-testo-ok className="text-s3 font-semibold text-testo">Forse non devi fare il test</p>
+                <p data-testo-ok className="mt-1 text-s2 leading-6 text-testo">Se la tua certificazione è tra quelle accettate dal Politecnico, potresti essere esentato. Controlla l'elenco e i livelli minimi sul sito del tuo corso.</p>
               </div>
             </div>
           )}
@@ -582,8 +582,8 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           piede={
             <div role="group" aria-labelledby="dom-anno" className="flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-3">
-                <p id="dom-anno" data-testo-ok className="text-s2 leading-[20px] font-semibold text-testo">In che anno sei?</p>
-                {!reg.percorso.corso && <p data-testo-ok className="text-s1 leading-[18px] text-testo-tenue">Prima scegli il corso</p>}
+                <p id="dom-anno" data-testo-ok className="text-s2 font-semibold text-testo">In che anno sei?</p>
+                {!reg.percorso.corso && <p data-testo-ok className="text-s1 text-testo-tenue">Prima scegli il corso</p>}
               </div>
               <PilloleAnno disabled={!reg.percorso.corso} scelte={reg.percorso} onScelto={anno => { setReg(r => ({ ...r, percorso: { ...r.percorso, anno } })); salva(false); poi(avanti); }} />
             </div>}

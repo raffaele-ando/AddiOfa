@@ -70,14 +70,14 @@ function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
         )}
 
         <section aria-labelledby="mod-percorso" className="flex flex-col gap-3">
-          <h2 id="mod-percorso" className="text-s3 leading-[24px] font-bold text-testo">Corso di studi</h2>
+          <h2 id="mod-percorso" className="text-s3 font-bold text-testo">Corso di studi</h2>
           {cambiaPercorso ? (
             <PassoPercorso scelte={form.percorso} onChange={percorso => setForm(f => ({ ...f, percorso }))} onFine={() => undefined}
               fine={<BottoneSecondario onClick={() => setCambiaPercorso(false)}>Fatto</BottoneSecondario>} />
           ) : (
             <>
               {corrente.length > 0 && (
-                <ul className="divide-y divide-linea overflow-hidden rounded-xl border border-linea bg-superficie shadow-sm dark:shadow-none">
+                <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-superficie">
                   {corrente.map(r => <RigaDato key={r.etichetta} etichetta={r.etichetta} valore={r.valore} />)}
                 </ul>
               )}
@@ -87,13 +87,13 @@ function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
         </section>
 
         <section aria-labelledby="mod-prov" className="flex flex-col gap-3">
-          <h2 id="mod-prov" className="text-s3 leading-[24px] font-bold text-testo">Come ci hai conosciuto</h2>
+          <h2 id="mod-prov" className="text-s3 font-bold text-testo">Come ci hai conosciuto</h2>
           <ScelteProvenienza valore={form.provenienza} onChange={id => setForm({ ...form, provenienza: form.provenienza === id ? '' : id })} />
         </section>
 
         {!bloccata && <CampiConsensi consensi={form.consensi} onChange={c => setForm({ ...form, consensi: c })} onOpenLegal={() => apriLegale('privacy')} />}
         {(errore || acc.errore) && <ErroreRiga testo={errore ?? acc.errore ?? ''} />}
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-3">
           <BottoneAzione onClick={salva} disabled={acc.occupato}>Salva</BottoneAzione>
           <BottoneSecondario onClick={onAnnulla}>Annulla</BottoneSecondario>
         </div>

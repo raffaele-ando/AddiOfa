@@ -104,7 +104,7 @@ function Svolta({ chiave }: { chiave: string }) {
         <div className="mt-4">
           <RiepilogoEsito giuste={s.esatte} totale={s.totale} soglia={s.soglia} superata={s.superata} vuote={s.omesse}
             secondi={s.tempoSecondi} minuti={f.minutes} scaduto={scaduta} data={dataBreve(s.data)}
-            arte={<Illustrazione kit="kit-luminoso" nome="superamento" lato={110} />} />
+            arte={<Illustrazione nome="superamento" lato={96} />} />
         </div>
 
         <div className="mt-3"><TessereEsito giuste={s.esatte} sbagliate={s.sbagliate} vuote={s.omesse} /></div>
@@ -114,15 +114,15 @@ function Svolta({ chiave }: { chiave: string }) {
 
         <div className="mt-4"><ComeSeiAndato righe={righeProva(entrata)} /></div>
 
-        <div ref={correzioniRef} className="mt-7 scroll-mt-3">
-          {corr.fase === 'carico' && <AttesaDiscreta><p role="status" aria-label="Carico le correzioni" className="flex justify-center text-testo-tenue"><Icona nome="stato-caricamento" size={22} className="animate-spin" /></p></AttesaDiscreta>}
+        <div ref={correzioniRef} className="mt-8 scroll-mt-3">
+          {corr.fase === 'carico' && <AttesaDiscreta><p role="status" aria-label="Carico le correzioni" className="flex justify-center text-testo-tenue"><Icona nome="stato-caricamento" size={20} className="animate-spin" /></p></AttesaDiscreta>}
           {corr.fase === 'errore' && (
-            <StatoVuoto icona="stato-errore" titolo="Correzioni non disponibili" testo="Non siamo riusciti a leggerle.">
-              <BottoneStudio variante="secondario" icona={<Icona nome="riprova" size={18} />} onClick={() => setTentativo(n => n + 1)}>Riprova</BottoneStudio>
+            <StatoVuoto illustrazione={{ nome: 'documento-errore' }} titolo="Correzioni non disponibili" testo="Non siamo riusciti a leggerle.">
+              <BottoneStudio variante="secondario" icona={<Icona nome="riprova" size={20} />} onClick={() => setTentativo(n => n + 1)}>Riprova</BottoneStudio>
             </StatoVuoto>
           )}
           {corr.fase === 'assenti' && (
-            <StatoVuoto icona="correzioni" titolo="Correzioni non salvate" testo="Questa simulazione è di una versione precedente." />
+            <StatoVuoto illustrazione={{ nome: 'documento-in-corso' }} titolo="Correzioni non salvate" testo="Questa simulazione è di una versione precedente." />
           )}
           {corr.fase === 'ok' && <CorrezioniComplete questions={corr.domande} perQuestion={corr.perQ} answers={corr.risposte} onOpenTheory={apriTeoria} onSegnala={id => vai('segnala', { domanda: id })} senzaLettere />}
         </div>
@@ -137,7 +137,7 @@ function NonTrovata({ onIndietro, onSimulazioni }: { onIndietro: () => void; onS
     <Pagina titolo="Simulazione" onIndietro={onIndietro}>
       <div className="mt-6">
         <StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Simulazione non trovata" testo="Non è più salvata su questo dispositivo.">
-          <BottoneStudio onClick={onSimulazioni} icona={<Icona nome="simulazioni" size={18} />}>Vai alle simulazioni</BottoneStudio>
+          <BottoneStudio onClick={onSimulazioni} icona={<Icona nome="simulazioni" size={20} />}>Vai alle simulazioni</BottoneStudio>
         </StatoVuoto>
       </div>
     </Pagina>

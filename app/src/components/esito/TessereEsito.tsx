@@ -6,12 +6,12 @@ import { minSec } from '../../screens/extra/studio/comune';
 
 function Tessera({ nome, valore, tono, aria, parola }: { nome: NomeIcona; valore: string; tono: Tono | 'errore'; aria: string; parola: string }) {
   return (
-    <div role="group" aria-label={aria} className="rounded-xl border border-linea bg-superficie px-2 py-3 flex flex-col items-center gap-1.5 min-w-0">
+    <div role="group" aria-label={aria} className="rounded-2xl border border-linea bg-superficie px-2 py-3 flex flex-col items-center gap-2 min-w-0">
       {tono === 'errore'
-        ? <span aria-hidden="true" className="grid shrink-0 place-items-center rounded-full bg-errore-tinta text-errore" style={{ width: 36, height: 36 }}><Icona nome={nome} size={19} /></span>
-        : <IconaTono tono={tono} lato={36} className="rounded-full"><Icona nome={nome} size={19} /></IconaTono>}
-      <span className="text-s4 leading-[28px] font-extrabold tabular-nums text-testo" aria-hidden="true">{valore}</span>
-      <span className="text-s1 leading-[16px] font-semibold text-testo-tenue text-center" aria-hidden="true">{parola}</span>
+        ? <span aria-hidden="true" className="grid shrink-0 place-items-center rounded-full bg-errore-tinta text-errore" style={{ width: 40, height: 40 }}><Icona nome={nome} size={20} /></span>
+        : <IconaTono tono={tono} lato={40} className="rounded-full"><Icona nome={nome} size={20} /></IconaTono>}
+      <span className="text-s4 font-extrabold tabular-nums text-testo" aria-hidden="true">{valore}</span>
+      <span className="text-s1 font-semibold text-testo-tenue text-center" aria-hidden="true">{parola}</span>
     </div>
   );
 }
@@ -19,7 +19,7 @@ function Tessera({ nome, valore, tono, aria, parola }: { nome: NomeIcona; valore
 /** `sbagliate` e `vuote` null = dato non salvato (simulazioni vecchie). */
 export function TessereEsito({ giuste, sbagliate, vuote }: { giuste: number; sbagliate: number | null; vuote: number | null }) {
   return (
-    <div className="grid grid-cols-3 gap-2">
+    <div className="grid grid-cols-3 gap-3">
       <Tessera nome="stato-risposta-giusta" tono="alto" parola="Giuste" valore={String(giuste)} aria={`${giuste} risposte giuste`} />
       <Tessera nome="stato-risposta-sbagliata" tono="errore" parola="Sbagliate" valore={sbagliate === null ? '–' : String(sbagliate)} aria={sbagliate === null ? 'Sbagliate: dato non salvato' : `${sbagliate} risposte sbagliate`} />
       <Tessera nome="stato-risposta-omessa" tono="medio" parola="Senza risposta" valore={vuote === null ? '–' : String(vuote)} aria={vuote === null ? 'Senza risposta: dato non salvato' : `${vuote} domande senza risposta`} />
@@ -27,15 +27,15 @@ export function TessereEsito({ giuste, sbagliate, vuote }: { giuste: number; sba
   );
 }
 
-/** «Tempo 10:40 su 15 min»: il tempo è ambra in tutta l'app. Se la prova è finita perché il tempo è scaduto, accanto c'è il segno «Scaduto» (corallo: è una scadenza, non un errore). */
+/** «Tempo 10:40 su 15 min»: il tempo è neutro in tutta l'app. Se la prova è finita perché il tempo è scaduto, accanto c'è il segno «Scaduto» (corallo: è una scadenza, non un errore). */
 export function RigaTempo({ secondi, minuti, scaduto }: { secondi: number; minuti: number; scaduto?: boolean }) {
   if (!(secondi > 0)) return null;
   return (
     <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-      <span className="inline-flex items-center gap-1.5 text-s2 font-bold text-medio-testo" role="img" aria-label={`Tempo usato: ${minSec(secondi)} su ${minuti} minuti${scaduto ? '. Tempo scaduto' : ''}`}>
-        <Icona nome="tempo" size={17} />Tempo <span className="tabular-nums">{minSec(secondi)}</span><span className="text-s1 font-semibold text-testo-tenue">su {minuti} min</span>
+      <span className="inline-flex items-center gap-2 text-s2 font-bold text-testo" role="img" aria-label={`Tempo usato: ${minSec(secondi)} su ${minuti} minuti${scaduto ? '. Tempo scaduto' : ''}`}>
+        <Icona nome="tempo" size={16} className="text-testo-tenue" />Tempo <span className="tabular-nums">{minSec(secondi)}</span><span className="text-s1 font-semibold text-testo-tenue">su {minuti} min</span>
       </span>
-      {scaduto && <span aria-hidden="true" className="inline-flex items-center rounded-full bg-basso-tinta px-2.5 py-0.5 text-s1 font-extrabold text-basso-testo">Scaduto</span>}
+      {scaduto && <span aria-hidden="true" className="inline-flex items-center rounded-full bg-basso-tinta px-2 py-0.5 text-s1 font-extrabold text-basso-testo">Scaduto</span>}
     </span>
   );
 }

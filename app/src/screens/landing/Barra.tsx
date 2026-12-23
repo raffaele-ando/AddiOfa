@@ -81,7 +81,7 @@ export default function Barra({ onStart }: { onStart(): void }) {
           <span className="hidden max-[379px]:flex"><Marchio disposizione="orizzontale" altezza={24} /></span>
         </button>
 
-        <nav aria-label="Sezioni della pagina" className="hidden items-center gap-0.5 rounded-full border border-linea bg-superficie p-1 lg:flex">
+        <nav aria-label="Sezioni della pagina" className="hidden items-center gap-1 rounded-full border border-linea bg-superficie p-1 lg:flex">
           {ANCORE.map(a => (
             <a
               key={a.id}
@@ -104,7 +104,7 @@ export default function Barra({ onStart }: { onStart(): void }) {
             type="button"
             aria-label="Inizia il test di livello"
             onClick={() => { playTapSound(); onStart(); }}
-            className={cn('h-11 shrink-0 items-center gap-2 rounded-full bg-azione px-5 max-[379px]:px-3.5 text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro', oltreHero ? 'inline-flex' : 'hidden lg:inline-flex', FOCUS)}
+            className={cn('h-11 shrink-0 items-center gap-2 rounded-xl bg-azione px-4 max-[379px]:px-3 text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro', oltreHero ? 'inline-flex' : 'hidden lg:inline-flex', FOCUS)}
           >
             <span className="lg:hidden">Inizia il test</span>
             <span className="hidden lg:inline">Inizia il test di livello</span>

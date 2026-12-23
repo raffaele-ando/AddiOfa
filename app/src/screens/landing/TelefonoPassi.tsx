@@ -24,10 +24,10 @@ export function SchermoTest() {
     <div className="flex h-full flex-col gap-3">
       <Dash pieni={3} di={10} />
       <p className="text-s1 font-semibold text-testo-tenue">3/10</p>
-      <p className="text-s2 font-extrabold leading-snug text-testo">She _____ to Milan every day.</p>
+      <p className="text-s2 font-extrabold text-testo">She _____ to Milan every day.</p>
       <ul className="flex flex-col gap-2">
         {OPZIONI.map((o, i) => (
-          <li key={o} className={cn('flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-s1 font-bold', i === 1 ? 'border-azione bg-azione-tinta text-azione-testo' : 'border-linea bg-superficie text-testo')}>
+          <li key={o} className={cn('flex items-center gap-3 rounded-xl border px-3 py-2 text-s1 font-bold', i === 1 ? 'border-azione bg-azione-tinta text-azione-testo' : 'border-linea bg-superficie text-testo')}>
             <span className={cn('grid h-4 w-4 place-items-center rounded-full border-2', i === 1 ? 'border-azione bg-azione' : 'border-tacca')} />{o}
           </li>
         ))}
@@ -43,15 +43,15 @@ export function SchermoRipasso() {
     { icona: 'modo-richiamo', nome: 'Richiamo' }, { icona: 'modo-argomento', nome: 'Argomento' },
   ];
   return (
-    <div className="flex h-full flex-col gap-2.5">
+    <div className="flex h-full flex-col gap-3">
       <p className="text-s3 font-extrabold tracking-[-0.02em] text-testo">Esercizi</p>
       <div className="rounded-2xl bg-azione-tinta p-3">
-        <div className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-azione py-2.5 text-s1 font-bold text-azione-su"><Icona nome="studia" size={16} />Allenamento consigliato</div>
+        <div className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-azione py-2 text-s1 font-bold text-azione-su"><Icona nome="studia" size={16} />Allenamento consigliato</div>
       </div>
       <div className="grid grid-cols-2 gap-2">
         {tessere.map(t => (
-          <div key={t.nome} className="flex flex-col items-center gap-1.5 rounded-xl bg-superficie-2 py-3 text-s1 font-bold text-testo">
-            <Icona nome={t.icona} size={22} className="text-azione-testo" />{t.nome}
+          <div key={t.nome} className="flex flex-col items-center gap-1 rounded-xl bg-superficie-2 py-3 text-s1 font-bold text-testo">
+            <Icona nome={t.icona} size={20} className="text-azione-testo" />{t.nome}
           </div>
         ))}
       </div>
@@ -63,14 +63,14 @@ export function SchermoSimulazione() {
   return (
     <div className="flex h-full flex-col gap-3">
       <div className="flex items-center gap-2">
-        <span className="flex items-center gap-1 rounded-full bg-medio-tinta px-2.5 py-1 text-s1 font-extrabold text-medio-testo"><Icona nome="tempo" size={13} />14:32</span>
+        <span className="flex items-center gap-1 rounded-full bg-medio-tinta px-2 py-1 text-s1 font-extrabold text-medio-testo"><Icona nome="tempo" size={16} />14:32</span>
         <span className="ml-auto text-s1 font-semibold text-testo-tenue">12/{EXAM.questions}</span>
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-linea"><div className="h-full w-[40%] rounded-full bg-azione" /></div>
-      <p className="text-s2 font-extrabold leading-snug text-testo">I have _____ finished my dinner.</p>
+      <p className="text-s2 font-extrabold text-testo">I have _____ finished my dinner.</p>
       <ul className="flex flex-col gap-2">
         {['ever', 'already', 'yet', 'since'].map((o, i) => (
-          <li key={o} className={cn('flex items-center gap-2.5 rounded-xl border px-2.5 py-2 text-s1 font-bold', i === 1 ? 'border-azione bg-azione-tinta text-azione-testo' : 'border-linea bg-superficie text-testo')}>
+          <li key={o} className={cn('flex items-center gap-3 rounded-xl border px-3 py-2 text-s1 font-bold', i === 1 ? 'border-azione bg-azione-tinta text-azione-testo' : 'border-linea bg-superficie text-testo')}>
             <span className={cn('grid h-6 w-6 place-items-center rounded-full text-s1', i === 1 ? 'bg-azione text-azione-su' : 'bg-superficie-2 text-testo-tenue')}>{LETTERE[i]}</span>{o}
           </li>
         ))}
@@ -85,13 +85,13 @@ export function SchermoEsito() {
     <div className="flex h-full flex-col items-center gap-2 text-center">
       <Illustrazione nome="superamento" lato={96} />
       <p className="text-s5 font-extrabold leading-none tracking-[-0.03em] text-testo">27<span className="text-s2 text-testo-tenue">/{EXAM.questions}</span></p>
-      <span className="flex items-center gap-1 rounded-full bg-alto-tinta px-3 py-1 text-s1 font-extrabold text-alto-testo"><Icona nome="stato-ok" size={14} />Soglia raggiunta</span>
+      <span className="flex items-center gap-1 rounded-full bg-alto-tinta px-3 py-1 text-s1 font-extrabold text-alto-testo"><Icona nome="stato-ok" size={16} />Soglia raggiunta</span>
       <div className="mt-2 grid w-full grid-cols-3 gap-2">
         {[['27', 'stato-risposta-giusta'], ['3', 'stato-risposta-sbagliata'], ['0', 'stato-risposta-omessa']].map(([n, ic]) => (
           <div key={ic} className="flex flex-col items-center gap-1 rounded-xl bg-superficie-2 py-2 text-s2 font-extrabold text-testo"><Icona nome={ic as NomeIcona} size={16} className="text-testo-tenue" />{n}</div>
         ))}
       </div>
-      <div className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl bg-azione py-3 text-s1 font-bold text-azione-su"><Icona nome="correzioni" size={15} />Correzioni</div>
+      <div className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl bg-azione py-3 text-s1 font-bold text-azione-su"><Icona nome="correzioni" size={16} />Correzioni</div>
     </div>
   );
 }
@@ -115,8 +115,8 @@ export function Telefono({ larghezza = 280, altezzaSchermo = 420, scheda = 'home
       <div style={{ height: altezzaSchermo }} className="px-4 pb-3 pt-3">{children}</div>
       <div className="flex justify-around border-t border-linea bg-superficie py-2">
         {SCHEDE.map(s => (
-          <span key={s.id} className={cn('flex flex-col items-center gap-0.5 text-s1 font-bold', s.id === scheda ? 'text-azione-testo' : 'text-testo-tenue')}>
-            <Icona nome={s.icona} size={18} />{s.nome}
+          <span key={s.id} className={cn('flex flex-col items-center gap-1 text-s1 font-bold', s.id === scheda ? 'text-azione-testo' : 'text-testo-tenue')}>
+            <Icona nome={s.icona} size={20} />{s.nome}
           </span>
         ))}
       </div>

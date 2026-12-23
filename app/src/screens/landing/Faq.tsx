@@ -47,7 +47,7 @@ function Domanda({ voce, aperta, onToggle, onOpenLegal }: { voce: Voce; aperta: 
           className={cn('flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left text-s2 font-bold text-testo sm:px-6', FOCUS)}
         >
           <span data-testo-ok>{voce.d}</span>
-          <Icona nome="espandi" size={22} className={cn('text-azione', aperta && 'rotate-180')} />
+          <Icona nome="espandi" size={20} className={cn('text-azione', aperta && 'rotate-180')} />
         </button>
       </h3>
       {/* la riga si apre subito; chiusa, il contenuto esce dal giro della tastiera con inert */}
@@ -60,9 +60,9 @@ function Domanda({ voce, aperta, onToggle, onOpenLegal }: { voce: Voce; aperta: 
       >
         <div className="overflow-hidden">
           <div className="px-5 pb-5 sm:px-6">
-            <p data-testo-ok className="text-s2 leading-relaxed text-testo">{voce.r}</p>
+            <p data-testo-ok className="text-s2 leading-6 text-testo">{voce.r}</p>
             {voce.legale && (
-              <button type="button" onClick={() => onOpenLegal(voce.legale!.sezione)} className={cn('mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-xl text-s2 font-bold text-azione-testo underline underline-offset-2', FOCUS)}>
+              <button type="button" onClick={() => onOpenLegal(voce.legale!.sezione)} className={cn('mt-1 inline-flex min-h-11 items-center gap-2 rounded-xl text-s2 font-bold text-azione-testo underline underline-offset-2', FOCUS)}>
                 <Icona nome={ICONE_LEGALI[voce.legale!.sezione]} size={16} />{voce.legale.testo}
               </button>
             )}

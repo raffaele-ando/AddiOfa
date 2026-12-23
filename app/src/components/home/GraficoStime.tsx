@@ -27,7 +27,7 @@ export default function GraficoStime({ punti, onInfo }: { punti: PuntoStima[]; o
         Andamento
         {onInfo && n > 0 && (
           <button type="button" onClick={() => { playTapSound(); onInfo(); }} aria-label="Come è calcolata la stima"
-            className="grid place-items-center w-11 h-11 -m-3.5 rounded-full text-testo-tenue hover:text-testo"><Icona nome="info" size={18} /></button>
+            className="grid place-items-center w-11 h-11 -m-3 rounded-full text-testo-tenue hover:text-testo"><Icona nome="info" size={20} /></button>
         )}
       </span>
     </TitoloSezione>
@@ -37,11 +37,11 @@ export default function GraficoStime({ punti, onInfo }: { punti: PuntoStima[]; o
     return (
       <section aria-labelledby="titolo-grafico" className="flex flex-col gap-3">
         {titolo}
-        <div role="status" className="flex items-center gap-3 rounded-xl border border-linea dark:border-tacca bg-superficie px-3 py-3">
-          <span aria-hidden="true" className="w-8 h-8 shrink-0 grid place-items-center rounded-xl bg-superficie-2 text-testo-tenue"><Icona nome="andamento" size={18} /></span>
+        <div role="status" className="flex items-center gap-3 rounded-2xl border border-linea dark:border-tacca bg-superficie px-3 py-3">
+          <span aria-hidden="true" className="w-8 h-8 shrink-0 grid place-items-center rounded-xl bg-superficie-2 text-testo-tenue"><Icona nome="andamento" size={20} /></span>
           <span className="min-w-0">
-            <span className="block text-s2 leading-[20px] font-bold text-testo">Ancora nessun dato</span>
-            <span data-testo-ok className="block text-s1 leading-[16px] text-testo-tenue">Dopo il test di livello vedrai la curva.</span>
+            <span className="block text-s2 font-bold text-testo">Ancora nessun dato</span>
+            <span data-testo-ok className="block text-s1 text-testo-tenue">Dopo il test di livello vedrai la curva.</span>
           </span>
         </div>
       </section>
@@ -58,7 +58,7 @@ export default function GraficoStime({ punti, onInfo }: { punti: PuntoStima[]; o
   return (
     <section aria-labelledby="titolo-grafico" className="flex flex-col gap-3">
       {titolo}
-      <div className="rounded-xl border border-linea dark:border-tacca bg-superficie px-3 pt-3 pb-3">
+      <div className="rounded-2xl border border-linea dark:border-tacca bg-superficie px-3 pt-3 pb-3">
         <div role="img" aria-label={`Andamento della stima. ${descrizione}`}>
           <div className="relative w-full" style={{ height: ALTO }}>
             <svg viewBox={`0 0 ${W} ${ALTO}`} preserveAspectRatio="none" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
@@ -75,7 +75,7 @@ export default function GraficoStime({ punti, onInfo }: { punti: PuntoStima[]; o
                   boxShadow: ultimo ? '0 0 0 3px var(--color-superficie-2)' : undefined }} />;
             })}
           </div>
-          <div className="relative w-full h-[40px] mt-2" aria-hidden="true">
+          <div className="relative w-full h-10 mt-2" aria-hidden="true">
             {punti.map((p, i) => {
               const ultimo = i === n - 1;
               // la prima e l'ultima etichetta si ancorano al bordo della scheda (centrate sul punto uscirebbero dal riquadro)
@@ -84,14 +84,14 @@ export default function GraficoStime({ punti, onInfo }: { punti: PuntoStima[]; o
                 <div key={i} className={cn('absolute top-0 flex flex-col whitespace-nowrap',
                   bordo === 'sinistra' ? 'items-start text-left' : bordo === 'destra' ? 'items-end text-right' : 'items-center text-center -translate-x-1/2')}
                   style={bordo === 'sinistra' ? { left: 0 } : bordo === 'destra' ? { right: 0 } : { left: `${(xs[i] / W) * 100}%` }}>
-                  <span className="text-s1 leading-[18px] font-bold tabular-nums" style={{ color: `var(--color-${fasce[i]}-testo)` }}>{formatProbabilita(p.p).replace(/\s+%/, '%')}</span>
-                  <span className="text-s1 leading-[16px] text-testo-tenue">{ultimo && n > 1 ? 'Oggi' : nomeBreve(p.nome)}</span>
+                  <span className="text-s1 font-bold tabular-nums" style={{ color: `var(--color-${fasce[i]}-testo)` }}>{formatProbabilita(p.p).replace(/\s+%/, '%')}</span>
+                  <span className="text-s1 text-testo-tenue">{ultimo && n > 1 ? 'Oggi' : nomeBreve(p.nome)}</span>
                 </div>
               );
             })}
           </div>
         </div>
-        {n === 1 && <p data-testo-ok className="mt-1 text-center text-s1 leading-[18px] text-testo-tenue">Fai una simulazione per vedere la curva.</p>}
+        {n === 1 && <p data-testo-ok className="mt-1 text-center text-s1 text-testo-tenue">Fai una simulazione per vedere la curva.</p>}
       </div>
     </section>
   );

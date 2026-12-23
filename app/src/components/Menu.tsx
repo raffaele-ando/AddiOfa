@@ -112,16 +112,16 @@ export default function Menu({ appState, onStartSmart, onOpenTheory, onOpenTheor
   return (
     <div className="h-full w-full bg-fondo text-testo overflow-hidden flex flex-col" style={{ fontFamily: FONT }}>
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
-        <div className="w-full px-6 lg:px-8 pt-[max(16px,env(safe-area-inset-top))] corto:pt-[max(10px,env(safe-area-inset-top))] lg:pt-6 pb-6">
+        <div className="w-full px-4 sm:px-8 pt-[max(12px,env(safe-area-inset-top))] corto:pt-[max(8px,env(safe-area-inset-top))] lg:pt-6 pb-6">
           {/* intestazione: marchio più leggero del numero a sinistra, il profilo a destra; da 1024 px anche le tre schede */}
-          <header className="flex items-center justify-between gap-4 h-9 lg:hidden">
+          <header className="flex items-center justify-between gap-4 h-11 lg:hidden">
             {/* da 1024 px marchio e profilo stanno nella barra delle sezioni, in alto come in tutte le schede */}
             <Marchio disposizione="orizzontale" altezza={28} />
             {onOpenImpostazioni && (
               <button type="button" onClick={() => { playTapSound(); onOpenImpostazioni(); }} aria-label="Profilo"
                 className="brand-premibile -m-1 grid h-11 w-11 place-items-center rounded-full">
                 {/* area di tocco 44 px, cerchio disegnato 36 px */}
-                <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="profilo" size={22} /></span>
+                <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="profilo" size={20} /></span>
               </button>
             )}
           </header>
@@ -131,14 +131,14 @@ export default function Menu({ appState, onStartSmart, onOpenTheory, onOpenTheor
             <div className="lg:sticky lg:top-6">
 
               {/* misuratore a tutta larghezza (senza stima: arco vuoto e nessun numero) */}
-              <div className="-mx-6 lg:mx-0 mt-3 corto:mt-1">
+              <div className="mt-2 corto:mt-1">
                 <div className="mx-auto max-w-[300px] corto:max-w-[260px] lg:max-w-[320px]">
                   <StimaSezione stima={stima} livello={livello} onInfo={stima ? () => setFoglio(true) : undefined} />
                 </div>
               </div>
 
-              <div className="mt-[14px] corto:mt-[8px]"><BannerStato chiave={chiave} stima={stima} areeConDati={areeConDati} variazione={variazione} /></div>
-              <div className="mt-[9px]"><Cta onClick={azione} sotto={cta.sotto}>{cta.etichetta}</Cta></div>
+              <div className="mt-4 corto:mt-2"><BannerStato chiave={chiave} stima={stima} areeConDati={areeConDati} variazione={variazione} /></div>
+              <div className="mt-3"><Cta onClick={azione} sotto={cta.sotto}>{cta.etichetta}</Cta></div>
               {/* sul desktop la Simulazione sta sotto il pulsante: resta visibile senza scorrere */}
               {largo && <div className="mt-8">{sezioneSimulazione}</div>}
             </div>

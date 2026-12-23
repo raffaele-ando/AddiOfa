@@ -18,5 +18,5 @@ export const TESTO_TONO: Record<Tono | 'nessuno', string> = {
 
 /** Colore pieno (per i punti del radar), come variabile CSS. */
 export const VAR_TONO: Record<Tono, string> = {
-  alto: 'var(--color-alto)', medio: 'var(--color-medio-numero)', basso: 'var(--color-basso)', azione: 'var(--color-azione)', viola: 'var(--color-viola)',
+  alto: 'var(--color-alto)', medio: 'var(--color-medio-barra)', basso: 'var(--color-basso)', azione: 'var(--color-azione)', viola: 'var(--color-viola)',
 };

@@ -58,21 +58,21 @@ export default function CampoData({ valore, onCambia, anni, className }: { valor
   return (
     <>
       <button type="button" onClick={() => { playTapSound(); apri(); }} aria-haspopup="dialog" aria-label={scelta ? `Data del test: ${dataLunga(scelta)}. Cambia` : 'Scegli la data del test'}
-        className={cn('brand-premibile flex min-h-12 w-full items-center gap-3 rounded-xl border border-bordo-campo bg-superficie px-3.5 text-left text-s2 text-testo', className)}>
+        className={cn('brand-premibile flex min-h-12 w-full items-center gap-3 rounded-xl border border-bordo-campo bg-superficie px-4 text-left text-s2 text-testo', className)}>
         <Icona nome="calendario" size={20} className="shrink-0 text-azione-testo" />
         <span className={cn('min-w-0 flex-1', scelta ? 'font-semibold' : 'text-testo-tenue')}>{scelta ? maiuscola(dataLunga(scelta)) : 'Scegli la data'}</span>
-        <Icona nome="espandi" size={18} className="shrink-0 text-testo-tenue" />
+        <Icona nome="espandi" size={20} className="shrink-0 text-testo-tenue" />
       </button>
 
       <FoglioInfo aperto={aperto} onChiudi={() => setAperto(false)} titolo="Data del test">
         <div className="flex items-center justify-between gap-2">
           <button type="button" onClick={() => vai(-1)} disabled={!puoPrec} aria-label="Mese precedente"
             className="grid h-11 w-11 place-items-center rounded-xl text-testo hover:bg-linea disabled:opacity-30"><Icona nome="indietro" size={24} /></button>
-          <p aria-live="polite" className="text-s3 leading-[24px] font-bold text-testo">{mese.etichetta}</p>
+          <p aria-live="polite" className="text-s3 font-bold text-testo">{mese.etichetta}</p>
           <button type="button" onClick={() => vai(1)} disabled={!puoSucc} aria-label="Mese successivo"
             className="grid h-11 w-11 place-items-center rounded-xl text-testo hover:bg-linea disabled:opacity-30"><Icona nome="avanti" size={24} /></button>
         </div>
-        <div aria-hidden="true" className="mt-2 grid grid-cols-7 text-center text-s1 leading-[16px] font-semibold text-testo-tenue">
+        <div aria-hidden="true" className="mt-2 grid grid-cols-7 text-center text-s1 font-semibold text-testo-tenue">
           {INTESTAZIONE_SETTIMANA.map((g, i) => <span key={i} className="py-1">{g}</span>)}
         </div>
         <div ref={griglia} role="group" aria-label={mese.etichetta} onKeyDown={tasto} className="grid grid-cols-7 gap-1">
@@ -90,7 +90,7 @@ export default function CampoData({ valore, onCambia, anni, className }: { valor
             );
           })}
         </div>
-        <p data-testo-ok className="mt-3 text-s1 leading-[18px] text-testo-tenue">Il giorno con il cerchio è oggi.</p>
+        <p data-testo-ok className="mt-3 text-s1 text-testo-tenue">Il giorno con il cerchio è oggi.</p>
       </FoglioInfo>
     </>
   );

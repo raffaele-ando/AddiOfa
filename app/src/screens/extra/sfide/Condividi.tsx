@@ -16,15 +16,15 @@ export default function Condividi() {
     <Pagina titolo={params.titolo?.slice(0, 40) || (ultima ? 'Condividi il tuo risultato' : 'Condividi')} onBack={indietro}>
       <div className="mt-2">
         {!url && !testo ? (
-          <Fermo illustrazione={{ nome: 'vuoto' }} titolo="Niente da condividere" causa="Fai una sfida o una simulazione, poi manda il risultato.">
+          <Fermo illustrazione={{ nome: 'messaggi' }} titolo="Niente da condividere" causa="Fai una sfida o una simulazione, poi manda il risultato.">
             <Bottone icona="simulazioni" onClick={avviaSimulazione}>Fai una simulazione</Bottone>
             <Bottone variante="secondario" icona="sfide" onClick={() => vai('sfide')}>Vai alle sfide</Bottone>
           </Fermo>
         ) : (
           <>
             {/* si vede il messaggio che parte, non solo il link */}
-            <p className="mb-1.5 text-s2 leading-[21px] font-bold text-testo">Il messaggio che mandi</p>
-            <p data-testo-ok className="mb-3 rounded-xl border border-linea bg-superficie-2 p-3 text-s2 leading-[21px] text-testo break-words">{testo}{testo && url ? ' ' : ''}<span className="text-azione-testo">{url}</span></p>
+            <p className="mb-2 text-s2 font-bold text-testo">Il messaggio che mandi</p>
+            <p data-testo-ok className="mb-3 rounded-xl border border-linea bg-superficie-2 p-3 text-s2 text-testo break-words">{testo}{testo && url ? ' ' : ''}<span className="text-azione-testo">{url}</span></p>
             <OpzioniCondivisione testo={testo} url={url} mostraAnteprima={false} />
           </>
         )}

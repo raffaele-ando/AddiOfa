@@ -26,11 +26,11 @@ export function linkCondivisione(testo: string, url: string): LinkCondivisione[]
 
 const ICONE: Record<string, NomeIcona> = { whatsapp: 'whatsapp', telegram: 'telegram', messaggi: 'messaggi' };
 
-const piastrella = 'brand-premibile flex w-full min-h-[88px] flex-col items-center gap-1.5 rounded-xl bg-superficie border border-linea px-1 py-3 text-center text-s1 font-semibold text-testo shadow-sm dark:shadow-none';
+const piastrella = 'brand-premibile flex w-full min-h-24 flex-col items-center gap-1 rounded-2xl bg-superficie border border-linea px-1 py-3 text-center text-s1 font-semibold text-testo';
 const cerchio = 'w-11 h-11 rounded-full flex items-center justify-center';
 // Colore dove c'è un significato: WhatsApp verde, Telegram blu. «Messaggi», «Altre» e «Copia» restano neutri (il viola è solo dei livelli).
 const COLORE_CANALE: Record<string, string> = {
-  whatsapp: 'bg-alto-tinta text-alto-numero dark:bg-superficie-2',
+  whatsapp: 'bg-azione-tinta text-azione-testo dark:bg-superficie-2',
   telegram: 'bg-azione-tinta text-azione-testo dark:bg-superficie-2',
   messaggi: 'bg-superficie-2 text-testo-tenue border border-linea',
 };
@@ -64,9 +64,9 @@ export function OpzioniCondivisione({ testo, url, mostraAnteprima = true }: { te
     <div className="flex flex-col gap-4">
       {mostraAnteprima && (
         // il messaggio che parte è contenuto, non una spiegazione dell'app
-        <p data-testo-ok className="rounded-xl bg-superficie border border-linea p-3 text-s2 leading-[20px] text-testo whitespace-pre-line break-words">{testo}</p>
+        <p data-testo-ok className="rounded-2xl bg-superficie border border-linea p-3 text-s2 text-testo whitespace-pre-line break-words">{testo}</p>
       )}
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(78px,1fr))] gap-2.5">
+      <ul className="grid grid-cols-[repeat(auto-fit,minmax(78px,1fr))] gap-3">
         {linkCondivisione(testo, url).map(l => (
           <li key={l.id}>
             <button type="button" onClick={() => { playTapSound(); apriLink(l); }} className={piastrella}>
@@ -82,12 +82,12 @@ export function OpzioniCondivisione({ testo, url, mostraAnteprima = true }: { te
           </li>
         )}
       </ul>
-      <div className="flex flex-col gap-2.5">
-        <label htmlFor="condividi-link" className="text-s2 leading-[20px] font-bold text-testo">Il link</label>
+      <div className="flex flex-col gap-3">
+        <label htmlFor="condividi-link" className="text-s2 font-bold text-testo">Il link</label>
         <input id="condividi-link" ref={campo} readOnly value={url} onFocus={e => e.currentTarget.select()}
-          className="h-12 min-w-0 rounded-xl border border-bordo-campo bg-superficie px-3.5 text-s1 font-semibold text-testo focus:outline-none focus:border-azione focus:ring-2 focus:ring-azione/30" />
+          className="h-12 min-w-0 rounded-xl border border-bordo-campo bg-superficie px-4 text-s1 font-semibold text-testo focus:outline-none focus:border-azione focus:ring-2 focus:ring-azione/30" />
         <button type="button" onClick={() => { playTapSound(); void copia(); }}
-          className="brand-premibile flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su">
+          className="brand-premibile flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su">
           <Icona nome="copia" size={20} />Copia il link
         </button>
         <p role="status" className="min-h-[18px] text-s1 font-bold text-alto-testo">{stato}</p>
@@ -111,7 +111,7 @@ export default function FoglioCondividi({ aperto, onChiudi, testo, url, titolo =
         <div className="flex items-center justify-between gap-3 mb-4">
           <h2 id="foglio-condividi-titolo" className="text-s3 font-extrabold text-testo">{titolo}</h2>
           <button ref={chiudi} type="button" onClick={() => { playTapSound(); onChiudi(); }} aria-label="Chiudi"
-            className="brand-premibile -mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo"><Icona nome="chiudi" size={22} /></button>
+            className="brand-premibile -mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo"><Icona nome="chiudi" size={20} /></button>
         </div>
         <OpzioniCondivisione testo={testo} url={url} />
       </div>

@@ -52,9 +52,9 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
               <Icona nome="chiudi" size={24} />
             </button>
             <div role="timer" aria-label="Tempo rimasto"
-              className={cn('flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-s2 font-bold tabular-nums transition-colors duration-100',
+              className={cn('flex items-center gap-2 rounded-full px-4 py-1 text-s2 font-bold tabular-nums transition-colors duration-100',
                 corallo ? 'bg-basso-tinta text-basso-testo' : ambra ? 'bg-medio-tinta text-medio-testo' : 'bg-superficie-2 text-testo')}>
-              <Icona nome="tempo" size={18} /> {tempo}
+              <Icona nome="tempo" size={20} /> {tempo}
             </div>
             <button type="button" onClick={onConsegna}
               className="inline-flex h-11 items-center rounded-xl border border-azione/60 px-4 text-s1 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
@@ -71,12 +71,12 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
       </header>
 
       <main className="min-h-0 flex-1 overflow-y-auto scrollbar-hide">
-        <div className="contenuto-stretto flex flex-col px-5 pb-4 pt-5">
+        <div className="contenuto-stretto flex flex-col px-4 pb-4 pt-5">
           {etichetta && <div className="mb-2 text-s1 font-semibold text-testo-tenue">{etichetta}</div>}
-          <h2 data-testo-ok aria-label={`Domanda ${indice + 1} di ${domande.length}: ${domanda.prompt}`} className="mb-5 text-s3 font-bold leading-snug text-testo sm:text-s4">
+          <h2 data-testo-ok aria-label={`Domanda ${indice + 1} di ${domande.length}: ${domanda.prompt}`} className="mb-5 text-s3 font-bold text-testo sm:text-s4">
             <TestoDomanda testo={domanda.prompt} />
           </h2>
-          <div className="grid grid-cols-1 gap-2.5">
+          <div className="grid grid-cols-1 gap-3">
             {domanda.options.map((opt, i) => (
               <OpzioneRisposta key={i} lettera={String.fromCharCode(65 + i)} testo={opt}
                 stato={risposte[domanda.id] === i ? 'scelta' : 'neutra'} onClick={() => onScegli(domanda.id, i)} />
@@ -89,15 +89,15 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
         <div className="contenuto-stretto flex items-center justify-between gap-2 px-3 py-3 sm:px-4">
           <button type="button" onClick={() => onVai(indice - 1)} disabled={indice === 0} aria-label="Domanda precedente"
             className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-testo transition-colors duration-100 hover:bg-linea disabled:opacity-30">
-            <Icona nome="indietro" size={28} />
+            <Icona nome="indietro" size={24} />
           </button>
           <button type="button" onClick={() => { playTapSound(); setGriglia(true); }} aria-haspopup="dialog"
             className="inline-flex h-12 min-w-0 max-w-[240px] flex-1 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-3 text-s2 font-bold tabular-nums text-testo transition-colors duration-100 hover:bg-linea">
-            Domanda {indice + 1} di {domande.length}<Icona nome="espandi" size={18} className="text-testo-tenue" />
+            Domanda {indice + 1} di {domande.length}<Icona nome="espandi" size={20} className="text-testo-tenue" />
           </button>
           <button type="button" onClick={() => onVai(indice + 1)} disabled={indice === domande.length - 1} aria-label="Domanda successiva"
             className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-testo transition-colors duration-100 hover:bg-linea disabled:opacity-30">
-            <Icona nome="avanti" size={28} />
+            <Icona nome="avanti" size={24} />
           </button>
         </div>
       </div>
@@ -105,9 +105,9 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
       {/* Griglia delle domande: tessere da 48 px, con stato (risposta, saltata, da vedere) detto anche a parole */}
       <FoglioInfo aperto={griglia} onChiudi={() => setGriglia(false)} titolo="Vai a una domanda">
         <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-s1 font-semibold text-testo">
-          <li className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="h-4 w-4 rounded-xl border-2 border-azione bg-azione" />Risposte <span className="tabular-nums">{date}</span></li>
-          <li className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="h-4 w-4 rounded-xl border-2 border-dashed border-medio-numero bg-medio-tinta" />Saltate <span className="tabular-nums">{nSaltate}</span></li>
-          <li className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="h-4 w-4 rounded-xl border-2 border-tacca bg-superficie" />Da vedere <span className="tabular-nums">{nDaVedere}</span></li>
+          <li className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-4 rounded border-2 border-azione bg-azione" />Risposte <span className="tabular-nums">{date}</span></li>
+          <li className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-4 rounded border-2 border-dashed border-medio-numero bg-medio-tinta" />Saltate <span className="tabular-nums">{nSaltate}</span></li>
+          <li className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-4 rounded border-2 border-tacca bg-superficie" />Da vedere <span className="tabular-nums">{nDaVedere}</span></li>
         </ul>
         <div role="group" aria-label="Domande" className={cn('grid gap-2', domande.length <= 10 ? 'grid-cols-5' : 'grid-cols-6')}>
           {domande.map((q, i) => {
@@ -127,7 +127,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
           })}
         </div>
         <button type="button" onClick={() => { setGriglia(false); onConsegna(); }}
-          className="mt-5 flex h-[52px] w-full items-center justify-center rounded-xl border border-azione/60 text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
+          className="mt-6 flex h-12 w-full items-center justify-center rounded-xl border border-azione/60 text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
           Consegna
         </button>
       </FoglioInfo>

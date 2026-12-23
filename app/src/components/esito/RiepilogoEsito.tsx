@@ -18,23 +18,23 @@ export default function RiepilogoEsito({ giuste, totale, soglia, superata, vuote
 }) {
   const mancano = Math.max(0, soglia - giuste);
   return (
-    <section aria-label="Risultato" className="rounded-xl border border-linea bg-superficie px-4 pt-3 pb-4 text-center">
+    <section aria-label="Risultato" className="rounded-2xl border border-linea bg-superficie px-4 pt-3 pb-4 text-center">
       {superata && arte && <div className="mb-1 flex justify-center">{arte}</div>}
       <MisuratoreEsito giuste={giuste} totale={totale} soglia={soglia} superata={superata} />
       {!superata && (
-        <p data-testo-ok className="mt-2 text-s2 leading-[20px] text-testo-tenue">
+        <p data-testo-ok className="mt-2 text-s2 text-testo-tenue">
           {mancano === 1 ? 'Ti manca 1 risposta esatta' : `Ti mancano ${mancano} risposte esatte`}
         </p>
       )}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
         {data && <span className="text-s1 font-bold tabular-nums text-testo-tenue">{data}</span>}
-        <span role="img" aria-label={`Soglia ${soglia} su ${totale}`} className="inline-flex items-center gap-1.5 text-s2 font-bold text-testo">
-          <Icona nome="soglia" size={17} className="text-alto-numero" />Soglia <span className="tabular-nums">{soglia} su {totale}</span>
+        <span role="img" aria-label={`Soglia ${soglia} su ${totale}`} className="inline-flex items-center gap-2 text-s2 font-bold text-testo">
+          <Icona nome="soglia" size={16} className="text-testo-tenue" />Soglia <span className="tabular-nums">{soglia} su {totale}</span>
         </span>
         <RigaTempo secondi={secondi} minuti={minuti} scaduto={scaduto} />
       </div>
       {vuote !== null && vuote > 0 && (
-        <p data-testo-ok role="note" className="mt-3 rounded-xl bg-medio-tinta px-3 py-2 text-s1 leading-[19px] font-semibold text-medio-testo">
+        <p data-testo-ok role="note" className="mt-3 rounded-xl bg-medio-tinta px-3 py-2 text-s1 font-semibold text-medio-testo">
           {vuote === 1 ? '1 domanda senza risposta. Conta come errore.' : `${vuote} domande senza risposta. Contano come errori.`}
         </p>
       )}

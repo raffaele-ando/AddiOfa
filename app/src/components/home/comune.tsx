@@ -4,15 +4,15 @@ import { formatPunteggio, type IntervalloStima } from '../../lib/diagnostic';
 import { REAL_TEST_PASS_MARK } from '../../config/offer';
 import type { Livello } from './stima';
 
-/** Colore semantico di un valore 0-100 (sempre accompagnato dal numero scritto, mai solo colore).
- *  Per le barre la fascia media usa medio-numero: l'ambra da sola non arriva a 3:1 sullo sfondo. */
-export function coloreValore(v: number): string { return v < 40 ? 'var(--color-basso)' : v < 70 ? 'var(--color-medio-numero)' : 'var(--color-alto)'; }
+/** Colore di un'ACCURATEZZA 0-100 (stesse soglie di screens/extra/servizi/tono.ts: 50 e 85; la probabilità ha le sue, livelloDi) (sempre accompagnato dal numero scritto, mai solo colore).
+ *  Barre, archi e punti della fascia media usano medio-barra (3:1 sulla carta). */
+export function coloreValore(v: number): string { return v < 50 ? 'var(--color-basso)' : v < 85 ? 'var(--color-medio-barra)' : 'var(--color-alto)'; }
 
 /** Carta: superficie bianca (in scuro la superficie) con il filo, sul fondo grigio-azzurro di tutte le pagine (una sola regola). Ferma. */
 export function Carta({ className, children, tinta }: { className?: string; children: ReactNode; tinta?: string }) {
   return (
     <section
-      className={cn('rounded-xl', tinta ?? 'border border-linea bg-superficie', className)}>
+      className={cn('rounded-2xl', tinta ?? 'border border-linea bg-superficie', className)}>
       {children}
     </section>
   );
@@ -21,7 +21,7 @@ export function Carta({ className, children, tinta }: { className?: string; chil
 /** Colore pieno di una fascia per barre e punti: la fascia media usa un ambra più profondo (senza contorno) così si distingue dal fondo chiaro. */
 export const PIENO_FASCIA: Record<Livello, string> = {
   basso: 'var(--color-basso)',
-  medio: 'color-mix(in srgb, var(--color-medio) 55%, var(--color-medio-numero))',
+  medio: 'var(--color-medio-barra)',
   alto: 'var(--color-alto)',
 };
 
@@ -44,7 +44,7 @@ export const RISPOSTE_PER_STIMA_STRETTA = 90;
  */
 export function RigaIntervallo({ intervallo, className }: { intervallo: IntervalloStima; className?: string }) {
   return (
-    <p className={cn('text-s1 leading-snug text-testo-tenue text-center', className)}>
+    <p className={cn('text-s1 text-testo-tenue text-center', className)}>
       Punteggio probabile al test: <span className="font-bold whitespace-nowrap">{formatPunteggio(intervallo)}</span> (soglia {REAL_TEST_PASS_MARK}).
     </p>
   );

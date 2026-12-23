@@ -15,14 +15,14 @@ export type TonoStato = Tono | 'neutro' | 'errore';
 /** Pillola di stato: come quella dei servizi, più il tono `errore` (classi `errore*`, con la parola sempre scritta). In scuro il fondo è neutro. */
 export function Etichetta({ tono = 'neutro', children, className }: { tono?: TonoStato; children: ReactNode; className?: string }) {
   if (tono !== 'errore') return <EtichettaBase tono={tono} className={cn(tono !== 'neutro' && 'dark:bg-superficie-2', className)}>{children}</EtichettaBase>;
-  return <span className={cn('inline-flex items-center gap-1 rounded-full bg-errore-tinta px-2.5 py-[3px] text-s1 leading-[16px] font-semibold text-errore-testo dark:bg-superficie-2', className)}>{children}</span>;
+  return <span className={cn('inline-flex items-center gap-1 rounded-full bg-errore-tinta px-2 py-0.5 text-s1 font-semibold text-errore-testo dark:bg-superficie-2', className)}>{children}</span>;
 }
 
-/** Illustrazione di testata: SOLO in Community, NOI e Agorà, centrata, sempre a 72 px (la stessa posizione e dimensione ovunque). */
-export function Testata({ nome, kit = 'kit-blu', lato = 72, className }: { nome: string; kit?: 'kit-blu' | 'kit-luminoso'; lato?: number; className?: string }) {
+/** Illustrazione di testata: SOLO in Community, NOI e Agorà, centrata, a 96 px (160 in Community) (la stessa posizione e dimensione ovunque). */
+export function Testata({ nome, lato = 96, className }: { nome: string; lato?: number; className?: string }) {
   return (
     <div className={cn('mt-2 flex justify-center', className)}>
-      <Illustrazione kit={kit} nome={nome} lato={lato} />
+      <Illustrazione nome={nome} lato={lato} />
     </div>
   );
 }
@@ -42,11 +42,11 @@ export function Interruttore({ acceso, onChange, etichetta, disabled }: { acceso
  *  Le icone sono tutte neutre: la categoria si legge dall'icona e dall'etichetta, il colore sta solo nelle pillole di stato. */
 export function RigaDato({ icona, etichetta, valore }: { icona?: NomeIcona; etichetta: string; valore: ReactNode; tono?: Tono | 'errore' }) {
   return (
-    <li className="flex items-start gap-3 px-3.5 py-3">
-      {icona && <span aria-hidden="true" className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-superficie-2 text-testo-tenue"><Icona nome={icona} size={22} /></span>}
+    <li className="flex items-center gap-3 px-4 py-3">
+      {icona && <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-superficie-2 text-testo-tenue"><Icona nome={icona} size={20} /></span>}
       <span className="min-w-0 flex-1">
-        <span className="block text-s1 leading-[18px] font-semibold text-testo-tenue">{etichetta}</span>
-        <span data-testo-ok className="block break-words text-s2 leading-[21px] font-semibold text-testo">{valore}</span>
+        <span className="block text-s1 font-semibold text-testo-tenue">{etichetta}</span>
+        <span data-testo-ok className="block break-words text-s2 font-semibold text-testo">{valore}</span>
       </span>
     </li>
   );
@@ -56,8 +56,8 @@ export function RigaDato({ icona, etichetta, valore }: { icona?: NomeIcona; etic
 export function BottoneRiga({ icona, children, onClick, tono = 'neutro', disabled }: { icona: NomeIcona; children: ReactNode; onClick: () => void; tono?: 'neutro' | 'rischio'; disabled?: boolean }) {
   return (
     <button type="button" disabled={disabled} onClick={() => { playTapSound(); onClick(); }}
-      className={cn('brand-premibile flex min-h-[52px] w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-s2 font-bold disabled:opacity-45 disabled:pointer-events-none',
-        tono === 'rischio' ? 'border-basso/40 bg-basso-tinta text-basso-testo dark:bg-superficie' : 'border-linea bg-superficie text-testo shadow-sm dark:shadow-none')}>
+      className={cn('brand-premibile flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-s2 font-semibold disabled:opacity-50 disabled:pointer-events-none',
+        tono === 'rischio' ? 'border-basso/40 bg-basso-tinta text-basso-testo dark:bg-superficie' : 'border-linea bg-superficie text-testo')}>
       <Icona nome={icona} size={20} className={tono === 'rischio' ? '' : 'text-azione-testo'} />{children}
     </button>
   );

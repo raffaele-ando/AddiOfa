@@ -12,7 +12,7 @@ function dataBreve(t: number): string {
 /** I tre dati del formato (30 domande, 15 minuti, soglia 25/30), con icona, per chi non ha ancora svolto nessuna simulazione. */
 function DatiFormato() {
   const dato = (icona: 'risposte' | 'tempo' | 'soglia', valore: string, aria: string) => (
-    <span role="img" aria-label={aria} className="inline-flex items-center gap-1 text-s2 leading-[19px] font-bold tabular-nums text-testo">
+    <span role="img" aria-label={aria} className="inline-flex items-center gap-1 text-s2 font-bold tabular-nums text-testo">
       <Icona nome={icona} size={16} className="text-azione-testo" />{valore}
     </span>
   );
@@ -37,14 +37,14 @@ export default function Simulazione({ ultima, onInizia, onApriUltima, onTutte }:
   const vicino = !!ultima && !ultima.superata && ultima.esatte >= EXAM.passMark - 5;
   const corpo = ultima ? (
     <span className="block min-w-0">
-      <span className="flex items-baseline gap-1.5">
-        <span aria-hidden="true" className={cn('text-s4 leading-[28px] font-extrabold tabular-nums', ultima.superata ? 'text-alto-numero' : vicino ? 'text-medio-testo' : 'text-basso-numero')}>{ultima.esatte}</span>
-        <span aria-hidden="true" className="text-s2 leading-[19px] font-bold tabular-nums text-testo-tenue">/{ultima.totale}</span>
-        <span aria-hidden="true" className={cn('ml-1 inline-flex items-center gap-1 text-s1 leading-[16px] font-semibold', ultima.superata ? 'text-alto-testo' : vicino ? 'text-medio-testo' : 'text-basso-testo')}>
-          <Icona nome={ultima.superata ? 'stato-ok' : 'soglia'} size={14} />{ultima.superata ? 'Superata' : 'Sotto la soglia'}
+      <span className="flex items-baseline gap-2">
+        <span aria-hidden="true" className={cn('text-s4 font-extrabold tabular-nums', ultima.superata ? 'text-alto-numero' : vicino ? 'text-medio-testo' : 'text-basso-numero')}>{ultima.esatte}</span>
+        <span aria-hidden="true" className="text-s2 font-bold tabular-nums text-testo-tenue">/{ultima.totale}</span>
+        <span aria-hidden="true" className={cn('ml-1 inline-flex items-center gap-1 text-s1 font-semibold', ultima.superata ? 'text-alto-testo' : vicino ? 'text-medio-testo' : 'text-basso-testo')}>
+          <Icona nome={ultima.superata ? 'stato-ok' : 'soglia'} size={16} />{ultima.superata ? 'Superata' : 'Sotto la soglia'}
         </span>
       </span>
-      <span aria-hidden="true" className="block text-s1 leading-[17px] text-testo-tenue">
+      <span aria-hidden="true" className="block text-s1 text-testo-tenue">
         {dataBreve(ultima.data)}{!ultima.superata && <> · soglia {EXAM.passMark} su {EXAM.questions}</>}
       </span>
     </span>
@@ -57,18 +57,18 @@ export default function Simulazione({ ultima, onInizia, onApriUltima, onTutte }:
   return (
     <section aria-labelledby="titolo-simulazione" className="flex flex-col gap-3">
       <TitoloSezione id="titolo-simulazione" destra={onTutte ? <LinkTutte onClick={onTutte} aria="Tutte le simulazioni" testo="Tutte le simulazioni" /> : undefined}>Simulazione</TitoloSezione>
-      <div className="rounded-xl border border-linea dark:border-tacca bg-superficie p-3">
+      <div className="rounded-2xl border border-linea bg-superficie p-4">
         {ultima && onApriUltima ? (
           <button type="button" onClick={() => { playTapSound(); onApriUltima(); }} aria-label={etichettaUltima} className={cn(classiCorpo, 'brand-premibile w-full rounded-xl')}>
-            {arte}{corpo}<Icona nome="avanti" size={18} className="ml-auto shrink-0 text-testo-tenue" />
+            {arte}{corpo}<Icona nome="avanti" size={20} className="ml-auto shrink-0 text-testo-tenue" />
           </button>
         ) : (
           <div className={classiCorpo} role={ultima ? 'img' : undefined} aria-label={ultima ? etichettaUltima : undefined}>{arte}{corpo}</div>
         )}
         {onInizia && (
           <button type="button" onClick={() => { playTapSound(); onInizia(); }}
-            className="brand-premibile mt-3 w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-azione-tinta text-azione-testo text-s2 leading-[20px] font-bold">
-            <Icona nome="simulazioni" size={18} />{ultima ? 'Fai un’altra simulazione' : 'Fai una simulazione'}
+            className="brand-premibile mt-4 w-full min-h-12 flex items-center justify-center gap-2 rounded-xl bg-azione-tinta text-azione-testo text-s2 font-bold">
+            <Icona nome="simulazioni" size={20} />{ultima ? 'Fai un’altra simulazione' : 'Fai una simulazione'}
           </button>
         )}
       </div>

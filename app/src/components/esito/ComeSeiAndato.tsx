@@ -34,7 +34,7 @@ function Righe({ gruppi, nome }: { gruppi: Gruppo[]; nome: (g: Gruppo) => string
             <span data-testo-ok className="min-w-0 break-words font-semibold text-testo">{nome(g)}</span>
             <span className="shrink-0 font-bold tabular-nums text-testo">{g.esatte}/{g.totale}</span>
           </div>
-          <div className="mt-1.5" role="progressbar" aria-valuemin={0} aria-valuemax={g.totale} aria-valuenow={g.esatte} aria-label={`${nome(g)}: ${g.esatte} su ${g.totale}`}>
+          <div className="mt-2" role="progressbar" aria-valuemin={0} aria-valuemax={g.totale} aria-valuenow={g.esatte} aria-label={`${nome(g)}: ${g.esatte} su ${g.totale}`}>
             <Barra valore={g.percento} colore={coloreValore(g.percento)} alta={7} />
           </div>
         </li>
@@ -50,17 +50,17 @@ export default function ComeSeiAndato({ righe }: { righe: RigaProva[] }) {
   if (livelli.length === 0 && argomenti.length === 0) return null;
   const visibili = tutti ? argomenti : argomenti.slice(0, ARGOMENTI_VISIBILI);
   return (
-    <section aria-labelledby="titolo-come" className="flex flex-col gap-3 rounded-xl border border-linea bg-superficie p-4 text-left">
-      <h3 id="titolo-come" className="flex items-center gap-2 text-s2 leading-[20px] font-bold text-testo"><Icona nome="argomenti" size={20} className="text-viola" />Come sei andato</h3>
+    <section aria-labelledby="titolo-come" className="flex flex-col gap-3 rounded-2xl border border-linea bg-superficie p-4 text-left">
+      <h3 id="titolo-come" className="flex items-center gap-2 text-s2 font-bold text-testo"><Icona nome="argomenti" size={20} className="text-azione-testo" />Come sei andato</h3>
       {livelli.length > 0 && (
-        <div className="flex flex-col gap-2.5">
-          <h4 className="text-s1 leading-[18px] font-semibold text-testo-tenue">Per livello</h4>
+        <div className="flex flex-col gap-3">
+          <h4 className="text-s1 font-semibold text-testo-tenue">Per livello</h4>
           <Righe gruppi={livelli} nome={g => `Livello ${g.nome}`} />
         </div>
       )}
       {argomenti.length > 0 && (
-        <div className="flex flex-col gap-2.5 border-t border-linea pt-3">
-          <h4 className="text-s1 leading-[18px] font-semibold text-testo-tenue">Per argomento, dal più debole</h4>
+        <div className="flex flex-col gap-3 border-t border-linea pt-3">
+          <h4 className="text-s1 font-semibold text-testo-tenue">Per argomento, dal più debole</h4>
           <Righe gruppi={visibili} nome={g => nomeArgomento(g.nome)} />
           {argomenti.length > ARGOMENTI_VISIBILI && (
             <button type="button" onClick={() => { playTapSound(); setTutti(v => !v); }}
@@ -77,15 +77,15 @@ export default function ComeSeiAndato({ righe }: { righe: RigaProva[] }) {
 /** Le due azioni sotto il risultato, uguali nell'esito e nel dettaglio: le correzioni (sotto, a un tocco) e una nuova prova. */
 export function AzioniEsito({ onCorrezioni, onNuova }: { onCorrezioni: () => void; onNuova?: () => void }) {
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-3">
       <button type="button" onClick={() => { playTapSound(); onCorrezioni(); }}
-        className="flex min-h-[54px] items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro">
-        <Icona nome="correzioni" size={22} />Vedi le correzioni
+        className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro">
+        <Icona nome="correzioni" size={20} />Vedi le correzioni
       </button>
       {onNuova && (
         <button type="button" onClick={() => { playTapSound(); onNuova(); }}
-          className="flex min-h-[54px] items-center justify-center gap-2 rounded-xl border border-azione/60 bg-superficie text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
-          <Icona nome="riprova" size={22} />Fai un'altra simulazione
+          className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-azione/60 bg-superficie text-s2 font-bold text-azione-testo transition-colors duration-100 hover:bg-azione-tinta">
+          <Icona nome="riprova" size={20} />Fai un'altra simulazione
         </button>
       )}
     </div>

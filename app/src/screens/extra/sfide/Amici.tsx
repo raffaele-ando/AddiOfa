@@ -20,9 +20,9 @@ function Saldo({ r }: { r: Rivale }) {
     ['stato-perso', r.persi, 'text-basso-testo', `${r.persi} persi`, r.persi === 1 ? 'perso' : 'persi'],
   ];
   return (
-    <span className="mt-0.5 flex items-center gap-3 text-s2 leading-[19px] font-extrabold tabular-nums" aria-label="Saldo">
+    <span className="mt-1 flex items-center gap-3 text-s2 font-extrabold tabular-nums" aria-label="Saldo">
       {voci.filter(([, n]) => n > 0).map(([nome, n, colore, aria, parola]) => (
-        <span key={nome} role="img" aria-label={aria} className={cn('inline-flex items-center gap-1', colore)}><Icona nome={nome} size={15} />{n} <span className="text-s1 font-semibold">{parola}</span></span>
+        <span key={nome} role="img" aria-label={aria} className={cn('inline-flex items-center gap-1', colore)}><Icona nome={nome} size={16} />{n} <span className="text-s1 font-semibold">{parola}</span></span>
       ))}
     </span>
   );
@@ -30,11 +30,11 @@ function Saldo({ r }: { r: Rivale }) {
 
 function RigaRivale({ r, aperto, onToggle, onRimuovi, onApri }: { r: Rivale; aperto: boolean; onToggle: () => void; onRimuovi: () => void; onApri: (id: string) => void }) {
   return (
-    <li className="overflow-hidden rounded-xl border border-linea bg-superficie shadow-sm dark:shadow-none">
+    <li className="overflow-hidden rounded-2xl border border-linea bg-superficie">
       <button type="button" aria-expanded={aperto} aria-label={r.nome} onClick={() => { playTapSound(); onToggle(); }} className="brand-premibile flex w-full items-center gap-3 p-3 text-left">
         <Avatar nome={r.nome} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-s2 leading-[20px] font-bold text-testo">{r.nome}</span>
+          <span className="block truncate text-s2 font-bold text-testo">{r.nome}</span>
           <Saldo r={r} />
         </span>
         <Icona nome="espandi" size={20} className={cn('shrink-0 text-testo-tenue', aperto && 'rotate-180')} />
@@ -54,8 +54,8 @@ function RigaRivale({ r, aperto, onToggle, onRimuovi, onApri }: { r: Rivale; ape
               </li>
             ))}
           </ul>
-          <button type="button" aria-label={`Togli ${r.nome}`} onClick={() => { playTapSound(); onRimuovi(); }} className="brand-premibile mt-1 inline-flex min-h-11 min-w-11 items-center gap-1.5 text-s1 font-bold text-errore-testo">
-            <Icona nome="cancella" size={15} /> Togli
+          <button type="button" aria-label={`Togli ${r.nome}`} onClick={() => { playTapSound(); onRimuovi(); }} className="brand-premibile mt-1 inline-flex min-h-11 min-w-11 items-center gap-1 text-s1 font-bold text-errore-testo">
+            <Icona nome="cancella" size={16} /> Togli
           </button>
         </div>
       )}
@@ -82,7 +82,7 @@ export default function Amici() {
   return (
     <SchedaProveSfide sezione="amici" info={info} titoloInfo="Amici">
       {rivali.length === 0 && attesa.length === 0 ? (
-        <Fermo illustrazione={{ nome: 'vuoto' }} titolo="Ancora nessun amico" causa="Gli amici compaiono dopo la prima sfida a due.">
+        <Fermo illustrazione={{ nome: 'duello' }} titolo="Ancora nessun amico" causa="Gli amici compaiono dopo la prima sfida a due.">
           <Bottone icona="duello" onClick={() => vai('sfide')}>Sfida un amico</Bottone>
         </Fermo>
       ) : (

@@ -1,6 +1,7 @@
 // `sfide` (voce «Oggi»): la sfida del giorno in evidenza (concept 06 e 22: carta verde con la coppa, «10 domande · 5 minuti» scritto), poi due righe uguali
 // («Sfida un amico», «Ho ricevuto una sfida»: i campi di testo stanno in un foglio, non in pagina) e le ultime sfide. Senza server né account: nessun altro
 // utente è inventato; lo storico vuoto è una riga di testo. Regole dietro la «i».
+import { Illustrazione } from '../../../brand/Illustrazione';
 import { useState } from 'react';
 import { Icona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
@@ -24,7 +25,7 @@ function RigaStorico({ voce, onApri }: { voce: VoceSfida; onApri: () => void }) 
       sottotitolo={<span className="tabular-nums">{giorno ? 'Sfida del giorno' : avv ? `Duello con ${avv.nome}` : 'Duello'} · {dataBreve(voce.quando)} · {tempoBreve(voce.secondi)}</span>}
       destra={(
         <span className="flex shrink-0 items-center gap-1">
-          {avv ? <PillolaEsito esito={confronta(voce, avv)} /> : !giorno ? <span className="inline-flex items-center gap-1 rounded-full bg-medio-tinta px-2.5 py-[3px] text-s1 leading-[16px] font-bold text-medio-testo dark:bg-superficie-2"><Icona nome="stato-attesa" size={13} />In attesa</span> : null}
+          {avv ? <PillolaEsito esito={confronta(voce, avv)} /> : !giorno ? <span className="inline-flex items-center gap-1 rounded-full bg-medio-tinta px-2 py-0.5 text-s1 font-bold text-medio-testo dark:bg-superficie-2"><Icona nome="stato-attesa" size={16} />In attesa</span> : null}
           <Icona nome="avanti" size={20} className="text-testo-tenue" />
         </span>
       )} />
@@ -69,21 +70,22 @@ export default function Sfide() {
 
   return (
     <SchedaProveSfide sezione="sfide" info={info} titoloInfo="Regole delle sfide">
-      {/* La scheda in evidenza (concept 06.1): la sfida del giorno, in verde, con la coppa. Il pulsante pieno è «Gioca» finché non l'hai giocata. */}
-      <Carta tono="alto" className="mt-4">
+      {/* La scheda in evidenza (concept 06.1): la sfida del giorno, in blu, con il suo calendario. Il pulsante pieno è «Gioca» finché non l'hai giocata. */}
+      <Carta tono="azione" className="mt-4">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <h2 className="text-s4 leading-[30px] font-extrabold tracking-[-0.01em] text-testo">Sfida del giorno</h2>
+            <h2 className="text-s3 font-bold text-testo">Sfida del giorno</h2>
             <DatiSfida domande={DOMANDE_SFIDA} minuti={SECONDI_SFIDA / 60} className="mt-1" />
-            <p data-testo-ok className="mt-0.5 text-s1 leading-[18px] text-testo-tenue">Le stesse domande per tutti, ogni giorno.</p>
+            <p data-testo-ok className="mt-1 text-s1 text-testo-tenue">Le stesse domande per tutti, ogni giorno.</p>
           </div>
+          <span aria-hidden="true" className="shrink-0"><Illustrazione nome="sfida-giorno" lato={88} /></span>
         </div>
         {oggi ? (
           <button type="button" aria-label={`Sfida del giorno: ${oggi.corrette} su ${oggi.totale}, tempo ${tempoBreve(oggi.secondi)}`} onClick={() => { playTapSound(); vai('sfida-risultato', { voce: oggi.id }); }}
             className="brand-premibile mt-4 flex w-full items-center gap-3 rounded-xl border border-linea bg-superficie p-3 text-left">
-            <Icona nome="stato-ok" size={22} className="text-alto-numero" />
-            <span className="text-s4 leading-[30px] font-extrabold tabular-nums text-testo">{oggi.corrette}<span className="text-s2 font-bold text-testo-tenue">/{oggi.totale}</span></span>
-            <span className="flex-1 text-s2 font-semibold tabular-nums text-medio-testo"><span className="inline-flex items-center gap-1"><Icona nome="tempo" size={15} />{tempoBreve(oggi.secondi)}</span></span>
+            <Icona nome="stato-ok" size={20} className="text-alto-numero" />
+            <span className="text-s4 font-extrabold tabular-nums text-testo">{oggi.corrette}<span className="text-s2 font-bold text-testo-tenue">/{oggi.totale}</span></span>
+            <span className="flex-1 text-s2 font-semibold tabular-nums text-testo-tenue"><span className="inline-flex items-center gap-1"><Icona nome="tempo" size={16} />{tempoBreve(oggi.secondi)}</span></span>
             <span className="text-s1 font-semibold text-testo-tenue">La prossima domani</span>
             <Icona nome="avanti" size={20} className="text-testo-tenue" />
           </button>
@@ -95,14 +97,14 @@ export default function Sfide() {
       {/* Due righe uguali: i campi di testo si aprono in un foglio */}
       <div className="mt-3">
         <GruppoRighe etichetta="Sfide con gli amici">
-          <Riga icona="duello" tono="basso" titolo="Sfida un amico" sottotitolo={`Un duello da ${DOMANDE_SFIDA} domande: gli mandi un link.`} onClick={() => setFoglio('amico')} />
+          <Riga icona="duello" tono="azione" titolo="Sfida un amico" sottotitolo={`Un duello da ${DOMANDE_SFIDA} domande: gli mandi un link.`} onClick={() => setFoglio('amico')} />
           <Riga icona="incolla" tono="azione" titolo="Ho ricevuto una sfida" sottotitolo="Incolla il link per accettarla." onClick={() => setFoglio('link')} />
         </GruppoRighe>
       </div>
 
       <Sezione id="titolo-storico" titolo="Ultime sfide">
         {voci.length === 0 ? (
-          <p data-testo-ok className="text-s2 leading-[21px] text-testo-tenue">Non hai ancora giocato sfide.</p>
+          <p data-testo-ok className="text-s2 text-testo-tenue">Non hai ancora giocato sfide.</p>
         ) : (
           <GruppoRighe etichetta="Ultime sfide">
             {voci.slice(0, 8).map(v => <RigaStorico key={v.id} voce={v} onApri={() => vai('sfida-risultato', { voce: v.id })} />)}
@@ -120,7 +122,7 @@ export default function Sfide() {
         <Campo id="link-sfida" etichetta="Il link della sfida" valore={link} onCambia={v => { setLink(v); setErroreLink(null); }}
           segnaposto="Incolla qui il link" errore={erroreLink} onInvio={apriLink} />
         <Bottone className="mt-4" icona="avanti" disabled={!link.trim()} onClick={apriLink}>Apri la sfida</Bottone>
-        {!link.trim() && <p data-testo-ok className="mt-2 text-center text-s1 leading-[18px] text-testo-tenue">Incolla il link che ti hanno mandato.</p>}
+        {!link.trim() && <p data-testo-ok className="mt-2 text-center text-s1 text-testo-tenue">Incolla il link che ti hanno mandato.</p>}
       </FoglioInfo>
     </SchedaProveSfide>
   );

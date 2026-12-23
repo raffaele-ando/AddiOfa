@@ -40,7 +40,7 @@ export default function AtlasAnalisi() {
   const info = <PulsanteInfo onClick={() => setCome(true)} etichetta="Come è calcolata l'analisi" />;
   const fogliCome = (
     <FoglioInfo aperto={come} onChiudi={() => setCome(false)} titolo="Come è calcolata">
-      <ul className="flex list-disc flex-col gap-2 pl-5 text-s2 leading-[21px]">
+      <ul className="flex list-disc flex-col gap-2 pl-5 text-s2">
         <li>È la probabilità di fare almeno {REAL_TEST_PASS_MARK} risposte esatte su {REAL_TEST_QUESTIONS}, la soglia del test di recupero.</li>
         <li>Parte da ciò che non sai ancora sulla tua accuratezza e la aggiorna con ogni risposta. Con poche risposte la stima è larga: si stringe a ogni simulazione.</li>
         <li>Entrano le risposte del test di livello e delle ultime 3 simulazioni. Con almeno 2 simulazioni il test di livello esce dal calcolo.</li>
@@ -79,32 +79,32 @@ export default function AtlasAnalisi() {
           {stima ? (
             <Carta as="section" className="mt-4">
               {stima.risposte < RISPOSTE_STIMA_SICURA && (
-                <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-superficie-2 px-2.5 py-[3px] text-s1 leading-[16px] font-semibold text-testo-tenue"><Icona nome="stato-attenzione" size={13} />Stima provvisoria</p>
+                <p className="mb-2 inline-flex items-center gap-1 rounded-full bg-superficie-2 px-2 py-0.5 text-s1 font-semibold text-testo-tenue"><Icona nome="stato-attenzione" size={16} />Stima provvisoria</p>
               )}
               <div data-testo-ok>
                 <StimaSezione stima={stima} livello={an.livelloStima ?? livelloDi(stima.p)} />
                 <RigaIntervallo intervallo={stima.intervallo} className="mt-2" />
               </div>
-              <p data-testo-ok className="mt-2 text-center text-s1 leading-[18px] text-testo-tenue">{dettaglio}: si basa su {stima.risposte} risposte tra test di livello e simulazioni.</p>
+              <p data-testo-ok className="mt-2 text-center text-s1 text-testo-tenue">{dettaglio}: si basa su {stima.risposte} risposte tra test di livello e simulazioni.</p>
               <details className="group mt-2 text-center">
-                <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center gap-1 text-s2 font-bold text-azione-testo [&::-webkit-details-marker]:hidden">Dettagli<Icona nome="espandi" size={16} className="group-open:rotate-180" /></summary>
-                <p data-testo-ok className="text-s1 leading-[19px] text-testo-tenue">Intervallo di affidabilità (80%): {intervallo}.</p>
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 text-s2 font-bold text-azione-testo [&::-webkit-details-marker]:hidden">Dettagli<Icona nome="espandi" size={16} className="group-open:rotate-180" /></summary>
+                <p data-testo-ok className="text-s1 text-testo-tenue">Intervallo di affidabilità (80%): {intervallo}.</p>
               </details>
             </Carta>
           ) : (
-            <Vuoto compatto className="mt-4" titolo="La stima non c'è ancora" causa="La calcolano il test di livello e le simulazioni."
+            <Vuoto className="mt-4" titolo="La stima non c'è ancora" causa="La calcolano il test di livello e le simulazioni."
               azioni={<BottoneAzione icona={<Icona nome="diagnostico" size={20} />} onClick={avviaDiagnostico}>Fai il test di livello</BottoneAzione>} />
           )}
 
           <Sezione id="an-fattori" titolo="Come calcoliamo la stima">
             <Carta>
-              <ul className="flex list-disc flex-col gap-1.5 pl-5 text-s2 leading-[20px] text-testo marker:text-testo-tenue">
+              <ul className="flex list-disc flex-col gap-2 pl-5 text-s2 text-testo marker:text-testo-tenue">
                 <li data-testo-ok>{stima ? descriviFonte(stima) : 'Senza test di livello né simulazioni non c\'è una stima.'}</li>
                 <li data-testo-ok>Più rispondi, più la stima si stringe.</li>
                 <li data-testo-ok>Il ripasso non entra: sceglie le domande più difficili.</li>
               </ul>
               {stima?.delta !== undefined && (
-                <p data-testo-ok className="mt-2 text-s2 leading-[20px] text-testo">Rispetto al solo test di livello è {stima.delta > 0 ? 'salita' : 'scesa'} di {Math.abs(stima.delta)} punti percentuali.</p>
+                <p data-testo-ok className="mt-2 text-s2 text-testo">Rispetto al solo test di livello è {stima.delta > 0 ? 'salita' : 'scesa'} di {Math.abs(stima.delta)} punti percentuali.</p>
               )}
             </Carta>
           </Sezione>
@@ -112,7 +112,7 @@ export default function AtlasAnalisi() {
           {an.serie.length >= 2 && (
             <Sezione id="an-serie" titolo="Come cambia">
               <Carta>
-                <ol className="flex flex-col gap-1.5">
+                <ol className="flex flex-col gap-2">
                   {an.serie.map((p, i) => (
                     <li key={`${p.nome}-${i}`} className="flex items-center justify-between text-s2 text-testo">
                       <span data-testo-ok>{p.nome}</span>
@@ -120,7 +120,7 @@ export default function AtlasAnalisi() {
                     </li>
                   ))}
                 </ol>
-                <p data-testo-ok className="mt-2 text-s1 leading-[18px] text-testo-tenue">Solo stime misurate, mai previsioni.</p>
+                <p data-testo-ok className="mt-2 text-s1 text-testo-tenue">Solo stime misurate, mai previsioni.</p>
               </Carta>
             </Sezione>
           )}
@@ -142,12 +142,12 @@ export default function AtlasAnalisi() {
                         <span>{f.nome}</span>
                         <span className={cn('text-s2 tabular-nums', f.percento !== null ? `font-bold ${TESTO_TONO[tonoAccuratezza(f.percento) ?? 'nessuno']}` : 'font-normal text-testo-tenue')}>{f.percento !== null ? `${f.percento}%` : '–'}</span>
                       </span>
-                      <span className="mt-1.5 block"><BarraTono valore={f.percento ?? 0} tono={tonoAccuratezza(f.percento) ?? 'azione'} className="h-1.5" /></span>
+                      <span className="mt-2 block"><BarraTono valore={f.percento ?? 0} tono={tonoAccuratezza(f.percento) ?? 'azione'} /></span>
                       <span data-testo-ok className="mt-1 block text-s1 text-testo-tenue">{f.percento !== null ? `${f.risposte} risposte` : f.risposte > 0 ? `${f.risposte} ${f.risposte === 1 ? 'risposta' : 'risposte'}, ancora poche` : 'nessuna risposta'}</span>
                     </li>
                   ))}
                 </ul>
-                <p data-testo-ok className="mt-3 text-s1 leading-[17px] text-testo-tenue">Sotto {MIN_RISPOSTE} risposte non si mostra la percentuale.</p>
+                <p data-testo-ok className="mt-3 text-s1 text-testo-tenue">Sotto {MIN_RISPOSTE} risposte non si mostra la percentuale.</p>
               </Carta>
             </Sezione>
           )}
@@ -159,24 +159,24 @@ export default function AtlasAnalisi() {
           {deboli.length > 0 ? (
             <>
               <Carta tono="azione" className="mt-4">
-                <p data-testo-ok className="text-s2 leading-[21px] font-semibold text-testo">
+                <p data-testo-ok className="text-s2 font-semibold text-testo">
                   {deboli[0].percento !== null
                     ? `Il punto più debole è ${deboli[0].nome}.`
                     : `Prime indicazioni: hai meno di ${MIN_RISPOSTE_ARGOMENTO} risposte per argomento. Per ora parti da ${deboli[0].nome}.`}
                 </p>
               </Carta>
               <Sezione id="an-piano" titolo="Da ripassare, in ordine">
-                <ol className="flex flex-col gap-2.5">
+                <ol className="flex flex-col gap-3">
                   {deboli.map((a, i) => {
                     const p = priorita(a.percento);
                     return (
                       <li key={a.id}>
                         <button type="button" onClick={() => { playTapSound(); apriTeoria(a.id); }} aria-label={`${i + 1}. ${a.titolo}: ${p.parola}. Apri la teoria`}
-                          className="brand-premibile flex min-h-[64px] w-full items-center gap-3 rounded-xl border border-linea bg-superficie p-3 text-left shadow-sm dark:shadow-none">
+                          className="brand-premibile flex min-h-16 w-full items-center gap-3 rounded-2xl border border-linea bg-superficie p-4 text-left">
                           <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-superficie-2 text-s2 font-extrabold tabular-nums text-testo">{i + 1}</span>
                           <span className="min-w-0 flex-1">
-                            <span data-testo-ok className="block text-s2 leading-[21px] font-semibold text-testo">{a.titolo}</span>
-                            <span className={cn('mt-1 inline-flex items-center gap-1 rounded-full px-2.5 py-[2px] text-s1 leading-[16px] font-semibold', p.classe)}><Icona nome={p.icona} size={13} />{p.parola}</span>
+                            <span data-testo-ok className="block text-s2 font-semibold text-testo">{a.titolo}</span>
+                            <span className={cn('mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-s1 font-semibold', p.classe)}><Icona nome={p.icona} size={16} />{p.parola}</span>
                           </span>
                           <Icona nome="avanti" size={20} className="shrink-0 text-testo-tenue" />
                         </button>
@@ -187,9 +187,9 @@ export default function AtlasAnalisi() {
               </Sezione>
             </>
           ) : (
-            <Vuoto compatto className="mt-4" titolo="Il piano non c'è ancora" causa="Compare dopo le prime risposte su un argomento." />
+            <Vuoto className="mt-4" titolo="Il piano non c'è ancora" causa="Compare dopo le prime risposte su un argomento." />
           )}
-          <div className="mt-6 flex flex-col gap-2.5">
+          <div className="mt-6 flex flex-col gap-3">
             <BottoneAzione onClick={() => avviaEsercizi('weakness')} icona={<Icona nome="modo-punti-deboli" size={20} />}>Allenati sui punti deboli</BottoneAzione>
             <BottoneSecondario onClick={() => apriTeoria()} icona={<Icona nome="teoria" size={20} />}>Apri la teoria</BottoneSecondario>
           </div>

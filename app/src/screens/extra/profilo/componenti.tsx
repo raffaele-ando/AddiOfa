@@ -96,15 +96,15 @@ export function useBadge(): BadgeValutato[] {
   return valutati;
 }
 
-/** Ogni gruppo di badge ha il suo colore, lo stesso in tutta l'app: domande e argomenti imparati = verde, simulazioni = blu, giorni di studio = ambra, livelli = viola. */
-export const TONO_GRUPPO: Record<GruppoBadge, Tono> = { studio: 'alto', simulazioni: 'azione', costanza: 'medio', livello: 'viola' };
+/** I badge ottenuti sono blu, quelli di livello viola (il viola è il livello in tutta l'app). Il gruppo lo dice il titolo, non il colore: verde, ambra e corallo restano dei risultati. */
+export const TONO_GRUPPO: Record<GruppoBadge, Tono> = { studio: 'azione', simulazioni: 'azione', costanza: 'azione', livello: 'viola' };
 
 /** Il segno di un badge: la SUA icona (una per badge, nel colore del gruppo) in una tessera. Nessuna illustrazione: quelle fanno altri mestieri.
- *  Da ottenere = la stessa tessera al 45 %. */
+ *  Da ottenere = tessera neutra, leggibile. */
 export function IconaBadge({ b, lato = 56 }: { b: Pick<BadgeValutato, 'icona' | 'gruppo' | 'sbloccato'>; lato?: number }) {
   return (
-    <IconaTono tono={TONO_GRUPPO[b.gruppo]} lato={lato} className={cn(!b.sbloccato && 'opacity-45')}>
-      <Icona nome={b.icona} size={Math.round(lato * 0.52)} />
+    <IconaTono tono={TONO_GRUPPO[b.gruppo]} lato={lato} className={cn(!b.sbloccato && 'bg-superficie-2 text-testo-tenue')}>
+      <Icona nome={b.icona} size={lato >= 56 ? 24 : 20} />
     </IconaTono>
   );
 }

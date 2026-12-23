@@ -370,9 +370,9 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, onSegnala, 
           {!mostraStato ? (
             <AttesaDiscreta><div role="status" aria-label="Preparo le domande"><IllustrazioneAnimata nome="attesa-caricamento" lato={110} /></div></AttesaDiscreta>
           ) : (
-            <StatoVuoto pagina illustrazione={{ nome: 'documento-errore', lato: 96 }} titolo="La simulazione non parte" testo="Le domande non si sono caricate.">
+            <StatoVuoto pagina illustrazione={{ nome: 'documento-errore' }} titolo="La simulazione non parte" testo="Le domande non si sono caricate.">
               <Bottone onClick={() => void avvia()} icona={<Icona nome="riprova" size={20} />}>Riprova</Bottone>
-              <Bottone variante="secondario" onClick={esci} icona={<Icona nome="indietro" size={18} />}>Indietro</Bottone>
+              <Bottone variante="secondario" onClick={esci} icona={<Icona nome="indietro" size={20} />}>Indietro</Bottone>
             </StatoVuoto>
           )}
         </div>
@@ -390,17 +390,17 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, onSegnala, 
         {phase === 'submitting' ? (
           <div role="status" aria-label={scaduto ? 'Tempo scaduto: consegno e correggo' : 'Consegno e correggo'} className="flex flex-col items-center gap-3">
             {scaduto && (
-              <span aria-hidden="true" className="inline-flex items-center gap-1.5 rounded-full bg-basso-tinta px-3.5 py-1.5 text-s2 font-extrabold text-basso-testo">
-                <Icona nome="tempo" size={18} />Tempo scaduto
+              <span aria-hidden="true" className="inline-flex items-center gap-2 rounded-full bg-basso-tinta px-4 py-1 text-s2 font-extrabold text-basso-testo">
+                <Icona nome="tempo" size={20} />Tempo scaduto
               </span>
             )}
             <Illustrazione nome="documento-in-corso" lato={96} />
-            <Icona nome="stato-caricamento" size={26} className="animate-spin text-azione-testo" />
+            <Icona nome="stato-caricamento" size={24} className="animate-spin text-azione-testo" />
           </div>
         ) : (
-          <StatoVuoto pagina illustrazione={{ nome: 'documento-errore', lato: 96 }} titolo="Consegna non riuscita" testo="Le tue risposte sono ancora qui.">
+          <StatoVuoto pagina illustrazione={{ nome: 'documento-errore' }} titolo="Consegna non riuscita" testo="Le tue risposte sono ancora qui.">
             <Bottone onClick={() => void finish()} icona={<Icona nome="riprova" size={20} />}>Riprova a consegnare</Bottone>
-            <Bottone variante="secondario" onClick={esci} icona={<Icona nome="chiudi" size={18} />}>Esci senza salvare</Bottone>
+            <Bottone variante="secondario" onClick={esci} icona={<Icona nome="chiudi" size={20} />}>Esci senza salvare</Bottone>
           </StatoVuoto>
         )}
       </Screen>

@@ -16,20 +16,20 @@ export function RigaLezione({ lezione, onApri }: { lezione: LezionePercorso; onA
   return (
     <button type="button" onClick={() => { playTapSound(); onApri(); }}
       aria-label={`${titolo}: ${imparate} su ${totale} domande imparate`}
-      className="brand-premibile w-full flex items-center gap-3 rounded-xl border border-linea dark:border-tacca bg-superficie px-3 py-2 text-left">
-      <TesseraLezione numero={lezione.numero} lato={36} tono="neutra" />
+      className="brand-premibile w-full flex items-center gap-3 rounded-2xl border border-linea bg-superficie px-4 py-3 text-left">
+      <TesseraLezione numero={lezione.numero} tono="neutra" />
       <span className="flex-1 min-w-0">
-        <span className="block text-s2 leading-[20px] font-semibold text-testo truncate">{titolo}</span>
+        <span className="block text-s2 font-semibold text-testo truncate">{titolo}</span>
         {imparate > 0 ? (
           <span className="mt-1 flex items-center gap-3">
-            <span className="flex-1 min-w-[40px]"><Barra valore={valore} colore="var(--color-alto)" alta={6} /></span>
-            <span className="shrink-0 text-s1 leading-[16px] font-semibold tabular-nums text-alto-testo">{imparate}/{totale} imparate</span>
+            <span className="flex-1 min-w-[40px]"><Barra valore={valore} colore="var(--color-azione)" /></span>
+            <span className="shrink-0 text-s1 font-semibold tabular-nums text-testo-tenue">{imparate}/{totale} imparate</span>
           </span>
         ) : (
-          <span className="flex items-center gap-1.5 text-s1 leading-[16px] text-testo-tenue"><ChipLivello livello={lezione.topic.livello} />{totale} domande</span>
+          <span className="mt-1 flex items-center gap-2 text-s1 text-testo-tenue"><ChipLivello livello={lezione.topic.livello} />{totale} domande</span>
         )}
       </span>
-      <Icona nome="avanti" size={18} className="shrink-0 text-testo-tenue" />
+      <Icona nome="avanti" size={20} className="shrink-0 text-testo-tenue" />
     </button>
   );
 }
@@ -44,14 +44,14 @@ export default function Lezioni({ lezioni, onApri, onTutte }: {
   return (
     <section aria-labelledby="titolo-lezioni" className="flex flex-col gap-3">
       <TitoloSezione id="titolo-lezioni" destra={onTutte ? <LinkTutte onClick={onTutte} aria="Tutte le lezioni" testo="Tutte le lezioni" /> : undefined}>Prossima lezione</TitoloSezione>
-      {lezioni.length > 0 && <p data-testo-ok className="-mt-1.5 text-s1 leading-[18px] text-testo-tenue">Il percorso va in ordine, dalla prima lezione non imparata.</p>}
+      {lezioni.length > 0 && <p data-testo-ok className="-mt-2 text-s1 text-testo-tenue">Il percorso va in ordine, dalla prima lezione non imparata.</p>}
       {lezioni.length === 0 ? (
-        <div role="status" className="flex items-center gap-3 rounded-xl border border-linea dark:border-tacca bg-superficie px-3 py-3">
-          <Icona nome="stato-imparata" size={22} className="shrink-0 text-alto-numero" />
-          <span className="text-s2 leading-[20px] font-bold text-testo">Tutte imparate</span>
+        <div role="status" className="flex items-center gap-3 rounded-2xl border border-linea bg-superficie p-4">
+          <Icona nome="stato-imparata" size={20} className="shrink-0 text-alto-numero" />
+          <span className="text-s2 font-bold text-testo">Tutte imparate</span>
         </div>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col gap-3">
           {lezioni.map(l => <li key={l.topic.id}><RigaLezione lezione={l} onApri={() => onApri(l.topic.id)} /></li>)}
         </ul>
       )}
@@ -67,8 +67,8 @@ export function DalTest({ lezioni, onApri }: { lezioni: LezionePercorso[]; onApr
   return (
     <section aria-labelledby="titolo-dal-test" className="flex flex-col gap-3">
       <TitoloSezione id="titolo-dal-test">Dal test di livello</TitoloSezione>
-      <p data-testo-ok className="-mt-1.5 text-s1 leading-[18px] text-testo-tenue">Gli argomenti che hai sbagliato nel test: riprendili quando vuoi, prima del percorso.</p>
-      <ul className="flex flex-col gap-2">
+      <p data-testo-ok className="-mt-2 text-s1 text-testo-tenue">Gli argomenti che hai sbagliato nel test: riprendili quando vuoi, prima del percorso.</p>
+      <ul className="flex flex-col gap-3">
         {lezioni.map(l => <li key={l.topic.id}><RigaLezione lezione={l} onApri={() => onApri(l.topic.id)} /></li>)}
       </ul>
     </section>

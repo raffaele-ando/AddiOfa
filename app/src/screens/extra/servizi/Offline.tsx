@@ -24,8 +24,8 @@ export default function Offline() {
       titolo="Sei di nuovo online"
       testo="La connessione è tornata: sfide e iscrizione funzionano di nuovo."
       azioni={[
-        { testo: 'Riprendi da dove eri', onClick: indietro, icona: <Icona nome="indietro" size={18} /> },
-        { testo: 'Vai alla Home', onClick: vaiHome, tipo: 'secondaria', icona: <Icona nome="home" size={18} /> },
+        { testo: 'Riprendi da dove eri', onClick: indietro, icona: <Icona nome="indietro" size={20} /> },
+        { testo: 'Vai alla Home', onClick: vaiHome, tipo: 'secondaria', icona: <Icona nome="home" size={20} /> },
       ]} />
   ) : (
     <StatoPagina
@@ -34,8 +34,8 @@ export default function Offline() {
       testo="Domande, correzione e progressi funzionano lo stesso. Sfide e classifica servono la rete."
       info={<p>Quello che hai già fatto è salvato su questo dispositivo e non si perde. Le domande sono già nel sito: se la pagina è aperta puoi continuare a studiare.</p>}
       azioni={[
-        { testo: 'Continua a studiare', onClick: () => avviaEsercizi('smart'), icona: <Icona nome="studia" size={18} /> },
-        { testo: 'Riprova la connessione', onClick: () => window.location.reload(), tipo: 'secondaria', icona: <Icona nome="riprova" size={18} /> },
+        { testo: 'Continua a studiare', onClick: () => avviaEsercizi('smart'), icona: <Icona nome="studia" size={20} /> },
+        { testo: 'Riprova la connessione', onClick: () => window.location.reload(), tipo: 'secondaria', icona: <Icona nome="riprova" size={20} /> },
       ]} />
   );
 }

@@ -74,7 +74,7 @@ export default function Noi() {
           {dati.fase === 'errore' && (
             <div role="alert" className="flex flex-col items-center gap-2 rounded-xl border border-errore/30 bg-errore-tinta p-4 text-center dark:bg-superficie">
               <p data-testo-ok className="text-s2 font-bold text-errore-testo">{dati.testo}</p>
-              <BottoneSecondario onClick={() => { void carica(); }} icona={<Icona nome="riprova" size={18} />}>Riprova</BottoneSecondario>
+              <BottoneSecondario onClick={() => { void carica(); }} icona={<Icona nome="riprova" size={20} />}>Riprova</BottoneSecondario>
             </div>
           )}
           {c && c.me && (
@@ -105,20 +105,20 @@ export default function Noi() {
 
       <Sezione id="noi-numeri" titolo="I tuoi numeri">
         <div className="grid grid-cols-2 gap-3">
-          <Carta className="p-3.5">
-            <p className="text-s4 leading-[30px] font-extrabold tabular-nums text-testo">{mio.imparate}</p>
-            <p data-testo-ok className="mt-0.5 text-s1 leading-[18px] text-testo-tenue">domande imparate</p>
+          <Carta className="p-4">
+            <p className="text-s4 font-extrabold tabular-nums text-testo">{mio.imparate}</p>
+            <p data-testo-ok className="mt-1 text-s1 text-testo-tenue">domande imparate</p>
           </Carta>
-          <Carta className="p-3.5">
-            <p className="text-s4 leading-[30px] font-extrabold tabular-nums text-testo">{haSimulazioni ? `${mio.migliorSimulazione}/30` : '–'}</p>
-            <p data-testo-ok className="mt-0.5 text-s1 leading-[18px] text-testo-tenue">{haSimulazioni ? 'miglior simulazione' : 'nessuna simulazione'}</p>
+          <Carta className="p-4">
+            <p className="text-s4 font-extrabold tabular-nums text-testo">{haSimulazioni ? `${mio.migliorSimulazione}/30` : '–'}</p>
+            <p data-testo-ok className="mt-1 text-s1 text-testo-tenue">{haSimulazioni ? 'miglior simulazione' : 'nessuna simulazione'}</p>
           </Carta>
         </div>
-        {(stato === 'da-accedere' || stato === 'da-aderire') && <p data-testo-ok className="text-s1 leading-[18px] text-testo-tenue">Alla classifica arrivano solo se aderisci.</p>}
+        {(stato === 'da-accedere' || stato === 'da-aderire') && <p data-testo-ok className="text-s1 text-testo-tenue">Alla classifica arrivano solo se aderisci.</p>}
       </Sezione>
 
       {errore && <p role="alert" data-testo-ok className="mt-4 rounded-xl border border-errore/30 bg-errore-tinta p-3 text-center text-s2 font-bold text-errore-testo dark:bg-superficie">{errore}</p>}
-      <div className="mt-6 flex flex-col gap-2.5">
+      <div className="mt-6 flex flex-col gap-3">
         {(stato === 'da-accedere' || stato === 'da-aderire') && <BottoneSecondario onClick={() => vai('projectid')} icona={<Icona nome="projectid" size={20} />}>{ECOSYSTEM.accountName}</BottoneSecondario>}
         {'classifica' in SCHERMATE && <BottoneSecondario onClick={() => vai('classifica')} icona={<Icona nome="classifica" size={20} />}>Classifica tra amici</BottoneSecondario>}
       </div>

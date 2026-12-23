@@ -64,7 +64,7 @@ export default function SfidaAccetta() {
     const esito = confronta(io, altro);
     return (
       <Pagina titolo={`${dati.nome} ha giocato`} onBack={() => vai('sfide')}>
-        <PannelloEsito className="mt-5" esito={esito} nomeMio={io.nome ?? 'Tu'} io={io} nomeAltro={dati.nome} altro={altro} />
+        <PannelloEsito className="mt-6" esito={esito} nomeMio={io.nome ?? 'Tu'} io={io} nomeAltro={dati.nome} altro={altro} />
         <div className="mt-4 flex gap-2">
           <Bottone icona="correzioni" onClick={() => vai('sfida-risultato', { voce: mioDuello.id })}>Rivedi le risposte</Bottone>
           <Bottone variante="secondario" icona="amici" className="w-auto shrink-0 px-4" onClick={() => vai('amici')}>Amici</Bottone>
@@ -85,10 +85,10 @@ export default function SfidaAccetta() {
   if (giaGiocata) {
     return (
       <Pagina titolo="Hai già giocato" onBack={() => vai('sfide')}>
-        <Carta tono="alto" className="mt-5 flex items-center gap-4">
+        <Carta tono="azione" className="mt-6 flex items-center gap-4">
           <div className="min-w-0 flex-1" role="status" aria-label={`${giaGiocata.corrette} su ${giaGiocata.totale}, tempo ${tempoBreve(giaGiocata.secondi)}`}>
-            <p aria-hidden className="text-s5 leading-[38px] font-extrabold tabular-nums text-testo">{giaGiocata.corrette}<span className="text-s3 font-bold text-testo-tenue">/{giaGiocata.totale}</span></p>
-            <p aria-hidden className="mt-0.5 text-s2 font-semibold text-testo-tenue"><Tempo secondi={giaGiocata.secondi} /></p>
+            <p aria-hidden className="text-s5 font-extrabold tabular-nums text-testo">{giaGiocata.corrette}<span className="text-s3 font-bold text-testo-tenue">/{giaGiocata.totale}</span></p>
+            <p aria-hidden className="mt-1 text-s2 font-semibold text-testo-tenue"><Tempo secondi={giaGiocata.secondi} /></p>
           </div>
           <Illustrazione nome="documento-completato" lato={84} />
         </Carta>
@@ -119,7 +119,7 @@ export default function SfidaAccetta() {
     <div className="relative h-full">
       <Pagina titolo={`${dati.nome} ti sfida`} onBack={() => vai('sfide')} destra={<PulsanteInfo onClick={() => setInfo(true)} etichetta="Regole" />}>
         <DatiSfida domande={DOMANDE_SFIDA} minuti={SECONDI_SFIDA / 60} className="mt-3 text-center" />
-        <Carta className="mt-5 flex flex-col gap-3">
+        <Carta className="mt-6 flex flex-col gap-3">
           <Campo id="nome-accetta" etichetta="Il nome che vede chi ti sfida" valore={nome} onCambia={v => { setNome(v); setErroreNome(null); }}
             segnaposto="Anche un soprannome" maxLength={NOME_MAX} errore={erroreNome} onInvio={gioca} />
           <Bottone icona="duello" onClick={gioca}>Accetta la sfida</Bottone>

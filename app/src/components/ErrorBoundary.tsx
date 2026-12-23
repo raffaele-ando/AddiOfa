@@ -69,14 +69,14 @@ export class ErrorBoundary extends Component<Props, State> {
             titolo="Qualcosa non ha funzionato"
             info={<p>Si è verificato un problema imprevisto. I tuoi progressi sono salvati su questo dispositivo: puoi riprovare in sicurezza.</p>}
             azioni={[
-              { testo: 'Riprova', onClick: this.handleReset, icona: <Icona nome="riprova" size={18} /> },
-              { testo: 'Segnala', onClick: this.handleSegnala, tipo: 'secondaria', icona: <Icona nome="segnala" size={18} /> },
+              { testo: 'Riprova', onClick: this.handleReset, icona: <Icona nome="riprova" size={20} /> },
+              { testo: 'Segnala', onClick: this.handleSegnala, tipo: 'secondaria', icona: <Icona nome="segnala" size={20} /> },
             ]}>
             {this.state.mostraDettagli && (
               <div>
-                <p className="text-s1 leading-[19px] text-testo-tenue">Non riesco ad aprire la pagina di segnalazione. Seleziona e copia questo testo:</p>
+                <p className="text-s1 text-testo-tenue">Non riesco ad aprire la pagina di segnalazione. Seleziona e copia questo testo:</p>
                 <textarea readOnly rows={3} value={`Segnalazione AddiOFA · Problema dell'app\n\nDettaglio tecnico: ${testo}`} onFocus={e => e.currentTarget.select()}
-                  className="mt-2 w-full resize-none rounded-xl border border-bordo-campo bg-superficie-2 p-3 text-s1 leading-[18px] text-testo" aria-label="Dettaglio tecnico da copiare" />
+                  className="mt-2 w-full resize-none rounded-xl border border-bordo-campo bg-superficie-2 p-3 text-s1 text-testo" aria-label="Dettaglio tecnico da copiare" />
               </div>
             )}
           </StatoPagina>

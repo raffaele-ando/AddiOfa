@@ -32,8 +32,8 @@ export default function Perche({ onOpenLegal }: { onOpenLegal(s: LegalSection): 
           <Anello />
           <div data-testo-ok>
             <Occhiello>Il test in cifre</Occhiello>
-            <h2 id="t-perche" className="mt-1 text-s4 font-extrabold leading-tight tracking-tight text-testo lg:text-s5">{EXAM.passMark} risposte esatte su {EXAM.questions}.</h2>
-            <p className="mt-2 text-s2 leading-relaxed text-testo-tenue">Il test vero: {EXAM.questions} domande, {EXAM.minutes} minuti. Qui lo simuli quante volte vuoi.</p>
+            <h2 id="t-perche" className="mt-1 text-s4 font-extrabold tracking-tight text-testo lg:text-s5">{EXAM.passMark} risposte esatte su {EXAM.questions}.</h2>
+            <p className="mt-2 text-s2 leading-6 text-testo-tenue">Il test vero: {EXAM.questions} domande, {EXAM.minutes} minuti. Qui lo simuli quante volte vuoi.</p>
             <InfoFoglio titolo="Il test di recupero" etichetta="Fonte e regole del test"
               bottone={apri => <BottoneLink onClick={apri} className="mt-1 !text-s2">Fonte e regole</BottoneLink>}>
               <p>Il test di riferimento è quello di recupero nel formato LinguaViva: {EXAM.questions} domande, {EXAM.minutes} minuti, si supera con {EXAM.passMark} risposte esatte. Le regole possono cambiare: controlla il regolamento del tuo corso.</p>
@@ -47,8 +47,8 @@ export default function Perche({ onOpenLegal }: { onOpenLegal(s: LegalSection): 
             <img src={bannerEdificio} alt="" draggable={false} className="h-full w-full select-none object-cover object-[70%_40%]" />
           </div>
           <div data-testo-ok className="relative z-10 flex flex-col gap-3 p-6 sm:max-w-[24rem] sm:p-8">
-            <h3 className="text-s4 font-extrabold leading-[1.15] tracking-tight sm:text-s5">Un progetto studentesco, indipendente dal Politecnico.</h3>
-            <p className="text-s2 leading-relaxed text-white/90">Le {questions.length} domande hanno la spiegazione in italiano e i tuoi progressi restano sul tuo dispositivo.</p>
+            <h3 className="text-s4 font-extrabold tracking-tight sm:text-s5">Un progetto studentesco, indipendente dal Politecnico.</h3>
+            <p className="text-s2 leading-6 text-white/90">Le {questions.length} domande hanno la spiegazione in italiano e i tuoi progressi restano sul tuo dispositivo.</p>
             <button type="button" onClick={() => onOpenLegal('privacy')}
               className="inline-flex min-h-11 items-center self-start rounded-xl text-s2 font-bold text-white underline underline-offset-4 hover:text-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               Come usiamo i tuoi dati

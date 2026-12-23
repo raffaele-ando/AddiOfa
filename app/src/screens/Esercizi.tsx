@@ -42,25 +42,25 @@ interface Props {
 
 type ModoCard = { id: 'weakness' | 'blitz' | 'recall'; tono: Tono; icona: NomeIcona; nome: string; riga: string };
 const MODI: ModoCard[] = [
-  { id: 'weakness', tono: 'basso', icona: 'modo-punti-deboli', nome: 'Punti deboli', riga: 'Le domande che sbagli' },
-  { id: 'blitz', tono: 'medio', icona: 'modo-blitz', nome: 'Blitz', riga: '10 domande, 10 secondi l’una' },
+  { id: 'weakness', tono: 'azione', icona: 'modo-punti-deboli', nome: 'Punti deboli', riga: 'Le domande che sbagli' },
+  { id: 'blitz', tono: 'azione', icona: 'modo-blitz', nome: 'Blitz', riga: '10 domande, 10 secondi l’una' },
   { id: 'recall', tono: 'azione', icona: 'modo-richiamo', nome: 'Richiamo', riga: 'Componi la frase da zero' },
 ];
 
-const TESSERA = 'brand-premibile flex min-h-[132px] flex-col items-start gap-1 rounded-xl border border-linea bg-superficie p-3.5 text-left';
+const TESSERA = 'brand-premibile flex min-h-32 flex-col items-start gap-1 rounded-2xl border border-linea bg-superficie p-4 text-left';
 
-/** Riga con la sua icona in una tessera da 48 px (Frasi utili, Riepilogo di grammatica): stesso trattamento per tutte e due. */
+/** Riga con la sua icona in una tessera da 40 px (Frasi utili, Riepilogo di grammatica): stesso trattamento per tutte e due. */
 function RigaTesto({ icona, tono, nome, riga, onClick }: { icona: NomeIcona; tono: Tono; nome: string; riga: string; onClick?: () => void }) {
   if (!onClick) return null;
   return (
     <button type="button" onClick={() => { playTapSound(); onClick(); }}
-      className="brand-premibile flex w-full items-center gap-3.5 rounded-xl border border-linea bg-superficie p-3 pr-4 text-left">
-      <IconaTono tono={tono} lato={48} className="rounded-xl"><Icona nome={icona} size={26} /></IconaTono>
+      className="brand-premibile flex w-full items-center gap-3 rounded-2xl border border-linea bg-superficie p-4 text-left">
+      <IconaTono tono={tono} lato={40}><Icona nome={icona} size={20} /></IconaTono>
       <span className="flex-1 min-w-0">
-        <span className="block text-s2 leading-[22px] font-bold text-testo">{nome}</span>
-        <span data-testo-ok className="block text-s1 leading-[18px] text-testo-tenue">{riga}</span>
+        <span className="block text-s2 font-bold text-testo">{nome}</span>
+        <span data-testo-ok className="block text-s1 text-testo-tenue">{riga}</span>
       </span>
-      <span aria-hidden="true" className="shrink-0 text-testo-tenue"><Icona nome="avanti" size={22} /></span>
+      <span aria-hidden="true" className="shrink-0 text-testo-tenue"><Icona nome="avanti" size={20} /></span>
     </button>
   );
 }
@@ -93,46 +93,46 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
   return (
     <div className="h-full w-full bg-fondo text-testo overflow-hidden flex flex-col" style={{ fontFamily: FONT }}>
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
-        <div className="contenuto px-6 lg:px-8 pt-[max(14px,env(safe-area-inset-top))] pb-8">
+        <div className="contenuto px-4 sm:px-8 pt-[max(12px,env(safe-area-inset-top))] pb-8">
           <TestataScheda titolo="Esercizi" onProfilo={() => (onOpenProfilo ? onOpenProfilo() : onOpenExtra?.('profilo'))} />
 
           {/* L'unica azione primaria: titolo, che cosa fa, ▶ Inizia. L'illustrazione sta a destra, piccola */}
-          <section aria-labelledby="titolo-consigliato" className="mt-4 rounded-2xl border border-azione/25 bg-azione-tinta p-4">
+          <section aria-labelledby="titolo-consigliato" className="mt-4 rounded-2xl border border-azione/30 bg-azione-tinta p-4 dark:border-azione/45 dark:bg-superficie">
             <div className="flex items-center gap-3">
               <div className="min-w-0 flex-1">
-                <h2 id="titolo-consigliato" className="text-s3 leading-[25px] font-extrabold tracking-[-0.01em] text-testo">Allenamento consigliato</h2>
-                <p data-testo-ok className="mt-1 text-s2 leading-[20px] text-testo-tenue">10 domande scelte per te, 30 secondi l’una</p>
+                <h2 id="titolo-consigliato" className="text-s3 font-bold text-testo">Allenamento consigliato</h2>
+                <p data-testo-ok className="mt-1 text-s2 text-testo-tenue">10 domande scelte per te, 30 secondi l’una</p>
               </div>
               <Arte nome="quiz-test-lista" lato={88} />
             </div>
             <button type="button" onClick={() => { playTapSound(); avvia('smart'); }}
-              className="brand-premibile mt-3 flex h-[56px] w-full items-center justify-center gap-2.5 rounded-xl bg-azione text-s3 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro">
+              className="brand-premibile mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro">
               {/* la stessa etichetta del pulsante della Home */}
-              <Icona nome="studia" size={22} />{conStima ? 'Continua l’allenamento' : 'Inizia ad allenarti'}
+              <Icona nome="studia" size={20} />{conStima ? 'Continua l’allenamento' : 'Inizia ad allenarti'}
             </button>
           </section>
 
-          <h2 className="mt-6 text-s2 leading-[20px] font-bold text-testo">Scegli come allenarti</h2>
-          <div className="mt-2.5 grid grid-cols-2 gap-3">
+          <h2 className="mt-8 text-s3 font-bold text-testo">Scegli come allenarti</h2>
+          <div className="mt-3 grid grid-cols-2 gap-3">
             {MODI.map(m => (
               <button key={m.id} type="button" onClick={() => { playTapSound(); avvia(m.id); }} className={TESSERA}>
-                <IconaTono tono={m.tono} lato={44} className="mb-1.5 rounded-xl"><Icona nome={m.icona} size={26} /></IconaTono>
-                <span className="text-s2 leading-[21px] font-bold text-testo">{m.nome}</span>
-                <span className="text-s1 leading-[18px] text-testo-tenue">{m.id === 'weakness' && daRipassare > 0 ? `${daRipassare} da ripassare` : m.riga}</span>
+                <IconaTono tono={m.tono} lato={40} className="mb-2"><Icona nome={m.icona} size={20} /></IconaTono>
+                <span className="text-s2 font-bold text-testo">{m.nome}</span>
+                <span className="text-s1 text-testo-tenue">{m.id === 'weakness' && daRipassare > 0 ? `${daRipassare} da ripassare` : m.riga}</span>
               </button>
             ))}
             <button type="button" aria-pressed={sceltaArgomento} onClick={() => { playTapSound(); setSceltaArgomento(v => !v); }}
               className={cn(TESSERA, sceltaArgomento && 'border-azione ring-1 ring-azione')}>
-              <IconaTono tono="alto" lato={44} className="mb-1.5 rounded-xl"><Icona nome="modo-argomento" size={26} /></IconaTono>
-              <span className="text-s2 leading-[21px] font-bold text-testo">Per argomento</span>
-              <span className="text-s1 leading-[18px] text-testo-tenue">Scegli tu cosa studiare</span>
+              <IconaTono tono="azione" lato={40} className="mb-2"><Icona nome="modo-argomento" size={20} /></IconaTono>
+              <span className="text-s2 font-bold text-testo">Per argomento</span>
+              <span className="text-s1 text-testo-tenue">Scegli tu cosa studiare</span>
             </button>
           </div>
 
           {sceltaArgomento && (
-            <div className="mt-3 flex flex-col gap-2.5">
+            <div className="mt-3 flex flex-col gap-3">
               <select aria-label="Argomento" value={filtro} onChange={e => setFiltro(e.target.value)}
-                className="w-full min-h-[48px] appearance-none rounded-xl border border-bordo-campo bg-superficie px-4 text-s2 font-semibold text-testo outline-none focus:border-azione">
+                className="w-full min-h-12 appearance-none rounded-xl border border-bordo-campo bg-superficie px-4 text-s2 font-semibold text-testo outline-none focus:border-azione">
                 <option value="" disabled>Scegli un argomento</option>
                 <optgroup label="Categorie">
                   {categorie.map(c => <option key={`category:${c}`} value={`category:${c}`}>{c}</option>)}
@@ -145,15 +145,15 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
                 </optgroup>
               </select>
               <button type="button" disabled={!filtro} onClick={() => { playTapSound(); avvia('category', filtro); }}
-                className="brand-premibile flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su hover:bg-azione-scuro disabled:bg-tacca disabled:text-testo-tenue">
+                className="brand-premibile flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su hover:bg-azione-scuro disabled:border disabled:border-linea disabled:bg-superficie-2 disabled:text-testo-tenue">
                 <Icona nome="studia" size={20} />Inizia con questo argomento
               </button>
-              {!filtro && <p data-testo-ok className="text-center text-s1 leading-[18px] text-testo-tenue">Scegli prima un argomento dall'elenco.</p>}
+              {!filtro && <p data-testo-ok className="text-center text-s1 text-testo-tenue">Scegli prima un argomento dall'elenco.</p>}
             </div>
           )}
 
-          <h2 className="mt-6 text-s2 leading-[20px] font-bold text-testo">Per studiare</h2>
-          <div className="mt-2.5 flex flex-col gap-3">
+          <h2 className="mt-8 text-s3 font-bold text-testo">Per studiare</h2>
+          <div className="mt-3 flex flex-col gap-3">
             <RigaTesto icona="frasi" tono="azione" nome="Frasi utili" riga="Frasi corrette, con la regola o la traduzione" onClick={onOpenExtra ? () => onOpenExtra('frasi') : undefined} />
             <RigaTesto icona="prontuario" tono="azione" nome="Riepilogo di grammatica" riga="Le regole che tornano più spesso" onClick={onOpenCheatSheet} />
           </div>

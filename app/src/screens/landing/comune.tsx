@@ -21,7 +21,7 @@ export const dataCorta = (iso: string) =>
 
 /** Colonna centrata della pagina: sensata a 1280 px, a tutta larghezza sotto. Barra, sezioni e piè di pagina usano la stessa (margini di 72 px a 1280). */
 export function Colonna({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('mx-auto w-full max-w-[1200px] px-5 sm:px-8', className)}>{children}</div>;
+  return <div className={cn('mx-auto w-full max-w-[1200px] px-4 sm:px-8', className)}>{children}</div>;
 }
 
 /** Ritmo verticale unico: 40 px sopra e sotto sul telefono (80 tra due sezioni), 56 px da 1024 px (112 tra due sezioni). */
@@ -39,7 +39,7 @@ export function Occhiello({ children, className, ...resto }: { children: ReactNo
 }
 
 /** Titolo di sezione: l'unica scala della pagina (32 px sul telefono, 44 px da 1024 px); la parte in `<Evidenza>` è blu. */
-export const TITOLO_H2 = 'text-s5 leading-[1.1] font-extrabold tracking-[-0.025em] text-testo text-balance lg:text-s6';
+export const TITOLO_H2 = 'text-s5 font-extrabold tracking-[-0.025em] text-testo text-balance lg:text-s6';
 
 export function TitoloSezione({ id, occhiello, children, className }: { id: string; occhiello?: string; children: ReactNode; className?: string }) {
   return (
@@ -61,8 +61,8 @@ export function BottoneAzione({ children, onClick, className, freccia = true, gr
       type="button"
       onClick={() => { playTapSound(); onClick(); }}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full bg-azione hover:bg-azione-scuro text-azione-su font-bold text-s2 px-7 transition-colors duration-100 whitespace-nowrap',
-        grande ? 'h-14' : 'h-[52px] lg:h-12',
+        'inline-flex items-center justify-center gap-2 rounded-xl bg-azione hover:bg-azione-scuro text-azione-su font-bold text-s2 px-6 transition-colors duration-100 whitespace-nowrap',
+        grande ? 'h-14 text-s3' : 'h-12',
         FOCUS, className,
       )}
     >
@@ -72,18 +72,18 @@ export function BottoneAzione({ children, onClick, className, freccia = true, gr
   );
 }
 
-/** Pulsante secondario: contorno di 1,5 px. */
+/** Pulsante secondario: contorno di 1 px. */
 export function BottoneContorno({ children, onClick, className, freccia }: { children: ReactNode; onClick: () => void; className?: string; freccia?: boolean }) {
   return (
     <button
       type="button"
       onClick={() => { playTapSound(); onClick(); }}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-azione-testo/60 bg-transparent hover:bg-azione-tinta text-azione-testo font-bold text-s2 h-[52px] px-7 transition-colors duration-100 whitespace-nowrap lg:h-12',
+        'inline-flex items-center justify-center gap-2 rounded-xl border border-azione-testo/60 bg-transparent hover:bg-azione-tinta text-azione-testo font-bold text-s2 h-12 px-6 transition-colors duration-100 whitespace-nowrap',
         FOCUS, className,
       )}
     >
-      {children}{freccia && <Icona nome="avanti" size={18} />}
+      {children}{freccia && <Icona nome="avanti" size={20} />}
     </button>
   );
 }
@@ -94,9 +94,9 @@ export function BottoneLink({ children, onClick, className, freccia = true }: { 
     <button
       type="button"
       onClick={onClick}
-      className={cn('inline-flex min-h-11 items-center gap-1.5 rounded-xl text-s2 font-bold text-azione-testo underline-offset-4 hover:underline', FOCUS, className)}
+      className={cn('inline-flex min-h-11 items-center gap-2 rounded-xl text-s2 font-bold text-azione-testo underline-offset-4 hover:underline', FOCUS, className)}
     >
-      {children}{freccia && <Icona nome="avanti" size={18} />}
+      {children}{freccia && <Icona nome="avanti" size={20} />}
     </button>
   );
 }
@@ -108,7 +108,7 @@ export const SCHEDA = 'vetro rounded-2xl';
 export function Dato({ icona, tono = 'azione', children, etichetta, className, lato = 32 }: { icona: NomeIcona; tono?: Tono; children: ReactNode; etichetta?: string; className?: string; lato?: number }) {
   return (
     <span className={cn('inline-flex items-center gap-2 font-bold text-testo', className)} title={etichetta}>
-      <IconaTono tono={tono} lato={lato} className="!rounded-full"><Icona nome={icona} size={Math.round(lato * 0.56)} /></IconaTono>
+      <IconaTono tono={tono} lato={lato} className="!rounded-full"><Icona nome={icona} size={lato >= 40 ? 20 : 16} /></IconaTono>
       {etichetta && <span className="sr-only">{etichetta}: </span>}
       <span>{children}</span>
     </span>
@@ -118,9 +118,9 @@ export function Dato({ icona, tono = 'azione', children, etichetta, className, l
 /** I fatti del diagnostico in una riga di icone: domande, minuti, senza password. */
 export function Fatti({ className }: { className?: string }) {
   return (
-    <ul className={cn('flex flex-wrap gap-x-5 gap-y-2.5 text-s2 font-semibold text-testo', className)} aria-label="In breve">
+    <ul className={cn('flex flex-wrap gap-x-5 gap-y-3 text-s2 font-semibold text-testo', className)} aria-label="In breve">
       <li><Dato icona="risposte" tono="azione" etichetta="Domande">{DIAGNOSTIC_QUESTIONS}</Dato></li>
-      <li><Dato icona="tempo" tono="medio" etichetta="Durata">3 min</Dato></li>
+      <li><Dato icona="tempo" tono="azione" etichetta="Durata">3 min</Dato></li>
       <li><Dato icona="senza-account" tono="azione">Senza password</Dato></li>
     </ul>
   );
@@ -149,10 +149,10 @@ export function InfoFoglio({ titolo, etichetta = 'Informazioni', children, class
         <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60" onClick={e => { if (e.target === e.currentTarget) setAperto(false); }}>
           <div ref={foglio} role="dialog" aria-modal="true" aria-label={titolo} className="max-h-[80%] w-full max-w-xl overflow-y-auto rounded-t-2xl bg-superficie p-6 pb-8 text-testo shadow-xl dark:shadow-none">
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 className="text-s3 leading-[24px] font-extrabold">{titolo}</h2>
+              <h2 className="text-s3 font-extrabold">{titolo}</h2>
               <button type="button" onClick={() => setAperto(false)} aria-label="Chiudi" className="brand-premibile grid h-11 w-11 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="chiudi" size={20} /></button>
             </div>
-            <div className="text-s2 leading-[21px] text-testo">{children}</div>
+            <div className="text-s2 text-testo">{children}</div>
           </div>
         </div>,
         document.body,

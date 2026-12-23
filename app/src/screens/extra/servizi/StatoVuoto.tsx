@@ -15,9 +15,9 @@ export default function StatoVuoto() {
   // «vuoto» (la vecchia nuvola triste) non si usa più: chi lo chiede ottiene la lente senza risultati (l'immagine di «non trovato»)
   const illustrazione = AMMESSE.includes(params.illustrazione ?? '') ? params.illustrazione! : 'ricerca-scintille';
   const azioni = [
-    ...(azione === 'home' ? [{ testo: etichetta || 'Vai alla Home', onClick: vaiHome, icona: <Icona nome="home" size={18} /> }]
-      : azione ? [{ testo: etichetta || 'Apri', onClick: () => vai(azione), icona: <Icona nome="avanti" size={18} /> }] : []),
-    { testo: 'Torna indietro', onClick: indietro, tipo: (azione ? 'secondaria' : 'primaria') as 'secondaria' | 'primaria', icona: <Icona nome="indietro" size={18} /> },
+    ...(azione === 'home' ? [{ testo: etichetta || 'Vai alla Home', onClick: vaiHome, icona: <Icona nome="home" size={20} /> }]
+      : azione ? [{ testo: etichetta || 'Apri', onClick: () => vai(azione), icona: <Icona nome="avanti" size={20} /> }] : []),
+    { testo: 'Torna indietro', onClick: indietro, tipo: (azione ? 'secondaria' : 'primaria') as 'secondaria' | 'primaria', icona: <Icona nome="indietro" size={20} /> },
   ];
   return <StatoPagina illustrazione={illustrazione} titolo={titolo} testo={testo} azioni={azioni} figuraLato={104} />;
 }

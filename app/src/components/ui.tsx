@@ -59,13 +59,13 @@ export function TopBar({ step, totalSteps, onBack, destra, centro }: { step?: nu
       {onBack ? (
         <button
           onClick={() => { playTapSound(); onBack(); }}
-          className="grid h-11 w-11 -ml-2.5 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo transition-colors duration-100"
+          className="grid h-11 w-11 -ml-3 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo transition-colors duration-100"
           aria-label="Indietro"
         >
-          <Icona nome="indietro" size={28} />
+          <Icona nome="indietro" size={24} />
         </button>
       ) : (
-        <span aria-hidden="true" className="block h-11 w-11 -ml-2.5 shrink-0" />
+        <span aria-hidden="true" className="block h-11 w-11 -ml-3 shrink-0" />
       )}
       {centro}
       {conBarra && (
@@ -93,7 +93,7 @@ export function PrimaryButton({ children, onClick, disabled, className, senzaFre
       disabled={disabled}
       className={cn(
         // disattivo = superficie e testo tenue (leggibile in tutti e due i temi), non il blu al 40 %
-        'w-full min-h-14 bg-azione hover:bg-azione-scuro text-azione-su font-bold text-s3 leading-[24px] py-3.5 px-6 rounded-2xl shadow-sm dark:shadow-none flex items-center justify-center gap-2 transition-colors duration-100 disabled:bg-superficie-2 disabled:text-testo-tenue disabled:shadow-none disabled:border disabled:border-linea disabled:pointer-events-none shrink-0',
+        'w-full min-h-14 bg-azione hover:bg-azione-scuro text-azione-su font-bold text-s3 py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors duration-100 disabled:bg-superficie-2 disabled:text-testo-tenue disabled:border disabled:border-linea disabled:pointer-events-none shrink-0',
         className,
       )}
     >
@@ -108,7 +108,7 @@ export function SecondaryButton({ children, onClick, className }: { children: Re
     <button
       onClick={() => { playTapSound(); onClick(); }}
       className={cn(
-        'w-full min-h-12 py-2.5 px-6 font-semibold text-s2 leading-[22px] text-testo bg-transparent border border-bordo-campo rounded-2xl hover:bg-superficie-2 transition-colors duration-100 shrink-0',
+        'w-full min-h-12 py-2 px-6 font-semibold text-s2 leading-6 text-testo bg-transparent border border-tacca rounded-xl hover:bg-superficie-2 transition-colors duration-100 shrink-0',
         className,
       )}
     >
@@ -121,8 +121,8 @@ export function SecondaryButton({ children, onClick, className }: { children: Re
 export function TastoTesto({ children, onClick, icona, className, etichetta }: { children: ReactNode; onClick: () => void; icona?: NomeIcona; className?: string; etichetta?: string }) {
   return (
     <button type="button" onClick={() => { playTapSound(); onClick(); }} aria-label={etichetta}
-      className={cn('inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-3 text-s2 leading-[20px] font-semibold text-testo-tenue hover:text-testo transition-colors duration-100', className)}>
-      {icona && <Icona nome={icona} size={18} />}{children}
+      className={cn('inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-s2 font-semibold text-testo-tenue hover:text-testo transition-colors duration-100', className)}>
+      {icona && <Icona nome={icona} size={20} />}{children}
     </button>
   );
 }
@@ -152,11 +152,11 @@ export function ChoiceCard({ selected, onClick, title, subtitle, avanza }: {
       )}
     >
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-s3 leading-[24px] font-semibold text-testo">{title}</span>
-        {subtitle && <span className="text-s2 leading-[20px] font-medium text-testo-tenue">{subtitle}</span>}
+        <span className="text-s3 font-semibold text-testo">{title}</span>
+        {subtitle && <span className="text-s2 font-medium text-testo-tenue">{subtitle}</span>}
       </span>
       {selected
-        ? <Icona nome="selezionato" size={22} className="text-azione-testo" />
+        ? <Icona nome="selezionato" size={20} className="text-azione-testo" />
         : avanza ? <Icona nome="avanti" size={20} className="text-testo-tenue" /> : null}
     </button>
   );
@@ -182,7 +182,7 @@ export function Segmenti<T extends string | number>({ voci, valore, onChange, et
         return (
           <button key={String(v.id)} type="button" aria-pressed={sel} disabled={disabled} onClick={() => { playTapSound(); onChange(v.id); }}
             className={cn(
-              'rounded-2xl border px-2 text-s2 leading-[22px] font-semibold transition-colors duration-100 disabled:border-dashed disabled:bg-transparent disabled:text-testo-tenue disabled:hover:bg-transparent',
+              'rounded-2xl border px-2 text-s2 leading-6 font-semibold transition-colors duration-100 disabled:border-dashed disabled:bg-transparent disabled:text-testo-tenue disabled:hover:bg-transparent',
               compatto ? 'min-h-12' : 'min-h-14',
               sel ? 'border-azione ring-1 ring-azione bg-azione-tinta text-azione-testo' : 'border-tacca bg-superficie text-testo hover:bg-linea',
             )}>
@@ -197,13 +197,13 @@ export function Segmenti<T extends string | number>({ voci, valore, onChange, et
 /** Titolo di una schermata: etichetta di posizione (13 px), titolo 28/34, frase di spiegazione (16/24, tenue). Il titolo è sempre una frase. */
 export function Titolo({ etichetta, titolo, sotto, destra }: { etichetta?: string; titolo: string; sotto?: ReactNode; destra?: ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      {etichetta && <p data-testo-ok className="text-s1 leading-[18px] font-medium text-testo-tenue tabular-nums">{etichetta}</p>}
+    <div className="flex flex-col gap-2">
+      {etichetta && <p data-testo-ok className="text-s1 font-medium text-testo-tenue tabular-nums">{etichetta}</p>}
       <div className="flex items-start gap-2">
-        <h2 data-testo-ok className="min-w-0 flex-1 text-s5 leading-[38px] font-bold text-testo">{titolo}</h2>
+        <h2 data-testo-ok className="min-w-0 flex-1 text-s5 font-bold text-testo">{titolo}</h2>
         {destra}
       </div>
-      {sotto && <p data-testo-ok className="text-s2 leading-[24px] text-testo-tenue">{sotto}</p>}
+      {sotto && <p data-testo-ok className="text-s2 leading-6 text-testo-tenue">{sotto}</p>}
     </div>
   );
 }
@@ -213,11 +213,11 @@ export function Titolo({ etichetta, titolo, sotto, destra }: { etichetta?: strin
  * se lo spazio è poco (telefono piccolo, tastiera aperta) si riduce e sotto i 96 px sparisce. Nessuna cornice, nessun cerchio attorno.
  * `min`: altezza sotto cui la zona non scende (le schermate di racconto la vogliono sempre).
  */
-export function Eroe({ nome, kit = 'kit-blu', gruppo, max = 280, min = 0, className }: { nome: string; kit?: 'kit-blu' | 'kit-luminoso'; gruppo?: string; max?: number; min?: number; className?: string }) {
+export function Eroe({ nome, gruppo, max = 280, min = 0, className }: { nome: string; gruppo?: string; max?: number; min?: number; className?: string }) {
   const [ref, lato] = useLatoZona(max);
   return (
     <div ref={ref} aria-hidden="true" data-eroe className={cn('flex flex-1 basis-0 items-center justify-center overflow-hidden', className)} style={{ minHeight: min }}>
-      {lato > 0 && <Illustrazione kit={kit} nome={nome} gruppo={gruppo} lato={lato} />}
+      {lato > 0 && <Illustrazione nome={nome} gruppo={gruppo} lato={lato} />}
     </div>
   );
 }
@@ -257,9 +257,9 @@ function useLatoZona(max: number) {
 export function RigaStoria({ icona, testo, tono = 'azione' }: { icona: NomeIcona; testo: ReactNode; tono?: 'azione' | 'basso' | 'alto' }) {
   const colore = { azione: 'text-azione-testo', basso: 'text-basso-numero', alto: 'text-alto-numero' }[tono];
   return (
-    <li className="flex items-start gap-3.5 border-b border-linea py-3 last:border-b-0">
+    <li className="flex items-start gap-4 border-b border-linea py-3 last:border-b-0">
       <Icona nome={icona} size={24} className={cn('mt-0.5', colore)} />
-      <span data-testo-ok className="min-w-0 flex-1 text-s3 leading-[24px] font-semibold text-testo">{testo}</span>
+      <span data-testo-ok className="min-w-0 flex-1 text-s3 font-semibold text-testo">{testo}</span>
     </li>
   );
 }

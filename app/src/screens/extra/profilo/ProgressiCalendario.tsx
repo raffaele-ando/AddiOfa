@@ -25,8 +25,8 @@ function Numeri({ voci }: { voci: { icona: 'risposte' | 'tempo' | 'simulazioni' 
       {voci.map(v => (
         <div key={v.nome} className="rounded-xl bg-superficie-2 px-1 py-3">
           <Icona nome={v.icona} size={20} className={cn('mx-auto', TONI[v.tono].icona)} />
-          <dd className="mt-1 text-s3 leading-[24px] font-extrabold text-testo tabular-nums whitespace-nowrap">{v.valore}</dd>
-          <dt className="text-s1 leading-[16px] font-medium text-testo-tenue">{v.nome}</dt>
+          <dd className="mt-1 text-s3 font-extrabold text-testo tabular-nums whitespace-nowrap">{v.valore}</dd>
+          <dt className="text-s1 font-medium text-testo-tenue">{v.nome}</dt>
         </div>
       ))}
     </dl>
@@ -41,19 +41,19 @@ function Barre({ giorni, valore, titolo, icona, tono }: { giorni: GiornoRecente[
   return (
     <Carta>
       <div className="flex items-center justify-between gap-3">
-        <h3 className="inline-flex items-center gap-2 text-s2 font-bold text-testo"><Icona nome={icona} size={18} className={TONI[tono].icona} />{titolo}</h3>
+        <h3 className="inline-flex items-center gap-2 text-s2 font-bold text-testo"><Icona nome={icona} size={20} className={TONI[tono].icona} />{titolo}</h3>
         <span className="text-s1 font-semibold text-testo-tenue tabular-nums">massimo {max}</span>
       </div>
-      <div className="mt-3 flex items-end h-[120px] border-b border-tacca" style={{ gap: sottile ? 2 : 6 }} role="img" aria-label={descrizione}>
+      <div className="mt-3 flex items-end h-32 border-b border-tacca" style={{ gap: sottile ? 2 : 8 }} role="img" aria-label={descrizione}>
         {giorni.map(g => {
           const v = valore(g);
           return <span key={g.data} className={cn('flex-1 rounded-t-xl', v > 0 ? TONI[tono].barra : 'bg-linea')} style={{ height: v > 0 ? `${Math.max(4, Math.round((v / max) * 116))}px` : '2px' }} />;
         })}
       </div>
       {sottile ? (
-        <div className="mt-1.5 flex justify-between text-s1 text-testo-tenue" aria-hidden="true"><span>{breve(giorni[0].data)}</span><span>{breve(giorni[giorni.length - 1].data)}</span></div>
+        <div className="mt-1 flex justify-between text-s1 text-testo-tenue" aria-hidden="true"><span>{breve(giorni[0].data)}</span><span>{breve(giorni[giorni.length - 1].data)}</span></div>
       ) : (
-        <div className="mt-1.5 flex" style={{ gap: 6 }} aria-hidden="true">
+        <div className="mt-2 flex" style={{ gap: 6 }} aria-hidden="true">
           {giorni.map(g => <span key={g.data} className="flex-1 text-center text-s1 text-testo-tenue">{g.lettera}</span>)}
         </div>
       )}
@@ -83,14 +83,14 @@ export default function ProgressiCalendario() {
 
   return (
     <div className="flex flex-col gap-3">
-      <Carta className="p-3.5">
+      <Carta className="p-4">
         <div className="flex items-center justify-between">
-          <button type="button" onClick={() => sposta(-1)} aria-label="Mese precedente" className="brand-premibile w-11 h-11 rounded-full grid place-items-center text-azione-testo"><Icona nome="indietro" size={26} /></button>
+          <button type="button" onClick={() => sposta(-1)} aria-label="Mese precedente" className="brand-premibile w-11 h-11 rounded-full grid place-items-center text-azione-testo"><Icona nome="indietro" size={24} /></button>
           <h3 className="text-s2 font-bold text-testo" aria-live="polite">{mese.etichetta}</h3>
-          <button type="button" onClick={() => sposta(1)} aria-label="Mese successivo" className="brand-premibile w-11 h-11 rounded-full grid place-items-center text-azione-testo"><Icona nome="avanti" size={26} /></button>
+          <button type="button" onClick={() => sposta(1)} aria-label="Mese successivo" className="brand-premibile w-11 h-11 rounded-full grid place-items-center text-azione-testo"><Icona nome="avanti" size={24} /></button>
         </div>
         <div className="mt-1 grid grid-cols-7 text-center text-s1 font-semibold text-testo-tenue" aria-hidden="true">
-          {INTESTAZIONE_SETTIMANA.map((l, i) => <span key={i} className="py-1.5">{l}</span>)}
+          {INTESTAZIONE_SETTIMANA.map((l, i) => <span key={i} className="py-1">{l}</span>)}
         </div>
         <div className="grid grid-cols-7 gap-y-1" role="group" aria-label={`${mese.etichetta}, ${totaliPeriodo(mese.settimane.flat().filter(c => c.delMese).map(c => datiDelGiorno(registro, c.data))).giorniDiStudio} giorni di studio`}>
           {mese.settimane.flat().map(c => c.delMese ? (
@@ -99,13 +99,13 @@ export default function ProgressiCalendario() {
               onClick={() => { playTapSound(); setScelto(c.data); }}
               className="relative h-11 grid place-items-center">
               <span className={cn('w-10 h-10 rounded-full grid place-items-center text-s2 tabular-nums',
-                c.studiato ? 'bg-medio-chiaro border-2 border-medio-numero text-testo dark:bg-medio dark:text-medio-su font-bold' : c.futuro ? 'text-testo-tenue' : 'text-testo',
+                c.studiato ? 'bg-azione-tinta text-azione-testo font-bold' : c.futuro ? 'text-testo-tenue' : 'text-testo',
                 c.oggi && !c.studiato && 'border-2 border-azione font-bold',
                 c.oggi && c.studiato && 'ring-2 ring-offset-2 ring-azione ring-offset-superficie',
                 scelto === c.data && !c.studiato && !c.oggi && 'bg-azione-tinta font-bold',
                 scelto === c.data && c.studiato && 'ring-2 ring-offset-2 ring-testo ring-offset-superficie',
               )}>{c.giorno}</span>
-              {c.test && <Icona nome="data-test" size={13} className="absolute top-0.5 right-0.5 text-medio-numero" />}
+              {c.test && <Icona nome="data-test" size={16} className="absolute top-0.5 right-0.5 text-azione-testo" />}
             </button>
           ) : <span key={c.data} aria-hidden="true" />)}
         </div>
@@ -114,13 +114,13 @@ export default function ProgressiCalendario() {
       <Carta>
         <h3 className="flex items-center gap-2 text-s2 font-bold text-testo" aria-live="polite">
           {nomeGiorno(scelto)}{scelto === chiaveOggi ? ' (oggi)' : ''}
-          {eTest && <span role="img" aria-label="Data del test" className="text-medio-numero"><Icona nome="data-test" size={18} /></span>}
+          {eTest && <span role="img" aria-label="Data del test" className="text-azione-testo"><Icona nome="data-test" size={20} /></span>}
         </h3>
         <div className="mt-2">
           <Numeri voci={[
             { icona: 'risposte', valore: String(giorno.domande), nome: 'Risposte', tono: 'azione' },
-            { icona: 'tempo', valore: formatoDurata(giorno.secondi), nome: 'Tempo', tono: 'medio' },
-            { icona: 'simulazioni', valore: String(giorno.simulazioni), nome: 'Simulazioni', tono: 'alto' },
+            { icona: 'tempo', valore: formatoDurata(giorno.secondi), nome: 'Tempo', tono: 'azione' },
+            { icona: 'simulazioni', valore: String(giorno.simulazioni), nome: 'Simulazioni', tono: 'azione' },
           ]} />
         </div>
       </Carta>
@@ -134,14 +134,14 @@ export default function ProgressiCalendario() {
         <>
           <Numeri voci={[
             { icona: 'risposte', valore: String(attivi.domande), nome: 'Risposte', tono: 'azione' },
-            { icona: 'tempo', valore: formatoDurata(attivi.secondi), nome: 'Tempo', tono: 'medio' },
-            { icona: 'giorni-studio', valore: `${attivi.giorniDiStudio}/${attivi.giorni}`, nome: 'Giorni', tono: 'medio' },
+            { icona: 'tempo', valore: formatoDurata(attivi.secondi), nome: 'Tempo', tono: 'azione' },
+            { icona: 'giorni-studio', valore: `${attivi.giorniDiStudio}/${attivi.giorni}`, nome: 'Giorni', tono: 'azione' },
           ]} />
           <Barre giorni={giorni} valore={g => g.domande} titolo="Risposte per giorno" icona="risposte" tono="azione" />
-          <Barre giorni={giorni} valore={g => g.minuti} titolo="Minuti per giorno" icona="tempo" tono="medio" />
+          <Barre giorni={giorni} valore={g => g.minuti} titolo="Minuti per giorno" icona="tempo" tono="azione" />
         </>
       ) : (
-        <Carta><Vuoto compatto titolo="Nessuna attività" causa="Qui compaiono le risposte e i minuti di ogni giorno." /></Carta>
+        <Carta><Vuoto titolo="Nessuna attività" causa="Qui compaiono le risposte e i minuti di ogni giorno." /></Carta>
       )}
     </div>
   );

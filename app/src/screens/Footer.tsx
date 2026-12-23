@@ -20,13 +20,13 @@ export default function Footer({ onOpenLegal }: { onOpenLegal: (s: LegalSection)
             key={t.id}
             type="button"
             onClick={() => onOpenLegal(t.id)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-2 hover:text-testo hover:underline underline-offset-2"
+            className="inline-flex items-center gap-2 px-3 py-2 hover:text-testo hover:underline underline-offset-2"
           >
-            <Icona nome={ICONE_LEGALI[t.id]} size={15} />{t.label}
+            <Icona nome={ICONE_LEGALI[t.id]} size={16} />{t.label}
           </button>
         ))}
       </nav>
-      <p data-testo-ok className="mx-auto max-w-[52ch] text-s1 leading-snug text-testo-tenue">{AVVERTENZA_INDIPENDENZA}</p>
+      <p data-testo-ok className="mx-auto max-w-[52ch] text-s1 text-testo-tenue">{AVVERTENZA_INDIPENDENZA}</p>
     </footer>
   );
 }

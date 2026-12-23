@@ -209,12 +209,12 @@ export default function SfidaGioco() {
     return (
       <div className={cn(corniceVelata, 'items-center justify-center gap-4 p-8 text-center')} style={{ fontFamily: FONT }}>
         {giaGiocata.current ? (
-          <Icona nome="stato-caricamento" size={28} className="animate-spin text-testo-tenue" />
+          <Icona nome="stato-caricamento" size={24} className="animate-spin text-testo-tenue" />
         ) : (
           <>
             <Illustrazione nome="documento-errore" lato={96} />
-            <h1 role="alert" className="max-w-sm text-s3 leading-[26px] font-bold text-testo">{errore}</h1>
-            <div className="flex w-full max-w-xs flex-col gap-2.5">
+            <h1 role="alert" className="max-w-sm text-s3 font-bold text-testo">{errore}</h1>
+            <div className="flex w-full max-w-xs flex-col gap-3">
               {fase === 'errore-consegna' && <Bottone icona="riprova" onClick={() => void consegna()}>Riprova a consegnare</Bottone>}
               {fase === 'errore-carico' && !erroreIniziale && <Bottone icona="riprova" onClick={() => void prepara()}>Riprova</Bottone>}
               <Bottone variante="secondario" icona="indietro" onClick={indietro}>Torna indietro</Bottone>
@@ -241,18 +241,18 @@ export default function SfidaGioco() {
     return (
       <div className={corniceVelata} style={{ fontFamily: FONT }}>
         {/* testata fissa, blocco al centro, pulsante fisso in basso: niente vuoto fra il testo e il pulsante */}
-        <div className="contenuto-stretto flex shrink-0 items-center justify-between px-6 pt-[max(14px,env(safe-area-inset-top))]">
+        <div className="contenuto-stretto flex shrink-0 items-center justify-between px-4 sm:px-8 pt-[max(12px,env(safe-area-inset-top))]">
           <button type="button" onClick={() => { playTapSound(); indietro(); }} aria-label="Indietro" className="brand-premibile -ml-3 grid h-11 w-11 place-items-center rounded-full text-testo-tenue hover:text-testo">
-            <Icona nome="indietro" size={28} />
+            <Icona nome="indietro" size={24} />
           </button>
           <PulsanteInfo onClick={() => setInfo(true)} etichetta="Regole" />
         </div>
-        <div className="contenuto-stretto flex flex-1 min-h-0 flex-col items-center justify-center px-6 text-center">
-          <h1 className="text-s5 leading-[38px] font-extrabold tracking-[-0.02em] text-testo">{titoloSfida}</h1>
+        <div className="contenuto-stretto flex flex-1 min-h-0 flex-col items-center justify-center px-4 sm:px-8 text-center">
+          <h1 className="text-s5 font-extrabold tracking-[-0.02em] text-testo">{titoloSfida}</h1>
           <DatiSfida domande={domande.length} minuti={SECONDI_SFIDA / 60} className="mt-2" />
-          <p data-testo-ok className="mt-1 text-s2 leading-[21px] text-testo-tenue">{aiuto}</p>
+          <p data-testo-ok className="mt-1 text-s2 text-testo-tenue">{aiuto}</p>
         </div>
-        <div className="shrink-0 border-t border-linea px-6 pt-3 pb-[max(14px,env(safe-area-inset-bottom))]">
+        <div className="shrink-0 border-t border-linea px-4 sm:px-8 pt-3 pb-[max(16px,env(safe-area-inset-bottom))]">
           <div className="contenuto-stretto"><Bottone icona={tipo === 'giorno' ? 'sfida-giorno' : 'duello'} onClick={avvia}>Inizia la sfida</Bottone></div>
         </div>
         <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Regole">{regole}</FoglioInfo>
@@ -283,7 +283,7 @@ export default function SfidaGioco() {
         onEsci={() => { if (Object.keys(risposte).length > 0) setConferma('esci'); else esci(); }}
         onConsegna={() => (rimaste > 0 ? setConferma('consegna') : void consegna())}
         etichettaEsci="Esci dalla sfida"
-        etichetta={<span className="inline-flex items-center gap-1.5"><Icona nome={tipo === 'giorno' ? 'sfida-giorno' : 'duello'} size={16} />{titoloSfida}</span>} />
+        etichetta={<span className="inline-flex items-center gap-2"><Icona nome={tipo === 'giorno' ? 'sfida-giorno' : 'duello'} size={16} />{titoloSfida}</span>} />
       {dialogo}
     </div>
   );

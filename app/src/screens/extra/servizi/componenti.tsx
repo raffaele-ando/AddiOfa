@@ -29,7 +29,7 @@ export function Disegno({ nome, lato = 140, kit = 'kit-blu', className }: { nome
   );
 }
 
-import { Carta, Pagina as PaginaBase, Sezione as SezioneBase, TONI, type Tono } from '../ui';
+import { Carta, Pagina as PaginaBase, Pulsante, Sezione as SezioneBase, TONI, type Tono } from '../ui';
 export { Carta };
 /** Pagina dei servizi: la pagina comune a fondo velato; la freccia torna alla schermata precedente (o a `indietroA`). `destra` è un comando piccolo (la «i»); `piede` il pulsante fisso. */
 export function Pagina({ titolo, sottotitolo, children, indietroA, destra, piede }: {
@@ -51,11 +51,11 @@ export function Nota({ children, tono = 'neutro', className }: { children: React
     : tono === 'attenzione' ? 'bg-medio-tinta border-medio/40 dark:bg-superficie dark:border-medio/45'
     : tono === 'riuscito' ? 'bg-alto-tinta border-alto/30 dark:bg-superficie dark:border-alto/45'
     : tono === 'rischio' ? 'bg-basso-tinta border-basso/30 dark:bg-superficie dark:border-basso/45'
-    : 'bg-superficie border-linea shadow-sm dark:shadow-none';
+    : 'bg-superficie border-linea';
   const icona = tono === 'azione' ? 'text-azione-testo' : tono === 'attenzione' ? 'text-medio-numero' : tono === 'riuscito' ? 'text-alto-numero' : tono === 'rischio' ? 'text-basso-numero' : 'text-testo-tenue';
   return (
-    <div role="note" className={cn('flex gap-2.5 rounded-xl border p-4 text-s2 leading-[20px] text-testo', tinta, className)}>
-      <Icona nome="info" size={20} className={cn('mt-[1px] shrink-0', icona)} />
+    <div role="note" className={cn('flex gap-3 rounded-2xl border p-4 text-s2 text-testo', tinta, className)}>
+      <Icona nome="info" size={20} className={cn('shrink-0', icona)} />
       <div className="min-w-0">{children}</div>
     </div>
   );
@@ -64,31 +64,21 @@ export function Nota({ children, tono = 'neutro', className }: { children: React
 /** Pillola di stato (12/600): `neutro` per le informazioni senza significato di stato; un tono solo quando dice davvero qualcosa (ambra = «Non attivo»). */
 export function Etichetta({ tono = 'neutro', children, className }: { tono?: Tono | 'neutro'; children: ReactNode; className?: string }) {
   const stile = tono === 'neutro' ? 'bg-superficie-2 text-testo-tenue' : `${TONI[tono].tinta} ${TONI[tono].testo}`;
-  return <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-[3px] text-s1 leading-[16px] font-semibold', stile, className)}>{children}</span>;
+  return <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-s1 font-semibold', stile, className)}>{children}</span>;
 }
 
-/** Pulsante principale: blu pieno, 52 px, a tutta larghezza, sempre con un verbo scritto (l'icona è facoltativa, a sinistra). */
+/** Pulsante principale: blu pieno, 48 px, a tutta larghezza, sempre con un verbo scritto (l'icona è facoltativa, a sinistra). */
 export function BottoneAzione({ children, onClick, disabled, className, icona }: {
   children: ReactNode; onClick: () => void; disabled?: boolean; className?: string; icona?: ReactNode;
 }) {
-  return (
-    <button type="button" disabled={disabled} onClick={() => { playTapSound(); onClick(); }}
-      className={cn('brand-premibile w-full min-h-[52px] rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su flex items-center justify-center gap-2 disabled:opacity-45 disabled:pointer-events-none', className)}>
-      {icona}{children}
-    </button>
-  );
+  return <Pulsante variante="primario" onClick={onClick} disabled={disabled} className={className} icona={icona}>{children}</Pulsante>;
 }
 
 /** Pulsante secondario: stessa altezza e forma, superficie con bordo e testo scuro. */
 export function BottoneSecondario({ children, onClick, disabled, className, icona }: {
   children: ReactNode; onClick: () => void; disabled?: boolean; className?: string; icona?: ReactNode;
 }) {
-  return (
-    <button type="button" disabled={disabled} onClick={() => { playTapSound(); onClick(); }}
-      className={cn('brand-premibile w-full min-h-[52px] rounded-xl border border-tacca bg-superficie px-4 py-3 text-s2 font-bold text-testo flex items-center justify-center gap-2 disabled:opacity-45 disabled:pointer-events-none', className)}>
-      {icona}{children}
-    </button>
-  );
+  return <Pulsante variante="secondario" onClick={onClick} disabled={disabled} className={className} icona={icona}>{children}</Pulsante>;
 }
 
 /** Copia un testo negli appunti; se il browser lo vieta restituisce false e la schermata mostra il testo selezionabile. */
@@ -101,18 +91,4 @@ export async function copiaTesto(testo: string): Promise<boolean> {
   }
 }
 
-/** Stato vuoto dentro una pagina (elenco senza voci, funzione senza dati): UN solo modo di dirlo, dappertutto.
- *  Illustrazione dell'area a 96 px (mai una faccia triste), titolo 20/700 senza punto, UNA riga di causa sempre visibile, azioni con un verbo.
- *  `compatto` = dentro una card, senza illustrazione: una riga di testo e, se serve, l'azione. */
-export function Vuoto({ illustrazione, titolo, causa, azioni, compatto, className }: {
-  illustrazione?: string; titolo: string; causa?: string; azioni?: ReactNode; compatto?: boolean; className?: string;
-}) {
-  return (
-    <div role="status" className={cn('flex flex-col items-center text-center', compatto ? 'py-2' : 'py-6', className)}>
-      {!compatto && illustrazione && <Disegno nome={illustrazione} lato={96} />}
-      <h2 className={cn('text-s3 leading-[26px] font-bold text-testo', !compatto && illustrazione && 'mt-4')}>{titolo}</h2>
-      {causa && <p data-testo-ok className="mt-1.5 max-w-[32ch] text-s2 leading-[21px] text-testo-tenue">{causa}</p>}
-      {azioni && <div className="mt-5 flex w-full flex-col gap-2.5">{azioni}</div>}
-    </div>
-  );
-}
+export { Vuoto } from '../ui';

@@ -9,7 +9,7 @@ import FoglioStima from '../FoglioStima';
 /** Le regole del formato, una riga ciascuna (le usano il foglio della «i» dell'esito e la scheda Simulazioni). */
 export function RegoleFormato({ format, nota }: { format: ExamFormat; nota?: ReactNode }) {
   return (
-    <ul className="flex list-disc flex-col gap-2.5 pl-5 marker:text-testo-tenue">
+    <ul className="flex list-disc flex-col gap-3 pl-5 marker:text-testo-tenue">
       <li>{format.questions} domande in {format.minutes} minuti: la soglia è {format.passMark}. Con {format.passMark} risposte esatte o più la simulazione è superata.</li>
       <li>Nessuna penalità: una risposta sbagliata o lasciata vuota vale zero.</li>
       <li>Il tempo non cambia il punteggio, ma allo scadere la prova si consegna da sola.</li>
@@ -37,7 +37,7 @@ export default function InfoPunteggio({ format, aperto, onChiudi, risposteStima,
       <RegoleFormato format={format} nota={nota} />
       {risposteStima !== undefined && (
         <button type="button" onClick={() => setStima(true)}
-          className="brand-premibile mt-4 flex w-full items-center gap-3 rounded-2xl bg-superficie-2 px-3.5 py-3 text-left text-s2 font-bold text-testo">
+          className="brand-premibile mt-4 flex w-full items-center gap-3 rounded-2xl bg-superficie-2 px-4 py-3 text-left text-s2 font-bold text-testo">
           <IconaTono tono="azione" lato={36} className="rounded-full"><Icona nome="stima-modello" size={20} /></IconaTono>
           <span className="min-w-0 flex-1">Come viene calcolata la stima</span>
           <Icona nome="avanti" size={20} className="shrink-0 text-testo-tenue" />

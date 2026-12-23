@@ -10,27 +10,27 @@ import { IconaBadge, Pagina, TONO_GRUPPO, useBadge } from './componenti';
 type Filtro = 'tutti' | 'ottenuti' | 'da-ottenere';
 
 /** Tessera di un badge (griglia a tre colonne, altezza fissa): icona, titolo su al massimo due righe e, se ancora da ottenere, avanzamento.
- *  Ottenuto = a colori, con la spunta; da ottenere = la stessa icona al 45 %, non grigia, con la barra e il numero. */
+ *  Ottenuto = a colori, con la spunta; da ottenere = tessera neutra, con la barra e il numero. */
 function SchedaBadge({ b, onApri }: { b: BadgeValutato; onApri: () => void }) {
   const tono = TONO_GRUPPO[b.gruppo];
   return (
     <li>
       <button type="button" onClick={() => { playTapSound(); onApri(); }} aria-label={`${b.titolo}: ${b.sbloccato ? 'ottenuto' : b.avanzamento}`}
-        className={cn('brand-premibile flex h-[164px] w-full flex-col items-center rounded-xl border bg-superficie px-2 pb-3 pt-3 text-center shadow-sm dark:shadow-none', b.sbloccato ? TONI[tono].bordo : 'border-linea')}>
-        <span className="relative grid h-[64px] w-[64px] shrink-0 place-items-center" aria-hidden="true">
+        className={cn('brand-premibile flex h-40 w-full flex-col items-center rounded-2xl border bg-superficie px-2 pb-3 pt-3 text-center', b.sbloccato ? TONI[tono].bordo : 'border-linea')}>
+        <span className="relative grid h-16 w-16 shrink-0 place-items-center" aria-hidden="true">
           <IconaBadge b={b} lato={56} />
           {b.sbloccato
-            ? <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-xl border-2 border-superficie bg-alto-pieno text-alto-su"><Icona nome="stato-ok" size={13} /></span>
-            : <span className="absolute -bottom-0.5 -right-0.5 grid h-5 w-5 place-items-center rounded-xl bg-superficie-2 text-testo-tenue"><Icona nome="blocco" size={11} /></span>}
+            ? <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full border-2 border-superficie bg-alto-pieno text-alto-su"><Icona nome="stato-ok" size={16} /></span>
+            : null}
         </span>
-        <h3 className="mt-1.5 line-clamp-2 text-s1 leading-[17px] font-bold text-testo">{b.titolo}</h3>
+        <h3 className="mt-1 line-clamp-2 text-s1 font-bold text-testo">{b.titolo}</h3>
         <span className="mt-auto flex w-full flex-col items-center gap-1">
           {b.sbloccato ? (
-            <span className={cn('text-s1 leading-[16px] font-bold', TONI[tono].testo)}>Ottenuto</span>
+            <span className={cn('text-s1 font-bold', TONI[tono].testo)}>Ottenuto</span>
           ) : (
             <>
-              <BarraTono valore={b.quota * 100} tono={tono} className="h-1.5" />
-              {b.numeri && <span className="text-s1 leading-[16px] font-semibold tabular-nums text-testo-tenue">{b.numeri.corrente}/{b.numeri.obiettivo}{b.numeri.unita ? `\u00a0${b.numeri.unita}` : ''}</span>}
+              <BarraTono valore={b.quota * 100} tono={tono} />
+              {b.numeri && <span className="text-s1 font-semibold tabular-nums text-testo-tenue">{b.numeri.corrente}/{b.numeri.obiettivo}{b.numeri.unita ? `\u00a0${b.numeri.unita}` : ''}</span>}
             </>
           )}
         </span>
@@ -52,7 +52,7 @@ export default function Badge() {
 
   return (
     <Pagina titolo="Badge" indietro={indietro} destra={
-      <span className="inline-flex h-9 items-center rounded-full bg-azione-tinta px-3.5 text-s2 font-bold tabular-nums text-azione-testo dark:bg-superficie-2" role="img" aria-label={`${ottenuti.length} su ${badge.length} ottenuti`}>
+      <span className="inline-flex mt-2 h-8 items-center rounded-full bg-azione-tinta px-4 text-s2 font-bold tabular-nums text-azione-testo dark:bg-superficie-2" role="img" aria-label={`${ottenuti.length} su ${badge.length} ottenuti`}>
         {ottenuti.length} di {badge.length}
       </span>
     }>
@@ -62,23 +62,23 @@ export default function Badge() {
 
       {prossimo && filtro !== 'ottenuti' && (
         <Carta tono="azione" className="mt-4">
-          <p className="text-s1 leading-[16px] font-semibold text-testo-tenue">Il prossimo badge</p>
+          <p className="text-s1 font-semibold text-testo-tenue">Il prossimo badge</p>
           <button type="button" onClick={() => { playTapSound(); setAperto(prossimo); }} className="brand-premibile mt-2 flex w-full items-center gap-3 text-left" aria-label={`${prossimo.titolo}: ${prossimo.avanzamento}`}>
-            <IconaBadge b={prossimo} lato={56} />
+            <span className="rounded-xl bg-superficie dark:bg-transparent"><IconaBadge b={prossimo} lato={56} /></span>
             <span className="min-w-0 flex-1">
-              <span className="block text-s2 leading-[22px] font-bold text-testo">{prossimo.titolo}</span>
-              <span className="block text-s1 leading-[18px] text-testo-tenue">{prossimo.avanzamento}</span>
+              <span className="block text-s2 font-bold text-testo">{prossimo.titolo}</span>
+              <span className="block text-s1 text-testo-tenue">{prossimo.avanzamento}</span>
             </span>
           </button>
-          <BarraTono className="mt-3 h-2" tono={TONO_GRUPPO[prossimo.gruppo]} valore={prossimo.quota * 100} />
+          <BarraTono className="mt-3" tono={TONO_GRUPPO[prossimo.gruppo]} valore={prossimo.quota * 100} />
         </Carta>
       )}
 
       {visibili.length === 0 && (
         <div className="mt-10 flex flex-col items-center gap-3 text-center" role="status">
           <IconaTono tono={filtro === 'ottenuti' ? 'azione' : 'alto'} lato={64}><Icona nome={filtro === 'ottenuti' ? 'badge' : 'stato-ok'} size={32} /></IconaTono>
-          <p className="text-s3 leading-[24px] font-bold text-testo">{filtro === 'ottenuti' ? 'Nessun badge ancora' : 'Li hai ottenuti tutti'}</p>
-          {filtro === 'ottenuti' && <p data-testo-ok className="max-w-[28ch] text-s2 leading-[20px] text-testo-tenue">Il primo arriva con la prima domanda imparata.</p>}
+          <p className="text-s3 font-bold text-testo">{filtro === 'ottenuti' ? 'Nessun badge ancora' : 'Li hai ottenuti tutti'}</p>
+          {filtro === 'ottenuti' && <p data-testo-ok className="max-w-[28ch] text-s2 text-testo-tenue">Il primo arriva con la prima domanda imparata.</p>}
         </div>
       )}
       {GRUPPI_BADGE.map(g => {
@@ -86,7 +86,7 @@ export default function Badge() {
         if (dentro.length === 0) return null;
         const quanti = badge.filter(b => b.gruppo === g.id && b.sbloccato).length;
         return (
-          <section key={g.id} aria-labelledby={`badge-${g.id}`} className="mt-7 flex flex-col gap-3">
+          <section key={g.id} aria-labelledby={`badge-${g.id}`} className="mt-8 flex flex-col gap-3">
             <TitoloSezione id={`badge-${g.id}`} destra={
               // il colore c'è solo da 1 in su: con zero ottenuti il conteggio è neutro
               <span className={cn('text-s1 font-semibold tabular-nums', quanti > 0 ? TONI[TONO_GRUPPO[g.id]].testo : 'text-testo-tenue')}>{quanti} di {badge.filter(b => b.gruppo === g.id).length}</span>

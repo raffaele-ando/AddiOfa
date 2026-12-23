@@ -19,7 +19,7 @@ const suDieci = (percentuale: number) => `${formatNumber(Math.round((percentuale
 function Podio({ righe }: { righe: RigaClassifica[] }) {
   const prime = righe.slice(0, 3);
   const visivo = [prime[1], prime[0], prime[2]];
-  const alt: Record<number, string> = { 0: 'h-[88px]', 1: 'h-[64px]', 2: 'h-[48px]' };
+  const alt: Record<number, string> = { 0: 'h-24', 1: 'h-16', 2: 'h-12' };
   return (
     <ol className="grid grid-cols-3 items-end gap-2" aria-label="Podio">
       {visivo.map(r => {
@@ -28,9 +28,9 @@ function Podio({ righe }: { righe: RigaClassifica[] }) {
           <li key={r.id} className="flex min-w-0 flex-col items-center">
             {pos === 0 && <Icona nome="stato-primo" size={24} className="mb-0.5 text-medio-numero" />}
             <Avatar nome={r.nome} grande={pos === 0} io={r.io} />
-            <p className="mt-1.5 max-w-full truncate text-s1 font-bold text-testo">{r.nome}</p>
+            <p className="mt-1 max-w-full truncate text-s1 font-bold text-testo">{r.nome}</p>
             <p className="text-s1 font-semibold tabular-nums text-testo-tenue">{suDieci(r.percentuale)}</p>
-            <div className={cn('mt-1.5 flex w-full items-start justify-center rounded-t-xl pt-1.5 text-s3 font-extrabold', alt[pos], pos === 0 ? 'bg-medio-tinta text-medio-testo dark:bg-superficie-2' : 'bg-superficie-2 text-testo-tenue')}>
+            <div className={cn('mt-2 flex w-full items-start justify-center rounded-t-xl pt-1 text-s3 font-extrabold', alt[pos], pos === 0 ? 'bg-medio-tinta text-medio-testo dark:bg-superficie-2' : 'bg-superficie-2 text-testo-tenue')}>
               {pos + 1}
               <span className="sr-only">° posto</span>
             </div>
@@ -75,7 +75,7 @@ export default function Classifica() {
           <Carta tono="azione">
             <div role="status" aria-label={`La tua posizione: ${mia + 1} su ${righe.length}`}>
               <p aria-hidden className="text-s1 font-semibold text-testo-tenue">La tua posizione</p>
-              <p aria-hidden className="text-s5 leading-[34px] font-extrabold tabular-nums text-testo">{mia + 1}<span className="text-s2 font-bold text-testo-tenue"> su {righe.length}</span></p>
+              <p aria-hidden className="text-s5 font-extrabold tabular-nums text-testo">{mia + 1}<span className="text-s2 font-bold text-testo-tenue"> su {righe.length}</span></p>
             </div>
           </Carta>
           {conPodio && <Carta><Podio righe={righe} /></Carta>}
@@ -90,8 +90,8 @@ export default function Classifica() {
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-s2 font-bold text-testo">{r.io ? `${r.nome} (tu)` : r.nome}</span>
                       <span className="flex items-center gap-3 text-s1 tabular-nums text-testo-tenue">
-                        <span role="img" aria-label={`${r.duelli} duelli`} className="inline-flex items-center gap-1"><Icona nome="duello" size={13} />{r.duelli} {r.duelli === 1 ? 'duello' : 'duelli'}</span>
-                        <span role="img" aria-label={`Tempo medio ${tempoBreve(r.secondiMedi)}`} className="inline-flex items-center gap-1 text-medio-testo"><Icona nome="tempo" size={13} />{tempoBreve(r.secondiMedi)}</span>
+                        <span role="img" aria-label={`${r.duelli} duelli`} className="inline-flex items-center gap-1"><Icona nome="duello" size={16} />{r.duelli} {r.duelli === 1 ? 'duello' : 'duelli'}</span>
+                        <span role="img" aria-label={`Tempo medio ${tempoBreve(r.secondiMedi)}`} className="inline-flex items-center gap-1 text-medio-testo"><Icona nome="tempo" size={16} />{tempoBreve(r.secondiMedi)}</span>
                       </span>
                     </span>
                     <span className="block text-s3 font-extrabold tabular-nums text-testo" aria-label={`media ${suDieci(r.percentuale)} risposte giuste`}>{suDieci(r.percentuale)}</span>
@@ -101,7 +101,7 @@ export default function Classifica() {
             </ol>
           )}
           {righe.length < 3 && (
-            <p data-testo-ok className="px-1 text-s1 leading-[18px] text-testo-tenue">Il podio compare quando siete almeno in tre.</p>
+            <p data-testo-ok className="px-1 text-s1 text-testo-tenue">Il podio compare quando siete almeno in tre.</p>
           )}
         </div>
       )}

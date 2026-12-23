@@ -38,22 +38,22 @@ export function SchedaProveSfide({ sezione, info, titoloInfo = 'Regole', velata,
   return (
     <div className="relative h-full w-full text-testo overflow-hidden flex flex-col bg-fondo" style={{ fontFamily: FONT }}>
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
-        <div className="contenuto px-6 lg:px-8 pt-[max(14px,env(safe-area-inset-top))] pb-8">
+        <div className="contenuto px-4 sm:px-8 pt-[max(12px,env(safe-area-inset-top))] pb-8">
           {prove ? (
             // Le simulazioni si aprono dalla Home: freccia di ritorno e «i», niente selettore né profilo (Sfide ha la sua voce in barra).
             <header className="flex items-center gap-1">
               <button type="button" onClick={() => indietro()} aria-label="Indietro"
                 className="brand-premibile -ml-3 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo">
-                <Icona nome="indietro" size={28} />
+                <Icona nome="indietro" size={24} />
               </button>
-              <h1 className="min-w-0 flex-1 text-s4 leading-[40px] font-extrabold tracking-[-0.02em] text-testo">Simulazioni</h1>
+              <h1 className="min-w-0 flex-1 text-s4 font-extrabold tracking-[-0.02em] text-testo">Simulazioni</h1>
               {info && <PulsanteInfo onClick={() => setAperto(true)} etichetta={`Come funziona: ${titoloInfo}`} />}
             </header>
           ) : (
             <>
               <TestataScheda titolo="Sfide" onProfilo={() => vai('profilo')}
                 destra={info ? <PulsanteInfo onClick={() => setAperto(true)} etichetta={`Come funziona: ${titoloInfo}`} /> : undefined} />
-              <p data-testo-ok className="-mt-0.5 text-s2 leading-[21px] text-testo-tenue">Gioca la sfida del giorno o sfida un amico.</p>
+              <p data-testo-ok className="-mt-0.5 text-s2 text-testo-tenue">Gioca la sfida del giorno o sfida un amico.</p>
               <SelettoreSfide sezione={sezione} />
             </>
           )}

@@ -34,8 +34,8 @@ export default function Passi({ onStart }: { onStart(): void }) {
                       on ? 'border-azione/40 bg-azione-tinta' : 'border-transparent hover:bg-superficie-2')}>
                     <span aria-hidden className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-full text-s2 font-extrabold', on ? 'bg-azione text-azione-su' : 'border-2 border-azione-testo/50 bg-fondo text-azione-testo')}>{i + 1}</span>
                     <span className="min-w-0 pt-0.5">
-                      <span className="block text-s2 font-bold leading-snug text-testo">{p.titolo}</span>
-                      <span className="mt-0.5 block text-s2 leading-snug text-testo-tenue">{p.testo}</span>
+                      <span className="block text-s2 font-bold text-testo">{p.titolo}</span>
+                      <span className="mt-1 block text-s2 text-testo-tenue">{p.testo}</span>
                     </span>
                   </button>
                 </li>

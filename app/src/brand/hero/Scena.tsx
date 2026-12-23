@@ -50,28 +50,28 @@ export default function Scena({ scuro: _scuro, conCarte = true, className = '' }
       {conCarte && (
         <div className="absolute left-0 top-0 hidden origin-top-left sm:block" style={{ width: L, height: A, transform: `scale(${scala})` }}>
           <div className="vetro absolute rounded-2xl p-[12px] pb-[10px]" style={{ left: 76, top: 40, width: 240, transform: 'rotate(-4deg)' }}>
-            <p className="text-s2 font-bold leading-tight text-testo">Probabilità stimata<br />di superare il test</p>
+            <p className="text-s2 font-bold text-testo">Probabilità stimata<br />di superare il test</p>
             <div className="mt-1"><Misuratore percento={72} livello="alto" etichetta="Esempio" sotto="" /></div>
           </div>
           {/* le due carte che il concept aveva dentro l'immagine (quiz con bandiera; piano bloccato) sono state cancellate dall'immagine:
               qui ci sono carte vere, un po' più grandi, che coprono anche i ritocchi dello sfondo */}
-          <div className="vetro absolute rounded-2xl p-[14px]" style={{ left: 684, top: 30, width: 144, transform: 'rotate(-4deg)' }}>
+          <div className="vetro absolute rounded-2xl p-4" style={{ left: 684, top: 30, width: 144, transform: 'rotate(-4deg)' }}>
             <Bandiera />
-            <ul className="mt-2.5 space-y-2">
+            <ul className="mt-2 space-y-2">
               {[['A', 'bg-azione text-azione-su'], ['B', 'bg-alto-pieno text-alto-su'], ['C', 'bg-azione text-azione-su']].map(([l, c], i) => (
                 <li key={l} className="flex items-center gap-2">
-                  <span className={`grid h-[22px] w-[22px] place-items-center rounded-xl text-s1 font-extrabold ${c}`}>{i === 1 ? <Icona nome="stato-risposta-giusta" size={14} /> : l}</span>
+                  <span className={`grid h-[22px] w-[22px] place-items-center rounded-xl text-s1 font-extrabold ${c}`}>{i === 1 ? <Icona nome="stato-risposta-giusta" size={16} /> : l}</span>
                   <span className="h-1.5 flex-1 rounded-full bg-testo/15" /><span className="h-1.5 w-3 rounded-full bg-testo/15" />
                 </li>
               ))}
             </ul>
           </div>
-          <div className="vetro absolute rounded-2xl p-[14px]" style={{ left: 744, top: 258, width: 182, transform: 'rotate(-3deg)' }}>
-            <p className="flex items-center gap-1.5 text-s2 font-bold leading-tight text-testo"><Icona nome="errori" size={17} className="text-basso-numero" />Ripasso su misura</p>
-            <ul className="mt-2.5 space-y-1.5">
+          <div className="vetro absolute rounded-2xl p-4" style={{ left: 744, top: 258, width: 182, transform: 'rotate(-3deg)' }}>
+            <p className="flex items-center gap-2 text-s2 font-bold text-testo"><Icona nome="errori" size={16} className="text-basso-numero" />Ripasso su misura</p>
+            <ul className="mt-2 space-y-2">
               {[0, 1, 2].map(i => (
-                <li key={i} className="flex items-center gap-2 rounded-xl bg-superficie/70 px-2 py-1.5">
-                  <Icona nome="selezionato" size={15} className="text-alto-pieno" />
+                <li key={i} className="flex items-center gap-2 rounded-xl bg-superficie/70 px-2 py-1">
+                  <Icona nome="selezionato" size={16} className="text-alto-pieno" />
                   <span className="h-1.5 rounded-full bg-testo/15" style={{ width: `${70 - i * 14}%` }} />
                 </li>
               ))}

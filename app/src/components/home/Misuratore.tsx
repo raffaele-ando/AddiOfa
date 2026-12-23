@@ -38,7 +38,7 @@ export default function Misuratore({ percento, livello, etichetta, sotto, onInfo
   const col = `var(--color-${livello})`;
   // Fascia media: niente contorno. La parte satura dell'arco e il pallino prendono un ambra più profondo (medio verso medio-numero);
   // il valore resta scritto e con la sua parola, quindi il colore non è l'unico portatore dell'informazione.
-  const fine = livello === 'medio' ? 'color-mix(in srgb, var(--color-medio) 55%, var(--color-medio-numero))' : col;
+  const fine = livello === 'medio' ? 'var(--color-medio-barra)' : col;
   const [x0, y0] = pt(180, R);
   const [x1, y1] = pt(0, R);
   const [px, py] = pt(180 - gradiValore, R);
@@ -90,8 +90,8 @@ export default function Misuratore({ percento, livello, etichetta, sotto, onInfo
         {soglia && <line x1={s0x} y1={s0y} x2={s1x} y2={s1y} strokeWidth="4" strokeLinecap="round" className="stroke-testo" />}
       </svg>
       {soglia && (
-        <span aria-hidden="true" className="pointer-events-none absolute -translate-x-1/2 -translate-y-full whitespace-nowrap font-bold text-testo"
-          style={{ left: `${(lx / 390) * 100}%`, top: pct(ly), fontSize: `max(var(--text-s1), ${cq(13)})`, lineHeight: 1 }}>{soglia.etichetta}</span>
+        <span aria-hidden="true" className="pointer-events-none absolute whitespace-nowrap font-bold text-testo"
+          style={{ transform: `translate(${gSoglia < 60 ? '-12%' : gSoglia > 120 ? '-88%' : '-50%'}, -100%)`, left: `${(lx / 390) * 100}%`, top: pct(ly), fontSize: `max(var(--text-s1), ${cq(13)})`, lineHeight: 1 }}>{soglia.etichetta}</span>
       )}
 
       {/* (i): apre il foglio che spiega la stima */}
@@ -99,13 +99,13 @@ export default function Misuratore({ percento, livello, etichetta, sotto, onInfo
         <button type="button" onClick={onInfo} aria-label="Come è calcolata la stima"
           className="absolute -translate-x-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full text-testo-tenue hover:text-testo"
           style={{ left: `${(195 / 390) * 100}%`, top: pct(194) }}>
-          <Icona nome="info" size={18} />
+          <Icona nome="info" size={20} />
         </button>
       )}
 
       {vuoto ? (
         <div className="absolute inset-x-0 flex flex-col items-center text-center pointer-events-none" style={{ top: pct(232) }}>
-          <div className="font-extrabold text-testo-tenue leading-[1.1]" style={{ fontSize: cq(26), letterSpacing: '-0.01em' }}>Nessuna stima</div>
+          <div className="font-extrabold text-testo-tenue leading-none" style={{ fontSize: cq(26), letterSpacing: '-0.01em' }}>Nessuna stima</div>
         </div>
       ) : (
         <>
