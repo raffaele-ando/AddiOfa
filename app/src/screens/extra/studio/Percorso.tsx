@@ -12,7 +12,7 @@ import { Pagina, Bottone, StatoVuoto, BarraTono, ChipLivello, TesseraLezione, Ar
 const LIVELLI = ['A1', 'A2', 'B1'] as const;
 
 const STATO: Record<LezionePercorso['stato'], { icona: NomeIcona; colore: string; nome: string }> = {
-  imparata: { icona: 'stato-imparata', colore: 'text-azione-testo', nome: 'imparata' },
+  imparata: { icona: 'stato-imparata', colore: 'rounded-full bg-azione text-azione-su', nome: 'imparata' },
   'in-corso': { icona: 'stato-in-corso', colore: 'text-azione-testo', nome: 'in corso' },
   'da-iniziare': { icona: 'stato-da-iniziare', colore: 'text-testo-tenue', nome: 'da iniziare' },
 };
