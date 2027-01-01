@@ -31,7 +31,7 @@ export function useTheme() {
     const applica = () => {
       const scuro = modo === 'scuro' || (modo === 'sistema' && sistemaScuro());
       radice.classList.toggle('dark', scuro);
-      document.querySelector('meta[name=theme-color]')?.setAttribute('content', scuro ? '#1B1C1D' : '#F5F6F8'); // barra del telefono = fondo
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', scuro ? '#0A0A0C' : '#F5F6F8'); // barra del telefono = fondo
       setIsDark(scuro);
     };
     try {

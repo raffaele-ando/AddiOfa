@@ -79,7 +79,7 @@ const GUADAGNI: { icona: NomeIcona; testo: string }[] = [
 const MESSAGGI: Record<Livello, { titolo: string; testo: string; icona: NomeIcona }> = {
   alto: { titolo: 'Hai buone basi', icona: 'stato-ok', testo: 'Con queste risposte la stima è favorevole. Con dieci domande è larga: una simulazione da 30 la conferma o la corregge.' },
   medio: { titolo: 'Sei vicino alla soglia', icona: 'stato-attenzione', testo: 'Oggi potrebbe andare in un modo o nell\'altro. Con dieci domande la stima è larga: ripassa gli errori e prova una simulazione.' },
-  basso: { titolo: 'Si parte da qui', icona: 'stato-basso', testo: `Servono ${REAL_TEST_PASS_MARK} risposte esatte su ${REAL_TEST_QUESTIONS}: con dieci domande la stima parte bassa anche andando bene. Non è un giudizio su di te.` },
+  basso: { titolo: 'Si parte da qui', icona: 'stato-da-ripassare', testo: `Servono ${REAL_TEST_PASS_MARK} risposte esatte su ${REAL_TEST_QUESTIONS}: con dieci domande la stima parte bassa anche andando bene. Non è un giudizio su di te.` },
 };
 // La probabilità (arco) è un numero solo, intero, mai «0 %» né «100 %» (formatProbabilita) e sempre con la sua didascalia; per area o livello,
 // su 3-5 domande, non si scrivono percentuali: il risultato mostra il punteggio probabile (fascia) contro la soglia e gli argomenti da ripassare con i loro errori.

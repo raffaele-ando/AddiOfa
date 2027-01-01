@@ -49,7 +49,7 @@ function BloccoTesto({ testo, id }: { testo: string; id: string }) {
       {mailto && (
         <a href={mailto} onClick={() => playTapSound()}
           className="brand-premibile mt-2 flex min-h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 py-3 text-s2 font-bold text-azione-testo">
-          <Icona nome="segnala" size={20} />Manda per email
+          <Icona nome="email" size={20} />Manda per email
         </a>
       )}
     </div>
@@ -83,7 +83,7 @@ export default function Segnala() {
       {fatta ? (
         <div className="mt-6 flex flex-col gap-3" role="status">
           {/* «in corso», non «completato»: la segnalazione è pronta ma non è partita, la spedisce chi la copia */}
-          <div className="flex justify-center"><Disegno nome="documento-in-corso" lato={96} /></div>
+          <div className="flex justify-center"><Disegno nome="messaggi-supporto" lato={96} /></div>
           <p className="inline-flex items-center gap-2 self-center rounded-full bg-superficie-2 px-3 py-1 text-s2 font-bold text-testo-tenue">
             <Icona nome="stato-attenzione" size={20} />Non inviata
           </p>

@@ -711,7 +711,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
         <div className="contenuto-stretto px-4 py-4 flex flex-col gap-4">
           <div className="flex flex-col items-center text-center">
-            <span aria-hidden="true" className="grid place-items-center"><Illustrazione nome={totale > 0 && corrette / totale >= 25 / 30 ? 'celebrazione-fiocco' : 'progressi-statistiche'} lato={96} /></span>
+            <span aria-hidden="true" className="grid place-items-center"><Illustrazione nome={totale > 0 && corrette / totale >= 25 / 30 ? 'celebrazione-fiocco' : 'obiettivo'} lato={96} /></span>
             <h2 ref={titoloFine} tabIndex={-1} className="mt-1 text-s3 font-bold text-testo outline-none">Sessione completata</h2>
             <p role="img" aria-label={`${corrette} giuste su ${totale} al primo tentativo`} className="mt-1 text-s6 font-extrabold tabular-nums text-testo">
               {corrette}<span className="text-s4 font-bold text-testo-tenue">/{totale}</span>

@@ -85,62 +85,62 @@
 /* Tema scuro: grigi neutri, mai blu nei fondi. Le tinte dei riquadri sono lo stesso grigio delle superfici interne: il colore sta in icone, bordi e testi. */
 .dark {
   color-scheme: dark;
-  --color-fondo: #1B1C1D;
-  --color-superficie: #272829;
-  --color-superficie-2: #353537;
-  --color-testo: #F1F2F4;
-  --color-testo-tenue: #B4B6B9;
-  --color-linea: #3C3D3F;
-  --color-tacca: #525254;
+  --color-fondo: #0A0A0C;
+  --color-superficie: #1B1B1E;
+  --color-superficie-2: #2B2B2E;
+  --color-testo: #F3F3F5;
+  --color-testo-tenue: #AAAAB0;
+  --color-linea: #323236;
+  --color-tacca: #45454A;
 
   --color-azione: #78A7FC;
   --color-azione-scuro: #95BBFF;
   --color-azione-testo: #9BBEFE;
-  --color-azione-tinta: #353537;
-  --color-azione-tinta-scura: #353537;
+  --color-azione-tinta: #2B2B2E;
+  --color-azione-tinta-scura: #2B2B2E;
   --color-azione-chiaro: #B4CFFF;
   --color-azione-da: #87B1FD;
   --color-azione-a: #6D9DF5;
-  --color-azione-su: #1B1C1D;
+  --color-azione-su: #0A0A0C;
   --color-marchio: #78A7FC;
-  --color-bordo-campo: #858688;
+  --color-bordo-campo: #797A80;
 
   --color-errore: #F26A64;
   --color-errore-chiaro: #FCC0BA;
   --color-errore-testo: #FC9D95;
-  --color-errore-tinta: #353537;
-  --color-errore-su: #1B1C1D;
+  --color-errore-tinta: #2B2B2E;
+  --color-errore-su: #0A0A0C;
 
   --color-basso: #F26A64;
   --color-basso-chiaro: #FCC0BA;
   --color-basso-testo: #FC9D95;
   --color-basso-numero: #F26A64;
-  --color-basso-tinta: #353537;
+  --color-basso-tinta: #2B2B2E;
   --color-basso-pieno: #F26A64;
-  --color-basso-su: #1B1C1D;
+  --color-basso-su: #0A0A0C;
   --color-medio: #FDB443;
   --color-medio-chiaro: #EDCB9E;
   --color-medio-testo: #F7BF72;
   --color-medio-numero: #FDB443;
   --color-medio-barra: #FDB443;
-  --color-medio-tinta: #353537;
+  --color-medio-tinta: #2B2B2E;
   --color-medio-pieno: #FDB443;
-  --color-medio-su: #1B1C1D;
+  --color-medio-su: #0A0A0C;
   --color-oro: #F1BF55;
   --color-alto: #4CCE7B;
   --color-alto-chiaro: #AFDFBB;
   --color-alto-testo: #8FE0A5;
   --color-alto-numero: #4CCE7B;
-  --color-alto-tinta: #353537;
+  --color-alto-tinta: #2B2B2E;
   --color-alto-pieno: #4CCE7B;
-  --color-alto-su: #1B1C1D;
+  --color-alto-su: #0A0A0C;
 
   --color-viola: #BA9CEF;
   --color-viola-chiaro: #D2BFF8;
   --color-viola-testo: #CFBCF4;
-  --color-viola-tinta: #353537;
+  --color-viola-tinta: #2B2B2E;
   --color-viola-pieno: #BA9CEF;
-  --color-viola-su: #1B1C1D;
+  --color-viola-su: #0A0A0C;
 }
 
 @layer base {
@@ -194,29 +194,29 @@ input:not([type='checkbox']):not([type='radio']):not(.bg-transparent):focus-visi
   --landing-lastra-ombra: #0B1F66;
 }
 .dark {
-  --landing-cielo-alto: #1B1C1D;
-  --landing-cielo-medio: #272829;
-  --landing-cielo-basso: #353537;
+  --landing-cielo-alto: #0A0A0C;
+  --landing-cielo-medio: #1B1B1E;
+  --landing-cielo-basso: #2B2B2E;
   --landing-lastra-1: #568EF9;
   --landing-lastra-2: #2B5BC2;
   --landing-lastra-3: #183680;
   --landing-lastra-fianco: #183680;
   --landing-gradino-sopra: #E3E3E6;
   --landing-gradino-fronte: #5A5A60;
-  --landing-gradino-ombra: #525254;
-  --landing-muro-1: #272829;
-  --landing-muro-2: #525254;
+  --landing-gradino-ombra: #45454A;
+  --landing-muro-1: #1B1B1E;
+  --landing-muro-2: #45454A;
   --landing-luce: #F9E7B3;
   --landing-luce-bordo: #EFB146;
-  --landing-vetro: rgba(53, 53, 55, 0.62);
-  --landing-vetro-forte: rgba(53, 53, 55, 0.80);
+  --landing-vetro: rgba(43, 43, 46, 0.62);
+  --landing-vetro-forte: rgba(43, 43, 46, 0.80);
   --landing-vetro-bordo: rgba(255, 255, 255, 0.14);
   --landing-vetro-ombra: 0 1px 2px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  --landing-barra: rgba(27, 28, 29, 0.72);
-  --landing-fascia: rgba(39, 40, 41, 0.82);
-  --landing-pagina-da: #272829;
-  --landing-blocco-scuro-da: #353537;
-  --landing-blocco-scuro-a: #272829;
+  --landing-barra: rgba(10, 10, 12, 0.72);
+  --landing-fascia: rgba(27, 27, 30, 0.82);
+  --landing-pagina-da: #1B1B1E;
+  --landing-blocco-scuro-da: #2B2B2E;
+  --landing-blocco-scuro-a: #1B1B1E;
   --landing-blocco-blu-da: #204FB5;
   --landing-blocco-blu-a: #173888;
   --landing-corallo-linea: #F26A64;

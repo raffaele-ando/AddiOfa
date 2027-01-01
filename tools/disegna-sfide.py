@@ -4,8 +4,8 @@ Uso: python3 tools/disegna-sfide.py  (scrive in grafica/brand/disegni/kit-blu/il
 import os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = [f'{R}/grafica/brand/disegni/kit-blu/illustrazioni', f'{R}/app/src/brand/essenziali/disegni/kit-blu/illustrazioni']
-C = dict(foglio='#F8FAFE', filo='#BFD4FA', blu='#4B8EFE', scuro='#2563EB', medio='#81B2FD', chiaro='#AFCCF9', tenue='#DCE8FE', ambra='#FFC75C', ambra2='#FDB43A', bianco='#F8FAFE', verde='#00A453')
-S = dict(foglio='#3A3A3D', filo='#6A6A70', blu='#4B8EFE', scuro='#2F6FF0', medio='#81B2FD', chiaro='#AFCCF9', tenue='#48484C', ambra='#FFC75C', ambra2='#F5B045', bianco='#F5F5F7', verde='#4CCE7B')
+C = dict(foglio='#F8FAFE', filo='#BFD4FA', blu='#4B8EFE', scuro='#2563EB', medio='#81B2FD', chiaro='#AFCCF9', tenue='#DCE8FE', lampo='#2563EB', ambra='#FFC75C', ambra2='#FDB43A', bianco='#F8FAFE', verde='#00A453')
+S = dict(foglio='#3A3A3D', filo='#6A6A70', blu='#4B8EFE', scuro='#2F6FF0', medio='#81B2FD', chiaro='#AFCCF9', tenue='#48484C', lampo='#81B2FD', ambra='#FFC75C', ambra2='#F5B045', bianco='#F5F5F7', verde='#4CCE7B')
 
 
 def stella(cx, cy, r, col):
@@ -33,7 +33,7 @@ def sfida_giorno(k):
 
 def duello(k):
     return 180, 130, (persona(52, 70, 40, k['blu'], k['bianco'], k, 'a') + persona(128, 70, 40, k['ambra'], k['bianco'], k, 'b')
-        + f'<circle cx="90" cy="70" r="19" fill="{k["foglio"]}" stroke="{k["filo"]}" stroke-width="1.6"/><path d="M93 58 83 72h7l-3 11 10-14h-7Z" fill="{k["scuro"]}" stroke="{k["scuro"]}" stroke-width="2" stroke-linejoin="round"/>'
+        + f'<circle cx="90" cy="70" r="19" fill="{k["foglio"]}" stroke="{k["filo"]}" stroke-width="1.6"/><path d="M93 58 83 72h7l-3 11 10-14h-7Z" fill="{k["lampo"]}" stroke="{k["lampo"]}" stroke-width="2" stroke-linejoin="round"/>'
         f'<g stroke="{k["medio"]}" stroke-width="5" stroke-linecap="round"><path d="M90 26V14"/><path d="m74 29-5-10"/><path d="m106 29 5-10"/></g>')
 
 

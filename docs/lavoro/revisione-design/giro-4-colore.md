@@ -1,6 +1,6 @@
 # Giro 4: colore, contrasto, tema chiaro e scuro, stati
 
-Build 4187. **Revisione sospesa su richiesta dell'utente: non è finita.** I conteggi valgono solo per la parte vista.
+Build 4187, ripresa il 01/01 sulla 4188 (catture g5). **In corso.**
 
 Conteggio provvisorio: 0 alti, 0 medi, 4 bassi, tutti da riverificare (visti una volta, su immagine o nel codice).
 
