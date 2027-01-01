@@ -1,0 +1,36 @@
+# Giro 6: colore, contrasto, temi, stati, disegni (build 4193)
+
+**Finita.** Aperti: **1 alto, 5 medi, 7 bassi.** Da fermo colori, nero, disegni ed esiti sono a posto: tutti i difetti stanno negli stati.
+Misure dal vivo in Chromium, confrontando i pixel prima e dopo: 131 tipi di controllo a 400 e 132 a 1280, nei due temi (riposo, mouse, premuto, fuoco, spento).
+
+## Alto
+- [alta] landing, «Domande frequenti», 400 e 1280, due temi: arrivando con Tab **il fuoco non si vede**. 0 pixel cambiati sulle 4 domande chiuse (1 pixel in un caso); su quella aperta resta solo la linea in basso. Era l'alto del giro 5: corretto in tutte le altre righe, non qui. Il pulsante ha `rounded-2xl`, e la regola dell'anello interno in `brand.css` esclude chi ha `rounded`; la card ritaglia e taglia l'anello esterno. WCAG 2.4.7 → `focus-visible:-outline-offset-2` sul pulsante al posto di `FOCUS`, oppure togliere `rounded-2xl` dal pulsante e anche le classi `FOCUS` che vincono sulla regola comune (screens/landing/Faq.tsx:42-50)
+
+## Medi
+- [media] impostazioni, 400 e 1280, due temi: sull'interruttore «Suoni» mouse e premuto disegnano un **riquadro grigio a spigoli vivi** di 48×44 dietro la pillola; il fuoco è un quadrato che tocca la pillola ai lati. L'interruttore sta in una card che ritaglia e non ha `rounded`, quindi la regola lo tratta come una riga → `rounded-full` al pulsante (screens/Impostazioni.tsx:38; stesso disegno in extra/progetto/comuni.tsx:33)
+- [media] landing, riquadro finale «Quanto sai davvero?», scuro, 400 e 1280: il pulsante bianco «Inizia il test di livello» **non reagisce** né al mouse né al tocco (255,255,255 in tutti e tre gli stati): in scuro il velo è bianco su bianco → velo scuro per questo pulsante, per esempio `[--velo-mouse:rgb(15_20_35/.06)] [--velo-giu:rgb(15_20_35/.14)]` (screens/landing/CtaFinale.tsx:25)
+- [media] Agorà, «Apri su Instagram», 400 e 1280, due temi: è il pulsante blu principale e non reagisce al mouse (0 pixel), gli altri blu sì (1,35:1). È un `<a>` e la regola vale solo per `button` e `summary`. Dal codice vale anche per il link di Segnala → aggiungere `a.bg-azione` alle regole di mouse e premuto (brand/brand.css:24-31; extra/progetto/Agora.tsx:21, extra/servizi/Segnala.tsx:50)
+- [media] landing, testi-link («Se non lo superi», «Inizia il test di livello» nella card azzurra, «Fonte e regole», «Preferisci esplorare?», «Come usiamo i tuoi dati», «Iscriviti senza fare il test»), 400 e 1280, due temi: mouse e premuto disegnano un **riquadro grigio a filo del testo** (0 px a sinistra), in più della sottolineatura o dell'attenuazione. SISTEMA.md dice che i testi-link si attenuano e basta. Hanno `rounded-xl` solo per l'anello, e la regola lo scambia per una forma → togliere `rounded-xl`, o spazio interno con margine negativo `-mx-3 px-3` come «Tutte le lezioni» in Home, che è ben fatto (landing/comune.tsx:97, SeNonSuperi.tsx:59, Hero.tsx:43, Perche.tsx:53, CtaFinale.tsx:32)
+- [media] cursore, computer, due temi: **54 pulsanti diversi su 116 mostrano la freccia, 62 la mano**. Freccia sul pulsante principale della landing, risposte del quiz, «Consegna», «Avanti», «Esci», filtri di Frasi e correzioni; mano su Home, Profilo, Esercizi. Dipende solo da chi ha `brand-premibile` → `button:not(:disabled), summary { cursor: pointer }` e `button:disabled { cursor: not-allowed }` in brand.css, che chiude anche lo spento (oggi `auto` o `not-allowed`)
+
+## Bassi
+- [bassa] «Esci» e «Cancella» rossi, due temi: il passaggio del mouse quasi non si vede (215,51,55 → 208,49,54, cioè 1,05:1; in scuro 1,03:1; i blu 1,35:1). La regola scritta per il rosso (nero 10 %) **non si applica mai**: quella generale è più specifica per via di `.rounded-2xl.overflow-hidden *` dentro `:is()`. Vale anche per il premuto di blu e rosso → `:where()` al posto di `:is()` nel secondo gruppo (brand.css:24-31)
+- [bassa] pulsante Profilo in alto, 400, due temi: premuto disegna una ciambella, perché il velo sta dietro al cerchio pieno di 36 px → velo sul cerchio interno, o cerchio di 44 px come «Impostazioni»
+- [bassa] Frasi, 400 e 1280, due temi: la card si attenua tutta (testo al 60 % quando è premuta) mentre le altre card hanno il velo; l'anello è a spigoli vivi e sporge dagli angoli tondi. Lo stesso attenuarsi c'è nelle righe di Progressi e in «Il prossimo badge» → `overflow-hidden` sulla card di Frasi: velo e anello interno arrivano da soli (extra/studio/Frasi.tsx)
+- [bassa] anello coperto dal blocco che segue: «Non verificata» in Modifica dati (il lato basso sparisce sotto il campo), «Vedi dettagli» nel Profilo, «Tutte le simulazioni» in Home a 1280 → `relative focus-visible:z-10`
+- [bassa] calendario dei progressi, 1280, due temi: col mouse cambia solo la cifra, poco, in una cella di 125 px → velo sul cerchio del giorno
+- [bassa] scuro, card premute: la tessera dell'icona (#2B2B2E) diventa più scura della card (#323234), al contrario che da ferma. Col mouse è a posto → tessere con bianco trasparente
+- [bassa] landing, logo nella barra: col mouse compare un riquadro grigio a filo del logo → nessun velo sul logo
+
+## A posto
+- **Nero e chiaro**: nessun grigio vecchio, nessun blu nei fondi, nessun riquadro più chiaro fuori posto. Card, linguette, fogli e finestre si staccano bene nei due temi.
+- **Contrasto del testo**: `difetti.json` vuoto a 400 e 1280. Landing a 400, 1024 e 1280 nei due temi con il testo misurato sui pixel della foto: nessun testo vero sotto soglia; il più basso è 4,84:1 (riga «Gratuita, senza password» a 1280 in chiaro). I valori bassi trovati sono i telefoni disegnati coperti l'uno dall'altro e testi dentro domande chiuse o ancora in dissolvenza.
+- **Esiti**: colore, icona e parola uguali in Home, Simulazioni, dettaglio, risultato, Progressi. Superata verde, Vicina alla soglia ambra con il righello, Sotto la soglia rosso con la croce.
+- **Tempo**: grigio; ambra sotto i 5 minuti in simulazione e nella sfida (visto a 1:39), ambra a 6 s in allenamento; rosso nell'ultimo minuto. Testo scuro sull'ambra, bianco sul rosso in chiaro. «Scaduto» leggibile.
+- **Disegni sul nero**: fogli grigi con filo, blu e ambra che reggono, nessun anello. Icone uguali per la stessa cosa.
+- **Stati ben fatti**: pulsanti blu, secondari, card, righe di lista, linguette, filtri, risposte, pulsanti tondi, calendari (fuoco e scelta), campi con errore; lo spento non cambia mai al passaggio del mouse. Anello del fuoco intero su tutto ciò che non è elencato sopra.
+
+## Stato
+- **Visto:** tutte le schermate a 400 nei due temi; a 1280 tutte nei due temi, ma in formato ridotto; landing intera a 400, 1024 e 1280 nei due temi; stati a 400 e 1280 nei due temi; dal vivo tempo, menu della landing, fogli (stima, sfide, data, badge, griglia delle domande, «Se non lo superi», link ricevuto), conferme di uscita e cancellazione, errore nel campo email, sfida scaduta.
+- **Confrontato** con il giro 5 e il registro: tolti la sigla del livello poco staccata in chiaro e i due grigi dei fogli scuri, lasciati apposta.
+- **Non visto:** NOI con classifica e Project ID con accesso (servono ATLAS); 360 e 768; passi della registrazione dopo l'email; rosso del tempo in simulazione e allenamento visto solo a colore in transizione (pieno nella sfida, stessa pillola); link di Segnala letto nel codice, non provato; premuto provato con il mouse, non con il tocco.

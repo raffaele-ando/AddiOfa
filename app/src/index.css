@@ -154,6 +154,7 @@
   :where(button, a, summary, select, [role='button'], [role='radio'], [role='tab'], [role='switch'], [role='checkbox'], [tabindex]):focus-visible {
     outline: 2px solid var(--color-azione);
     outline-offset: 2px;
+    position: relative; z-index: 10; /* l'anello sta sopra il blocco che segue */
   }
 }
 

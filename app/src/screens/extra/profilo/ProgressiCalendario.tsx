@@ -97,7 +97,7 @@ export default function ProgressiCalendario() {
             <button key={c.data} type="button" aria-pressed={scelto === c.data}
               aria-label={`${nomeGiorno(c.data)}${c.studiato ? ', hai studiato' : ''}${c.oggi ? ', oggi' : ''}${c.test ? ', data del test' : ''}`}
               onClick={() => { playTapSound(); setScelto(c.data); }}
-              className="relative grid h-11 place-items-center">
+              className="velo-dentro relative grid h-11 place-items-center">
               <span className={cn('w-10 h-10 rounded-full grid place-items-center text-s2 tabular-nums',
                 c.studiato ? 'bg-azione-tinta text-azione-testo font-bold' : c.futuro ? 'text-testo-tenue' : 'text-testo',
                 c.oggi && !c.studiato && 'border-2 border-testo-tenue font-bold',

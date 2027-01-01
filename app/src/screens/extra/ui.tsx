@@ -298,7 +298,7 @@ export function TestataScheda({ titolo, onProfilo, destra }: { titolo: string; o
         {destra && <span className="mr-2 lg:mr-0">{destra}</span>}
         {/* da 1024 px il profilo sta nella barra delle sezioni in alto */}
         <button type="button" onClick={() => { playTapSound(); onProfilo(); }} aria-label="Profilo"
-          className="brand-premibile -m-1 grid h-11 w-11 place-items-center rounded-full lg:hidden">
+          className="velo-dentro brand-premibile -m-1 grid h-11 w-11 place-items-center rounded-full lg:hidden">
           {/* area di tocco 44 px, cerchio disegnato 36 px */}
           <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="profilo" size={20} /></span>
         </button>

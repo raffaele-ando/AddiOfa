@@ -11,7 +11,7 @@ import { atlas, type MeRisposta } from '../../../lib/atlas';
 import { coda } from '../../../lib/progetto/coda';
 import { consensoAccettato, corpoIscrizione, creaProfilo, impostaProfilo, leggiProgetto, type Profilo } from '../../../lib/progetto/profilo';
 import { controllaDatiMinimi } from '../../../lib/progetto/validazione';
-import { esitoPercorso } from '../../../lib/progetto/percorso';
+import { CORSO_ALTRO_ID, esitoPercorso } from '../../../lib/progetto/percorso';
 import { fonteCorsi, riepilogoPercorso } from '../../../lib/progetto/percorsoDati';
 import { ECOSYSTEM } from '../../../config/ecosystem';
 
@@ -40,16 +40,22 @@ function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
   const [provato, setProvato] = useState(false);
   const [errore, setErrore] = useState<string | null>(null);
   const [cambiaPercorso, setCambiaPercorso] = useState(false);
+  const [corsoToccato, setCorsoToccato] = useState(false);
   const bloccata = !!remota; // iscrizione collegata
   const errori = controllaDatiMinimi({ nome: form.nome, email: form.email });
-  const corrente = riepilogoPercorso(profilo);
+  // il corso scelto qui, se è completo, vale anche dopo «Fatto» (prima andava perso); se è a metà, «Salva» lo dice invece di tenere il vecchio in silenzio
+  const completo = !!esitoPercorso(form.percorso, fonteCorsi) || (form.percorso.corso === CORSO_ALTRO_ID && !!form.percorso.anno);
+  const nuovoCorso = corsoToccato && completo ? campiPercorso(form.percorso) : null;
+  const corsoAMeta = cambiaPercorso && !nuovoCorso && Object.keys(form.percorso).length > 0;
+  const corrente = riepilogoPercorso((nuovoCorso as Profilo | null) ?? profilo);
   const salva = async () => {
     setErrore(null);
     // il messaggio dell'email sta in cima alla pagina: il fuoco ci porta chi ha toccato «Salva» in fondo
     if (!bloccata && (errori.nome || errori.email)) { setProvato(true); document.querySelector<HTMLInputElement>('input[type=email]')?.focus(); return; }
     if (!bloccata && !consensoAccettato(form.consensi)) { setErrore(SENZA_CONSENSO); return; }
+    if (corsoAMeta) { setErrore('Il corso di studi è a metà: completa le scelte o tocca «Tieni quello di prima».'); return; }
     const p = creaProfilo(
-      { email: bloccata ? profilo.email : form.email, nome: bloccata ? profilo.nome : nomeEffettivo(form) ?? '', ...(cambiaPercorso && esitoPercorso(form.percorso, fonteCorsi) ? campiPercorso(form.percorso) : { scuola: profilo.scuola, sede: profilo.sede, livello: profilo.livello, corso: profilo.corso, corsoId: profilo.corsoId, anno: profilo.anno }),
+      { email: bloccata ? profilo.email : form.email, nome: bloccata ? profilo.nome : nomeEffettivo(form) ?? '', ...(nuovoCorso ?? { scuola: profilo.scuola, sede: profilo.sede, livello: profilo.livello, corso: profilo.corso, corsoId: profilo.corsoId, anno: profilo.anno }),
         provenienza: form.provenienza, consensi: bloccata ? profilo.consensi : form.consensi, completato: true },
       Date.now(), profilo);
     if (!p) { setProvato(true); return; }
@@ -76,8 +82,11 @@ function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
         <section aria-labelledby="mod-percorso" className="flex flex-col gap-3">
           <h2 id="mod-percorso" className="text-s3 font-bold text-testo">Corso di studi</h2>
           {cambiaPercorso ? (
-            <PassoPercorso scelte={form.percorso} onChange={percorso => setForm(f => ({ ...f, percorso }))} onFine={() => undefined}
+            <>
+            <PassoPercorso scelte={form.percorso} onChange={percorso => { setErrore(null); setCorsoToccato(true); setForm(f => ({ ...f, percorso })); }} onFine={() => undefined}
               fine={<BottoneSecondario onClick={() => setCambiaPercorso(false)}>Fatto</BottoneSecondario>} />
+            {!nuovoCorso && corrente.length > 0 && <BottoneSecondario onClick={() => { setErrore(null); setCorsoToccato(false); setForm(f => ({ ...f, percorso: {} })); setCambiaPercorso(false); }}>Tieni quello di prima</BottoneSecondario>}
+            </>
           ) : (
             <>
               {corrente.length > 0 && (

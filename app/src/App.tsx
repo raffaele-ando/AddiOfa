@@ -153,11 +153,16 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
 
   useEffect(() => { coda.avvia(); }, []); // invio delle iscrizioni ad ATLAS, con nuovi tentativi
 
+  const sfidaFerma = () => {
+    if (extra.id !== 'sfida-gioco') return false;
+    return !window.dispatchEvent(new Event(EVENTO_INDIETRO, { cancelable: true }));
+  };
+
   // Tasto «indietro» di Android: torna alla schermata precedente; dalla Home (o dalla landing) esce dall'app.
   const indietroNativo = useRef<() => void>(() => {});
   indietroNativo.current = () => {
     const v = viewRef.current;
-    if (v === 'extra') { indietroExtra(); return; }
+    if (v === 'extra') { if (!sfidaFerma()) indietroExtra(); return; }
     if (v === 'menu' || v === 'landing') { void import('@capacitor/app').then(m => m.App.exitApp()); return; }
     if (pila.current.length > 0) indietro(); else setView('menu');
   };
@@ -188,6 +193,8 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
       window.dispatchEvent(new Event(EVENTO_INDIETRO));
       return;
     }
+    // una sfida in corso chiede conferma come la X: se la schermata ferma l'evento, si rimette la voce e si resta
+    if (v === 'extra' && sfidaFerma()) { window.history.pushState(null, '', ultimoUrl.current ?? window.location.href); return; }
     daPopstate.current = true;
     if (v === 'extra') indietroExtra();
     else if (pila.current.length > 0) indietro();

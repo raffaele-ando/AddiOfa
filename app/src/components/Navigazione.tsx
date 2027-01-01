@@ -38,7 +38,7 @@ export default function Navigazione({ attiva, onVai, onProfilo }: { attiva: Sche
       })}
       {onProfilo && (
         <button type="button" onClick={() => { playTapSound(); onProfilo(); }} aria-label="Profilo"
-          className="brand-premibile -mr-1 ml-auto hidden h-11 w-11 place-items-center rounded-full lg:grid">
+          className="velo-dentro brand-premibile -mr-1 ml-auto hidden h-11 w-11 place-items-center rounded-full lg:grid">
           <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="profilo" size={20} /></span>
         </button>
       )}

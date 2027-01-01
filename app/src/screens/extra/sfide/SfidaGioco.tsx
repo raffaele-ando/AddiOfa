@@ -2,6 +2,7 @@
 // Parametri: `tipo` ('giorno' | 'duello'), `seme`; per il duello anche `ruolo` ('sfidante' | 'sfidato'), `nome` e, per chi accetta, `codice`.
 // Le domande e le correzioni passano dal provider locale (le domande stanno nel sito, tutto gira nel browser).
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { EVENTO_INDIETRO } from '../../../lib/utils';
 import { AttesaDiscreta } from '../../../components/AttesaDiscreta';
 import { Icona } from '../../../brand/icone/Icona';
 import { Illustrazione } from '../../../brand/Illustrazione';
@@ -74,6 +75,13 @@ export default function SfidaGioco() {
   const [restano, setRestano] = useState(SECONDI_SFIDA);
   const [conferma, setConferma] = useState<null | 'esci' | 'consegna'>(null);
   const [info, setInfo] = useState(false);
+  // «indietro» del browser o di Android a sfida iniziata: stessa domanda della X, non si esce perdendo le risposte
+  useEffect(() => {
+    if (fase !== 'in-corso' || Object.keys(risposte).length === 0) return;
+    const f = (e: Event) => { e.preventDefault(); setConferma('esci'); };
+    window.addEventListener(EVENTO_INDIETRO, f);
+    return () => window.removeEventListener(EVENTO_INDIETRO, f);
+  }, [fase, risposte]);
 
   const vivo = useRef(true);
   const risposteRef = useRef<Record<string, number>>({});

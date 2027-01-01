@@ -36,7 +36,7 @@ const CHIAVI_DATI = ['ofa_polimi_app_state', 'addiofa_diagnostico_ultimo', 'addi
 function Interruttore({ acceso, onCambia, etichetta }: { acceso: boolean; onCambia: (v: boolean) => void; etichetta: string }) {
   return (
     <button type="button" role="switch" aria-checked={acceso} aria-label={etichetta} onClick={() => onCambia(!acceso)}
-      className="grid h-11 w-12 shrink-0 place-items-center">
+      className="grid h-11 w-12 shrink-0 place-items-center rounded-full">
       {/* area di tocco 51x44, interruttore disegnato 51x31 */}
       <span aria-hidden="true" className={cn('relative block h-7 w-12 rounded-full', acceso ? 'bg-azione' : 'bg-tacca ring-2 ring-inset ring-bordo-campo')}>
         <span className={cn('absolute top-0.5 h-6 w-6 rounded-full bg-superficie shadow-[0_1px_3px_rgba(0,0,0,0.25)]', acceso ? 'left-[22px] dark:bg-azione-su' : 'left-0.5 dark:bg-testo')} />

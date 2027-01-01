@@ -75,7 +75,7 @@ export default function Barra({ onStart }: { onStart(): void }) {
     <header ref={rif} className="sticky top-0 z-30 -mb-16 h-16">
       <div aria-hidden className={cn('absolute inset-0 border-b transition-colors duration-100', scorsa || aperto ? 'border-linea bg-fondo/96 backdrop-blur-md' : 'border-transparent bg-transparent')} />
       <Colonna className="relative flex h-16 items-center justify-between gap-3">
-        <button type="button" onClick={() => vai('home')} aria-label="AddiOFA, torna in cima" className={cn('flex h-11 shrink-0 items-center rounded-xl', FOCUS)}>
+        <button type="button" onClick={() => vai('home')} aria-label="AddiOFA, torna in cima" className={cn('testo-link flex h-11 shrink-0 items-center rounded-xl', FOCUS)}>
           {/* sotto i 380 px il marchio scende a 24 px (il minimo leggibile), così accanto c'è posto per «Inizia il test» e per il menu */}
           <span className="flex max-[379px]:hidden"><Marchio disposizione="orizzontale" altezza={28} /></span>
           <span className="hidden max-[379px]:flex"><Marchio disposizione="orizzontale" altezza={24} /></span>

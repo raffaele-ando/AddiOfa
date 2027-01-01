@@ -105,7 +105,7 @@ export default function Frasi() {
               const stato = statoFrase(f, stats);
               const inCorso = inLettura === f.id;
               return (
-                <li key={f.id} className="rounded-2xl border border-linea bg-superficie">
+                <li key={f.id} className="overflow-hidden rounded-2xl border border-linea bg-superficie">
                   <div className="flex items-stretch">
                     {disponibile && (
                       <button type="button" aria-label={inCorso ? `Ferma: ${f.en}` : `Ascolta: ${f.en}`} aria-pressed={inCorso}

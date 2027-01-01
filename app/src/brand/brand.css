@@ -12,25 +12,27 @@
 .brand-anim-gira { animation: brand-gira 1s linear infinite; }
 @keyframes brand-gira { to { transform: rotate(360deg); } }
 
-/* Stati di tutti i pulsanti, una regola sola (docs/design/SISTEMA.md). Mouse e premuto sono un velo sopra il colore che c'è: si vede su ogni fondo e non vira la tinta.
-   - pulsanti con angoli tondi, righe e schede dentro una card che ritaglia: velo;
-   - testi-link senza forma: si attenuano, perché il velo disegnerebbe un riquadro a spigoli vivi;
-   - pulsante blu: passa al suo blu più scuro (più chiaro nel tema scuro). */
-.brand-premibile { cursor: pointer; }
-.brand-premibile:disabled { cursor: not-allowed; }
+/* Stati di tutti i pulsanti, una regola sola (docs/design/SISTEMA.md). Tutto in :where(), quindi le regole hanno lo stesso peso e vince l'ultima:
+   1. velo per tutti; 2. testi-link (sottolineati, o senza angoli tondi fuori da una lista): si attenuano, niente riquadro; 3. pulsanti blu, rossi e bianchi. */
+:where(button, summary, [role="button"]):not(:disabled) { cursor: pointer; }
+:where(button, summary):disabled { cursor: not-allowed; }
 :root { --velo-mouse: rgb(15 20 35 / .035); --velo-giu: rgb(15 20 35 / .10); }
 .dark { --velo-mouse: rgb(255 255 255 / .035); --velo-giu: rgb(255 255 255 / .10); }
 @media (hover: hover) {
-  :is(button, summary):not(:disabled):is([class*="rounded"], .rounded-2xl.overflow-hidden *):hover { background-image: linear-gradient(var(--velo-mouse), var(--velo-mouse)); }
-  :is(button, summary):not(:disabled):not([class*="rounded"]):not(.rounded-2xl.overflow-hidden *):hover { opacity: .8; }
-  button.bg-azione:not(:disabled):hover { background-color: var(--color-azione-scuro); background-image: none; }
-  button.bg-errore:not(:disabled):hover { background-image: linear-gradient(rgb(0 0 0 / .10), rgb(0 0 0 / .10)); }
+  :where(button, summary, a.brand-premibile, a.bg-azione):not(:disabled):hover { background-image: linear-gradient(var(--velo-mouse), var(--velo-mouse)); }
+  :where(button, summary):where([class*="underline"], .testo-link, :not([class*="rounded"]):not(.rounded-2xl.overflow-hidden *)):not(:disabled):hover { background-image: none; opacity: .75; }
+  :where(button, a):where(.bg-azione):not(:disabled):hover { background-image: none; background-color: var(--color-azione-scuro); }
+  :where(button, a):where(.bg-errore, .bg-white):not(:disabled):hover { background-image: linear-gradient(rgb(0 0 0 / .10), rgb(0 0 0 / .10)); }
 }
-:is(button, summary):not(:disabled):is([class*="rounded"], .rounded-2xl.overflow-hidden *):active { background-image: linear-gradient(var(--velo-giu), var(--velo-giu)); }
-:is(button, summary):not(:disabled):not([class*="rounded"]):not(.rounded-2xl.overflow-hidden *):active { opacity: .6; }
-button.bg-azione:not(:disabled):active, button.bg-errore:not(:disabled):active { background-image: linear-gradient(rgb(0 0 0 / .16), rgb(0 0 0 / .16)); }
+:where(button, summary, a.brand-premibile, a.bg-azione):not(:disabled):active { background-image: linear-gradient(var(--velo-giu), var(--velo-giu)); }
+:where(button, summary):where([class*="underline"], .testo-link, :not([class*="rounded"]):not(.rounded-2xl.overflow-hidden *)):not(:disabled):active { background-image: none; opacity: .55; }
+:where(button, a):where(.bg-azione, .bg-errore, .bg-white):not(:disabled):active { background-image: linear-gradient(rgb(0 0 0 / .18), rgb(0 0 0 / .18)); }
+/* la forma visibile è un cerchio dentro un'area di tocco più grande: il velo va sul cerchio */
+.velo-dentro:is(:hover, :active) { background-image: none !important; opacity: 1 !important; }
+@media (hover: hover) { .velo-dentro:hover > span:first-child { background-image: linear-gradient(var(--velo-mouse), var(--velo-mouse)); box-shadow: inset 0 0 0 1px var(--color-tacca); } }
+.velo-dentro:active > span:first-child { background-image: linear-gradient(var(--velo-giu), var(--velo-giu)); }
 /* fuoco da tastiera: dentro una card che ritaglia l'anello sta all'interno, altrimenti verrebbe tagliato via */
-.rounded-2xl.overflow-hidden :is(button, summary, a, [role="button"]):not(.bg-azione):not([class*="rounded"]):focus-visible { outline: 2px solid var(--color-azione); outline-offset: -2px; }
+.rounded-2xl.overflow-hidden :where(button, summary, a, [role="button"]):where(:not(.bg-azione, .bg-white)):focus-visible { outline: 2px solid var(--color-azione); outline-offset: -2px; }
 
 /* Illustrazioni a due varianti: si renderizzano entrambe e il tema (classe .dark su un antenato) ne mostra una sola. */
 .brand-ill-scura { display: none; }

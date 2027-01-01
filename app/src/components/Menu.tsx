@@ -119,7 +119,7 @@ export default function Menu({ appState, onStartSmart, onOpenTheory, onOpenTheor
             <Marchio disposizione="orizzontale" altezza={28} />
             {onOpenImpostazioni && (
               <button type="button" onClick={() => { playTapSound(); onOpenImpostazioni(); }} aria-label="Profilo"
-                className="brand-premibile -m-1 grid h-11 w-11 place-items-center rounded-full">
+                className="velo-dentro brand-premibile -m-1 grid h-11 w-11 place-items-center rounded-full">
                 {/* area di tocco 44 px, cerchio disegnato 36 px */}
                 <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="profilo" size={20} /></span>
               </button>

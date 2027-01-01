@@ -12,6 +12,7 @@ import ConfirmDialog from './ConfirmDialog';
 import { IllustrazioneAnimata } from '../brand/IllustrazioneAnimata';
 import { Illustrazione } from '../brand/Illustrazione';
 import { Bottone, OpzioneRisposta, StatoVuoto, TestoDomanda, tipografiche, type StatoOpzione } from '../screens/extra/studio/comune';
+import { indiceDiRipresa } from '../lib/studio/ripresa';
 import { nomeArgomento } from '../lib/studio/nomiArgomenti';
 
 interface LearnModeProps {
@@ -144,7 +145,9 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
         setEsiti(salvato.esiti);
         imparatePrima.current = salvato.imparatePrima;
         inizioRef.current = salvato.inizio;
-        setCurrentIndex(Math.max(0, Math.min(ripresi.length - 1, salvato.indice)));
+        const da = indiceDiRipresa(ripresi.map(x => x.q.id), salvato.esiti.map(e => e.id), salvato.indice);
+        if (da >= ripresi.length) setSecondiSessione(Math.max(1, Math.round((Date.now() - salvato.inizio) / 1000)));
+        setCurrentIndex(da);
         setLoadState('ready');
       }).catch(() => { if (alive) setLoadState('error'); });
       return () => { alive = false; };
