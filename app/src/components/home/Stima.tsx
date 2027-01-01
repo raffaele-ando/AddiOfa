@@ -23,7 +23,7 @@ const FASCIA: Record<ChiaveBanner, { icona: NomeIcona; fondo: string; glifo: str
   nuovo: { icona: 'stato-nuovo', fondo: 'bg-superficie', glifo: 'bg-azione text-azione-su' },
   partenza: { icona: 'stato-da-ripassare', fondo: 'bg-superficie', glifo: 'bg-basso-pieno text-basso-su' },
   margine: { icona: 'stato-da-ripassare', fondo: 'bg-superficie', glifo: 'bg-basso-pieno text-basso-su' },
-  soglia: { icona: 'progressi', fondo: 'bg-superficie', glifo: 'bg-medio-pieno text-medio-su' },
+  soglia: { icona: 'soglia', fondo: 'bg-superficie', glifo: 'bg-medio-pieno text-medio-su' },
   strada: { icona: 'stato-ok', fondo: 'bg-superficie', glifo: 'bg-alto-pieno text-alto-su' },
 };
 

@@ -84,7 +84,7 @@ export default function FoglioStima({ aperto, onChiudi, tipo, risposte = DIAGNOS
 
         <div className="overflow-y-auto px-4 pb-2 scrollbar-hide">
           {/* Come nel concept 25: la domanda in un riquadro tinto, poi una riga per voce (icona, titolo, una frase breve). */}
-          <div className="flex items-start gap-3 rounded-2xl bg-azione-tinta p-4">
+          <div className="flex items-start gap-3 rounded-2xl bg-superficie-2 p-4">
             <p className="text-s2 font-semibold text-testo">
               Se facessi oggi un test da {REAL_TEST_QUESTIONS} domande, quanto è probabile azzeccarne almeno {REAL_TEST_PASS_MARK}?
             </p>

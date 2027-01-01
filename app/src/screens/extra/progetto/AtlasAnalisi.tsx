@@ -158,7 +158,7 @@ export default function AtlasAnalisi() {
         <>
           {deboli.length > 0 ? (
             <>
-              <Carta tono="azione" className="mt-4">
+              <Carta className="mt-4">
                 <p data-testo-ok className="text-s2 font-semibold text-testo">
                   {deboli[0].percento !== null
                     ? `Il punto più debole è ${deboli[0].nome}.`

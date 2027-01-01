@@ -102,7 +102,7 @@ export default function Profilo() {
           {[
             { v: n.probabilitaTesto ?? '–', e: 'probabilità' },
             { v: String(n.imparate), e: 'domande imparate' },
-            { v: n.migliorSimulazione !== null ? `${n.migliorSimulazione}/${DOMANDE_TEST}` : '–', e: 'miglior prova' },
+            { v: n.migliorSimulazione !== null ? `${n.migliorSimulazione}/${DOMANDE_TEST}` : '–', e: 'miglior simulazione' },
             { v: `${ottenuti}/${badge.length}`, e: 'badge' },
           ].map(x => (
             <div key={x.e} className="min-w-0 flex-1 px-1 text-center">

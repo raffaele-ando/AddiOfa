@@ -30,7 +30,7 @@ export default function RiepilogoEsito({ giuste, totale, soglia, superata, vuote
         <RigaTempo secondi={secondi} minuti={minuti} scaduto={scaduto} />
       </div>
       {vuote !== null && vuote > 0 && (
-        <p data-testo-ok role="note" className="mt-3 rounded-xl bg-medio-tinta px-3 py-2 text-s1 font-semibold text-medio-testo">
+        <p data-testo-ok role="note" className="mt-3 rounded-xl bg-superficie-2 px-3 py-2 text-s1 font-semibold text-testo">
           {vuote === 1 ? '1 domanda senza risposta. Conta come errore.' : `${vuote} domande senza risposta. Contano come errori.`}
         </p>
       )}

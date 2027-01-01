@@ -112,7 +112,7 @@ export default function SfidaRisultato() {
             <div className="min-w-0 flex-1" role="status" aria-label={`${voce.corrette} su ${voce.totale}, tempo ${tempoBreve(voce.secondi)} su ${tempoBreve(SECONDI_SFIDA)}`}>
               {duello && <p aria-hidden className="text-s1 font-semibold text-testo-tenue">Il tuo risultato</p>}
               <p aria-hidden className="text-s5 font-extrabold tabular-nums text-testo">{voce.corrette}<span className="text-s3 font-bold text-testo-tenue">/{voce.totale}</span></p>
-              <p aria-hidden className="mt-1 text-s2 font-semibold text-testo-tenue"><Tempo secondi={voce.secondi} /> / {tempoBreve(SECONDI_SFIDA)}</p>
+              <p aria-hidden className="mt-1 text-s2 font-semibold text-testo-tenue"><Tempo secondi={voce.secondi} /> / {tempoBreve(SECONDI_SFIDA)}{voce.secondi >= SECONDI_SFIDA && <span className="ml-2 rounded-full bg-basso-tinta px-2 py-0.5 text-s1 font-bold text-basso-testo">Scaduto</span>}</p>
             </div>
             {duello ? <Illustrazione nome="attesa-caricamento" lato={96} /> : <Illustrazione nome={tonoGiorno === 'alto' ? 'celebrazione-fiocco' : 'obiettivo'} lato={96} />}
           </Carta>

@@ -21,3 +21,6 @@ Il giro 2 è stato interrotto dal cambio di colori (scelta dell'utente: palette 
 - *Badge 7, 14 e 31 giorni con tre calendari simili*: il kit di icone non ha un calendario con il numero; il numero è scritto sotto.
 - *Barra della probabilità blu in Profilo e Obiettivi*: lì è avanzamento verso l'obiettivo, non un esito.
 - *Pillola del livello poco staccata dal fondo in chiaro*, *peso ottico di `progressi-statistiche`*, *prospettiva di `studio-inglese`*, *filo di luce del tocco in scuro*, *spazi interni della landing a 768 e 1280*, *etichette estreme di «Andamento»*, *ordine unità/verdetto nel misuratore*: rifiniture, non cambiano la lettura.
+
+## Giro 4
+0 alti, 13 medi (7 griglia, 5 colore, 1 illustrazioni), tutti corretti; dei 27 bassi circa 20 corretti. Durante il giro l'utente ha scelto il nero al posto del grigio nel tema scuro. Bassi lasciati: larghezza della domanda nel test di livello (640 contro 608 a schermo largo), menu della landing a 768, date su due righe nel foglio «Se non lo superi», parole sole a fine riga nella landing a 768, disegno senza parole nella lezione imparata.

@@ -101,7 +101,7 @@ export function Avatar({ nome, grande, io }: { nome: string; grande?: boolean; i
 
 /** Tempo con l'orologio, neutro: il colore è dei risultati. */
 export function Tempo({ secondi, className }: { secondi: number; className?: string }) {
-  return <span className={cn('inline-flex items-center gap-1 tabular-nums', className)} aria-label={`Tempo ${tempoBreve(secondi)}`}><Icona nome="tempo" size={16} className="text-testo-tenue" />{tempoBreve(secondi)}</span>;
+  return <span className={cn('inline-flex items-center gap-1 align-bottom tabular-nums', className)} aria-label={`Tempo ${tempoBreve(secondi)}`}><Icona nome="tempo" size={16} className="text-testo-tenue" />{tempoBreve(secondi)}</span>;
 }
 
 function Colonna({ nome, r, io, vince }: { nome: string; r: Risultato; io?: boolean; vince: boolean }) {

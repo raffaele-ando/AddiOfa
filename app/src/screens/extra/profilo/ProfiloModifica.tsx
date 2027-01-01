@@ -30,6 +30,8 @@ export default function ProfiloModifica() {
     onSalva={p => { if (fatto.current) return; fatto.current = true; aggiorna(s => impostaProfilo(s, p)); indietro(); }} />;
 }
 
+const SENZA_CONSENSO = 'Per salvare serve accettare termini e privacy.';
+
 /** Modifica dei dati della registrazione. Se l'iscrizione è collegata a un Project ID, dal modulo pubblico non si cambia più: restano percorso di studi e provenienza (via account). */
 function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
   profilo: Profilo; remota: MeRisposta['signup']; acc: ReturnType<typeof useAccesso>; onAnnulla: () => void; onSalva: (p: Profilo) => void; apriLegale: (s: 'privacy') => void;
@@ -42,8 +44,10 @@ function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
   const errori = controllaDatiMinimi({ nome: form.nome, email: form.email });
   const corrente = riepilogoPercorso(profilo);
   const salva = async () => {
-    if (!bloccata && !consensoAccettato(form.consensi)) { setErrore('Per salvare serve accettare termini e privacy.'); return; }
-    if (!bloccata && (errori.nome || errori.email)) { setProvato(true); return; }
+    setErrore(null);
+    // il messaggio dell'email sta in cima alla pagina: il fuoco ci porta chi ha toccato «Salva» in fondo
+    if (!bloccata && (errori.nome || errori.email)) { setProvato(true); document.querySelector<HTMLInputElement>('input[type=email]')?.focus(); return; }
+    if (!bloccata && !consensoAccettato(form.consensi)) { setErrore(SENZA_CONSENSO); return; }
     const p = creaProfilo(
       { email: bloccata ? profilo.email : form.email, nome: bloccata ? profilo.nome : nomeEffettivo(form) ?? '', ...(cambiaPercorso && esitoPercorso(form.percorso, fonteCorsi) ? campiPercorso(form.percorso) : { scuola: profilo.scuola, sede: profilo.sede, livello: profilo.livello, corso: profilo.corso, corsoId: profilo.corsoId, anno: profilo.anno }),
         provenienza: form.provenienza, consensi: bloccata ? profilo.consensi : form.consensi, completato: true },
@@ -91,7 +95,7 @@ function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
           <ScelteProvenienza valore={form.provenienza} onChange={id => setForm({ ...form, provenienza: form.provenienza === id ? '' : id })} />
         </section>
 
-        {!bloccata && <CampiConsensi consensi={form.consensi} onChange={c => setForm({ ...form, consensi: c })} onOpenLegal={() => apriLegale('privacy')} />}
+        {!bloccata && <CampiConsensi consensi={form.consensi} errata={errore === SENZA_CONSENSO} onChange={c => { setErrore(null); setForm({ ...form, consensi: c }); }} onOpenLegal={() => apriLegale('privacy')} />}
         {(errore || acc.errore) && <ErroreRiga testo={errore ?? acc.errore ?? ''} />}
         <div className="flex flex-col gap-3">
           <BottoneAzione onClick={salva} disabled={acc.occupato}>Salva</BottoneAzione>

@@ -78,7 +78,7 @@ const GUADAGNI: { icona: NomeIcona; testo: string }[] = [
 // La soglia (25 su 30) è alta: la fascia 'basso' comprende anche chi ha risposto bene a 8 domande su 10, e il testo lo dice.
 const MESSAGGI: Record<Livello, { titolo: string; testo: string; icona: NomeIcona }> = {
   alto: { titolo: 'Hai buone basi', icona: 'stato-ok', testo: 'Con queste risposte la stima è favorevole. Con dieci domande è larga: una simulazione da 30 la conferma o la corregge.' },
-  medio: { titolo: 'Sei vicino alla soglia', icona: 'stato-attenzione', testo: 'Oggi potrebbe andare in un modo o nell\'altro. Con dieci domande la stima è larga: ripassa gli errori e prova una simulazione.' },
+  medio: { titolo: 'Sei vicino alla soglia', icona: 'soglia', testo: 'Oggi potrebbe andare in un modo o nell\'altro. Con dieci domande la stima è larga: ripassa gli errori e prova una simulazione.' },
   basso: { titolo: 'Si parte da qui', icona: 'stato-da-ripassare', testo: `Servono ${REAL_TEST_PASS_MARK} risposte esatte su ${REAL_TEST_QUESTIONS}: con dieci domande la stima parte bassa anche andando bene. Non è un giudizio su di te.` },
 };
 // La probabilità (arco) è un numero solo, intero, mai «0 %» né «100 %» (formatProbabilita) e sempre con la sua didascalia; per area o livello,
@@ -306,7 +306,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
             <div aria-hidden="true" className="mt-1 flex justify-between text-s1 tabular-nums text-testo-tenue"><span>0</span><span>10</span><span>20</span><span>30</span></div>
           </div>
           <div className="flex items-start gap-3 border-t border-linea pt-3">
-            <Icona nome={msg.icona} size={24} className={`mt-0.5 ${TESTO_FASCIA[livello]}`} />
+            <Icona nome={msg.icona} size={24} className={`mt-0.5 ${livello === 'medio' ? 'text-medio-barra' : TESTO_FASCIA[livello]}`} />
             <div className="min-w-0">
               <h3 data-testo-ok className="text-s3 font-semibold text-testo">{msg.titolo}</h3>
               <p data-testo-ok className="mt-1 text-s2 leading-6 text-testo-tenue">{msg.testo}</p>
@@ -315,8 +315,8 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
         </section>
 
         {/* 3. Da dove cominciare */}
-        <section aria-label="Da dove cominciare" className="flex flex-col gap-2">
-          <h3 data-testo-ok className="text-s3 font-semibold text-testo">Da dove cominciare</h3>
+        <section aria-label="Da dove cominciare" className="mt-4 flex flex-col gap-3">
+          <h3 data-testo-ok className="text-s3 font-bold text-testo">Da dove cominciare</h3>
           {argomenti.length > 0 && <p data-testo-ok className="-mt-1 text-s1 text-testo-tenue">Tocca un argomento per aprire la sua lezione. Li ritrovi anche nella Home.</p>}
           {argomenti.length > 0 ? (
             <>
@@ -344,8 +344,8 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
               </ul>
               {argomenti.length > 3 && !tuttiArgomenti && (
                 <button type="button" onClick={() => setTuttiArgomenti(true)}
-                  className="inline-flex min-h-11 items-center self-start text-s2 font-semibold text-azione-testo underline underline-offset-2">
-                  {argomenti.length - 3 === 1 ? 'Mostra un altro argomento' : `Mostra gli altri ${argomenti.length - 3} argomenti`}
+                  className="brand-premibile inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl text-s2 font-bold text-azione-testo">
+                  <Icona nome="espandi" size={20} />{argomenti.length - 3 === 1 ? 'Mostra un altro argomento' : `Mostra gli altri ${argomenti.length - 3} argomenti`}
                 </button>
               )}
             </>

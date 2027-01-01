@@ -84,7 +84,7 @@ export default function CampoData({ valore, onCambia, anni, className }: { valor
                 aria-label={`${maiuscola(dataLunga(d))}${c.oggi ? ', oggi' : ''}`} aria-pressed={sel}
                 className={cn('grid h-11 place-items-center rounded-xl text-s2 tabular-nums transition-colors duration-100',
                   sel ? 'bg-azione font-bold text-azione-su' : c.delMese ? 'font-semibold text-testo hover:bg-linea' : 'text-testo-tenue hover:bg-linea',
-                  c.oggi && !sel && 'ring-2 ring-inset ring-azione/50')}>
+                  c.oggi && !sel && 'ring-2 ring-inset ring-azione')}>
                 {c.giorno}
               </button>
             );

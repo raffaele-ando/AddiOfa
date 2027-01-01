@@ -349,15 +349,15 @@ export function ScelteProvenienza({ valore, onChange }: { valore: string; onChan
 // Consensi
 
 /** Una casella di consenso: una vera casella quadrata (le scelte sono indipendenti), spenta finché l'utente non la tocca. */
-export function CasellaConsenso({ spuntata, onChange, titolo, testo }: { spuntata: boolean; onChange: (v: boolean) => void; titolo: string; testo: string }) {
+export function CasellaConsenso({ spuntata, onChange, titolo, testo, errata }: { errata?: boolean; spuntata: boolean; onChange: (v: boolean) => void; titolo: string; testo: string }) {
   const id = useId();
   return (
     <button type="button" role="checkbox" aria-checked={spuntata} aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`}
       onClick={() => { playTapSound(); onChange(!spuntata); }}
       className={cn('brand-premibile flex w-full min-h-16 items-start gap-4 rounded-2xl border p-4 text-left transition-colors duration-100',
-        spuntata ? 'border-azione ring-1 ring-azione bg-azione-tinta' : 'border-tacca bg-superficie')}>
+        spuntata ? 'border-azione ring-1 ring-azione bg-azione-tinta' : errata ? 'border-errore bg-superficie' : 'border-tacca bg-superficie')}>
       <span aria-hidden="true" className={cn('mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 transition-colors duration-100',
-        spuntata ? 'border-azione bg-azione text-azione-su' : 'border-bordo-campo bg-superficie')}>
+        spuntata ? 'border-azione bg-azione text-azione-su' : errata ? 'border-errore bg-superficie' : 'border-bordo-campo bg-superficie')}>
         {spuntata && (
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.6 12.8 4.6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
         )}
@@ -379,11 +379,11 @@ export const CONSENSO_UNICO = {
 /**
  * Il consenso unico (casella obbligatoria, spenta) e, sotto, l'informativa breve con «Informativa completa» in un foglio.
  */
-export function CampiConsensi({ consensi, onChange, onOpenLegal }: { consensi: Consensi; onChange: (c: Consensi) => void; onOpenLegal?: (s: LegalSection) => void }) {
+export function CampiConsensi({ consensi, onChange, onOpenLegal, errata }: { errata?: boolean; consensi: Consensi; onChange: (c: Consensi) => void; onOpenLegal?: (s: LegalSection) => void }) {
   return (
     <div className="flex flex-col gap-3">
       <div role="group" aria-label="Consenso obbligatorio" className="flex flex-col gap-3">
-        <CasellaConsenso spuntata={consensoAccettato(consensi)} titolo={CONSENSO_UNICO.titolo} testo={CONSENSO_UNICO.testo} onChange={v => onChange(consensoTutto(v))} />
+        <CasellaConsenso errata={errata} spuntata={consensoAccettato(consensi)} titolo={CONSENSO_UNICO.titolo} testo={CONSENSO_UNICO.testo} onChange={v => onChange(consensoTutto(v))} />
       </div>
       <div className="flex flex-col items-start gap-1">
         <p data-testo-ok className="text-s1 text-testo-tenue">Nome, email, corso e provenienza servono a creare la tua iscrizione.</p>
