@@ -111,7 +111,7 @@ export default function ProgressiCalendario() {
             </button>
           ) : <span key={c.data} aria-hidden="true" />)}
         </div>
-        <p className="mt-3 flex items-center gap-2 text-s1 font-semibold text-testo-tenue"><span aria-hidden="true" className="h-1 w-1 rounded-full bg-azione" />Giorno di studio</p>
+        <p className="mt-3 flex items-center gap-2 px-2 text-s1 font-semibold text-testo-tenue"><span aria-hidden="true" className="h-1 w-1 rounded-full bg-azione" />Giorno di studio</p>
       </Carta>
 
       <Carta>

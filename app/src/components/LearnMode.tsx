@@ -754,7 +754,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
               </div>
               <div className="mt-3 relative h-3 rounded-full bg-tacca overflow-hidden" role="presentation">
                 <div className="absolute inset-y-0 left-0 rounded-full bg-azione" style={{ width: `${pc(dopo)}%` }} />
-                <div className="absolute inset-y-0 w-0.5 bg-testo" style={{ left: `${pc(prima)}%` }} aria-hidden />
+                {prima > 0 && <div className="absolute inset-y-0 w-0.5 bg-testo" style={{ left: `${pc(prima)}%` }} aria-hidden />}
               </div>
             </section>
           )}
@@ -782,8 +782,8 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
         </div>
       </div>
 
-      <div className="shrink-0 border-t border-linea bg-fondo p-3 sm:p-4">
-        <div className="contenuto-stretto flex flex-col gap-2">
+      <div className="shrink-0 border-t border-linea bg-fondo py-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+        <div className="contenuto-stretto flex flex-col gap-2 px-4">
           <button type="button" onClick={() => { playTapSound(); onContinua(); }}
             className="w-full inline-flex h-12 items-center justify-center gap-3 bg-azione hover:bg-azione-scuro text-azione-su rounded-xl px-4 font-bold text-s2 transition-colors duration-100">
             <Icona nome="studia" size={20} />Altre {QUANTE} domande

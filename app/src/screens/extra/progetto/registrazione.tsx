@@ -220,7 +220,7 @@ export function ElencoCorsi({ scelte, onScelto, fonte = fonteCorsi, className }:
   return (
     <div className={cn('flex flex-col gap-3', className)}>
       {conRicerca && (
-        <div className="sticky top-0 z-10 -mx-1 bg-superficie px-1 pb-1">
+        <div className="sticky top-0 z-10 -mx-1 bg-fondo px-1 pb-1">
           <div className="flex items-center gap-2 rounded-xl border border-bordo-campo bg-superficie px-4 min-h-12 campo">
             <Icona nome="cerca" size={20} className="shrink-0 text-testo-tenue" />
             <input type="search" value={ricerca} onChange={ev => setRicerca(ev.target.value)} placeholder="Cerca il tuo corso" aria-label="Cerca il tuo corso" autoComplete="off" maxLength={60}

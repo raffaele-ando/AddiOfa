@@ -4,6 +4,12 @@ Build 4187, ripresa il 01/01 sulla 4188 (catture g5). **In corso.**
 
 Conteggio provvisorio: 0 alti, 0 medi, 4 bassi, tutti da riverificare (visti una volta, su immagine o nel codice).
 
+## Medi (ripresa, build 4188; ognuno verificato a schermo e nel codice)
+- [media] profilo-modifica, 400 e 1280, due temi: dopo «Salva» senza consenso, l'avviso rosso «Per salvare serve accettare termini e privacy.» resta anche a casella spuntata, e resta pure quando il vero errore è l'email → azzerare `errore` quando cambia il consenso e all'inizio di `salva` (screens/extra/profilo/ProfiloModifica.tsx:51)
+- [media] profilo-modifica-400, due temi: con l'email errata «Salva» non mostra niente: il messaggio compare 95 px sopra il bordo dello schermo → portare il fuoco sul campo, come fa già la registrazione (ProfiloModifica.tsx:52; modello in components/Onboarding.tsx, `continuaEmail`)
+- [media] simulazione-risultato-400, due temi (nata dalla correzione «Vuote» → «Senza risposta»): la parola va a capo in due righe dentro la pillola da 44 px, staccata da icona e numero; le altre tre stanno su una riga → `whitespace-nowrap` e meno margine, `px-2 gap-1` sotto i 640 px (components/esito/CorrezioniComplete.tsx:88)
+- [media] tutta l'app-1280-chiaro: al passaggio del mouse le card e le righe bianche non cambiano (#FFFFFF → #FFFFFF: `brightness(1.04)` sul bianco non ha effetto), mentre risposte, filtri delle frasi e scelte passano a `linea` o `superficie-2`; inoltre le tinte azzurre virano al ciano (#E3EDFF → #ECF6FF) → al passaggio scurire in chiaro, per esempio `brightness(.97)`, schiarire solo in scuro (brand/brand.css:16)
+
 ## Bassi, da riverificare
 - [bassa] simulazione-risultato-400, due temi: la stessa cosa è «Senza risposta» nella tessera e «Vuote» nel filtro → una parola sola (components/esito/CorrezioniComplete.tsx, FILTRI)
 - [bassa] fascia media, solo da codice: tre icone per lo stesso esito, `progressi` in Home, `stato-attenzione` nel test di livello, righello nelle simulazioni; le parole invece coincidono («vicino alla soglia») → una sola icona (components/home/Stima.tsx FASCIA, components/Onboarding.tsx MESSAGGI)

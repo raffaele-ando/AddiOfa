@@ -36,7 +36,7 @@ const COLORE_CANALE: Record<string, string> = {
 };
 const NEUTRO = 'bg-azione-tinta text-azione-testo dark:bg-superficie-2';
 
-export function OpzioniCondivisione({ testo, url, mostraAnteprima = true }: { testo: string; url: string; mostraAnteprima?: boolean }) {
+export function OpzioniCondivisione({ testo, url, mostraAnteprima = true, inFoglio }: { testo: string; url: string; mostraAnteprima?: boolean; /** nel foglio il pulsante è largo quanto il campo */ inFoglio?: boolean }) {
   const [stato, setStato] = useState<string | null>(null);
   const campo = useRef<HTMLInputElement>(null);
   const puoCondividere = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
@@ -87,7 +87,7 @@ export function OpzioniCondivisione({ testo, url, mostraAnteprima = true }: { te
         <input id="condividi-link" ref={campo} readOnly value={url} onFocus={e => e.currentTarget.select()}
           className="h-12 min-w-0 rounded-xl border border-bordo-campo bg-superficie px-4 text-s1 font-semibold text-testo" />
         <button type="button" onClick={() => { playTapSound(); void copia(); }}
-          className="brand-premibile flex min-h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su">
+          className={cn('brand-premibile flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su', !inFoglio && 'sm:max-w-[360px]')}>
           <Icona nome="copia" size={20} />Copia il link
         </button>
         <p role="status" className="min-h-4 text-s1 font-bold text-alto-testo">{stato}</p>
@@ -107,13 +107,13 @@ export default function FoglioCondividi({ aperto, onChiudi, testo, url, titolo =
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onChiudi}>
       <div role="dialog" aria-modal="true" aria-labelledby="foglio-condividi-titolo" onClick={e => e.stopPropagation()}
         onKeyDown={e => { if (e.key === 'Escape') onChiudi(); }}
-        className="w-full max-w-[440px] max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-superficie border border-linea p-4 shadow-xl dark:shadow-none">
+        className="w-full max-w-[480px] max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-superficie border border-linea p-4 sm:p-6 shadow-xl dark:shadow-none">
         <div className="flex items-center justify-between gap-3 mb-4">
           <h2 id="foglio-condividi-titolo" className="text-s3 font-extrabold text-testo">{titolo}</h2>
           <button ref={chiudi} type="button" onClick={() => { playTapSound(); onChiudi(); }} aria-label="Chiudi"
-            className="brand-premibile -mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo"><Icona nome="chiudi" size={20} /></button>
+            className="brand-premibile grid h-11 w-11 shrink-0 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="chiudi" size={20} /></button>
         </div>
-        <OpzioniCondivisione testo={testo} url={url} />
+        <OpzioniCondivisione testo={testo} url={url} inFoglio />
       </div>
     </div>
   );

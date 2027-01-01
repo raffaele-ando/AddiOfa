@@ -146,11 +146,11 @@ export function InfoFoglio({ titolo, etichetta = 'Informazioni', children, class
     <>
       {bottone ? bottone(() => setAperto(true)) : <PulsanteInfo onClick={() => setAperto(true)} etichetta={etichetta} className={className} />}
       {aperto && createPortal(
-        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60" onClick={e => { if (e.target === e.currentTarget) setAperto(false); }}>
-          <div ref={foglio} role="dialog" aria-modal="true" aria-label={titolo} className="max-h-[80%] w-full max-w-xl overflow-y-auto rounded-t-2xl bg-superficie p-6 pb-8 text-testo shadow-xl dark:shadow-none">
+        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 sm:items-center sm:p-6" onClick={e => { if (e.target === e.currentTarget) setAperto(false); }}>
+          <div ref={foglio} role="dialog" aria-modal="true" aria-label={titolo} className="max-h-[80%] w-full max-w-[480px] overflow-y-auto rounded-t-2xl bg-superficie p-4 pb-8 sm:rounded-2xl sm:p-6 text-testo shadow-xl dark:shadow-none">
             <div className="mb-3 flex items-center justify-between gap-3">
               <h2 className="text-s3 font-extrabold">{titolo}</h2>
-              <button type="button" onClick={() => setAperto(false)} aria-label="Chiudi" className="brand-premibile grid h-11 w-11 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="chiudi" size={20} /></button>
+              <button type="button" onClick={() => setAperto(false)} aria-label="Chiudi" className="brand-premibile grid h-11 w-11 shrink-0 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="chiudi" size={20} /></button>
             </div>
             <div className="text-s2 text-testo">{children}</div>
           </div>

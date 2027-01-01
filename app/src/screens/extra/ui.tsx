@@ -335,7 +335,7 @@ export function FoglioInfo({ aperto, onChiudi, titolo, children }: { aperto: boo
       <div ref={foglio} role="dialog" aria-modal="true" aria-label={titolo} className="max-h-[80%] w-full max-w-[480px] overflow-y-auto rounded-t-2xl border-t border-linea bg-superficie p-4 pb-8 text-testo sm:rounded-2xl sm:border sm:p-6 shadow-xl dark:shadow-none">
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="text-s3 font-bold">{titolo}</h2>
-          <button type="button" onClick={onChiudi} aria-label="Chiudi" className="brand-premibile grid h-11 w-11 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="chiudi" size={20} /></button>
+          <button type="button" onClick={onChiudi} aria-label="Chiudi" className="brand-premibile grid h-11 w-11 shrink-0 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="chiudi" size={20} /></button>
         </div>
         <div className="text-s2 leading-6 text-testo">{children}</div>
       </div>

@@ -106,9 +106,9 @@ export default function SfidaRisultato() {
     <div className="relative h-full">
       <Pagina titolo={voce.tipo === 'giorno' ? 'Sfida del giorno' : 'Duello'} onBack={indietro} destra={<PulsanteInfo onClick={() => setInfo(true)} etichetta="Regole" />}>
         {haEsito ? (
-          <PannelloEsito className="mt-6" esito={esito} nomeMio={nomeMio} io={mio} nomeAltro={avv.nome} altro={avv} />
+          <PannelloEsito className="mt-4" esito={esito} nomeMio={nomeMio} io={mio} nomeAltro={avv.nome} altro={avv} />
         ) : (
-          <Carta tono={duello ? 'medio' : tonoGiorno} className="mt-6 flex items-center gap-4">
+          <Carta tono={duello ? 'medio' : tonoGiorno} className="mt-4 flex items-center gap-4">
             <div className="min-w-0 flex-1" role="status" aria-label={`${voce.corrette} su ${voce.totale}, tempo ${tempoBreve(voce.secondi)} su ${tempoBreve(SECONDI_SFIDA)}`}>
               {duello && <p aria-hidden className="text-s1 font-semibold text-testo-tenue">Il tuo risultato</p>}
               <p aria-hidden className="text-s5 font-extrabold tabular-nums text-testo">{voce.corrette}<span className="text-s3 font-bold text-testo-tenue">/{voce.totale}</span></p>
