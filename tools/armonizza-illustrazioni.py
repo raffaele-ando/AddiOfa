@@ -31,7 +31,7 @@ for f in sorted(glob.glob(D + '*/*.svg')):
     if n in ('studio-inglese', 'piano-studi-bloccato'): t = re.sub('#6E98E2|#719DEF|#6D97E1', '#4B8EFE', t, flags=re.I)   # il blu del kit
     if n == 'celebrazione': t = re.sub('#D73337|#F28B82|#F26A64', '#81B2FD', t, flags=re.I)   # una vittoria non ha rosso
     if scuro: t = re.sub(r'(id="distintivo-bordo"[^>]*fill=")#[0-9A-Fa-f]{6}', r'\1#121214', t)   # l'anello del bollino è un ritaglio nero, non un bordo grigio
-    if scuro and (n.startswith('documento-') or n == 'accesso-bloccato'): t = re.sub(r'(<circle[^>]*fill=")#3A3A3A', r'\1#121214', t, flags=re.I)
+    if scuro and (n.startswith('documento-') or n == 'accesso-bloccato'): t = re.sub(r'(<circle[^>]*fill=")#3A3A3A', r'\1#131313', t, flags=re.I)
     if n in ('ricerca-scintille', 'ricerca') and scuro: t = re.sub('#839ED7', '#4B8EFE', re.sub('#8098CA', '#316FF4', t, flags=re.I), flags=re.I)   # il blu del kit, non lavanda
     if n == 'attesa-caricamento':   # il corallo è il rischio: la clessidra è blu come «attesa»
         t = re.sub(r'#[0-9A-Fa-f]{6}\b', lambda x: ('#2B3C62' if hsl(x.group(0))[1] < .45 else '#4B8EFE' if hsl(x.group(0))[1] < .64 else '#81B2FD' if hsl(x.group(0))[1] < .8 else '#D1DEF9') if hsl(x.group(0))[2] > .15 and hsl(x.group(0))[0] * 360 < 45 else x.group(0), t)

@@ -218,11 +218,13 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
   }, [view, extraChiave]);
 
   useEffect(() => {
-    // Update streak on load
-    const newState = updateStreak(appState);
-    setAppState(newState);
-    saveState(newState);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Serie di giorni all'avvio. Si parte da `prev`, non dalla copia del primo disegno: gli effetti delle schermate figlie girano prima di questo,
+    // e chi apre l'app da un link (es. il risultato di un duello) ha appena salvato qualcosa che andrebbe perso.
+    setAppState(prev => {
+      const newState = updateStreak(prev);
+      saveState(newState);
+      return newState;
+    });
   }, []);
 
   useEffect(() => {

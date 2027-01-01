@@ -69,8 +69,13 @@ function GraficoProbabilita() {
               </span>
             ))}
           </div>
-          <div aria-hidden="true" className="mt-2 flex justify-between gap-1 text-s1 font-medium text-testo-tenue">
-            {etichette.map((e, i) => <span key={i} className={cn('min-w-0 truncate', i === 0 ? 'text-left' : i === etichette.length - 1 ? 'text-right' : 'text-center')}>{e}</span>)}
+          {/* ogni data sta sotto il suo punto; la prima e l'ultima si fermano al bordo della card */}
+          <div aria-hidden="true" className="relative mt-2 h-4 text-s1 font-medium text-testo-tenue">
+            {etichette.map((e, i) => {
+              const ultima = i === etichette.length - 1;
+              return <span key={i} className={cn('absolute top-0 whitespace-nowrap', i > 0 && !ultima && '-translate-x-1/2')}
+                style={i === 0 ? { left: 0 } : ultima ? { right: 0 } : { left: `${x(i)}%` }}>{i === 0 && e === 'Test di livello' ? 'Test' : e}</span>;
+            })}
           </div>
         </>
       ) : (

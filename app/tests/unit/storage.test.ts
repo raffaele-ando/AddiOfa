@@ -111,3 +111,9 @@ test('normalizeState: i salvataggi delle versioni precedenti perdono ciò che no
   assert.ok(h.every(x => !('format' in x)));
   assert.equal(s.streak, 2);
 });
+
+test("avvio: la serie di giorni parte dallo stato corrente, non dalla copia del primo disegno (perdeva il risultato di un duello aperto da link)", async () => {
+  const { readFileSync } = await import('node:fs');
+  const app = readFileSync(new URL('../../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(!/updateStreak\(appState\)/.test(app), 'usare setAppState(prev => updateStreak(prev))');
+});
