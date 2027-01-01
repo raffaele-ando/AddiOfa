@@ -6,7 +6,7 @@ import { MIN_RISPOSTE, type Fattore } from './stima';
 import { playTapSound } from '../../lib/audio';
 
 // Grammatica e Traduzione hanno la loro icona; i tre livelli (A1, A2, B1) non possono avere la stessa: ognuno mostra il proprio chip di testo.
-const ICONA_CATEGORIA = (f: Fattore): NomeIcona => f.nome === 'Traduzione' ? 'frasi' : 'teoria-regola';
+const ICONA_CATEGORIA = (f: Fattore): NomeIcona => f.nome === 'Traduzione' ? 'area-traduzione' : 'teoria-regola';
 const eLivello = (f: Fattore) => f.filtro.startsWith('level:');
 
 /**

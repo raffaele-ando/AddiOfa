@@ -21,7 +21,7 @@ function PassoAzione({ icona, tono, nome, minuti, fatto, fine, onClick }: {
   return (
     <li>
       <button type="button" onClick={() => { playTapSound(); onClick(); }} className={cn(CLASSE_RIGA, 'brand-premibile')}>
-        <IconaTono tono={fatto ? 'alto' : tono} lato={40}><Icona nome={fatto ? 'stato-imparata' : icona} size={20} /></IconaTono>
+        <IconaTono tono={tono} lato={40}><Icona nome={fatto ? 'stato-imparata' : icona} size={20} /></IconaTono>
         {/* il nome accessibile è il testo visibile («Esercizi 5 min»), più «fatto» per chi legge a voce */}
         <span className="flex-1 min-w-0 text-s2 font-semibold text-testo">{nome}{fatto && <span className="sr-only">, fatto</span>}</span>
         {minuti !== undefined && minuti > 0 && <Minuti n={minuti} />}
@@ -81,12 +81,12 @@ export default function LezioneDettaglio() {
         {/* la verifica è una misura, non un pulsante: riquadro senza fondo, con la parola dell'unità */}
         <li className="w-full flex items-center gap-3 rounded-2xl border border-linea bg-superficie p-4 text-left" aria-label={`Verifica: ${l.imparate} domande imparate su ${totaleDomande}${imparata ? ', lezione imparata' : ''}`}>
           {/* una misura, non un'azione: niente bordo né riquadro dell'icona come i passi toccabili */}
-          <span aria-hidden="true" className={cn('grid h-10 w-10 shrink-0 place-items-center rounded-xl', imparata ? 'bg-alto-tinta text-alto-numero' : 'bg-superficie-2 text-testo-tenue')}><Icona nome={imparata ? 'stato-imparata' : 'verifica'} size={20} /></span>
+          <span aria-hidden="true" className={cn('grid h-10 w-10 shrink-0 place-items-center rounded-xl', imparata ? 'bg-azione-tinta text-azione-testo' : 'bg-superficie-2 text-testo-tenue')}><Icona nome={imparata ? 'stato-imparata' : 'risposte'} size={20} /></span>
           <span className="flex-1 min-w-0">
             <span className="block text-s2 font-bold text-testo">Verifica <span className="font-semibold text-testo-tenue">· domande imparate</span></span>
-            <span className="mt-2 block"><BarraTono valore={percento} tono={imparata ? 'alto' : 'azione'} /></span>
+            <span className="mt-2 block"><BarraTono valore={percento} tono="azione" /></span>
           </span>
-          <span aria-hidden="true" className={cn('shrink-0 text-s3 font-extrabold tabular-nums', imparata ? 'text-alto-numero' : 'text-azione-testo')}>
+          <span aria-hidden="true" className="shrink-0 text-s3 font-extrabold tabular-nums text-azione-testo">
             {l.imparate}<span className="text-s2 font-bold text-testo-tenue">/{totaleDomande}</span>
           </span>
         </li>

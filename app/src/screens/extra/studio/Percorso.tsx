@@ -62,7 +62,7 @@ export default function Percorso() {
           <Bottone variante="secondario" onClick={indietro} icona={<Icona nome="indietro" size={20} />}>Indietro</Bottone>
         </StatoVuoto></div>
       ) : (
-        <div className="mt-4 rounded-2xl border border-linea bg-superficie p-4">
+        <div className="mt-4 rounded-2xl border border-azione/25 bg-azione-tinta p-4 dark:border-linea dark:bg-superficie">
           <div className="flex items-center gap-4">
             <Arte nome="piano-superamento" lato={72} />
             <div className="flex-1 min-w-0">
@@ -86,7 +86,7 @@ export default function Percorso() {
         <ul aria-label="Legenda degli stati" className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
           {(Object.keys(STATO) as LezionePercorso['stato'][]).map(k => (
             <li key={k} className="inline-flex items-center gap-1 text-s1 text-testo-tenue">
-              <span aria-hidden="true" className={cn('grid', STATO[k].colore)}><Icona nome={STATO[k].icona} size={16} /></span>{STATO[k].nome[0].toUpperCase() + STATO[k].nome.slice(1)}
+              <span aria-hidden="true" className={cn('grid h-4 w-4 place-items-center leading-none', STATO[k].colore)}><Icona nome={STATO[k].icona} size={16} /></span>{STATO[k].nome[0].toUpperCase() + STATO[k].nome.slice(1)}
             </li>
           ))}
         </ul>

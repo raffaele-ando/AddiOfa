@@ -16,7 +16,7 @@ type Filtro = 'tutte' | Stato;
 const FILTRI: { id: Filtro; nome: NomeIcona; aria: string; attivo: string }[] = [
   { id: 'tutte', nome: 'risposte', aria: 'Tutte', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
   { id: 'sbagliata', nome: 'chiudi', aria: 'Sbagliate', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
-  { id: 'vuota', nome: 'stato-risposta-omessa', aria: 'Vuote', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
+  { id: 'vuota', nome: 'stato-risposta-omessa', aria: 'Senza risposta', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
   { id: 'giusta', nome: 'stato-risposta-giusta', aria: 'Giuste', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
 ];
 

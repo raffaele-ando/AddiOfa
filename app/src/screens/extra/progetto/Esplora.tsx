@@ -52,7 +52,7 @@ export default function Esplora() {
           </li>
         ))}
       </ul>
-      <p data-testo-ok className="mt-6 text-center text-s1 text-testo-tenue">{FRASE_PROJECT}</p>
+      <p data-testo-ok className="mt-6 text-balance text-center text-s1 text-testo-tenue">{FRASE_PROJECT}</p>
     </Pagina>
   );
 }

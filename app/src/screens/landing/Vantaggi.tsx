@@ -8,7 +8,7 @@ import { Colonna } from './comune';
 const VANTAGGI: { icona: NomeIcona; titolo: string; sotto: string }[] = [
   { icona: 'diagnostico', titolo: 'Scopri il tuo livello', sotto: `${DIAGNOSTIC_QUESTIONS} domande, 3 minuti` },
   { icona: 'simulazioni', titolo: 'Simula il test vero', sotto: `${EXAM.questions} domande, ${EXAM.minutes} minuti` },
-  { icona: 'errori', titolo: 'Ripassa i tuoi errori', sotto: `tra ${questions.length} domande` },
+  { icona: 'stato-da-ripassare', titolo: 'Ripassa i tuoi errori', sotto: `tra ${questions.length} domande` },
   { icona: 'spiegazioni', titolo: 'Capisci perché', sotto: 'ogni risposta è spiegata' },
 ];
 
