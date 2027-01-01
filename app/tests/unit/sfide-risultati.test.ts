@@ -1,7 +1,7 @@
 // Storico, rivali e classifica delle sfide: tutto dai duelli veri, niente numeri inventati.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { confronta, aggiungiVoce, agganciaRisposta, ricavaRivali, duelliInAttesa, costruisciClassifica, tempoBreve, idVoce, MAX_VOCI, type VoceSfida } from '../../src/lib/sfide/risultati';
+import { confronta, aggiungiVoce, agganciaRisposta, ricavaRivali, duelliInAttesa, costruisciClassifica, posizione, tempoBreve, idVoce, MAX_VOCI, type VoceSfida } from '../../src/lib/sfide/risultati';
 
 function duello(seme: string, quando: number, io: [number, number], altro?: { id: string; nome: string; v: [number, number] }): VoceSfida {
   return {
@@ -91,4 +91,10 @@ test('classifica: vuota senza duelli conclusi; con un rivale ci siete voi due; o
 test('classifica: a parità di percentuale vince chi è più veloce', () => {
   const voci = [duello('a', 1, [7, 200], { id: 'X1', nome: 'Zeno', v: [7, 100] })];
   assert.deepEqual(costruisciClassifica(voci, 'Io').map(r => r.nome), ['Zeno', 'Io']);
+});
+
+test('classifica: a parità di media e di tempo si sta allo stesso posto', () => {
+  const r = (id: string, percentuale: number, secondiMedi: number) => ({ id, nome: id, io: false, duelli: 1, percentuale, secondiMedi });
+  const righe = [r('a', 70, 120), r('b', 70, 120), r('c', 60, 90)];
+  assert.deepEqual(righe.map(x => posizione(righe, x)), [1, 1, 3]);
 });

@@ -50,9 +50,11 @@ export default function Misuratore({ percento, livello, etichetta, sotto, onInfo
   const testo = vuoto ? '' : testoFisso ?? formatProbabilita(frazione).replace(/\s+%/, '%');
   // segno della soglia: attraversa l'arco; la parola sta appena fuori dall'arco, sopra il segno (la tacca esterna lì non si disegna)
   const gSoglia = soglia ? 180 - 180 * Math.max(0, Math.min(1, soglia.percento / 100)) : 0;
-  const [s0x, s0y] = pt(gSoglia, R - SPESSORE / 2 - 5);
-  const [s1x, s1y] = pt(gSoglia, R + SPESSORE / 2 + 5);
-  const [lx, ly] = pt(gSoglia, R + SPESSORE / 2 + 9);
+  // se il pallino sta sulla soglia (25 esatti) il segno parte fuori dall'anello: sopra il pallino sembrerebbe un divieto
+  const sulPallino = !!soglia && !vuoto && (Math.abs(180 - gradiValore - gSoglia) * Math.PI) / 180 * R < ANELLO + 4;
+  const [s0x, s0y] = pt(gSoglia, sulPallino ? R + ANELLO + 3 : R - SPESSORE / 2 - 5);
+  const [s1x, s1y] = pt(gSoglia, sulPallino ? R + ANELLO + 12 : R + SPESSORE / 2 + 5);
+  const [lx, ly] = pt(gSoglia, sulPallino ? R + ANELLO + 17 : R + SPESSORE / 2 + 11);
 
   return (
     <div className="relative w-full select-none" style={{ containerType: 'inline-size', aspectRatio: `390 / ${VB_H}` }}>

@@ -86,7 +86,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
       </main>
 
       <div className="shrink-0 border-t border-linea bg-fondo">
-        <div className="contenuto-stretto flex items-center justify-between gap-2 px-3 py-3 sm:px-4">
+        <div className="contenuto-stretto flex items-center justify-between gap-2 px-1 py-3">
           <button type="button" onClick={() => onVai(indice - 1)} disabled={indice === 0} aria-label="Domanda precedente"
             className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-testo transition-colors duration-100 hover:bg-linea disabled:opacity-30">
             <Icona nome="indietro" size={24} />

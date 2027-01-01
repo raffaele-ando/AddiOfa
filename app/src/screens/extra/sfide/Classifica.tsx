@@ -4,7 +4,7 @@
 import { Icona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
 import { cn, formatNumber } from '../../../lib/utils';
-import { costruisciClassifica, tempoBreve, type RigaClassifica } from '../../../lib/sfide/risultati';
+import { costruisciClassifica, posizione, tempoBreve, type RigaClassifica } from '../../../lib/sfide/risultati';
 import { useProfiloSfide, useStorico } from './dati';
 import { Avatar, Bottone, Carta, Fermo } from './comuni';
 import ClassificaNoi from './ClassificaNoi';
@@ -23,7 +23,7 @@ function Podio({ righe }: { righe: RigaClassifica[] }) {
   return (
     <ol className="grid grid-cols-3 items-end gap-2" aria-label="Podio">
       {visivo.map(r => {
-        const pos = righe.indexOf(r);
+        const pos = posizione(righe, r) - 1;
         return (
           <li key={r.id} className="flex min-w-0 flex-col items-center">
             {pos === 0 && <Icona nome="stato-primo" size={24} className="mb-0.5 text-oro" />}
@@ -52,6 +52,8 @@ export default function Classifica() {
   const elenco = conPodio ? righe.slice(nelPodio) : righe;
   const primo = conPodio ? nelPodio : 0;
   const mia = righe.findIndex(r => r.io);
+  const mioPosto = mia >= 0 ? posizione(righe, righe[mia]) : 0;
+  const pari = mia >= 0 && righe.filter(x => posizione(righe, x) === mioPosto).length > 1;
 
   const info = (
     <Regole righe={[
@@ -73,16 +75,16 @@ export default function Classifica() {
         <div className="mt-4 flex flex-col gap-3">
           {/* La tua posizione (concept 30.14): un numero vero, calcolato qui. */}
           <Carta>
-            <div role="status" aria-label={`La tua posizione: ${mia + 1} su ${righe.length}`}>
+            <div role="status" aria-label={`La tua posizione: ${mioPosto}${pari ? ', a pari merito,' : ''} su ${righe.length}`}>
               <p aria-hidden className="text-s1 font-semibold text-testo-tenue">La tua posizione</p>
-              <p aria-hidden className="text-s5 font-extrabold tabular-nums text-testo">{mia + 1}<span className="text-s2 font-bold text-testo-tenue"> su {righe.length}</span></p>
+              <p aria-hidden className="text-s5 font-extrabold tabular-nums text-testo">{mioPosto}<span className="text-s2 font-bold text-testo-tenue"> su {righe.length}{pari && ' · a pari merito'}</span></p>
             </div>
           </Carta>
           {conPodio && <Carta><Podio righe={righe} /></Carta>}
           {elenco.length > 0 && (
             <ol className="flex flex-col gap-2" start={primo + 1}>
-              {elenco.map((r, k) => {
-                const i = primo + k;
+              {elenco.map(r => {
+                const i = posizione(righe, r) - 1;
                 return (
                   <li key={r.id} className={cn('flex items-center gap-3 rounded-xl border p-3', r.io ? 'border-azione/50 bg-azione-tinta dark:bg-superficie dark:border-azione/60' : 'border-linea bg-superficie')}>
                     <span className="w-6 text-center text-s2 font-extrabold tabular-nums text-testo-tenue" aria-label={`Posizione ${i + 1}`}>{i + 1}</span>
@@ -101,7 +103,7 @@ export default function Classifica() {
             </ol>
           )}
           {righe.length < 3 && (
-            <p data-testo-ok className="px-1 text-s1 text-testo-tenue">Il podio compare quando siete almeno in tre.</p>
+            <p data-testo-ok className="text-s1 text-testo-tenue">Il podio compare quando siete almeno in tre.</p>
           )}
         </div>
       )}

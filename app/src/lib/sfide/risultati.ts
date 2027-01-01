@@ -124,6 +124,11 @@ export function costruisciClassifica(voci: readonly VoceSfida[], mioNome: string
   return righe.sort((a, b) => b.percentuale - a.percentuale || a.secondiMedi - b.secondiMedi || a.nome.localeCompare(b.nome, 'it'));
 }
 
+/** Il posto in classifica (da 1): chi ha la stessa media e lo stesso tempo sta allo stesso posto, non in ordine alfabetico. */
+export function posizione(righe: readonly RigaClassifica[], r: RigaClassifica): number {
+  return 1 + righe.filter(x => x.percentuale > r.percentuale || (x.percentuale === r.percentuale && x.secondiMedi < r.secondiMedi)).length;
+}
+
 /** «Hai vinto», «Pari», «Ha vinto Marta»: la frase dell'esito. */
 export function fraseEsito(e: Esito, nomeAvversario: string): string {
   return e === 'vinto' ? 'Hai vinto' : e === 'pari' ? 'Pari' : `Ha vinto ${nomeAvversario}`;

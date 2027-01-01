@@ -118,8 +118,8 @@ export default function SfidaAccetta() {
   return (
     <div className="relative h-full">
       <Pagina titolo={`${dati.nome} ti sfida`} onBack={() => vai('sfide')} destra={<PulsanteInfo onClick={() => setInfo(true)} etichetta="Regole" />}>
-        <DatiSfida domande={DOMANDE_SFIDA} minuti={SECONDI_SFIDA / 60} className="mt-3 text-center" />
-        <Carta className="mt-6 flex flex-col gap-3">
+        <DatiSfida domande={DOMANDE_SFIDA} minuti={SECONDI_SFIDA / 60} className="mt-1" />
+        <Carta className="mt-4 flex flex-col gap-3">
           <Campo id="nome-accetta" etichetta="Il nome che vede chi ti sfida" valore={nome} onCambia={v => { setNome(v); setErroreNome(null); }}
             segnaposto="Anche un soprannome" maxLength={NOME_MAX} errore={erroreNome} onInvio={gioca} />
           <Bottone icona="sfide" onClick={gioca}>Accetta la sfida</Bottone>

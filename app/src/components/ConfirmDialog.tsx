@@ -29,8 +29,8 @@ export default function ConfirmDialog({ open, title, message, confirmLabel = 'Co
         {illustrazione && <div aria-hidden="true" className="mb-3 flex justify-center">{illustrazione}</div>}
         <h2 id="dlg-titolo" className="text-s3 font-bold text-testo">{title}</h2>
         {message && <p className="mt-2 text-s2 text-testo-tenue">{message}</p>}
-        <div className="mt-6 flex gap-3">
-          <button ref={ref} type="button" onClick={onCancel} className="min-h-12 flex-1 rounded-xl border border-tacca py-3 text-s2 font-bold text-testo">{cancelLabel}</button>
+        <div className="mt-6 flex gap-3 max-[379px]:flex-col">
+          <button ref={ref} type="button" onClick={onCancel} className="min-h-12 flex-1 rounded-xl border border-tacca px-3 py-3 text-s2 font-bold text-testo">{cancelLabel}</button>
           <button type="button" onClick={() => { ignoraClicBrevemente(); onConfirm(); }} className={`min-h-12 flex-1 rounded-xl py-3 text-s2 font-bold ${danger ? 'bg-errore text-errore-su' : 'bg-azione text-azione-su'}`}>{confirmLabel}</button>
         </div>
       </div>

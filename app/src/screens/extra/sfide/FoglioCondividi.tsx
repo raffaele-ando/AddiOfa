@@ -90,7 +90,7 @@ export function OpzioniCondivisione({ testo, url, mostraAnteprima = true, inFogl
           className={cn('brand-premibile flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su', !inFoglio && 'sm:max-w-[360px]')}>
           <Icona nome="copia" size={20} />Copia il link
         </button>
-        <p role="status" className="min-h-4 text-s1 font-bold text-alto-testo">{stato}</p>
+        <p role="status" className="empty:-mt-3 text-s1 font-bold text-alto-testo">{stato}</p>
       </div>
     </div>
   );
