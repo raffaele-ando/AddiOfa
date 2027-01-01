@@ -57,7 +57,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
               <Icona nome="tempo" size={20} /> {tempo}
             </div>
             <button type="button" onClick={onConsegna}
-              className="inline-flex h-11 items-center rounded-xl border border-tacca px-4 text-s2 font-bold text-testo transition-colors duration-100 hover:bg-azione-tinta">
+              className="inline-flex h-11 items-center rounded-xl border border-tacca px-4 text-s2 font-bold text-testo transition-colors duration-100">
               Consegna
             </button>
           </div>
@@ -88,15 +88,15 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
       <div className="shrink-0 border-t border-linea bg-fondo">
         <div className="contenuto-stretto flex items-center justify-between gap-2 px-1 py-3">
           <button type="button" onClick={() => onVai(indice - 1)} disabled={indice === 0} aria-label="Domanda precedente"
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-testo transition-colors duration-100 hover:bg-linea disabled:opacity-30">
+            className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-testo transition-colors duration-100 disabled:opacity-30">
             <Icona nome="indietro" size={24} />
           </button>
           <button type="button" onClick={() => { playTapSound(); setGriglia(true); }} aria-haspopup="dialog"
-            className="inline-flex h-12 min-w-0 max-w-[240px] flex-1 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-3 text-s2 font-bold tabular-nums text-testo transition-colors duration-100 hover:bg-linea">
+            className="inline-flex h-12 min-w-0 max-w-[240px] flex-1 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-3 text-s2 font-bold tabular-nums text-testo transition-colors duration-100">
             Domanda {indice + 1} di {domande.length}<Icona nome="espandi" size={20} className="text-testo-tenue" />
           </button>
           <button type="button" onClick={() => onVai(indice + 1)} disabled={indice === domande.length - 1} aria-label="Domanda successiva"
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-testo transition-colors duration-100 hover:bg-linea disabled:opacity-30">
+            className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-testo transition-colors duration-100 disabled:opacity-30">
             <Icona nome="avanti" size={24} />
           </button>
         </div>
@@ -127,7 +127,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
           })}
         </div>
         <button type="button" onClick={() => { setGriglia(false); onConsegna(); }}
-          className="mt-6 flex h-12 w-full items-center justify-center rounded-xl border border-tacca text-s2 font-bold text-testo transition-colors duration-100 hover:bg-azione-tinta">
+          className="mt-6 flex h-12 w-full items-center justify-center rounded-xl border border-tacca text-s2 font-bold text-testo transition-colors duration-100">
           Consegna
         </button>
       </FoglioInfo>

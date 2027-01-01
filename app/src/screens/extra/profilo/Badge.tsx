@@ -102,7 +102,7 @@ export default function Badge() {
               <IconaBadge b={aperto} lato={80} />
             </div>
             <p>{aperto.condizione}</p>
-            <p className="mt-2 font-bold tabular-nums">{aperto.sbloccato ? 'Ottenuto' : aperto.avanzamento}</p>
+            <p className={cn('mt-2 font-bold tabular-nums', aperto.sbloccato && 'text-azione-testo')}>{aperto.sbloccato ? 'Ottenuto' : aperto.avanzamento}</p>
             <p className="mt-2 text-testo-tenue">I badge si ottengono solo studiando davvero: non danno punti.</p>
           </>
         )}

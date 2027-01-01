@@ -80,12 +80,12 @@ export function AzioniEsito({ onCorrezioni, onNuova }: { onCorrezioni?: () => vo
   return (
     <div className={cn('grid gap-3', onCorrezioni && onNuova ? 'sm:max-w-[732px] sm:grid-cols-2' : 'sm:max-w-[360px]')}>
       {onCorrezioni && <button type="button" onClick={() => { playTapSound(); onCorrezioni(); }}
-        className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro">
+        className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100">
         <Icona nome="correzioni" size={20} />Vedi le correzioni
       </button>}
       {onNuova && (
         <button type="button" onClick={() => { playTapSound(); onNuova(); }}
-          className={cn('flex min-h-12 items-center justify-center gap-2 rounded-xl text-s2 font-bold transition-colors duration-100', onCorrezioni ? 'border border-tacca bg-superficie text-testo hover:bg-superficie-2' : 'bg-azione text-azione-su hover:bg-azione-scuro')}>
+          className={cn('flex min-h-12 items-center justify-center gap-2 rounded-xl text-s2 font-bold transition-colors duration-100', onCorrezioni ? 'border border-tacca bg-superficie text-testo' : 'bg-azione text-azione-su')}>
           <Icona nome="simulazioni" size={20} />Fai un'altra simulazione
         </button>
       )}

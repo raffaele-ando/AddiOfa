@@ -73,3 +73,6 @@ for (const [tema, c] of [['chiaro', chiaro], ['scuro', scuro]] as const) {
 test('colori, tema scuro: ogni superficie stacca da quella sotto', () => {
   assert.ok(contrasto(scuro.superficie, scuro.fondo) >= 1.14); assert.ok(contrasto(scuro['superficie-2'], scuro.superficie) >= 1.18);
 });
+test('stati dei pulsanti: una regola sola in brand.css, nessun hover:bg-* nei componenti', () => {
+  zero('hover', trova(/(?<![\w-])hover:bg-/, ['brand/']));
+});

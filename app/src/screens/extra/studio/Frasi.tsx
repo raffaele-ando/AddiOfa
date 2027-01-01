@@ -77,7 +77,7 @@ export default function Frasi() {
           return (
             <button key={f.id} type="button" aria-pressed={on} onClick={() => { playTapSound(); setFiltro(f.id); setQuante(PAGINA); }}
               className={cn('min-h-11 flex items-center justify-center gap-2 rounded-full px-4 text-s2 font-bold border transition-colors duration-100',
-                on ? f.attivo : 'bg-superficie text-testo border-linea hover:bg-superficie-2')}>
+                on ? f.attivo : 'bg-superficie text-testo border-linea')}>
               <Icona nome={f.icona} size={20} />{f.nome}<span className="tabular-nums font-extrabold">{conteggi[f.id]}</span>
             </button>
           );
@@ -158,7 +158,7 @@ export default function Frasi() {
           </ul>
         )}
         {elenco.length > visibili.length && (
-          <button type="button" onClick={() => { playTapSound(); setQuante(n => n + PAGINA); }} className="mt-3 w-full min-h-12 rounded-xl border border-linea text-s2 font-bold text-azione-testo hover:bg-azione-tinta">
+          <button type="button" onClick={() => { playTapSound(); setQuante(n => n + PAGINA); }} className="mt-3 w-full min-h-12 rounded-xl border border-linea text-s2 font-bold text-azione-testo">
             Mostra altre <span className="tabular-nums">{elenco.length - visibili.length}</span>
           </button>
         )}

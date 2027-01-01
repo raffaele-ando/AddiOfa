@@ -22,7 +22,7 @@ export default function CtaFinale({ onStart, onSkip }: { onStart(): void; onSkip
               <button
                 type="button"
                 onClick={() => { playTapSound(); onStart(); }}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white px-6 text-s2 font-bold text-[var(--landing-blocco-blu-a)] transition-colors duration-100 hover:bg-azione-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto lg:h-12"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white px-6 text-s2 font-bold text-[var(--landing-blocco-blu-a)] transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto lg:h-12"
               >
                 Inizia il test di livello<Icona nome="avanti" size={20} />
               </button>

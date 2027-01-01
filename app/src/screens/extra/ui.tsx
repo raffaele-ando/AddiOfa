@@ -101,8 +101,8 @@ export function Pulsante({ children, onClick, variante = 'primario', disabled, c
   children: ReactNode; onClick?: () => void; variante?: VariantePulsante; disabled?: boolean; className?: string; icona?: ReactNode; type?: 'button' | 'submit';
 }) {
   const v = {
-    primario: 'bg-azione text-azione-su hover:bg-azione-scuro',
-    secondario: 'border border-tacca bg-superficie text-testo hover:bg-superficie-2',
+    primario: 'bg-azione text-azione-su',
+    secondario: 'border border-tacca bg-superficie text-testo',
     tinta: 'bg-azione-tinta text-azione-testo',
     testo: 'bg-transparent text-azione-testo',
   } as const;
@@ -168,7 +168,7 @@ export function IconaTono({ tono, children, lato = 40, className }: { tono: Tono
 /** Barra di avanzamento nel tono scelto. `valore` da 0 a 100. */
 export function BarraTono({ valore, tono = 'azione', className }: { valore: number; tono?: Tono; className?: string }) {
   return (
-    <div className={cn('h-2 w-full overflow-hidden rounded-full bg-tacca/60', className)} role="presentation">
+    <div className={cn('h-2 w-full overflow-hidden rounded-full bg-tacca', className)} role="presentation">
       <div className={cn('h-full rounded-full', TONI[tono].barra)} style={{ width: `${Math.max(0, Math.min(100, valore))}%` }} />
     </div>
   );

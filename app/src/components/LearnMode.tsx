@@ -525,7 +525,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
                       disabled={isSelected || hasChecked}
                       className={cn(
                         'min-h-11 rounded-xl border px-4 py-2 text-s2 font-bold transition-colors duration-100',
-                        isSelected ? 'cursor-default border-linea bg-tacca text-transparent' : 'border-tacca bg-superficie text-testo hover:bg-linea'
+                        isSelected ? 'cursor-default border-linea bg-tacca text-transparent' : 'border-tacca bg-superficie text-testo'
                       )}
                     >
                       {word}
@@ -623,13 +623,13 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
               <div className="flex gap-3">
                 {result?.theoryId && onOpenTheory && (
                   <button type="button" onClick={() => { playTapSound(); onOpenTheory(result.theoryId!); }}
-                    className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 text-s2 font-bold text-testo transition-colors duration-100 hover:bg-azione-tinta">
+                    className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 text-s2 font-bold text-testo transition-colors duration-100">
                     <Icona nome="teoria" size={20} />Rivedi la teoria
                   </button>
                 )}
                 {/* dopo un errore la risposta giusta è già in vista: l'azione principale è andare avanti, «Riprova» resta sotto */}
                 <button ref={avantiRef} type="button" onClick={() => handleNext(!isCorrect)}
-                  className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro">
+                  className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100">
                   {ultima ? 'Vedi com’è andata' : 'Avanti'} <Icona nome="avanti" size={20} />
                 </button>
               </div>
@@ -773,7 +773,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
               {daRiprendere.length > 5 && <p className="mt-2 text-s1 font-semibold text-testo-tenue tabular-nums">e altre {daRiprendere.length - 5}</p>}
               {regola && onOpenTheory && (
                 <button type="button" onClick={() => { playTapSound(); onOpenTheory(regola.theoryId); }}
-                  className="mt-3 w-full inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-tacca px-3 text-testo font-bold text-s2 hover:bg-azione-tinta transition-colors duration-100">
+                  className="mt-3 w-full inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-tacca px-3 text-testo font-bold text-s2 transition-colors duration-100">
                   <Icona nome="teoria" size={20} /><span data-testo-ok>Rivedi la teoria: {regola.nome}</span>
                 </button>
               )}
@@ -785,11 +785,11 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
       <div className="shrink-0 border-t border-linea bg-fondo py-3 pb-[max(12px,env(safe-area-inset-bottom))]">
         <div className="contenuto-stretto flex flex-col gap-2 px-4">
           <button type="button" onClick={() => { playTapSound(); onContinua(); }}
-            className="w-full inline-flex h-12 items-center justify-center gap-3 bg-azione hover:bg-azione-scuro text-azione-su rounded-xl px-4 font-bold text-s2 transition-colors duration-100">
+            className="w-full inline-flex h-12 items-center justify-center gap-3 bg-azione text-azione-su rounded-xl px-4 font-bold text-s2 transition-colors duration-100">
             <Icona nome="studia" size={20} />Altre {QUANTE} domande
           </button>
           <button type="button" onClick={() => { playTapSound(); onExit(); }}
-            className="w-full inline-flex h-12 items-center justify-center gap-2 bg-superficie border border-tacca text-testo font-bold text-s2 rounded-xl transition-colors duration-100 hover:bg-azione-tinta">
+            className="w-full inline-flex h-12 items-center justify-center gap-2 bg-superficie border border-tacca text-testo font-bold text-s2 rounded-xl transition-colors duration-100">
             <Icona nome="home" size={20} />Torna alla Home
           </button>
         </div>

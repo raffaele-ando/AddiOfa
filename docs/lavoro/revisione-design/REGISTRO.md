@@ -24,3 +24,6 @@ Il giro 2 è stato interrotto dal cambio di colori (scelta dell'utente: palette 
 
 ## Giro 4
 0 alti, 13 medi (7 griglia, 5 colore, 1 illustrazioni), tutti corretti; dei 27 bassi circa 20 corretti. Durante il giro l'utente ha scelto il nero al posto del grigio nel tema scuro. Bassi lasciati: larghezza della domanda nel test di livello (640 contro 608 a schermo largo), menu della landing a 768, date su due righe nel foglio «Se non lo superi», parole sole a fine riga nella landing a 768, disegno senza parole nella lezione imparata.
+
+## Giro 5
+2 alti e 13 medi, tutti corretti: il risultato di un duello aperto da link andava perso (difetto di funzionamento, già presente sul sito) e l'anello del fuoco tagliato dalle card; poi 6 medi di griglia, 5 di colore, 2 di illustrazioni. Gli stati dei pulsanti ora hanno una regola sola in `brand.css`, controllata da una prova. Bassi lasciati: due grigi nei fogli scuri, triangolo «play» sulla card principale della Home, sigla del livello poco staccata dal fondo in chiaro, due titoli dello stesso corpo in Modifica dati, piede non fisso a 1024×768 nel risultato del test.

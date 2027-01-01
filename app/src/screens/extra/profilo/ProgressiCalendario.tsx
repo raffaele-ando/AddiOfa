@@ -100,10 +100,10 @@ export default function ProgressiCalendario() {
               className="relative grid h-11 place-items-center">
               <span className={cn('w-10 h-10 rounded-full grid place-items-center text-s2 tabular-nums',
                 c.studiato ? 'bg-azione-tinta text-azione-testo font-bold' : c.futuro ? 'text-testo-tenue' : 'text-testo',
-                c.oggi && !c.studiato && 'border-2 border-azione font-bold',
-                c.oggi && c.studiato && 'ring-2 ring-offset-2 ring-azione ring-offset-superficie',
-                scelto === c.data && !c.studiato && !c.oggi && 'border-2 border-testo font-bold',
-                scelto === c.data && c.studiato && 'ring-2 ring-offset-2 ring-testo ring-offset-superficie',
+                c.oggi && !c.studiato && 'border-2 border-testo-tenue font-bold',
+                c.oggi && c.studiato && 'ring-2 ring-offset-2 ring-testo-tenue ring-offset-superficie',
+                scelto === c.data && !c.studiato && !c.oggi && 'border-2 border-azione font-bold',
+                scelto === c.data && c.studiato && 'ring-2 ring-offset-2 ring-azione ring-offset-superficie',
               )}>{c.giorno}</span>
               {/* il giorno di studio ha anche un segno, non solo la tinta (3:1) */}
               {c.studiato && <span aria-hidden="true" className="absolute bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-azione" />}

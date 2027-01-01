@@ -93,7 +93,7 @@ export function PrimaryButton({ children, onClick, disabled, className, senzaFre
       disabled={disabled}
       className={cn(
         // disattivo = superficie e testo tenue (leggibile in tutti e due i temi), non il blu al 40 %
-        'w-full min-h-14 bg-azione hover:bg-azione-scuro text-azione-su font-bold text-s3 py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors duration-100 disabled:bg-superficie-2 disabled:text-testo-tenue disabled:border disabled:border-linea disabled:pointer-events-none shrink-0',
+        'w-full min-h-14 bg-azione text-azione-su font-bold text-s3 py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors duration-100 disabled:bg-superficie-2 disabled:text-testo-tenue disabled:border disabled:border-linea disabled:pointer-events-none shrink-0',
         className,
       )}
     >
@@ -108,7 +108,7 @@ export function SecondaryButton({ children, onClick, className }: { children: Re
     <button
       onClick={() => { playTapSound(); onClick(); }}
       className={cn(
-        'w-full min-h-12 py-2 px-6 font-semibold text-s2 leading-6 text-testo bg-transparent border border-tacca rounded-xl hover:bg-superficie-2 transition-colors duration-100 shrink-0',
+        'w-full min-h-12 py-2 px-6 font-semibold text-s2 leading-6 text-testo bg-transparent border border-tacca rounded-xl transition-colors duration-100 shrink-0',
         className,
       )}
     >
@@ -148,7 +148,7 @@ export function ChoiceCard({ selected, onClick, title, subtitle, avanza }: {
         'w-full min-h-14 text-left px-4 py-3 rounded-2xl border flex items-center gap-3 transition-colors duration-100',
         selected
           ? 'border-azione ring-1 ring-azione bg-azione-tinta'
-          : 'border-tacca bg-superficie hover:bg-linea',
+          : 'border-tacca bg-superficie',
       )}
     >
       <span className="flex min-w-0 flex-1 flex-col">
@@ -182,9 +182,9 @@ export function Segmenti<T extends string | number>({ voci, valore, onChange, et
         return (
           <button key={String(v.id)} type="button" aria-pressed={sel} disabled={disabled} onClick={() => { playTapSound(); onChange(v.id); }}
             className={cn(
-              'rounded-2xl border px-2 text-s2 leading-6 font-semibold transition-colors duration-100 disabled:border-dashed disabled:bg-transparent disabled:text-testo-tenue disabled:hover:bg-transparent',
+              'rounded-2xl border px-2 text-s2 leading-6 font-semibold transition-colors duration-100 disabled:border-dashed disabled:bg-transparent disabled:text-testo-tenue',
               compatto ? 'min-h-12' : 'min-h-14',
-              sel ? 'border-azione ring-1 ring-azione bg-azione-tinta text-azione-testo' : 'border-tacca bg-superficie text-testo hover:bg-linea',
+              sel ? 'border-azione ring-1 ring-azione bg-azione-tinta text-azione-testo' : 'border-tacca bg-superficie text-testo',
             )}>
             {v.nome}
           </button>

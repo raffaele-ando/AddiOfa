@@ -61,7 +61,7 @@ export function BottoneAzione({ children, onClick, className, freccia = true, gr
       type="button"
       onClick={() => { playTapSound(); onClick(); }}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-xl bg-azione hover:bg-azione-scuro text-azione-su font-bold text-s2 px-6 transition-colors duration-100 whitespace-nowrap',
+        'inline-flex items-center justify-center gap-2 rounded-xl bg-azione text-azione-su font-bold text-s2 px-6 transition-colors duration-100 whitespace-nowrap',
         grande ? 'h-14 text-s3' : 'h-12',
         FOCUS, className,
       )}
@@ -79,7 +79,7 @@ export function BottoneContorno({ children, onClick, className, freccia }: { chi
       type="button"
       onClick={() => { playTapSound(); onClick(); }}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie hover:bg-superficie-2 text-azione-testo font-bold text-s2 h-12 px-6 transition-colors duration-100 whitespace-nowrap',
+        'inline-flex items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie text-azione-testo font-bold text-s2 h-12 px-6 transition-colors duration-100 whitespace-nowrap',
         FOCUS, className,
       )}
     >

@@ -136,7 +136,7 @@ export default function FoglioStima({ aperto, onChiudi, tipo, risposte = DIAGNOS
 
         <div className="px-4 pt-3 pb-4 shrink-0">
           <button type="button" onClick={onChiudi}
-            className="w-full min-h-12 rounded-xl bg-azione py-3 text-s2 font-bold text-azione-su hover:bg-azione-scuro transition-colors duration-100">
+            className="w-full min-h-12 rounded-xl bg-azione py-3 text-s2 font-bold text-azione-su transition-colors duration-100">
             Ho capito
           </button>
         </div>

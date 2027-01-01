@@ -67,10 +67,10 @@ export default function CampoData({ valore, onCambia, anni, className }: { valor
       <FoglioInfo aperto={aperto} onChiudi={() => setAperto(false)} titolo="Data del test">
         <div className="flex items-center justify-between gap-2">
           <button type="button" onClick={() => vai(-1)} disabled={!puoPrec} aria-label="Mese precedente"
-            className="grid h-11 w-11 place-items-center rounded-xl text-testo hover:bg-linea disabled:opacity-30"><Icona nome="indietro" size={24} /></button>
+            className="grid h-11 w-11 place-items-center rounded-xl text-testo disabled:opacity-30"><Icona nome="indietro" size={24} /></button>
           <p aria-live="polite" className="text-s3 font-bold text-testo">{mese.etichetta}</p>
           <button type="button" onClick={() => vai(1)} disabled={!puoSucc} aria-label="Mese successivo"
-            className="grid h-11 w-11 place-items-center rounded-xl text-testo hover:bg-linea disabled:opacity-30"><Icona nome="avanti" size={24} /></button>
+            className="grid h-11 w-11 place-items-center rounded-xl text-testo disabled:opacity-30"><Icona nome="avanti" size={24} /></button>
         </div>
         <div aria-hidden="true" className="mt-2 grid grid-cols-7 text-center text-s1 font-semibold text-testo-tenue">
           {INTESTAZIONE_SETTIMANA.map((g, i) => <span key={i} className="py-1">{g}</span>)}
@@ -83,8 +83,8 @@ export default function CampoData({ valore, onCambia, anni, className }: { valor
               <button key={c.data} type="button" data-giorno={c.data} tabIndex={c.data === fuoco ? 0 : -1} onClick={() => scegli(c.data)}
                 aria-label={`${maiuscola(dataLunga(d))}${c.oggi ? ', oggi' : ''}`} aria-pressed={sel}
                 className={cn('grid h-11 place-items-center rounded-xl text-s2 tabular-nums transition-colors duration-100',
-                  sel ? 'bg-azione font-bold text-azione-su' : c.delMese ? 'font-semibold text-testo hover:bg-linea' : 'text-testo-tenue hover:bg-linea',
-                  c.oggi && !sel && 'ring-2 ring-inset ring-azione')}>
+                  sel ? 'bg-azione font-bold text-azione-su' : c.delMese ? 'font-semibold text-testo' : 'text-testo-tenue',
+                  c.oggi && !sel && 'ring-2 ring-inset ring-testo-tenue')}>
                 {c.giorno}
               </button>
             );

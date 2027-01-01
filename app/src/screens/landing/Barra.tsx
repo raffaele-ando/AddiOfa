@@ -90,7 +90,7 @@ export default function Barra({ onStart }: { onStart(): void }) {
               onClick={e => { e.preventDefault(); vai(a.id); }}
               className={cn(
                 'inline-flex h-11 items-center rounded-full px-4 text-s2 font-semibold transition-colors duration-100',
-                attiva === a.id ? 'bg-azione-tinta text-azione-testo' : 'text-testo hover:bg-azione-tinta hover:text-azione-testo',
+                attiva === a.id ? 'bg-azione-tinta text-azione-testo' : 'text-testo hover:text-azione-testo',
                 FOCUS,
               )}
             >
@@ -104,7 +104,7 @@ export default function Barra({ onStart }: { onStart(): void }) {
             type="button"
             aria-label="Inizia il test di livello"
             onClick={() => { playTapSound(); onStart(); }}
-            className={cn('h-11 shrink-0 items-center gap-2 rounded-xl bg-azione px-4 max-[379px]:px-3 text-s2 font-bold text-azione-su transition-colors duration-100 hover:bg-azione-scuro', oltreHero ? 'inline-flex' : 'hidden lg:inline-flex', FOCUS)}
+            className={cn('h-11 shrink-0 items-center gap-2 rounded-xl bg-azione px-4 max-[379px]:px-3 text-s2 font-bold text-azione-su transition-colors duration-100', oltreHero ? 'inline-flex' : 'hidden lg:inline-flex', FOCUS)}
           >
             <span className="lg:hidden">Inizia il test</span>
             <span className="hidden lg:inline">Inizia il test di livello</span>
@@ -116,7 +116,7 @@ export default function Barra({ onStart }: { onStart(): void }) {
             aria-controls="menu-landing"
             aria-label={aperto ? 'Chiudi il menu' : 'Apri il menu'}
             onClick={() => { playTapSound(); setAperto(v => !v); }}
-            className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-testo hover:bg-linea lg:hidden', FOCUS)}
+            className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-testo lg:hidden', FOCUS)}
           >
             <Icona nome={aperto ? 'chiudi' : 'menu'} size={24} />
           </button>
@@ -130,7 +130,7 @@ export default function Barra({ onStart }: { onStart(): void }) {
               key={a.id}
               href={`#${a.id}`}
               onClick={e => { e.preventDefault(); vai(a.id); }}
-              className={cn('rounded-2xl px-4 py-3 text-s2 font-semibold text-testo hover:bg-azione-tinta', attiva === a.id && 'bg-azione-tinta text-azione-testo', FOCUS)}
+              className={cn('rounded-2xl px-4 py-3 text-s2 font-semibold text-testo', attiva === a.id && 'bg-azione-tinta text-azione-testo', FOCUS)}
             >
               {a.label}
             </a>

@@ -165,7 +165,7 @@ export default function Segnala() {
                     </>
                   ) : (
                     <button type="button" onClick={() => { playTapSound(); setDaEliminare(s.id); }}
-                      className="brand-premibile inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-s2 font-bold text-testo-tenue"><Icona nome="cancella" size={20} />Elimina</button>
+                      className="brand-premibile inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-s2 font-bold text-errore-testo"><Icona nome="cancella" size={20} />Elimina</button>
                   )}
                 </div>
               </li>

@@ -40,6 +40,12 @@ Palette «Grafite», scelta dall'utente fra tre provate e poi portata al nero ne
 
 Fonti del colore: [Material, tema scuro](https://m2.material.io/design/color/dark-theme), [Apple, Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode.md), [Radix](https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette), [Refactoring UI](https://www.refactoringui.com/previews/building-your-color-palette), [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
+## Stati dei pulsanti
+Una regola sola, in `app/src/brand/brand.css`: nessun `hover:bg-*` scritto nei componenti.
+- **Mouse e premuto**: un velo sopra il colore che c'è; i testi-link senza forma si attenuano; il pulsante blu passa al suo blu più scuro (più chiaro nel tema scuro).
+- **Fuoco da tastiera**: anello blu di 2 px staccato di 2 px; dentro una card che ritaglia sta all'interno, così si vede intero [WCAG 2.4.7].
+- **Calendari**: il giorno scelto ha l'anello blu, oggi quello grigio.
+
 ## Illustrazioni
 - Un solo kit (`kit-blu`). Spiegano o segnano un momento: onboarding, stato vuoto, errore, fine sessione, risultato, traguardo, azione principale di una pagina. Mai per riempire, mai nelle righe, nelle impostazioni o durante una domanda.
 - Tre misure: 72 (card), 96 (stato vuoto), 160 e oltre (onboarding, esito).

@@ -28,7 +28,7 @@ export const PIENO_FASCIA: Record<Livello, string> = {
 /** Barra di avanzamento: la larghezza è subito quella finale. */
 export function Barra({ valore, colore, alta = 8, sfondo }: { valore: number; colore: string; alta?: number; sfondo?: string }) {
   return (
-    <div className={cn('rounded-full overflow-hidden', sfondo ?? 'bg-linea dark:bg-tacca')} style={{ height: alta }}>
+    <div className={cn('rounded-full overflow-hidden', sfondo ?? 'bg-tacca')} style={{ height: alta }}>
       <div className="h-full rounded-full" style={{ background: colore, width: `${Math.max(0, Math.min(100, valore))}%` }} />
     </div>
   );

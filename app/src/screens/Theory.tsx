@@ -118,7 +118,7 @@ function Riga({ t, onOpen }: { t: TheoryTopic; onOpen: (t: TheoryTopic) => void 
         onClick={() => { playTapSound(); onOpen(t); }}
         className={cn(
           'w-full text-left rounded-2xl border border-linea px-4 py-3 min-h-16 flex items-center gap-3',
-          'bg-superficie hover:bg-superficie-2 transition-colors duration-100',
+          'bg-superficie transition-colors duration-100',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azione',
         )}
       >
@@ -217,7 +217,7 @@ function Vicino({ t, verso, onGo }: { t: TheoryTopic; verso: 'prec' | 'succ'; on
     <button
       type="button"
       onClick={() => { playTapSound(); onGo(t); }}
-      className="w-full flex items-center gap-3 rounded-2xl border border-linea bg-superficie px-4 py-3 text-left transition-colors duration-100 hover:bg-superficie-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azione"
+      className="w-full flex items-center gap-3 rounded-2xl border border-linea bg-superficie px-4 py-3 text-left transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azione"
     >
       {!succ && <span aria-hidden="true" className="grid shrink-0 text-testo-tenue"><Icona nome="indietro" size={20} /></span>}
       {/* la stessa card della scheda della lezione: tessera col numero, titolo, freccia grigia */}

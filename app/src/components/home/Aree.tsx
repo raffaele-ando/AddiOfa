@@ -27,7 +27,7 @@ function Riga({ f, onVai }: { f: Fattore; onVai?: (filtro: string) => void }) {
           <span className="min-w-0 truncate text-s2 font-semibold text-testo">{nome}</span>
           <span className={`shrink-0 text-s2 tabular-nums ${dato ? 'font-bold text-testo' : 'font-medium text-testo-tenue'}`}>{dato ? `${f.percento}%` : '–'}</span>
         </span>
-        <span className="mt-2 block h-2 rounded-full bg-linea dark:bg-tacca overflow-hidden">
+        <span className="mt-2 block h-2 rounded-full bg-tacca overflow-hidden">
           {dato && <span className="block h-full rounded-full" style={{ width: `${Math.max(4, Math.min(100, f.percento!))}%`, background: COLORE_DATO }} />}
         </span>
         {debole && (
@@ -72,7 +72,7 @@ export default function Aree({ categorie, livelli, onVai }: { categorie: Fattore
           {([['Per tipo di domanda', righe.filter(f => !eLivello(f))], ['Per livello', righe.filter(eLivello)]] as const).filter(([, g]) => g.length > 0).map(([titolo, gruppo], i) => (
             <div key={titolo} className={`flex flex-col gap-2 ${i > 0 ? 'mt-3' : ''}`}>
               <h3 className="text-s1 font-bold text-testo-tenue">{titolo}</h3>
-              <ul className="rounded-2xl border border-linea bg-superficie">
+              <ul className="overflow-hidden rounded-2xl border border-linea bg-superficie">
                 {gruppo.map((f, i) => (
                   <li key={f.id} className={i > 0 ? 'border-t border-linea' : ''}>
                     <Riga f={f} onVai={onVai} />
