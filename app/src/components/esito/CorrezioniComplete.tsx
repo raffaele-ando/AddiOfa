@@ -77,10 +77,10 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
             <button key={f.id} type="button" role="tab" id={`${idBase}-${f.id}`} aria-selected={attivo} aria-controls={`${idBase}-pannello`} tabIndex={attivo ? 0 : -1}
               onClick={() => { playTapSound(); setFiltro(f.id); }}
               className={cn(
-                'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-3 sm:px-4 text-s2 font-bold transition-colors duration-100',
+                'inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-3 sm:px-4 text-s2 font-bold transition-colors duration-100',
                 attivo ? f.attivo : 'bg-superficie text-testo border-linea hover:bg-superficie-2'
               )}>
-              <Icona nome={f.nome} size={20} />{f.aria}{' '}<span className="tabular-nums font-extrabold">{conteggi[f.id]}</span>
+              <Icona nome={f.nome} size={20} className="max-sm:hidden" />{f.aria}{' '}<span className="tabular-nums font-extrabold">{conteggi[f.id]}</span>
             </button>
           );
         })}
