@@ -4,8 +4,8 @@ Uso: python3 tools/disegna-sfide.py  (scrive in grafica/brand/disegni/kit-blu/il
 import os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = [f'{R}/grafica/brand/disegni/kit-blu/illustrazioni', f'{R}/app/src/brand/essenziali/disegni/kit-blu/illustrazioni']
-C = dict(foglio='#F8FAFE', filo='#BFD4FA', blu='#4B8EFE', scuro='#2563EB', medio='#81B2FD', chiaro='#AFCCF9', tenue='#DCE8FE', lampo='#2563EB', ambra='#FFC75C', ambra2='#FDB43A', bianco='#F8FAFE', verde='#00A453')
-S = dict(foglio='#3A3A3D', filo='#6A6A70', blu='#4B8EFE', scuro='#2F6FF0', medio='#81B2FD', chiaro='#AFCCF9', tenue='#48484C', lampo='#81B2FD', ambra='#FFC75C', ambra2='#F5B045', bianco='#F5F5F7', verde='#4CCE7B')
+C = dict(foglio='#F8FAFE', filo='#BFD4FA', blu='#4B8EFE', scuro='#2563EB', medio='#81B2FD', chiaro='#AFCCF9', tenue='#DCE8FE', lampo='#2563EB', anello='#F8FAFE', ambra='#FFC75C', ambra2='#FDB43A', bianco='#F8FAFE', verde='#00A453')
+S = dict(foglio='#3A3A3D', filo='#6A6A70', blu='#4B8EFE', scuro='#2F6FF0', medio='#81B2FD', chiaro='#AFCCF9', tenue='#48484C', lampo='#81B2FD', anello='#0A0A0C', ambra='#FFC75C', ambra2='#F5B045', bianco='#F5F5F7', verde='#4CCE7B')
 
 
 def stella(cx, cy, r, col):
@@ -39,7 +39,7 @@ def duello(k):
 
 def community(k):
     return 180, 130, (persona(42, 78, 30, k['chiaro'], k['bianco'], k, 'a') + persona(138, 78, 30, k['ambra'], k['bianco'], k, 'b')
-        + f'<circle cx="90" cy="74" r="45" fill="{k["foglio"]}"/>' + persona(90, 74, 41, k['blu'], k['bianco'], k, 'c')
+        + f'<circle cx="90" cy="74" r="45" fill="{k["anello"]}"/>' + persona(90, 74, 41, k['blu'], k['bianco'], k, 'c')
         + f'<rect x="112" y="14" width="50" height="32" rx="10" fill="{k["scuro"]}"/><path d="M122 42v13l13-11Z" fill="{k["scuro"]}"/><g fill="{k["bianco"]}"><circle cx="126" cy="30" r="3.4"/><circle cx="137" cy="30" r="3.4"/><circle cx="148" cy="30" r="3.4"/></g>')
 
 
@@ -69,13 +69,13 @@ def tutela(k):
     """Termini e privacy: il documento con lo scudo. Niente interruttori né spunte: non deve sembrare un consenso già dato."""
     righe = ''.join(f'<rect x="38" y="{y}" width="{w}" height="7" rx="3.5" fill="{k["chiaro"]}"/>' for y, w in ((34, 52), (50, 52), (66, 34), (82, 26)))
     return 150, 140, (f'<rect x="22" y="12" width="84" height="112" rx="10" fill="{k["foglio"]}" stroke="{k["filo"]}" stroke-width="1.6"/>{righe}'
-        f'<path d="M101 60c10 8 20 10 30 10v22c0 20-14 32-30 38-16-6-30-18-30-38V70c10 0 20-2 30-10Z" fill="{k["blu"]}" stroke="{k["foglio"]}" stroke-width="5" stroke-linejoin="round"/>'
+        f'<path d="M101 60c10 8 20 10 30 10v22c0 20-14 32-30 38-16-6-30-18-30-38V70c10 0 20-2 30-10Z" fill="{k["blu"]}" stroke="{k["anello"]}" stroke-width="5" stroke-linejoin="round"/>'
         f'<circle cx="101" cy="90" r="6.5" fill="{k["bianco"]}"/><path d="M101 92v14" stroke="{k["bianco"]}" stroke-width="6" stroke-linecap="round"/>')
 
 
 def _rete(k, segno, disco):
     archi = ''.join(f'<path d="M{75 - r} {92 - r * .55:.1f}Q75 {92 - r * 1.35:.1f} {75 + r} {92 - r * .55:.1f}" fill="none" stroke="{c}" stroke-width="11" stroke-linecap="round"/>' for r, c in ((20, k['blu']), (38, k['medio']), (56, k['chiaro'])))
-    return 150, 125, f'{archi}<circle cx="75" cy="97" r="9" fill="{k["scuro"]}"/><circle cx="116" cy="94" r="21" fill="{disco}" stroke="{k["foglio"]}" stroke-width="4"/>{segno}'
+    return 150, 125, f'{archi}<circle cx="75" cy="97" r="9" fill="{k["scuro"]}"/><circle cx="116" cy="94" r="21" fill="{disco}" stroke="{k["anello"]}" stroke-width="4"/>{segno}'
 
 
 def rete_assente(k):
