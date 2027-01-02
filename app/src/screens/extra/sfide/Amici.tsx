@@ -15,9 +15,9 @@ import { Regole, SchedaProveSfide } from './scheda';
 /** Il saldo di una persona: vinti, pari, persi, ognuno con la sua icona e il suo colore; solo quelli che ci sono. */
 function Saldo({ r }: { r: Rivale }) {
   const voci: [NomeIcona, number, string, string, string][] = [
-    ['stato-vinto', r.vinti, 'text-alto-testo', `${r.vinti} vinti`, r.vinti === 1 ? 'vinto' : 'vinti'],
+    ['stato-vinto', r.vinti, 'text-alto-testo', `${r.vinti} vinte`, r.vinti === 1 ? 'vinta' : 'vinte'],
     ['stato-pari', r.pari, 'text-medio-testo', `${r.pari} pari`, 'pari'],
-    ['stato-perso', r.persi, 'text-basso-testo', `${r.persi} persi`, r.persi === 1 ? 'perso' : 'persi'],
+    ['stato-perso', r.persi, 'text-basso-testo', `${r.persi} perse`, r.persi === 1 ? 'persa' : 'perse'],
   ];
   return (
     <span className="mt-1 flex items-center gap-3 text-s2 font-extrabold tabular-nums" aria-label="Saldo">

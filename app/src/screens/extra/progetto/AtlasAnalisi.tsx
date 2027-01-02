@@ -101,7 +101,7 @@ export default function AtlasAnalisi() {
               <ul className="flex list-disc flex-col gap-2 pl-5 text-s2 text-testo marker:text-testo-tenue">
                 <li data-testo-ok>{stima ? descriviFonte(stima) : 'Senza test di livello né simulazioni non c’è una stima.'}</li>
                 <li data-testo-ok>Più rispondi, più la stima si stringe.</li>
-                <li data-testo-ok>Il ripasso non entra: sceglie le domande più difficili.</li>
+                <li data-testo-ok>Il ripasso non conta, perché sceglie le domande più difficili.</li>
               </ul>
               {stima?.delta !== undefined && (
                 <p data-testo-ok className="mt-2 text-s2 text-testo">Rispetto al solo test di livello è {stima.delta > 0 ? 'salita' : 'scesa'} di {Math.abs(stima.delta)} punti percentuali.</p>

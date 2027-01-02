@@ -15,7 +15,7 @@ export interface LegalDoc {
   sezioni: LegalSezione[];
 }
 
-export const LEGAL_AGGIORNATO = '16 ottobre 2026';
+export const LEGAL_AGGIORNATO = '2 gennaio 2027';
 
 /** Avvertenza di indipendenza: una sola frase (config/offer.ts), usata nelle pagine legali, nel piè di pagina e dietro le «i». */
 export { DISCLAIMER as AVVERTENZA_INDIPENDENZA } from '../config/offer';

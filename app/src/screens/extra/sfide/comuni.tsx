@@ -61,9 +61,9 @@ export function DatiSfida({ domande, minuti, className }: { domande: number; min
 
 /** L'esito di un confronto, solo icona e colore (verde, ambra, corallo smorzato) più una parola: «Vinto», «Pari», «Perso». */
 const ESITO_VISTA = {
-  vinto: { nome: 'stato-vinto', tono: 'alto', parola: 'Vinto' },
+  vinto: { nome: 'stato-vinto', tono: 'alto', parola: 'Vinta' },
   pari: { nome: 'stato-pari', tono: 'medio', parola: 'Pari' },
-  perso: { nome: 'stato-perso', tono: 'basso', parola: 'Perso' },
+  perso: { nome: 'stato-perso', tono: 'basso', parola: 'Persa' },
 } as const satisfies Record<Esito, { nome: NomeIcona; tono: Tono; parola: string }>;
 
 /** L'esito di un confronto in una pillola: icona e PAROLA («Vinto», «Pari», «Perso»), nel tono dell'esito. In scuro il fondo è neutro. */

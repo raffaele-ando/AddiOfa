@@ -30,3 +30,19 @@ Regole comuni a sei fonti: [ISO 24495-1](https://www.iso.org/standard/78907.html
 «Browser» si usa solo dove conta che i dati stanno lì (privacy, cookie, aiuto).
 
 La prova `app/tests/unit/testi.test.ts` controlla lunghezza delle frasi, glossario, parole vietate ed esclamativi.
+
+## Prova con lettori veri (da fare)
+ISO 24495-1 chiede di provare i testi con chi li userà. Cinque domande per 3-5 studenti, senza aiutarli:
+1. Nella pagina iniziale: a che cosa serve AddiOFA?
+2. Dopo il test di livello: che cosa vuol dire la percentuale, e che cosa faresti adesso?
+3. Dove vanno la tua email e i tuoi progressi?
+4. Come sposti i progressi su un altro dispositivo?
+5. Hai trovato una domanda sbagliata: che cosa fai?
+
+Se due persone su cinque sbagliano o esitano, il testo si riscrive.
+
+## Frasi legali da far rivedere a un professionista
+- Il consenso unico e obbligatorio che comprende anche le email con le novità.
+- La base giuridica doppia (art. 6.1.a e 6.1.b) per classifica e messaggi.
+- Il ritiro del consenso che elimina l'account.
+- L'uso da parte di chi ha meno di 14 anni.

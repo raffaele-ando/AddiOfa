@@ -26,9 +26,9 @@ function testiInterfaccia(): Testo[] {
         if (ts.isJsxText(n)) t = n.text;
         else if (ts.isTemplateExpression(n)) t = n.head.text + n.templateSpans.map(s => `{}${s.literal.text}`).join('');
         else if ((ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) && !ts.isImportDeclaration(n.parent)) t = n.text;
-        if (t !== null && ts.isJsxAttribute(n.parent) && /^(className|id|href|type|style|d|rel)$/.test(n.parent.name.getText())) t = null;
+        if (t !== null && n.parent && ts.isJsxAttribute(n.parent) && /^(className|id|href|type|style|d|rel)$/.test(n.parent.name.getText())) t = null;
         // parole che si possono cercare nell'aiuto: non si vedono mai
-        if (ts.isPropertyAssignment(n.parent) && n.parent.name.getText() === 'chiavi') t = null;
+        if (n.parent && ts.isPropertyAssignment(n.parent) && n.parent.name.getText() === 'chiavi') t = null;
         t = t?.replace(/\s+/g, ' ').trim() ?? null;
         if (t && /[a-zàèéìòù]{2,} [a-zàèéìòù]/i.test(t) && !TECNICO.test(t)) out.push({ dove: `${path.relative(SRC, p)}:${sf.getLineAndCharacterOfPosition(n.getStart()).line + 1}`, testo: t });
         ts.forEachChild(n, nodo);
@@ -63,7 +63,7 @@ test('testi: un nome per cosa (glossario di TESTI.md)', () => {
 });
 
 test('testi: niente burocratese, «clicca», esclamativi, maschile sottinteso', () => {
-  const vietate = /\b(effettua\w*|usufrui\w*|visualizza\w*|inerent\w*|mediante|suddett\w+|nonché|clicca\w*|cliccando|per favore|sei sicuro|sei andato|sei pronto|ti senti pronto|esentato|esserne sicuro)\b|!(?!=)|\be\/o\b/i;
+  const vietate = /\b(effettua\w*|usufrui\w*|visualizza\w*|inerent\w*|mediante|suddett\w+|nonché|clicca\w*|cliccando|per favore|sei sicuro|sei andato|sei pronto|ti senti pronto|esentato|esserne sicuro|test preparato)\b|!(?!=)|\be\/o\b/i;
   nessuno('parole da evitare', interfaccia.filter(x => vietate.test(x.testo)).map(x => `${x.dove} ${x.testo}`));
 });
 

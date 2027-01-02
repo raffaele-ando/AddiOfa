@@ -109,7 +109,7 @@ export function vociFaq(): VoceFaq[] {
       legale: { sezione: 'privacy', testo: 'Leggi l’informativa privacy' },
     },
     {
-      id: 'dati-dove', categoria: 'dati', domanda: 'Dove sono i miei progressi? Se cambio telefono?',
+      id: 'dati-dove', categoria: 'dati', domanda: 'Dove sono i miei progressi? Se cambio dispositivo?',
       risposta: [
         'Sono nel browser di questo dispositivo. Per spostarli, apri Impostazioni, esportali in un file e importali sull’altro dispositivo. Se cancelli i dati del sito senza una copia, li perdi.',
       ],
