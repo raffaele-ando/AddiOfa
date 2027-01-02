@@ -1,6 +1,6 @@
 // `classifica` (voce «Classifica», concept 06.4 e 30.14): la classifica tra te e i tuoi rivali, calcolata dai duelli veri. Il podio mostra i primi
 // tre (con due persone, due colonne); l'elenco riprende dal quarto. Nessuna posizione inventata: solo chi ha giocato con te su questo dispositivo.
-// Sotto, il punto di innesto `ClassificaNoi` (oggi: «non collegato»).
+// Sotto, la riga che apre la classifica NOI.
 import { Icona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
 import { cn, formatNumber } from '../../../lib/utils';
@@ -61,7 +61,7 @@ export default function Classifica() {
       'A parità di media decide il tempo.',
       'Chi non ha giocato con te non compare.',
       'Il podio compare quando siete almeno in tre.',
-      'NOI, la classifica con tutti gli studenti, compare solo dove è attiva.',
+      'Per la classifica con tutti gli studenti apri NOI.',
     ]} />
   );
 
@@ -108,8 +108,7 @@ export default function Classifica() {
         </div>
       )}
 
-      {/* Punto di innesto della classifica NOI: l'agente del progetto sostituisce ClassificaNoi.tsx. Nessuna fonte per saperlo ancora: sempre «non collegato». */}
-      <ClassificaNoi attivo={false} />
+      <ClassificaNoi />
     </SchedaProveSfide>
   );
 }
