@@ -13,7 +13,7 @@ export const CATEGORIE_FAQ: readonly { id: CategoriaFaq; nome: string }[] = [
   { id: 'test', nome: 'Il test' },
   { id: 'studio', nome: 'Lo studio' },
   { id: 'dati', nome: 'I tuoi dati' },
-  { id: 'app', nome: 'L\'app' },
+  { id: 'app', nome: 'L’app' },
 ];
 
 export interface VoceFaq {
@@ -35,32 +35,32 @@ export function vociFaq(): VoceFaq[] {
   return [
     // ---- Il test
     {
-      id: 'ofa-cose', categoria: 'test', domanda: 'Che cos\'è l\'OFA di inglese?',
+      id: 'ofa-cose', categoria: 'test', domanda: 'Che cos’è l’OFA di inglese?',
       risposta: [
-        'OFA sta per obblighi formativi aggiuntivi: quello di inglese si recupera superando un test.',
+        'OFA sta per «obblighi formativi aggiuntivi». Quello di inglese si toglie superando un test.',
         `${OFA_CONSEQUENCES[1]}.`,
         OFA_RULES_NOTE,
       ],
       chiavi: 'obbligo formativo aggiuntivo debito piano degli studi',
     },
     {
-      id: 'test-formato', categoria: 'test', domanda: 'Com\'è fatto il test di recupero?',
+      id: 'test-formato', categoria: 'test', domanda: 'Com’è fatto il test di recupero?',
       risposta: [
-        `${EXAM.questions} domande, ${EXAM.options} opzioni, ${EXAM.minutes} minuti. Si supera con ${EXAM.passMark} su ${EXAM.questions}. È il formato che l'app usa nelle simulazioni.`,
-        'Formato del test di LinguaViva. Language Academy e British Institutes non pubblicano la soglia: controlla con l\'ente che hai scelto.',
+        `${EXAM.questions} domande, ${EXAM.options} opzioni, ${EXAM.minutes} minuti. Si supera con ${EXAM.passMark} su ${EXAM.questions}. Le simulazioni dell’app hanno lo stesso formato.`,
+        'È il formato di LinguaViva. Language Academy e British Institutes non pubblicano la soglia: chiedila all’ente che scegli.',
         `Presso gli enti convenzionati un tentativo costa circa ${RETAKE_COST_EUR} €.`,
       ],
       chiavi: 'soglia 25 30 domande quindici minuti enti convenzionati linguaviva costo',
     },
     {
       id: 'test-chi', categoria: 'test', domanda: 'Il test ufficiale lo faccio su AddiOFA?',
-      risposta: [`No. ${DISCLAIMER} Il test lo sostieni con l'ente che scegli: AddiOFA serve a prepararti.`],
+      risposta: [`No. ${DISCLAIMER} Fai il test con l’ente che scegli. AddiOFA serve a prepararti.`],
       chiavi: 'politecnico affiliazione ufficiale non ufficiale',
     },
     {
       id: 'test-certificazione', categoria: 'test', domanda: 'Ho già una certificazione: devo fare il test?',
       risposta: [
-        'Il riconoscimento di una certificazione e l\'esito di un test già sostenuto si gestiscono con il Politecnico, non con l\'app: AddiOFA non li verifica e non ne tiene conto.',
+        'Chiedi al Politecnico: decide se la tua certificazione o un test già fatto valgono. AddiOFA non li verifica e non ne tiene conto.',
         OFA_RULES_NOTE,
       ],
       chiavi: 'gia sostenuto certificazione ielts cambridge esonero email polimi',
@@ -68,8 +68,8 @@ export function vociFaq(): VoceFaq[] {
     {
       id: 'stima-cosa', categoria: 'test', domanda: 'Con una probabilità alta passo di sicuro?',
       risposta: [
-        `No. È una stima, calcolata sulle tue risposte: la probabilità di fare almeno ${REAL_TEST_PASS_MARK} risposte esatte su ${REAL_TEST_QUESTIONS}. Con poche risposte è approssimativa e non dice come andrà il test vero; si affina con le simulazioni.`,
-        'Nella Home, con il pulsante «i» sotto la probabilità, vedi come è calcolata e tra quali valori può stare.',
+        `No. È una stima: la probabilità di fare almeno ${REAL_TEST_PASS_MARK} risposte esatte su ${REAL_TEST_QUESTIONS}. Non dice come andrà il test vero. Più simulazioni fai, più è precisa.`,
+        'Nella Home, con il pulsante «i» sotto la probabilità, vedi come la calcoliamo e tra quali valori può stare.',
       ],
       chiavi: 'percentuale stima probabilita superare intervallo',
       vai: { id: 'progressi', testo: 'Apri Progressi', params: { sezione: 'panoramica' } },
@@ -77,23 +77,23 @@ export function vociFaq(): VoceFaq[] {
 
     // ---- Lo studio
     {
-      id: 'studio-cosa-ce', categoria: 'studio', domanda: 'Cosa trovo nell\'app?',
+      id: 'studio-cosa-ce', categoria: 'studio', domanda: 'Cosa trovo nell’app?',
       risposta: [
-        `Tutte le ${questions.length} domande del banco, le ${schede} schede di teoria, simulazioni senza limite, ripasso degli errori, statistiche complete, frasi e prontuario delle regole. Nessuna parte è bloccata.`,
+        `${questions.length} domande con spiegazione, ${schede} lezioni e simulazioni senza limite. Trovi anche ripasso degli errori, statistiche, frasi utili e riepilogo di grammatica. Tutto è aperto.`,
       ],
       chiavi: 'contenuti domande teoria simulazioni frasi prontuario gratis gratuito limiti',
     },
     {
       id: 'studio-da-dove', categoria: 'studio', domanda: 'Da dove comincio?',
       risposta: [
-        `Dal test di livello: ${DIAGNOSTIC_QUESTIONS} domande, circa 3 minuti. Ti dà una prima stima e ti dice quali argomenti guardare. Poi ripasso sugli errori e, quando ti senti pronto, una simulazione.`,
+        `Dal test di livello: ${DIAGNOSTIC_QUESTIONS} domande, circa 3 minuti. Ti dà una prima stima e gli argomenti da ripassare. Poi ripassa gli errori e fai una simulazione.`,
       ],
       chiavi: 'diagnostico test di livello iniziare partire primo passo',
     },
     {
       id: 'studio-ripasso', categoria: 'studio', domanda: 'Come sceglie le domande il ripasso?',
       risposta: [
-        'Ripropone una domanda a distanza di giorni che crescono se rispondi bene, e prima se sbagli. Dà la precedenza alle domande che dovresti rivedere e ne mescola di nuove, così non rifai solo quelle che già sai.',
+        'Se rispondi bene, la domanda torna dopo sempre più giorni. Se sbagli, torna prima. Il ripasso dà la precedenza alle domande da rivedere e ne aggiunge di nuove.',
       ],
       chiavi: 'ripasso dilazionato intervalli algoritmo spaced repetition errori',
     },
@@ -102,21 +102,22 @@ export function vociFaq(): VoceFaq[] {
     {
       id: 'dati-raccolti', categoria: 'dati', domanda: 'Che dati raccogliete?',
       risposta: [
-        'I progressi di studio restano nel tuo browser. All\'inizio ti chiediamo la tua email del Politecnico (obbligatoria: il nome lo ricaviamo dall\'email) e il percorso di studi (scuola, sede, livello, corso, anno), e ti chiediamo come ci hai conosciuto: li riceve ATLAS, il servizio di Project che gestisce AddiOFA. C\'è un solo consenso, termini e privacy, mai preselezionato: comprende la classifica NOI, Agorà e ATLAS.',
+        'Email del Politecnico (obbligatoria), percorso di studi e come ci hai conosciuto. Il nome lo ricaviamo dall’email. Li riceve ATLAS, il servizio di Project che gestisce AddiOFA. I progressi restano nel tuo browser.',
+        'C’è un solo consenso, a termini e privacy, mai preselezionato. Comprende la classifica NOI, Agorà e ATLAS.',
       ],
       chiavi: 'privacy gdpr tracciamento account email',
-      legale: { sezione: 'privacy', testo: 'Leggi l\'informativa privacy' },
+      legale: { sezione: 'privacy', testo: 'Leggi l’informativa privacy' },
     },
     {
       id: 'dati-dove', categoria: 'dati', domanda: 'Dove sono i miei progressi? Se cambio telefono?',
       risposta: [
-        'Sono salvati su questo dispositivo, nel browser. Se cancelli i dati del sito o cambi dispositivo non li ritrovi da soli: puoi esportarli in un file e importarli altrove dalle Impostazioni.',
+        'Sono nel browser di questo dispositivo. Per spostarli, apri Impostazioni, esportali in un file e importali sull’altro dispositivo. Se cancelli i dati del sito senza una copia, li perdi.',
       ],
       chiavi: 'salvataggio backup esporta importa cancellare browser localstorage',
     },
     {
       id: 'dati-cookie', categoria: 'dati', domanda: 'Usate cookie o statistiche di tracciamento?',
-      risposta: ['No: nessun cookie di tracciamento e nessuna statistica sul tuo uso. Il browser conserva solo i tuoi progressi, le tue preferenze (come il tema) e, finché non è stata inviata, la tua iscrizione (nome, email e corso).'],
+      risposta: ['No. Il browser conserva solo i tuoi progressi, le tue preferenze (come il tema) e la tua iscrizione.'],
       chiavi: 'analytics tracciamento',
       legale: { sezione: 'cookie', testo: 'Leggi la pagina sui cookie' },
     },
@@ -124,24 +125,24 @@ export function vociFaq(): VoceFaq[] {
     // ---- L'app
     {
       id: 'app-gratis', categoria: 'app', domanda: 'È davvero gratis?',
-      risposta: ['Sì. Nessun pagamento, nessun abbonamento e nessuna funzione a pagamento.'],
+      risposta: ['Sì. Nessun pagamento e nessun abbonamento. Tutte le funzioni sono aperte.'],
       chiavi: 'costo prezzo pagare gratuito abbonamento',
-      legale: { sezione: 'termini', testo: 'Leggi i termini d\'uso' },
+      legale: { sezione: 'termini', testo: 'Leggi i termini d’uso' },
     },
     {
       id: 'app-offline', categoria: 'app', domanda: 'Funziona senza internet?',
-      risposta: ['Per aprire il sito serve la connessione. Una volta caricata la pagina, domande e correzioni sono già nel browser e non chiedono altro alla rete: i progressi si salvano sul dispositivo.'],
+      risposta: ['Sì, dopo aver aperto il sito una volta con la connessione. Domande, correzioni e progressi funzionano anche offline. Per sfide e classifica serve la rete.'],
       chiavi: 'connessione rete offline installare',
     },
     {
       id: 'app-sfide', categoria: 'app', domanda: 'Come funzionano le sfide?',
-      risposta: ['La sfida del giorno è la stessa per tutti. Il duello è un link che contiene la sfida: lo mandi a un amico e confrontate i risultati. Amici e classifica sono locali: contano solo chi ha giocato con te su questo dispositivo.'],
+      risposta: ['La sfida del giorno è la stessa per tutti. Per sfidare un amico giochi, mandi un link e confrontate i risultati. Amici e classifica contano solo chi ha giocato con te su questo dispositivo.'],
       chiavi: 'sfida duello amici classifica link condividi',
       vai: { id: 'sfide', testo: 'Apri Sfide' },
     },
     {
       id: 'app-errore', categoria: 'app', domanda: 'Ho trovato una domanda o una spiegazione sbagliata',
-      risposta: ['Segnalala: dalla pagina Segnala scegli il tipo, scrivi cosa non va e ti viene preparato un testo da copiare. La segnalazione resta salvata sul dispositivo.'],
+      risposta: ['Segnalala. Apri la pagina Segnala, scegli il tipo e scrivi cosa non va. Prepariamo un testo da copiare e inviare. La segnalazione resta sul tuo dispositivo.'],
       chiavi: 'errore bug segnalare problema sbaglio',
       vai: { id: 'segnala', testo: 'Apri Segnala' },
     },

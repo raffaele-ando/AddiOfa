@@ -57,18 +57,18 @@ export default function Classifica() {
 
   const info = (
     <Regole righe={[
-      'La classifica è tra te e le persone con cui hai fatto un duello: la media delle risposte giuste nei duelli giocati con te.',
+      'La classifica è tra te e chi ha giocato con te. Conta la media delle risposte esatte nelle vostre sfide.',
       'A parità di media decide il tempo.',
-      'Chi non ha duellato con te non compare: nessuna posizione è inventata.',
+      'Chi non ha giocato con te non compare.',
       'Il podio compare quando siete almeno in tre.',
-      'La classifica con tutti gli studenti (NOI) richiede il collegamento: finché non c\'è, vedi solo questa.',
+      'NOI, la classifica con tutti gli studenti, compare solo dove è attiva.',
     ]} />
   );
 
   return (
     <SchedaProveSfide sezione="classifica" info={info} titoloInfo="Classifica">
       {righe.length === 0 ? (
-        <Fermo illustrazione={{ nome: 'successo' }} titolo="Nessuna classifica per ora" causa="Nasce dalla prima sfida a due.">
+        <Fermo illustrazione={{ nome: 'successo' }} titolo="Nessuna classifica per ora" causa="Compare dopo la prima sfida con un amico.">
           <Bottone icona="duello" onClick={() => vai('sfide')}>Sfida un amico</Bottone>
         </Fermo>
       ) : (
@@ -96,7 +96,7 @@ export default function Classifica() {
                         <span role="img" aria-label={`Tempo medio ${tempoBreve(r.secondiMedi)}`} className="inline-flex items-center gap-1"><Icona nome="tempo" size={16} />{tempoBreve(r.secondiMedi)}</span>
                       </span>
                     </span>
-                    <span className="block text-s3 font-extrabold tabular-nums text-testo" aria-label={`media ${suDieci(r.percentuale)} risposte giuste`}>{suDieci(r.percentuale)}</span>
+                    <span className="block text-s3 font-extrabold tabular-nums text-testo" aria-label={`media ${suDieci(r.percentuale)} risposte esatte`}>{suDieci(r.percentuale)}</span>
                   </li>
                 );
               })}

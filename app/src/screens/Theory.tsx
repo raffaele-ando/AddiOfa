@@ -85,7 +85,7 @@ export default function Theory({ onBack, initialTopicId }: TheoryProps) {
 
   const nPronti = pronti.length;
   return (
-    <Cornice titolo="Teoria" titoloRef={titoloRef} onBack={onBack}
+    <Cornice titolo="Lezioni" titoloRef={titoloRef} onBack={onBack}
       arte={nPronti > 0 ? <Arte nome="suggerimenti-consigli" lato={96} /> : undefined}>
       {nPronti === 0 && (
         <div className="mt-4"><StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Nessuna lezione" /></div>

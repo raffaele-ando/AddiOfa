@@ -52,7 +52,7 @@ export default function ProgressiArgomenti() {
 
   if (!an.haDati) {
     return (
-      <Vuoto className="mt-4" illustrazione="progressi-statistiche" titolo="Ancora nessun argomento" causa="Servono tre risposte su un argomento per vederlo qui."
+      <Vuoto className="mt-4" illustrazione="progressi-statistiche" titolo="Ancora nessun argomento" causa="Un argomento compare dopo 3 risposte."
         azioni={<BottoneAzione icona={<Icona nome="studia" size={20} />} onClick={() => avviaEsercizi('smart')}>Inizia a studiare</BottoneAzione>} />
     );
   }
@@ -62,7 +62,7 @@ export default function ProgressiArgomenti() {
       {radar.length > 0 && (
         <Carta>
           <Radar assi={radar.map(a => ({ nome: a.nome, valore: a.percento ?? 0 }))}
-            descrizione={`Radar dell'accuratezza su ${radar.length} argomenti: ${radar.map(a => `${a.nome} ${a.percento} per cento`).join(', ')}.`} />
+            descrizione={`Radar dell’accuratezza su ${radar.length} argomenti: ${radar.map(a => `${a.nome} ${a.percento} per cento`).join(', ')}.`} />
           <ul className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1" aria-label="Legenda">
             <li className="inline-flex items-center gap-2 px-2 py-1 text-s1 font-semibold text-testo-tenue"><span aria-hidden="true" className="w-4 border-t-2 border-dashed border-testo-tenue" />Traguardo {SOGLIA_DA_MIGLIORARE} %</li>
           </ul>
@@ -71,7 +71,7 @@ export default function ProgressiArgomenti() {
 
       <Carta className="px-4 py-1">
         {ordinati.iniziali.length === 0 && !tutti && (
-          <p data-testo-ok className="px-1 py-3 text-s2 text-testo-tenue">Un argomento compare qui dopo tre risposte sullo stesso argomento, in allenamento o in simulazione.</p>
+          <p data-testo-ok className="px-1 py-3 text-s2 text-testo-tenue">Un argomento compare dopo 3 risposte, in allenamento o in simulazione.</p>
         )}
         <ul className="flex flex-col divide-y divide-linea">
           {mostrati.map(a => <li key={a.id}><RigaArgomento a={a} onApri={() => vai('lezione-dettaglio', { id: a.id })} /></li>)}
@@ -85,16 +85,16 @@ export default function ProgressiArgomenti() {
       </Carta>
 
       <button type="button" onClick={() => { playTapSound(); setInfo(true); }}
-        className="brand-premibile mx-auto inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-s2 font-semibold text-testo-tenue hover:text-testo"><Icona nome="info" size={20} />Come si calcola</button>
+        className="brand-premibile mx-auto inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-s2 font-semibold text-testo-tenue hover:text-testo"><Icona nome="info" size={20} />Come la calcoliamo</button>
 
-      <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Come si calcola">
+      <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Come la calcoliamo">
         <ul className="flex list-disc flex-col gap-2 pl-5">
-          <li>Calcolata sulle tue risposte, argomento per argomento. Nessun confronto con altri studenti e nessun chatbot: sono conti fatti sul tuo dispositivo.</li>
+          <li>Contiamo le tue risposte, argomento per argomento. I conti si fanno sul tuo dispositivo, senza confronti con altri studenti.</li>
           <li>Un argomento è solido da {SOGLIA_DA_MIGLIORARE} % di risposte esatte (più o meno la soglia del test), da ripassare sotto {SOGLIA_DA_RIPASSARE} %. La linea tratteggiata del radar è l'{SOGLIA_DA_MIGLIORARE} %.</li>
-          <li>La percentuale compare da {MIN_RISPOSTE_ARGOMENTO} risposte su un argomento; il radar da 3 argomenti con dati. Per il livello per tipo di domanda servono almeno {MIN_RISPOSTE} risposte.</li>
+          <li>La percentuale compare da {MIN_RISPOSTE_ARGOMENTO} risposte su un argomento. Il radar compare da 3 argomenti con dati. Per il livello per tipo di domanda servono almeno {MIN_RISPOSTE} risposte.</li>
           <li>{REGOLA_IMPARATA}</li>
-          <li>Le domande lasciate senza risposta in simulazione contano come errori nella stima, perché al test valgono zero; negli argomenti non sono errori di conoscenza.</li>
-          <li>La stima di superare il test è la probabilità di fare almeno {REAL_TEST_PASS_MARK} risposte esatte su {REAL_TEST_QUESTIONS}. Non è una promessa: non dice come andrà il test vero.</li>
+          <li>Nella stima una domanda senza risposta conta come errore, perché al test vale zero. Negli argomenti non conta.</li>
+          <li>La stima di superare il test è la probabilità di fare almeno {REAL_TEST_PASS_MARK} risposte esatte su {REAL_TEST_QUESTIONS}. Non dice come andrà il test vero.</li>
         </ul>
       </FoglioInfo>
     </div>

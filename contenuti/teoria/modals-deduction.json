@@ -4,7 +4,7 @@
   "livello": "B1",
   "regola": [
     "Servono per dire che cosa pensi sia vero, in base agli indizi che hai.",
-    "*must be* = sono quasi sicuro che sia così; *can't be* = sono quasi sicuro che non sia così; *might be* (o *may*, *could*) = è possibile, ma non lo so.",
+    "*Must be* = è quasi certo che sia così. *Can't be* = è quasi certo che non sia così. *Might be* (o *may*, *could*) = è possibile, ma non lo so.",
     "Dopo il modale va la forma base senza *to*: *must be*, *can't be*.",
     "Il contrario di *must* in una deduzione è *can't*, non *mustn't*, che esprime un divieto."
   ],
@@ -17,11 +17,11 @@
     { "en": "Take an umbrella. It might rain later.", "it": "Prendi un ombrello. Potrebbe piovere più tardi." }
   ],
   "errori": [
-    { "sbagliato": "It mustn't be him.", "giusto": "It can't be him.", "perche": "Per dire 'sono sicuro che non sia lui' si usa *can't*; *mustn't* è un divieto." },
+    { "sbagliato": "It mustn't be him.", "giusto": "It can't be him.", "perche": "Per dire 'è certo che non sia lui' si usa *can't*; *mustn't* è un divieto." },
     { "sbagliato": "He just ate a huge meal. He must be hungry.", "giusto": "He just ate a huge meal. He can't be hungry.", "perche": "L'indizio porta a escludere la fame, quindi serve *can't*." },
     { "sbagliato": "She must to be from France.", "giusto": "She must be from France.", "perche": "Dopo un modale non si mette *to*." },
-    { "sbagliato": "I haven't checked, but she must be at home.", "giusto": "I haven't checked, but she might be at home.", "perche": "Se non sei sicuro, *must* è troppo forte: serve *might* o *could*." }
+    { "sbagliato": "I haven't checked, but she must be at home.", "giusto": "I haven't checked, but she might be at home.", "perche": "In dubbio, *must* è troppo forte: serve *might* o *could*." }
   ],
-  "consiglio": "Misura quanto sei sicuro: molto sicuro di sì = *must*, molto sicuro di no = *can't*, non sicuro = *might*.",
+  "consiglio": "Misura la certezza: quasi certo di sì = *must*, quasi certo di no = *can't*, incerto = *might*.",
   "domande": ["q396", "q546", "q548"]
 }

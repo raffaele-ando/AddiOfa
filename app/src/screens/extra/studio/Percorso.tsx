@@ -58,7 +58,7 @@ export default function Percorso() {
   return (
     <Pagina titolo="Percorso" onIndietro={indietro}>
       {lezioni.length === 0 ? (
-        <div className="mt-6"><StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Nessuna lezione" testo="Le lezioni non sono state caricate.">
+        <div className="mt-6"><StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Nessuna lezione" testo="Le lezioni non si sono caricate. Riprova.">
           <Bottone variante="secondario" onClick={indietro} icona={<Icona nome="indietro" size={20} />}>Indietro</Bottone>
         </StatoVuoto></div>
       ) : (

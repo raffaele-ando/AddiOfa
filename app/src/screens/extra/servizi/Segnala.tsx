@@ -24,9 +24,9 @@ const STILE_TIPO: Record<TipoSegnalazione, { tono: Tono; icona: NomeIcona; parol
 };
 
 const SEGNAPOSTO: Record<TipoSegnalazione, string> = {
-  domanda: 'Copia l\'inizio della domanda e scrivi cosa non torna.',
+  domanda: 'Copia l’inizio della domanda e scrivi cosa non torna.',
   spiegazione: 'Quale spiegazione non è chiara?',
-  app: 'Cosa non funziona, e su che telefono?',
+  app: 'Cosa non funziona, e su quale dispositivo?',
   idea: 'Cosa vorresti trovare in AddiOFA?',
 };
 
@@ -93,7 +93,7 @@ export default function Segnala() {
           </div>
           <div className="mt-1 flex flex-col gap-3">
             <button type="button" onClick={() => { playTapSound(); setFatta(null); }}
-              className="brand-premibile flex min-h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 py-3 text-s2 font-bold text-testo"><Icona nome="segnala" size={20} />Un'altra segnalazione</button>
+              className="brand-premibile flex min-h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 py-3 text-s2 font-bold text-testo"><Icona nome="segnala" size={20} />Un’altra segnalazione</button>
           </div>
         </div>
       ) : (
@@ -175,8 +175,8 @@ export default function Segnala() {
       )}
 
       <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Segnala">
-        <p>Una domanda sbagliata, una spiegazione confusa o un problema dell'app. La segnalazione viene <strong>salvata solo su questo dispositivo</strong> e ti prepariamo un testo da copiare.</p>
-        <p className="mt-2">L'app non la invia da sola: con «Manda per email» si apre la tua app di posta con il testo già scritto{CONTACT_EMAIL ? `, indirizzato a ${CONTACT_EMAIL}` : ''}. Nel testo ci sono solo quello che hai scritto e, se c'è, la domanda: niente progressi né dati personali.</p>
+        <p>Una domanda sbagliata, una spiegazione confusa o un problema dell’app. La segnalazione resta <strong>solo su questo dispositivo</strong>. Ti prepariamo un testo da copiare.</p>
+        <p className="mt-2">L’app non invia la segnalazione da sola. «Manda per email» apre la tua posta con il testo già scritto{CONTACT_EMAIL ? `, indirizzato a ${CONTACT_EMAIL}` : ''}. Il testo contiene solo ciò che hai scritto e l’eventuale domanda. Non contiene progressi né dati personali.</p>
       </FoglioInfo>
     </Pagina>
   );

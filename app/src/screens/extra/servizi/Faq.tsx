@@ -68,12 +68,12 @@ export default function Faq() {
           {risultati.map(v => <Voce key={v.id} voce={v} aperta={aperta === v.id} onToggle={() => setAperta(aperta === v.id ? null : v.id)} />)}
         </ul>
       ) : (
-        <Vuoto className="mt-4" illustrazione="ricerca-scintille" titolo="Nessun risultato" causa="Prova con altre parole, o scrivici cosa cercavi."
-          azioni={<BottoneSecondario icona={<Icona nome="segnala" size={20} />} onClick={() => vai('segnala', { tipo: 'idea' })}>Scrivici un'idea</BottoneSecondario>} />
+        <Vuoto className="mt-4" illustrazione="ricerca-scintille" titolo="Nessun risultato" causa="Prova con altre parole o scrivici cosa cerchi."
+          azioni={<BottoneSecondario icona={<Icona nome="segnala" size={20} />} onClick={() => vai('segnala', { tipo: 'idea' })}>Scrivici un’idea</BottoneSecondario>} />
       )}
 
       <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Avvertenze">
-        <p>Le regole del test possono cambiare: controlla sempre il regolamento aggiornato del tuo corso.</p>
+        <p>Le regole del test possono cambiare. Controlla il regolamento aggiornato del tuo corso.</p>
       </FoglioInfo>
     </Pagina>
   );

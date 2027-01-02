@@ -26,7 +26,7 @@ export default function Agora() {
 
       <Sezione id="agora-messaggi" titolo="Novità">
         <GruppoRighe etichetta="Novità">
-          <Riga icona="email" titolo="L'email per le novità" sottotitolo={invio?.stato === 'inviata' ? "Le novità di Project e Agorà arrivano all'email della tua iscrizione: la vedi in Project ID" : "Le novità di Project e Agorà arriveranno all'email della tua iscrizione quando sarà inviata: lo stato è in Project ID"} onClick={() => vai('projectid')} />
+          <Riga icona="email" titolo="L’email per le novità" sottotitolo={invio?.stato === 'inviata' ? "Le novità di Project e Agorà arrivano all’email della tua iscrizione. La trovi in Project ID." : "Le novità di Project e Agorà arrivano all’email della tua iscrizione, dopo l’invio. Lo stato è in Project ID."} onClick={() => vai('projectid')} />
         </GruppoRighe>
       </Sezione>
     </Pagina>

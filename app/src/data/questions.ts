@@ -156,7 +156,7 @@ export const questions: Question[] = [
       "used"
     ],
     "correctIndex": 2,
-    "explanation": "Dopo 'can' il verbo è alla forma base, senza 'to' e senza '-ing' o '-ed'. Perciò 'Can I use...?' è giusto: 'Can I to use' è l'errore tipico di chi aggiunge 'to' come dopo altri verbi, mentre 'using' e 'used' non sono forme base.",
+    "explanation": "Dopo 'can' il verbo è alla forma base, senza 'to' e senza '-ing' o '-ed'. Perciò 'Can I use...?' è giusto. 'Can I to use' è un errore tipico, perché dopo 'can' non va 'to'. 'Using' e 'used' non sono forme base.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Modals of Ability and Permission",
@@ -364,7 +364,7 @@ export const questions: Question[] = [
       "has"
     ],
     "correctIndex": 1,
-    "explanation": "Per un evento programmato (orario di un concerto) si usa il Present Simple, che nelle domande vuole 'do/does'. 'The concert' è terza persona singolare, quindi 'does'. Con 'is' o 'has' il verbo 'begin' non starebbe in piedi.",
+    "explanation": "Per un evento programmato (orario di un concerto) si usa il Present Simple, che nelle domande vuole 'do/does'. 'The concert' è terza persona singolare, quindi 'does'. Con 'is' o 'has' il verbo 'begin' non si può usare così.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Present Simple",
@@ -380,7 +380,7 @@ export const questions: Question[] = [
       "could to"
     ],
     "correctIndex": 0,
-    "explanation": "Per un'abilità generale nel passato si usa 'could' + verbo base. 'Can' e 'is able to' sono presenti e non vanno con 'when he was young'; dopo un modale non si mette 'to' ('could to' è errato).",
+    "explanation": "Per un'abilità generale nel passato si usa 'could' + verbo base. 'Can' e 'is able to' sono presenti e non vanno con 'when he was young'. Dopo un modale non si mette 'to' ('could to' è errato).",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Modals of Ability and Permission",
@@ -476,7 +476,7 @@ export const questions: Question[] = [
       "starting"
     ],
     "correctIndex": 2,
-    "explanation": "Per un orario fissato (l'inizio di un esame) in inglese si usa il Present Simple anche se si parla del futuro, con la -s per 'it' ('starts'). 'Start' manca della -s, 'will starts' è sbagliato perché dopo 'will' non c'è -s e 'starting' non è coniugato.",
+    "explanation": "Per un orario fissato (l'inizio di un esame) in inglese si usa il Present Simple anche per il futuro. Con 'it' serve la -s: 'starts'. 'Start' manca della -s e 'starting' non è coniugato. 'Will starts' è sbagliato perché dopo 'will' non va la -s.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Present Simple",
@@ -1244,7 +1244,7 @@ export const questions: Question[] = [
       "passed"
     ],
     "correctIndex": 0,
-    "explanation": "Nel First Conditional (condizione reale e possibile) si usa if + presente semplice nella frase con 'if' e 'will' + verbo base nella principale: 'you will pass'. 'Would pass' è per situazioni ipotetiche, 'passed' è un passato e 'will passing' è sbagliato perché dopo 'will' serve il verbo base.",
+    "explanation": "Nel First Conditional (condizione reale e possibile) dopo 'if' va il presente semplice. Nella principale va 'will' + verbo base: 'you will pass'. 'Would pass' è per situazioni ipotetiche e 'passed' è un passato. 'Will passing' è sbagliato perché dopo 'will' serve il verbo base.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "First Conditional",
@@ -1420,7 +1420,7 @@ export const questions: Question[] = [
       "from"
     ],
     "correctIndex": 2,
-    "explanation": "Dopo un superlativo, per indicare l'insieme di cui si parla, si usa 'of' davanti a un numero o a un gruppo di persone: 'the youngest of my three cousins'. 'In' si usa con luoghi o gruppi come 'in the class', 'than' appartiene al comparativo e 'from' indica provenienza.",
+    "explanation": "Dopo un superlativo si usa 'of' davanti a un numero o a un gruppo di persone: 'the youngest of my three cousins'. 'In' si usa con luoghi o gruppi, come 'in the class'. 'Than' appartiene al comparativo e 'from' indica provenienza.",
     "category": "Grammatica",
     "level": "A2",
     "grammarTopic": "Comparatives and Superlatives",
@@ -1452,7 +1452,7 @@ export const questions: Question[] = [
       "knew"
     ],
     "correctIndex": 2,
-    "explanation": "Con 'since' (da quando) si usa il Present Perfect: 'have known'. 'Know' è un verbo di stato e non si usa in forma continua, quindi 'am knowing' è sbagliato; 'know' e 'knew' non collegano il passato al presente.",
+    "explanation": "Con 'since' (da quando) si usa il Present Perfect: 'have known'. 'Know' è un verbo di stato e non si usa in forma continua, quindi 'am knowing' è sbagliato. 'Know' e 'knew' non collegano il passato al presente.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Prepositions of Time",
@@ -1612,7 +1612,7 @@ export const questions: Question[] = [
       "Who has"
     ],
     "correctIndex": 0,
-    "explanation": "'Who's' è la contrazione di 'who is': 'Who's going to help me...?'. 'Whose' indica possesso e vuole un nome dopo, 'whom' è la forma complemento e non fa da soggetto, 'who has' non si combina con 'going to'.",
+    "explanation": "'Who's' è la contrazione di 'who is': 'Who's going to help me...?'. 'Whose' indica possesso e vuole un nome dopo. 'Whom' è la forma complemento e non fa da soggetto. 'Who has' non si combina con 'going to'.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Possessive S",
@@ -1772,7 +1772,7 @@ export const questions: Question[] = [
       "did"
     ],
     "correctIndex": 0,
-    "explanation": "\"Dove sei nato?\" si dice 'Where were you born?', perché 'be born' si usa al passato e con 'you' il passato di 'to be' è 'were'. 'Was' è per I/he/she/it, 'are' è un presente e 'did' non si usa con 'born'.",
+    "explanation": "\"Dove sei nato?\" si dice 'Where were you born?'. 'Be born' si usa al passato, e con 'you' il passato di 'to be' è 'were'. 'Was' è per I/he/she/it, 'are' è un presente e 'did' non si usa con 'born'.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Questions and Origins",
@@ -2156,7 +2156,7 @@ export const questions: Question[] = [
       "to"
     ],
     "correctIndex": 0,
-    "explanation": "Con gli orari precisi (11 PM) si usa 'at'. 'In' si usa con mesi, anni e parti del giorno (in the morning), 'on' con i giorni e le date, e 'to' non è una preposizione di tempo qui.",
+    "explanation": "Con gli orari precisi (11 PM) si usa 'at'. 'In' si usa con mesi, anni e parti del giorno ('in the morning'), 'on' con i giorni e le date. Qui 'to' non è una preposizione di tempo.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Prepositions of Time",
@@ -2332,7 +2332,7 @@ export const questions: Question[] = [
       "enough"
     ],
     "correctIndex": 3,
-    "explanation": "'Enough' si mette direttamente davanti al nome, senza preposizioni: 'enough money'. 'Enough of' e 'enough to' non si usano in questa posizione, e 'too' si usa con un aggettivo o con 'much', non da solo davanti a 'money'.",
+    "explanation": "'Enough' si mette direttamente davanti al nome, senza preposizioni: 'enough money'. 'Enough of' e 'enough to' non si usano in questa posizione. 'Too' si usa con un aggettivo o con 'much', non da solo davanti a 'money'.",
     "category": "Grammatica",
     "level": "A2",
     "grammarTopic": "Quantifiers",
@@ -2508,7 +2508,7 @@ export const questions: Question[] = [
       "teacher"
     ],
     "correctIndex": 0,
-    "explanation": "'Teachers' è un plurale regolare in -s, quindi il possessivo si fa solo con l'apostrofo dopo la s: 'the teachers' room' (la stanza per gli insegnanti). 'Teacher's' sarebbe la stanza di un solo insegnante, 'teachers's' è una forma sbagliata e 'teacher' da solo non indica il possesso.",
+    "explanation": "'Teachers' è un plurale regolare in -s, quindi il possessivo si fa con il solo apostrofo finale: 'the teachers' room', la stanza degli insegnanti. 'Teacher's' sarebbe la stanza di un solo insegnante. 'Teachers's' è una forma sbagliata e 'teacher' da solo non indica il possesso.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Possessive S",
@@ -2892,7 +2892,7 @@ export const questions: Question[] = [
       "having"
     ],
     "correctIndex": 1,
-    "explanation": "'Have' alla terza persona singolare diventa 'has': 'She has two cats'. 'Have' va con I, you, we, they; 'is having' e 'having' non vanno bene perché 'have' nel senso di possedere non si usa alla forma progressiva.",
+    "explanation": "'Have' alla terza persona singolare diventa 'has': 'She has two cats'. 'Have' va con I, you, we, they. 'Is having' e 'having' non vanno bene perché 'have' nel senso di possedere non si usa alla forma progressiva.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Present Simple",
@@ -3212,7 +3212,7 @@ export const questions: Question[] = [
       "Which"
     ],
     "correctIndex": 0,
-    "explanation": "'How' chiede il modo o il mezzo: 'How do you go to work?'. 'Who' chiede una persona, 'what' una cosa e 'which' una scelta tra più elementi, e nessuno di questi forma una frase corretta con 'go to work'.",
+    "explanation": "'How' chiede il modo o il mezzo: 'How do you go to work?'. 'Who' chiede una persona, 'what' una cosa e 'which' una scelta tra più elementi. Nessuno va bene con 'go to work'.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Questions and Origins",
@@ -3372,7 +3372,7 @@ export const questions: Question[] = [
       "is"
     ],
     "correctIndex": 0,
-    "explanation": "'Past' e 'people' (plurale) vogliono 'There were': 'There were a lot of people'. 'Was' è per il singolare, 'are been' non esiste e 'is' è presente singolare.",
+    "explanation": "'People' è plurale e la frase è al passato, quindi serve 'There were': 'There were a lot of people'. 'Was' è per il singolare, 'are been' non esiste e 'is' è presente singolare.",
     "category": "Grammatica",
     "level": "A2",
     "grammarTopic": "There is / There are",
@@ -3612,7 +3612,7 @@ export const questions: Question[] = [
       "There"
     ],
     "correctIndex": 0,
-    "explanation": "Prima di un nome si usa l'aggettivo possessivo 'their'. 'Theirs' è il pronome e non vuole un nome dopo; 'they' è un pronome soggetto e 'there' significa «là» (si pronuncia allo stesso modo ma ha un altro significato).",
+    "explanation": "Prima di un nome si usa l'aggettivo possessivo 'their'. 'Theirs' è il pronome e non vuole un nome dopo. 'They' è un pronome soggetto. 'There' si pronuncia allo stesso modo, ma significa «là».",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Possessives",
@@ -3900,7 +3900,7 @@ export const questions: Question[] = [
       "ourselves"
     ],
     "correctIndex": 1,
-    "explanation": "Dopo il verbo si usa il pronome complemento 'us'. 'We' è un pronome soggetto, 'our' è un aggettivo possessivo e 'ourselves' è riflessivo, quindi richiederebbe che chi vede e chi è visto siano gli stessi.",
+    "explanation": "Dopo il verbo si usa il pronome complemento 'us'. 'We' è un pronome soggetto, 'our' è un aggettivo possessivo. 'Ourselves' è riflessivo: si usa quando chi vede e chi è visto sono le stesse persone.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Object Pronouns",
@@ -3948,7 +3948,7 @@ export const questions: Question[] = [
       "myself"
     ],
     "correctIndex": 0,
-    "explanation": "Dopo 'give' si usa il pronome complemento 'me'. 'I' è un pronome soggetto, 'my' vuole un nome dopo e 'myself' è riflessivo e non si usa quando a dare il libro è un'altra persona.",
+    "explanation": "Dopo 'give' si usa il pronome complemento 'me'. 'I' è un pronome soggetto, 'my' vuole un nome dopo. 'Myself' è riflessivo: non si usa se a dare il libro è un'altra persona.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Object Pronouns",
@@ -4460,7 +4460,7 @@ export const questions: Question[] = [
       "under"
     ],
     "correctIndex": 3,
-    "explanation": "'Under' indica che una cosa sta sotto un'altra. 'On' vuol dire sopra una superficie, 'above' indica una posizione più in alto e 'in' una posizione dentro: nessuna descrive un cane a terra sotto il tavolo.",
+    "explanation": "'Under' indica che una cosa sta sotto un'altra. 'On' vuol dire sopra una superficie, 'above' indica una posizione più in alto e 'in' una posizione dentro. Nessuna descrive un cane a terra sotto il tavolo.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Prepositions of Place",
@@ -4508,7 +4508,7 @@ export const questions: Question[] = [
       "among"
     ],
     "correctIndex": 1,
-    "explanation": "'Near' vuol dire vicino. 'Between' richiede due punti di riferimento, 'among' un gruppo di cose, e 'into' indica un movimento verso l'interno: nessuna va bene con un solo edificio e un luogo fermo.",
+    "explanation": "'Near' vuol dire vicino. 'Between' richiede due punti di riferimento, 'among' un gruppo di cose. 'Into' indica un movimento verso l'interno. Nessuna va bene con un solo edificio e un luogo fermo.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Prepositions of Place",
@@ -4540,7 +4540,7 @@ export const questions: Question[] = [
       "behind"
     ],
     "correctIndex": 3,
-    "explanation": "'Behind' vuol dire dietro, nascosto alla vista. 'Under' e 'in' non sono posizioni possibili per una persona rispetto a una porta, e 'at the door' vuol dire proprio davanti alla porta, dove ti vedono.",
+    "explanation": "'Behind' vuol dire dietro, nascosto alla vista. 'Under' e 'in' non sono posizioni possibili per una persona rispetto a una porta. 'At the door' vuol dire proprio davanti alla porta, dove ti vedono.",
     "category": "Grammatica",
     "level": "A1",
     "grammarTopic": "Prepositions of Place",
@@ -4908,7 +4908,7 @@ export const questions: Question[] = [
       "rains"
     ],
     "correctIndex": 0,
-    "explanation": "'Going to' si usa per prevedere il futuro quando ci sono segnali evidenti adesso (nuvole scure): 'It is going to rain'. 'Going to' senza 'is' è incompleto, 'will to' è una forma sbagliata (dopo 'will' non c'è 'to') e 'rains' è un presente semplice che non esprime una previsione.",
+    "explanation": "'Going to' si usa per prevedere il futuro quando ci sono segnali evidenti adesso (nuvole scure): 'It is going to rain'. 'Going to' senza 'is' è incompleto. 'Will to' è sbagliato, perché dopo 'will' non va 'to'. 'Rains' è un presente semplice e non esprime una previsione.",
     "category": "Grammatica",
     "level": "A2",
     "grammarTopic": "Future: going to",
@@ -5452,7 +5452,7 @@ export const questions: Question[] = [
       "mustn't"
     ],
     "correctIndex": 0,
-    "explanation": "Una legge o una regola esterna si esprime con 'have to' (obbligo). 'Has to' non si accorda con 'you', 'don't have to' vuol dire non è necessario e 'mustn't' è un divieto, cioè il contrario di ciò che dice la legge sulle cinture.",
+    "explanation": "Una legge o una regola esterna si esprime con 'have to' (obbligo). 'Has to' non si accorda con 'you' e 'don't have to' vuol dire «non è necessario». 'Mustn't' è un divieto: il contrario di ciò che dice la legge sulle cinture.",
     "category": "Grammatica",
     "level": "A2",
     "grammarTopic": "Modals of Obligation and Advice",
@@ -5500,7 +5500,7 @@ export const questions: Question[] = [
       "Do I must"
     ],
     "correctIndex": 0,
-    "explanation": "Per chiedere un consiglio si usa 'Should I...?'. 'Does I' ha il verbo sbagliato, 'Have to' non fa una domanda senza 'Do I' davanti e 'Do I must' è errato perché 'must' non si usa con 'do'.",
+    "explanation": "Per chiedere un consiglio si usa 'Should I...?'. 'Does I' ha il verbo sbagliato, 'Have to' non fa una domanda senza 'Do I' davanti. 'Do I must' è errato perché 'must' non si usa con 'do'.",
     "category": "Grammatica",
     "level": "A2",
     "grammarTopic": "Modals of Obligation and Advice",
@@ -5564,7 +5564,7 @@ export const questions: Question[] = [
       "had to"
     ],
     "correctIndex": 0,
-    "explanation": "Nelle domande con 'do' il verbo che segue deve essere alla forma base: 'Do I have to pay?'. 'Do I must', 'Do I should' e 'Do I had to' sono errate: 'must' e 'should' non si usano con 'do', e dopo 'do' non va il passato.",
+    "explanation": "Nelle domande con 'do' il verbo che segue deve essere alla forma base: 'Do I have to pay?'. 'Do I must', 'Do I should' e 'Do I had to' sono errate. 'Must' e 'should' non si usano con 'do', e dopo 'do' non va il passato.",
     "category": "Grammatica",
     "level": "A2",
     "grammarTopic": "Modals of Obligation and Advice",
@@ -5612,7 +5612,7 @@ export const questions: Question[] = [
       "mustn't"
     ],
     "correctIndex": 3,
-    "explanation": "'Mustn't' esprime un divieto forte: toccare il filo è pericoloso e proibito. La negazione si mette dopo il modale ('must not'), non prima ('not must'); 'haven't to' non si usa, e 'must not to' è sbagliato perché 'must' non vuole 'to'.",
+    "explanation": "'Mustn't' esprime un divieto forte: toccare il filo è pericoloso e proibito. La negazione si mette dopo il modale ('must not'), non prima ('not must'). 'Haven't to' non si usa. 'Must not to' è sbagliato perché 'must' non vuole 'to'.",
     "category": "Grammatica",
     "level": "A2",
     "grammarTopic": "Modals of Obligation and Advice",
@@ -5644,7 +5644,7 @@ export const questions: Question[] = [
       "not should"
     ],
     "correctIndex": 1,
-    "explanation": "'Shouldn't' + verbo base dà un consiglio negativo: 'You shouldn't drink'. Dopo un modale non si mette 'to', quindi 'shouldn't to' è sbagliato; 'don't should' e 'not should' sbagliano il posto della negazione, che si attacca al modale.",
+    "explanation": "'Shouldn't' + verbo base dà un consiglio negativo: 'You shouldn't drink'. Dopo un modale non si mette 'to', quindi 'shouldn't to' è sbagliato. 'Don't should' e 'not should' sono sbagliati perché la negazione si attacca al modale.",
     "category": "Grammatica",
     "level": "A2",
     "grammarTopic": "Modals of Obligation and Advice",
@@ -5692,7 +5692,7 @@ export const questions: Question[] = [
       "should I to"
     ],
     "correctIndex": 2,
-    "explanation": "Nelle domande con un modale l'ordine è parola interrogativa + modale + soggetto: 'What should I do?'. 'I should' lascia il soggetto davanti al modale, 'do I should' aggiunge un ausiliare che i modali non vogliono e 'should I to' mette un 'to' di troppo.",
+    "explanation": "Nelle domande con un modale l'ordine è parola interrogativa + modale + soggetto: 'What should I do?'. 'I should' lascia il soggetto davanti al modale. 'Do I should' aggiunge un ausiliare che i modali non vogliono. 'Should I to' mette un 'to' di troppo.",
     "category": "Grammatica",
     "level": "A2",
     "grammarTopic": "Modals of Obligation and Advice",
@@ -6108,7 +6108,7 @@ export const questions: Question[] = [
       "being"
     ],
     "correctIndex": 0,
-    "explanation": "Dopo 'said' al passato, il discorso indiretto usa il passato: 'he was tired' (il presente 'am' del discorso diretto fa un passo indietro e 'I' diventa 'he'). 'Were' non concorda con 'he', 'am' va solo con 'I' e 'being' da solo non è una forma verbale completa.",
+    "explanation": "Dopo 'said' al passato, il discorso indiretto usa il passato: 'he was tired'. 'Am' diventa 'was' e 'I' diventa 'he'. 'Were' non concorda con 'he', 'am' va solo con 'I' e 'being' da solo non è una forma verbale completa.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Reported Speech",
@@ -6156,7 +6156,7 @@ export const questions: Question[] = [
       "was already eaten"
     ],
     "correctIndex": 2,
-    "explanation": "L'azione avvenuta prima di un'altra nel passato va al Past Perfect: 'had already eaten' (had + participio). 'Had already eat' usa il participio sbagliato, 'have already eaten' è Present Perfect e non si accorda con 'called', e 'was already eaten' è un passivo senza senso.",
+    "explanation": "L'azione avvenuta prima di un'altra nel passato va al Past Perfect: 'had already eaten' (had + participio). 'Had already eat' non ha il participio. 'Have already eaten' è Present Perfect e non si accorda con 'called'. 'Was already eaten' è un passivo senza senso.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Past Perfect",
@@ -6188,7 +6188,7 @@ export const questions: Question[] = [
       "didn't use to"
     ],
     "correctIndex": 3,
-    "explanation": "Per un'abitudine o uno stato del passato che non c'è più si usa 'didn't use to' + verbo base (senza la 'd' in 'use'). 'Doesn't use to' è al presente, 'isn't used to' vuole il verbo in -ing e ha un altro significato, e 'hasn't used to' non si usa.",
+    "explanation": "Per un'abitudine o uno stato del passato che non c'è più si usa 'didn't use to' + verbo base (senza la 'd' in 'use'). 'Doesn't use to' è al presente. 'Isn't used to' ha un altro significato e vuole il verbo in -ing. 'Hasn't used to' non si usa.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Used to",
@@ -6700,7 +6700,7 @@ export const questions: Question[] = [
       "went"
     ],
     "correctIndex": 0,
-    "explanation": "Plan è seguito dall'infinito con to: plan to go. La forma in -ing (going) dopo plan è sbagliata, e went è un passato che non può stare dopo are you planning.",
+    "explanation": "'Plan' è seguito dall'infinito con 'to': 'plan to go'. La forma in -ing ('going') dopo 'plan' è sbagliata, e 'went' è un passato che non può stare dopo 'are you planning'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Gerunds vs Infinitives",
@@ -6716,7 +6716,7 @@ export const questions: Question[] = [
       "lived"
     ],
     "correctIndex": 0,
-    "explanation": "Dopo miss (sentire la mancanza di, rimpiangere) si usa la forma in -ing: miss living. To live, live e lived non sono costruzioni possibili dopo questo verbo.",
+    "explanation": "Dopo 'miss' (sentire la mancanza di, rimpiangere) si usa la forma in -ing: 'miss living'. 'To live', 'live' e 'lived' non sono costruzioni possibili dopo questo verbo.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Gerunds vs Infinitives",
@@ -6764,7 +6764,7 @@ export const questions: Question[] = [
       "paid"
     ],
     "correctIndex": 0,
-    "explanation": "Offer vuole l'infinito con to: offered to pay (\"si è offerto di pagare\"). Paying e paid non sono possibili dopo offer.",
+    "explanation": "'Offer' vuole l'infinito con 'to': 'offered to pay' (\"si è offerto di pagare\"). 'Paying' e 'paid' non sono possibili dopo 'offer'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Gerunds vs Infinitives",
@@ -6780,7 +6780,7 @@ export const questions: Question[] = [
       "walked"
     ],
     "correctIndex": 0,
-    "explanation": "Keep + -ing significa \"continuare a\": keep walking. Dopo keep non si usa l'infinito (to walk) né il verbo base.",
+    "explanation": "'Keep' + -ing significa \"continuare a\": 'keep walking'. Dopo 'keep' non si usa l'infinito ('to walk') né il verbo base.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Gerunds vs Infinitives",
@@ -6796,7 +6796,7 @@ export const questions: Question[] = [
       "ordered"
     ],
     "correctIndex": 0,
-    "explanation": "Would like (\"vorrei\") si costruisce con l'infinito con to: I would like to order. La forma in -ing non va bene dopo would like.",
+    "explanation": "'Would like' (\"vorrei\") si costruisce con l'infinito con 'to': 'I would like to order'. La forma in -ing non va bene dopo 'would like'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Gerunds vs Infinitives",
@@ -6812,7 +6812,7 @@ export const questions: Question[] = [
       "made"
     ],
     "correctIndex": 0,
-    "explanation": "Dopo stop si usa -ing per dire \"smettere di fare\": stop making noise. To making, make e made sono forme impossibili: dopo stop si può avere solo -ing oppure to + verbo base (con un altro significato).",
+    "explanation": "Dopo 'stop' si usa -ing per dire \"smettere di fare\": 'stop making noise'. 'To making', 'make' e 'made' sono forme impossibili: dopo 'stop' si può avere solo -ing oppure 'to' + verbo base (con un altro significato).",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Gerunds vs Infinitives",
@@ -6828,7 +6828,7 @@ export const questions: Question[] = [
       "locked"
     ],
     "correctIndex": 0,
-    "explanation": "Remember + to + infinito vuol dire \"ricordarsi di fare\" (non dimenticare). Dopo to si usa sempre il verbo base: to lock, mai \"to locking\"; locked e lock da soli non completano la frase.",
+    "explanation": "'Remember' + 'to' + infinito vuol dire \"ricordarsi di fare\" (non dimenticare). Dopo 'to' si usa sempre il verbo base: 'to lock', mai 'to locking'. 'locked' e 'lock' da soli non completano la frase.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Gerunds vs Infinitives",
@@ -6844,7 +6844,7 @@ export const questions: Question[] = [
       "will have"
     ],
     "correctIndex": 0,
-    "explanation": "Nel secondo condizionale (situazione irreale o improbabile) la frase con if usa il past simple: if I had. Would have e will have non si mettono mai dopo if in questo tipo di frase.",
+    "explanation": "Nel secondo condizionale (situazione irreale o improbabile) la frase con 'if' usa il past simple: 'if I had'. 'Would have' e 'will have' non si mettono mai dopo 'if' in questo tipo di frase.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Second Conditional",
@@ -6860,7 +6860,7 @@ export const questions: Question[] = [
       "will see"
     ],
     "correctIndex": 0,
-    "explanation": "Se la frase principale ha would (what would you do), nella parte con if serve il past simple: if you saw. Would see e will see dopo if sono sbagliati.",
+    "explanation": "Se la frase principale ha 'would' ('what would you do'), nella parte con 'if' serve il past simple: 'if you saw'. 'Would see' e 'will see' dopo 'if' sono sbagliati.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Second Conditional",
@@ -6876,7 +6876,7 @@ export const questions: Question[] = [
       "will live"
     ],
     "correctIndex": 0,
-    "explanation": "Secondo condizionale: if + past simple (lived), poi would + verbo base nella frase principale. Dopo if non si mette would e nemmeno will.",
+    "explanation": "Nel secondo condizionale si usa 'if' + past simple ('lived'), poi 'would' + verbo base nella frase principale. Dopo 'if' non si mette 'would' e nemmeno 'will'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Second Conditional",
@@ -6924,7 +6924,7 @@ export const questions: Question[] = [
       "won't eat"
     ],
     "correctIndex": 0,
-    "explanation": "Nella frase con if negativa del secondo condizionale si usa didn't + verbo base: if they didn't eat. Wouldn't e won't non si usano dopo if, e don't eat è presente.",
+    "explanation": "Nella frase con 'if' negativa del secondo condizionale si usa 'didn't' + verbo base: 'if they didn't eat'. 'Wouldn't' e 'won't' non si usano dopo 'if', e 'don't eat' è presente.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Second Conditional",
@@ -6940,7 +6940,7 @@ export const questions: Question[] = [
       "will be"
     ],
     "correctIndex": 0,
-    "explanation": "Nel secondo condizionale il verbo be nella frase con if diventa were per tutte le persone: if it were cheaper. Is, would be e will be non vanno dopo if in questo schema.",
+    "explanation": "Nel secondo condizionale il verbo 'be' nella frase con 'if' diventa 'were' per tutte le persone: 'if it were cheaper'. 'Is', 'would be' e 'will be' non vanno dopo 'if' in questo schema.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Second Conditional",
@@ -6956,7 +6956,7 @@ export const questions: Question[] = [
       "will study"
     ],
     "correctIndex": 0,
-    "explanation": "Secondo condizionale: if + past simple (studied), poi would + verbo base (would pass). Study è presente e would study / will study non si usano dopo if.",
+    "explanation": "Nel secondo condizionale si usa 'if' + past simple ('studied'), poi 'would' + verbo base ('would pass'). 'Study' è presente e 'would study' / 'will study' non si usano dopo 'if'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Second Conditional",
@@ -6988,7 +6988,7 @@ export const questions: Question[] = [
       "could"
     ],
     "correctIndex": 3,
-    "explanation": "Nel Second Conditional la frase con 'if' è al passato ('had') e la principale ha un condizionale: 'could' (la forma ipotetica di 'can') + verbo base. 'Can' e 'will' sono presente e futuro, 'went' non è un condizionale.",
+    "explanation": "Nel Second Conditional la frase con 'if' è al passato ('had'). La principale vuole un condizionale: 'could', la forma ipotetica di 'can', + verbo base. 'Can' e 'will' sono presente e futuro, 'went' non è un condizionale.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Second Conditional",
@@ -7004,7 +7004,7 @@ export const questions: Question[] = [
       "would quit"
     ],
     "correctIndex": 0,
-    "explanation": "Nella frase con if serve il past simple, e quit ha lo stesso aspetto al presente e al passato: if he quit. Would quit non si mette dopo if, e quits o will quit non sono passati.",
+    "explanation": "Nella frase con 'if' serve il past simple, e 'quit' ha lo stesso aspetto al presente e al passato: 'if he quit'. 'Would quit' non si mette dopo 'if', e 'quits' o 'will quit' non sono passati.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Second Conditional",
@@ -7020,7 +7020,7 @@ export const questions: Question[] = [
       "would find"
     ],
     "correctIndex": 0,
-    "explanation": "Nel secondo condizionale la frase con if va al past simple: if she found. Finds e will find sono tempi presente e futuro, would find non va dopo if.",
+    "explanation": "Nel secondo condizionale la frase con 'if' va al past simple: 'if she found'. 'Finds' e 'will find' sono tempi presente e futuro, 'would find' non va dopo 'if'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Second Conditional",
@@ -7036,7 +7036,7 @@ export const questions: Question[] = [
       "would stop"
     ],
     "correctIndex": 0,
-    "explanation": "Past simple dopo if: if it stopped snowing, we could go. Stops e will stop sono presente e futuro, would stop non si usa dopo if.",
+    "explanation": "Nel secondo condizionale dopo 'if' si usa il past simple: 'if it stopped snowing'. 'Stops' e 'will stop' sono presente e futuro, 'would stop' non si usa dopo 'if'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Second Conditional",
@@ -7052,7 +7052,7 @@ export const questions: Question[] = [
       "will tell"
     ],
     "correctIndex": 0,
-    "explanation": "Nella frase principale del secondo condizionale serve would + verbo base: I would tell you. Tell, told e will tell non danno il condizionale richiesto dalla frase con if knew.",
+    "explanation": "Nella frase principale del secondo condizionale serve 'would' + verbo base: 'I would tell you'. 'Tell', 'told' e 'will tell' non danno il condizionale richiesto dalla frase con 'if knew'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Second Conditional",
@@ -7068,7 +7068,7 @@ export const questions: Question[] = [
       "would live"
     ],
     "correctIndex": 0,
-    "explanation": "Secondo condizionale: dopo if si usa il past simple (lived), nella principale would use. Live, will live e would live non vanno dopo if.",
+    "explanation": "Secondo condizionale: dopo 'if' si usa il past simple ('lived'), nella principale 'would use'. 'Live', 'will live' e 'would live' non vanno dopo 'if'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Second Conditional",
@@ -7100,7 +7100,7 @@ export const questions: Question[] = [
       "have woken up"
     ],
     "correctIndex": 0,
-    "explanation": "Terzo condizionale (passato irreale): if + past perfect (had woken up), poi would have + participio passato. Woke up e would wake up non esprimono ciò che non è successo nel passato.",
+    "explanation": "Terzo condizionale (passato irreale): 'if' + past perfect ('had woken up'), poi 'would have' + participio passato. 'Woke up' e 'would wake up' non esprimono ciò che non è successo nel passato.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Third Conditional",
@@ -7116,7 +7116,7 @@ export const questions: Question[] = [
       "has studied"
     ],
     "correctIndex": 0,
-    "explanation": "Nel terzo condizionale la frase con if usa il past perfect: if she had studied. Studied da solo è un past simple, would study e has studied non completano la struttura.",
+    "explanation": "Nel terzo condizionale la frase con 'if' usa il past perfect: 'if she had studied'. 'Studied' da solo è un past simple, 'would study' e 'has studied' non completano la struttura.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Third Conditional",
@@ -7132,7 +7132,7 @@ export const questions: Question[] = [
       "had helped"
     ],
     "correctIndex": 0,
-    "explanation": "Nella frase principale del terzo condizionale serve would have + participio passato: we would have helped you. Would help è secondo condizionale e had helped è un past perfect, che non va nella principale.",
+    "explanation": "Nella frase principale del terzo condizionale serve 'would have' + participio passato: 'we would have helped you'. 'Would help' è secondo condizionale e 'had helped' è un past perfect, che non va nella principale.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Third Conditional",
@@ -7180,7 +7180,7 @@ export const questions: Question[] = [
       "hadn't had"
     ],
     "correctIndex": 0,
-    "explanation": "Nella principale negativa del terzo condizionale si usa wouldn't have + participio passato: wouldn't have had the accident. Wouldn't have da solo non ha il participio, e didn't have e hadn't had non sono condizionali.",
+    "explanation": "Nella principale negativa del terzo condizionale si usa 'wouldn't have' + participio passato: 'wouldn't have had the accident'. 'Wouldn't have' da solo non ha il participio, e 'didn't have' e 'hadn't had' non sono condizionali.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Third Conditional",
@@ -7196,7 +7196,7 @@ export const questions: Question[] = [
       "have played"
     ],
     "correctIndex": 0,
-    "explanation": "Nella frase con if del terzo condizionale serve il past perfect: if they had played. Played è un semplice passato, would play e have played non vanno dopo if in questo schema.",
+    "explanation": "Nella frase con 'if' del terzo condizionale serve il past perfect: 'if they had played'. 'Played' è un semplice passato, 'would play' e 'have played' non vanno dopo 'if' in questo schema.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Third Conditional",
@@ -7212,7 +7212,7 @@ export const questions: Question[] = [
       "haven't taken"
     ],
     "correctIndex": 0,
-    "explanation": "La frase con if negativa del terzo condizionale usa hadn't + participio passato: if I hadn't taken. Didn't take, wouldn't take e haven't taken non sono past perfect.",
+    "explanation": "La frase con 'if' negativa del terzo condizionale usa 'hadn't' + participio passato: 'if I hadn't taken'. 'Didn't take', 'wouldn't take' e 'haven't taken' non sono past perfect.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Third Conditional",
@@ -7244,7 +7244,7 @@ export const questions: Question[] = [
       "would see"
     ],
     "correctIndex": 2,
-    "explanation": "Il terzo condizionale parla di una situazione passata che non si è realizzata: nella frase con 'if' serve il past perfect ('had seen'), nell'altra 'would have' + participio. 'would have seen' e 'would see' non si mettono mai subito dopo 'if', e 'have seen' è un present perfect che non si accorda con 'would have replied'.",
+    "explanation": "Il terzo condizionale parla di una situazione passata che non si è realizzata. Nella frase con 'if' serve il past perfect ('had seen'), nell'altra 'would have' + participio. 'Would have seen' e 'would see' non si mettono mai dopo 'if'. 'Have seen' è un present perfect che non si accorda con 'would have replied'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Third Conditional",
@@ -7260,7 +7260,7 @@ export const questions: Question[] = [
       "has followed"
     ],
     "correctIndex": 0,
-    "explanation": "Terzo condizionale: if + past perfect (had followed), poi would have + participio (wouldn't have gotten lost). Followed da solo, would follow e has followed non rispettano la struttura.",
+    "explanation": "Terzo condizionale: 'if' + past perfect ('had followed'), poi 'would have' + participio ('wouldn't have gotten lost'). 'Followed' da solo, 'would follow' e 'has followed' non rispettano la struttura.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Third Conditional",
@@ -7276,7 +7276,7 @@ export const questions: Question[] = [
       "had gone"
     ],
     "correctIndex": 0,
-    "explanation": "La principale del terzo condizionale usa would have + participio passato: I would have gone. Would go è secondo condizionale, went è un passato semplice e had gone è un past perfect, che qui non va.",
+    "explanation": "La principale del terzo condizionale usa 'would have' + participio passato: 'I would have gone'. 'Would go' è secondo condizionale, 'went' è un passato semplice e 'had gone' è un past perfect, che qui non va.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Third Conditional",
@@ -7292,7 +7292,7 @@ export const questions: Question[] = [
       "hasn't been"
     ],
     "correctIndex": 0,
-    "explanation": "Nella frase con if negativa del terzo condizionale serve hadn't + participio: if it hadn't been so cold. Wasn't, wouldn't be e hasn't been non sono past perfect.",
+    "explanation": "Nella frase con 'if' negativa del terzo condizionale serve 'hadn't' + participio: 'if it hadn't been so cold'. 'Wasn't', 'wouldn't be' e 'hasn't been' non sono past perfect.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Third Conditional",
@@ -7308,7 +7308,7 @@ export const questions: Question[] = [
       "has been"
     ],
     "correctIndex": 0,
-    "explanation": "Past perfect di be: had been (if it had been cheaper), perché si parla di un'occasione passata mancata. Was, would be e has been non vanno nel terzo condizionale dopo if.",
+    "explanation": "Past perfect di 'be': 'had been' ('if it had been cheaper'), perché si parla di un'occasione passata mancata. 'Was', 'would be' e 'has been' non vanno nel terzo condizionale dopo 'if'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Third Conditional",
@@ -7324,7 +7324,7 @@ export const questions: Question[] = [
       "had said"
     ],
     "correctIndex": 0,
-    "explanation": "Nella principale del terzo condizionale serve would have + participio passato: I would have said yes. Would say, said e had said non danno il senso di \"avrei detto\".",
+    "explanation": "Nella principale del terzo condizionale serve 'would have' + participio passato: 'I would have said yes'. 'Would say', 'said' e 'had said' non danno il senso di \"avrei detto\".",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Third Conditional",
@@ -7356,7 +7356,7 @@ export const questions: Question[] = [
       "paints"
     ],
     "correctIndex": 0,
-    "explanation": "Un dipinto fatto da Leonardo in passato richiede il passivo al past simple: was + participio passato (was painted). Painted da solo è attivo, is painted è presente e paints è attivo.",
+    "explanation": "Un dipinto fatto da Leonardo in passato richiede il passivo al past simple: 'was' + participio passato ('was painted'). 'Painted' da solo è attivo, 'is painted' è presente e 'paints' è attivo.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Passive Voice",
@@ -7372,7 +7372,7 @@ export const questions: Question[] = [
       "has spoken"
     ],
     "correctIndex": 0,
-    "explanation": "Per un fatto generale si usa il passivo al present simple: is + participio passato (is spoken). Speaks è attivo, was spoken è passato e has spoken è attivo.",
+    "explanation": "Per un fatto generale si usa il passivo al present simple: 'is' + participio passato ('is spoken'). 'Speaks' è attivo, 'was spoken' è passato e 'has spoken' è attivo.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Passive Voice",
@@ -7388,7 +7388,7 @@ export const questions: Question[] = [
       "has repaired"
     ],
     "correctIndex": 0,
-    "explanation": "At the moment indica un'azione in corso, quindi passivo al present continuous: is being repaired. Is repairing è attivo (l'auto non ripara), repairs e has repaired sono tempi diversi.",
+    "explanation": "'At the moment' indica un'azione in corso, quindi passivo al present continuous: 'is being repaired'. 'Is repairing' è attivo (l'auto non ripara), 'repairs' e 'has repaired' sono tempi diversi.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Passive Voice",
@@ -7436,7 +7436,7 @@ export const questions: Question[] = [
       "was built"
     ],
     "correctIndex": 0,
-    "explanation": "Con next year serve il futuro passivo: will be + participio passato (will be built). Will build è attivo (il supermercato non costruisce), is built e was built sono presente e passato.",
+    "explanation": "Con 'next year' serve il futuro passivo: 'will be' + participio passato ('will be built'). 'Will build' è attivo (il supermercato non costruisce), 'is built' e 'was built' sono presente e passato.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Passive Voice",
@@ -7452,7 +7452,7 @@ export const questions: Question[] = [
       "have caught"
     ],
     "correctIndex": 0,
-    "explanation": "Yesterday richiede il passato e i ladri subiscono l'azione, quindi passivo al past simple plurale: were caught. Caught è attivo, are caught è presente, have caught è attivo.",
+    "explanation": "'Yesterday' richiede il passato e i ladri subiscono l'azione, quindi passivo al past simple plurale: 'were caught'. 'Caught' è attivo, 'are caught' è presente, 'have caught' è attivo.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Passive Voice",
@@ -7468,7 +7468,7 @@ export const questions: Question[] = [
       "takes"
     ],
     "correctIndex": 0,
-    "explanation": "Il quadro è stato fatto da qualcuno, in passato: passivo al past simple, was taken. Took è attivo, is taken è presente e takes è attivo.",
+    "explanation": "Il quadro è stato fatto da qualcuno, in passato: passivo al past simple, 'was taken'. 'Took' è attivo, 'is taken' è presente e 'takes' è attivo.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Passive Voice",
@@ -7516,7 +7516,7 @@ export const questions: Question[] = [
       "have sent"
     ],
     "correctIndex": 0,
-    "explanation": "Every morning indica un'abitudine, quindi passivo al present simple: are sent (le email sono inviate). Send è attivo, were sent è passato e have sent è attivo.",
+    "explanation": "'Every morning' indica un'abitudine, quindi passivo al present simple: 'are sent' (le email sono inviate). 'Send' è attivo, 'were sent' è passato e 'have sent' è attivo.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Passive Voice",
@@ -7532,7 +7532,7 @@ export const questions: Question[] = [
       "has been cooked"
     ],
     "correctIndex": 0,
-    "explanation": "When the guests arrived indica un'azione in corso nel passato: passivo al past continuous, was being cooked. Was cooking è attivo, is cooked è presente e has been cooked è un present perfect.",
+    "explanation": "'When the guests arrived' indica un'azione in corso nel passato: passivo al past continuous, 'was being cooked'. 'Was cooking' è attivo, 'is cooked' è presente e 'has been cooked' è un present perfect.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Passive Voice",
@@ -7548,7 +7548,7 @@ export const questions: Question[] = [
       "has built"
     ],
     "correctIndex": 0,
-    "explanation": "In 2005 è una data passata e il ponte è stato costruito (non costruisce), quindi passivo al past simple: was built. Built è attivo, is built è presente e has built è attivo.",
+    "explanation": "'In 2005' è una data passata e il ponte è stato costruito (non costruisce), quindi passivo al past simple: 'was built'. 'Built' è attivo, 'is built' è presente e 'has built' è attivo.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Passive Voice",
@@ -7564,7 +7564,7 @@ export const questions: Question[] = [
       "is eaten"
     ],
     "correctIndex": 0,
-    "explanation": "Before I came indica un'azione conclusa prima di un altro momento passato, quindi past perfect passivo: had been eaten. Had eaten è attivo (il dolce non mangia), was eating e is eaten non mostrano il prima.",
+    "explanation": "'Before I came' indica un'azione conclusa prima di un altro momento passato, quindi past perfect passivo: 'had been eaten'. 'Had eaten' è attivo (il dolce non mangia), 'was eating' e 'is eaten' non mostrano il prima.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Passive Voice",
@@ -7580,7 +7580,7 @@ export const questions: Question[] = [
       "have left"
     ],
     "correctIndex": 0,
-    "explanation": "Yesterday richiede il passato e le chiavi subiscono l'azione: passivo al past simple, were left. Left è attivo, are left è presente e have left è attivo.",
+    "explanation": "'Yesterday' richiede il passato e le chiavi subiscono l'azione: passivo al past simple, 'were left'. 'Left' è attivo, 'are left' è presente e 'have left' è attivo.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Passive Voice",
@@ -7596,7 +7596,7 @@ export const questions: Question[] = [
       "stole"
     ],
     "correctIndex": 1,
-    "explanation": "Con 'yesterday' si usa il past simple, quindi il passivo è 'was' + participio ('was stolen'). 'has been stolen' non si usa con un tempo passato preciso, 'is stolen' è un presente e 'stole' è la forma attiva (una bicicletta non ruba).",
+    "explanation": "Con 'yesterday' si usa il past simple, quindi il passivo è 'was' + participio ('was stolen'). 'has been stolen' non si usa con un tempo passato preciso e 'is stolen' è un presente. 'Stole' è la forma attiva (una bicicletta non ruba).",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Passive Voice",
@@ -7612,7 +7612,7 @@ export const questions: Question[] = [
       "liking"
     ],
     "correctIndex": 0,
-    "explanation": "Nel discorso indiretto con said (passato) il present simple slitta al past simple: he liked apples. Like senza -s è sbagliato con he, e was liking e liking non vanno con un verbo di gusto come like.",
+    "explanation": "Nel discorso indiretto con 'said' (passato) il present simple slitta al past simple: 'he liked apples'. 'Like' senza -s è sbagliato con 'he', e 'was liking' e 'liking' non vanno con un verbo di gusto come 'like'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Reported Speech",
@@ -7628,7 +7628,7 @@ export const questions: Question[] = [
       "had watched"
     ],
     "correctIndex": 0,
-    "explanation": "Nel discorso indiretto il present continuous diventa past continuous: she was watching TV. Were non concorda con she, watching da solo non ha l'ausiliare, e had watched è un past perfect che indicherebbe un'azione finita prima, non in corso.",
+    "explanation": "Nel discorso indiretto il present continuous diventa past continuous: 'she was watching TV'. 'Were' non concorda con 'she', 'watching' da solo non ha l'ausiliare. 'Had watched' è un past perfect: l'azione sarebbe finita prima.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Reported Speech",
@@ -7644,7 +7644,7 @@ export const questions: Question[] = [
       "could"
     ],
     "correctIndex": 0,
-    "explanation": "Nel discorso indiretto will diventa would: he said that he would go. Going to manca dell'ausiliare (was going to go), mentre can e could esprimono capacità o possibilità e non il futuro di \"I will go\".",
+    "explanation": "Nel discorso indiretto 'will' diventa 'would': 'he said that he would go'. 'Going to' manca dell'ausiliare ('was going to go'), mentre 'can' e 'could' esprimono capacità o possibilità e non il futuro di 'I will go'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Reported Speech",
@@ -7692,7 +7692,7 @@ export const questions: Question[] = [
       "having"
     ],
     "correctIndex": 0,
-    "explanation": "Nel discorso indiretto il present perfect diventa past perfect: she had finished. Con she il verbo have non concorda (servirebbe has) e non è al passato; been e having non formano il perfetto con finished.",
+    "explanation": "Nel discorso indiretto il present perfect diventa past perfect: 'she had finished'. Con 'she' il verbo 'have' non concorda (servirebbe 'has') e non è al passato; 'been' e 'having' non formano il perfetto con 'finished'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Reported Speech",
@@ -7708,7 +7708,7 @@ export const questions: Question[] = [
       "do I live"
     ],
     "correctIndex": 0,
-    "explanation": "Nelle domande indirette l'ordine è soggetto + verbo, senza do/did, e il tempo slitta al passato: where I lived. Did I live e do I live tengono l'ordine della domanda diretta, e living senza ausiliare non è un verbo coniugato.",
+    "explanation": "Nelle domande indirette l'ordine è soggetto + verbo, senza do/did, e il tempo slitta al passato: 'where I lived'. 'Did I live' e 'do I live' tengono l'ordine della domanda diretta, e 'living' senza ausiliare non è un verbo coniugato.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Reported Speech",
@@ -7724,7 +7724,7 @@ export const questions: Question[] = [
       "do I like"
     ],
     "correctIndex": 0,
-    "explanation": "Nelle domande sì/no indirette si usa if + soggetto + verbo al passato: if I liked coffee. Did I like e do I like mantengono l'ordine della domanda diretta, e liking senza ausiliare non è un verbo coniugato.",
+    "explanation": "Nelle domande sì/no indirette si usa 'if' + soggetto + verbo al passato: 'if I liked coffee'. 'Did I like' e 'do I like' mantengono l'ordine della domanda diretta, e 'liking' senza ausiliare non è un verbo coniugato.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Reported Speech",
@@ -7772,7 +7772,7 @@ export const questions: Question[] = [
       "not touch"
     ],
     "correctIndex": 0,
-    "explanation": "Un ordine negativo riportato si costruisce con told + persona + not to + verbo base: not to touch. Don't touch e didn't touch non si usano nel discorso indiretto, e not touch senza to è sbagliato.",
+    "explanation": "Un ordine negativo riportato si costruisce con 'told' + persona + 'not to' + verbo base: 'not to touch'. 'Don't touch' e 'didn't touch' non si usano nel discorso indiretto, e 'not touch' senza 'to' è sbagliato.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Reported Speech",
@@ -7788,7 +7788,7 @@ export const questions: Question[] = [
       "opening"
     ],
     "correctIndex": 0,
-    "explanation": "Un ordine riportato si costruisce con told + persona + to + verbo base: told me to open. Open, opened e opening non si usano dopo told me.",
+    "explanation": "Un ordine riportato si costruisce con 'told' + persona + 'to' + verbo base: 'told me to open'. 'Open', 'opened' e 'opening' non si usano dopo 'told me'.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Reported Speech",
@@ -7804,7 +7804,7 @@ export const questions: Question[] = [
       "might"
     ],
     "correctIndex": 0,
-    "explanation": "Nel discorso indiretto can diventa could: he said that he could swim. Can to è sbagliato (i modali non vogliono to), mentre would e might cambiano il significato e non rendono la capacità di nuotare.",
+    "explanation": "Nel discorso indiretto 'can' diventa 'could': 'he said that he could swim'. 'Can to' è sbagliato (i modali non vogliono 'to'), mentre 'would' e 'might' cambiano il significato e non rendono la capacità di nuotare.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Reported Speech",
@@ -7820,7 +7820,7 @@ export const questions: Question[] = [
       "if am I"
     ],
     "correctIndex": 0,
-    "explanation": "Nelle domande indirette il tempo slitta e l'ordine è soggetto + verbo: she asked me if I was okay. If was I e if am I mantengono l'ordine della domanda, e are you non ha if e non ha il verbo al passato.",
+    "explanation": "Nelle domande indirette il tempo slitta e l'ordine è soggetto + verbo: 'she asked me if I was okay'. 'If was I' e 'if am I' mantengono l'ordine della domanda, e 'are you' non ha 'if' e non ha il verbo al passato.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Reported Speech",
@@ -7836,7 +7836,7 @@ export const questions: Question[] = [
       "have to"
     ],
     "correctIndex": 0,
-    "explanation": "Nel discorso indiretto must di solito diventa had to: he said that he had to go. Musts e must to non esistono, e have to non concorda con he (dovrebbe essere has to).",
+    "explanation": "Nel discorso indiretto 'must' di solito diventa 'had to': 'he said that he had to go'. 'Musts' e 'must to' non esistono, e 'have to' non concorda con 'he' (dovrebbe essere 'has to').",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Reported Speech",
@@ -7868,7 +7868,7 @@ export const questions: Question[] = [
       "starts"
     ],
     "correctIndex": 0,
-    "explanation": "By the time + un momento passato richiede il past perfect per ciò che era già successo prima: the movie had started. Started, has started e starts non indicano un'azione anteriore a quella dell'arrivo.",
+    "explanation": "'By the time' + un momento passato richiede il past perfect per ciò che era già successo prima: 'the movie had started'. 'Started', 'has started' e 'starts' non indicano un'azione anteriore a quella dell'arrivo.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Past Perfect",
@@ -7884,7 +7884,7 @@ export const questions: Question[] = [
       "leaving"
     ],
     "correctIndex": 0,
-    "explanation": "Prima hai lasciato le chiavi, poi te ne sei accorto (realized, passato): per l'azione più lontana serve il past perfect, had left. Has left non concorda con I, had leave non ha il participio e leaving non è un verbo coniugato.",
+    "explanation": "L'azione di lasciare le chiavi viene prima di 'realized', che è al passato: per quella più lontana serve il past perfect, 'had left'. 'Has left' non concorda con 'I', 'had leave' non ha il participio e 'leaving' non è un verbo coniugato.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Past Perfect",
@@ -7900,7 +7900,7 @@ export const questions: Question[] = [
       "works"
     ],
     "correctIndex": 0,
-    "explanation": "Era stanca (passato) perché aveva lavorato prima: past perfect, had worked. Had work non ha il participio, has worked e works non sono tempi del passato.",
+    "explanation": "Era stanca (passato) perché aveva lavorato prima: past perfect, 'had worked'. 'Had work' non ha il participio, 'has worked' e 'works' non sono tempi del passato.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Past Perfect",
@@ -7948,7 +7948,7 @@ export const questions: Question[] = [
       "finish"
     ],
     "correctIndex": 0,
-    "explanation": "By the time + passato richiede il past perfect per l'azione conclusa prima: they had finished. Finished, have finished e finish non mostrano che il progetto era già finito quando il manager ha chiamato.",
+    "explanation": "'By the time' + passato richiede il past perfect per l'azione conclusa prima: 'they had finished'. 'Finished', 'have finished' e 'finish' non mostrano che il progetto era già finito quando il manager ha chiamato.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Past Perfect",
@@ -7964,7 +7964,7 @@ export const questions: Question[] = [
       "already has"
     ],
     "correctIndex": 0,
-    "explanation": "Non voleva mangiare perché aveva già pranzato prima: past perfect, had already had (had + participio had). Had already have non ha il participio, has already had e already has sono present perfect o presente.",
+    "explanation": "Non voleva mangiare perché aveva già pranzato prima: past perfect, 'had already had' ('had' + participio 'had'). 'Had already have' non ha il participio, 'has already had' e 'already has' sono present perfect o presente.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Past Perfect",
@@ -7996,7 +7996,7 @@ export const questions: Question[] = [
       "had living"
     ],
     "correctIndex": 1,
-    "explanation": "Una durata che precede un altro fatto passato richiede il past perfect: 'had lived'. 'had live' e 'had living' non hanno il participio passato, e 'have lived' è un present perfect che non si accorda con 'before moving' al passato.",
+    "explanation": "Una durata che precede un altro fatto passato richiede il past perfect: 'had lived'. 'had live' e 'had living' non hanno il participio passato. 'Have lived' è un present perfect che non si accorda con 'before moving' al passato.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Past Perfect",
@@ -8012,7 +8012,7 @@ export const questions: Question[] = [
       "never meet"
     ],
     "correctIndex": 0,
-    "explanation": "Prima di quel giorno è un momento passato, quindi past perfect: had never met. Had never meet non ha il participio, have never met lega al presente e never meet è presente.",
+    "explanation": "Prima di quel giorno è un momento passato, quindi past perfect: 'had never met'. 'Had never meet' non ha il participio, 'have never met' lega al presente e 'never meet' è presente.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Past Perfect",
@@ -8028,7 +8028,7 @@ export const questions: Question[] = [
       "doesn't rain"
     ],
     "correctIndex": 0,
-    "explanation": "L'erba era gialla perché non aveva piovuto per tutta l'estate prima di allora: past perfect negativo, hadn't rained. Hadn't rain non ha il participio, hasn't rained lega al presente e doesn't rain è presente.",
+    "explanation": "L'erba era gialla perché non aveva piovuto per tutta l'estate prima di allora: past perfect negativo, 'hadn't rained'. 'Hadn't rain' non ha il participio, 'hasn't rained' lega al presente e 'doesn't rain' è presente.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Past Perfect",
@@ -8044,7 +8044,7 @@ export const questions: Question[] = [
       "studies"
     ],
     "correctIndex": 0,
-    "explanation": "Aveva studiato prima di superare il test: past perfect, had studied (had + participio). Had study non ha il participio passato, has studied e studies non vanno in un racconto al passato.",
+    "explanation": "Aveva studiato prima di superare il test: past perfect, 'had studied' ('had' + participio). 'Had study' non ha il participio passato, 'has studied' e 'studies' non vanno in un racconto al passato.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Past Perfect",
@@ -8060,7 +8060,7 @@ export const questions: Question[] = [
       "lose"
     ],
     "correctIndex": 0,
-    "explanation": "Non riusciva ad aprire la porta perché aveva perso la chiave prima: past perfect, had lost. Had lose non ha il participio, have lost lega al presente e lose è presente.",
+    "explanation": "Non riusciva ad aprire la porta perché aveva perso la chiave prima: past perfect, 'had lost'. 'Had lose' non ha il participio, 'have lost' lega al presente e 'lose' è presente.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Past Perfect",
@@ -8076,7 +8076,7 @@ export const questions: Question[] = [
       "goes"
     ],
     "correctIndex": 0,
-    "explanation": "By the time + passato richiede il past perfect: everyone had gone, cioè erano già andati prima che mi svegliassi. Went, has gone e goes non esprimono ciò che era già successo.",
+    "explanation": "'By the time' + passato richiede il past perfect: 'everyone had gone', cioè erano già andati prima che mi svegliassi. 'Went', 'has gone' e 'goes' non esprimono ciò che era già successo.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Past Perfect",
@@ -8108,7 +8108,7 @@ export const questions: Question[] = [
       "am used to"
     ],
     "correctIndex": 0,
-    "explanation": "Per un'abitudine passata che ora non c'è più si usa 'used to' + verbo base. 'Use to' senza -d non funziona nelle frasi affermative, e 'was/am used to' vuol dire 'essere abituato', che richiede un nome o un verbo in -ing.",
+    "explanation": "Per un'abitudine passata che ora non c'è più si usa 'used to' + verbo base. 'Use to' senza -d non funziona nelle frasi affermative. 'Was/am used to' vuol dire «essere abituato» e richiede un nome o un verbo in -ing.",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Used to",
@@ -8156,7 +8156,7 @@ export const questions: Question[] = [
       "were used to"
     ],
     "correctIndex": 2,
-    "explanation": "Per una situazione passata che non c'è più si usa 'used to' + verbo base. 'use to' senza -d si usa solo nelle frasi negative e nelle domande con 'did', mentre 'are used to' e 'were used to' significano 'essere abituati a' e vogliono il gerundio ('living').",
+    "explanation": "Per una situazione passata che non c'è più si usa 'used to' + verbo base. 'use to' senza -d si usa solo nelle frasi negative e nelle domande con 'did'. 'Are used to' e 'were used to' significano «essere abituati a» e vogliono il gerundio ('living').",
     "category": "Grammatica",
     "level": "B1",
     "grammarTopic": "Used to",

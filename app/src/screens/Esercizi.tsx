@@ -151,7 +151,7 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
                 className="brand-premibile flex h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su disabled:border disabled:border-linea disabled:bg-superficie-2 disabled:text-testo-tenue">
                 <Icona nome="studia" size={20} />Inizia con questo argomento
               </button>
-              {!filtro && <p data-testo-ok className="text-center text-s1 text-testo-tenue sm:text-left">Scegli prima un argomento dall'elenco.</p>}
+              {!filtro && <p data-testo-ok className="text-center text-s1 text-testo-tenue sm:text-left">Scegli prima un argomento dall’elenco.</p>}
             </div>
           )}
 

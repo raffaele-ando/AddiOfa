@@ -12,19 +12,19 @@ interface Voce { d: string; r: string; legale?: { sezione: LegalSection; testo: 
 const VOCI: Voce[] = [
   {
     d: 'Quanto costa?',
-    r: `Niente. AddiOFA è gratuita e non serve nessuna password. Trovi tutte le ${questions.length} domande con spiegazione in italiano, la teoria, simulazioni illimitate (${EXAM.questions} domande in ${EXAM.minutes} minuti), il ripasso sugli errori e le statistiche.`,
+    r: `Niente. AddiOFA è gratuita e senza password. Trovi ${questions.length} domande con spiegazione in italiano, lezioni, ripasso degli errori e statistiche. Le simulazioni sono illimitate: ${EXAM.questions} domande in ${EXAM.minutes} minuti.`,
   },
   {
     d: 'Cos’è il test di livello?',
-    r: `Un quiz da ${DIAGNOSTIC_QUESTIONS} domande che stima la probabilità di superare il test. Dopo, il ripasso si adatta ai tuoi errori.`,
+    r: `Sono ${DIAGNOSTIC_QUESTIONS} domande che stimano la probabilità di superare il test. Poi il ripasso si adatta ai tuoi errori.`,
   },
   {
     d: 'Il risultato è una garanzia?',
-    r: 'No. È una stima calcolata sulle tue risposte: con poche domande è approssimativa e non dice come andrà il test vero. Si affina con le simulazioni.',
+    r: 'No. È una stima basata sulle tue risposte e non dice come andrà il test vero. Con le simulazioni diventa più precisa.',
   },
   {
-    d: 'Dove vengono salvati i miei progressi?',
-    r: 'I progressi di studio restano nel tuo browser: dalle Impostazioni li esporti e li importi su un altro dispositivo. All’inizio ti chiediamo la tua email del Politecnico (il nome lo ricaviamo da lì) e che cosa studi: li ricevono Project e ATLAS, che gestiscono questo sito. Niente matricola, niente codice fiscale. Non vendiamo dati. C’è un solo consenso, termini e privacy, che comprende classifica NOI, Agorà, Project ID e ATLAS.',
+    d: 'Dove sono i miei progressi?',
+    r: 'I progressi restano nel tuo browser. Dalle Impostazioni li porti su un altro dispositivo. All’inizio ti chiediamo email del Politecnico e corso di studi. Il nome lo ricaviamo dall’email. Questi dati vanno a Project e ATLAS, che gestiscono il sito. Niente matricola, niente codice fiscale. Non vendiamo dati. C’è un solo consenso, a termini e privacy. Comprende classifica NOI, Agorà, Project ID e ATLAS.',
     legale: { sezione: 'privacy', testo: 'Privacy' },
   },
   {

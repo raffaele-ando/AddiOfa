@@ -343,8 +343,8 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, onSegnala, 
       open={confirm !== null}
       title={confirm === 'exit' ? 'Uscire dalla simulazione?' : 'Vuoi consegnare ora?'}
       message={confirm === 'exit'
-        ? 'Le risposte date andranno perse.'
-        : `${missing === 1 ? 'Manca 1 risposta' : `Mancano ${missing} risposte`}. Una volta consegnato non puoi più cambiare niente.`}
+        ? 'Perdi le risposte date finora.'
+        : `${missing === 1 ? 'Manca 1 risposta' : `Mancano ${missing} risposte`}. Dopo la consegna non puoi più cambiare le risposte.`}
       confirmLabel={confirm === 'exit' ? 'Esci' : 'Consegna'}
       cancelLabel={confirm === 'exit' ? 'Resta' : 'Torna alle domande'}
       danger={confirm === 'exit'}
@@ -370,7 +370,7 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, onSegnala, 
           {!mostraStato ? (
             <AttesaDiscreta><div role="status" aria-label="Preparo le domande"><IllustrazioneAnimata nome="attesa-caricamento" lato={96} /></div></AttesaDiscreta>
           ) : (
-            <StatoVuoto pagina illustrazione={{ nome: 'documento-errore' }} titolo="La simulazione non parte" testo="Le domande non si sono caricate.">
+            <StatoVuoto pagina illustrazione={{ nome: 'documento-errore' }} titolo="La simulazione non parte" testo="Le domande non si sono caricate. Riprova.">
               <Bottone onClick={() => void avvia()} icona={<Icona nome="riprova" size={20} />}>Riprova</Bottone>
               <Bottone variante="secondario" onClick={esci} icona={<Icona nome="indietro" size={20} />}>Indietro</Bottone>
             </StatoVuoto>

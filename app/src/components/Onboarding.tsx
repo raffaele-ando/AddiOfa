@@ -69,7 +69,7 @@ export function percorsoInCorso(): boolean { return leggiInCorso() !== null; }
 
 /** Perché farlo: guadagni (icona + frase intera). Le promesse sono quelle che AddiOFA può mantenere; il resto sta dietro la «i». */
 const GUADAGNI: { icona: NomeIcona; testo: string }[] = [
-  { icona: 'probabilita', testo: 'Una stima onesta della probabilità di superare il test' },
+  { icona: 'probabilita', testo: 'La probabilità di superare il test' },
   { icona: 'modo-punti-deboli', testo: 'Quali argomenti ripassare, in ordine' },
   { icona: 'simulazioni', testo: `Simulazioni da ${EXAM.questions} domande in ${EXAM.minutes} minuti, come il test vero` },
 ];
@@ -77,9 +77,9 @@ const GUADAGNI: { icona: NomeIcona; testo: string }[] = [
 // Messaggio per fascia di probabilità, visibile in pagina (non dietro la «i»): il titolo non contraddice mai il numero, la frase è vera e rassicura.
 // La soglia (25 su 30) è alta: la fascia 'basso' comprende anche chi ha risposto bene a 8 domande su 10, e il testo lo dice.
 const MESSAGGI: Record<Livello, { titolo: string; testo: string; icona: NomeIcona }> = {
-  alto: { titolo: 'Hai buone basi', icona: 'stato-ok', testo: 'Con queste risposte la stima è favorevole. Con dieci domande è larga: una simulazione da 30 la conferma o la corregge.' },
-  medio: { titolo: 'Sei vicino alla soglia', icona: 'soglia', testo: 'Oggi potrebbe andare in un modo o nell\'altro. Con dieci domande la stima è larga: ripassa gli errori e prova una simulazione.' },
-  basso: { titolo: 'Si parte da qui', icona: 'stato-da-ripassare', testo: `Servono ${REAL_TEST_PASS_MARK} risposte esatte su ${REAL_TEST_QUESTIONS}: con dieci domande la stima parte bassa anche andando bene. Non è un giudizio su di te.` },
+  alto: { titolo: 'Hai buone basi', icona: 'stato-ok', testo: 'La tua stima è buona, ma 10 domande sono poche. Confermala con una simulazione da 30.' },
+  medio: { titolo: 'Sei vicino alla soglia', icona: 'soglia', testo: 'Oggi l’esito è incerto. Ripassa gli errori, poi fai una simulazione.' },
+  basso: { titolo: 'Si parte da qui', icona: 'stato-da-ripassare', testo: `Servono ${REAL_TEST_PASS_MARK} risposte esatte su ${REAL_TEST_QUESTIONS}: con 10 domande la stima parte bassa anche se rispondi bene. Non è un giudizio su di te.` },
 };
 // La probabilità (arco) è un numero solo, intero, mai «0 %» né «100 %» (formatProbabilita) e sempre con la sua didascalia; per area o livello,
 // su 3-5 domande, non si scrivono percentuali: il risultato mostra il punteggio probabile (fascia) contro la soglia e gli argomenti da ripassare con i loro errori.
@@ -280,7 +280,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
         testata={<TopBar {...barra} />}
         piede={<>
           <PrimaryButton onClick={() => onFinish(result())}>Vai alla tua Home</PrimaryButton>
-          <SecondaryButton onClick={() => setFoglio(true)}>Come viene calcolata la stima</SecondaryButton>
+          <SecondaryButton onClick={() => setFoglio(true)}>Come calcoliamo la stima</SecondaryButton>
         </>}
       >
         <Titolo titolo="Il tuo punto di partenza" sotto={`Hai risposto bene a ${correct} ${correct === 1 ? 'domanda' : 'domande'} su ${quiz.length}.`} />
@@ -297,7 +297,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
             <span data-testo-ok className="text-s2 font-semibold text-testo">Punteggio probabile</span>
             <span className="text-s3 font-bold tabular-nums text-testo">{min === max ? min : `${min}–${max}`} <span className="text-s2 font-medium text-testo-tenue">su {totale}</span></span>
           </div>
-          <div className="relative pt-6" role="img" aria-label={`Punteggio probabile da ${min} a ${max} su ${totale}; la soglia è ${REAL_TEST_PASS_MARK}`}>
+          <div className="relative pt-6" role="img" aria-label={`Punteggio probabile da ${min} a ${max} su ${totale}. La soglia è ${REAL_TEST_PASS_MARK}`}>
             <span data-testo-ok className="absolute top-0 -translate-x-1/2 whitespace-nowrap text-s1 font-semibold text-testo" style={{ left: `${soglia}%` }}>soglia {REAL_TEST_PASS_MARK}</span>
             <div className="relative h-3 rounded-full bg-testo-tenue/30">
               <div className="absolute inset-y-0 rounded-full bg-azione" style={{ left: `${da}%`, width: `max(${a - da}%, 8px)` }} />
@@ -408,7 +408,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           </>}
         >
           <Eroe nome="rischio-economico-ali" min={112} />
-          <Titolo titolo="Se non superi l'OFA di inglese"
+          <Titolo titolo="Se non superi l’OFA di inglese"
             destra={
               <InfoFoglio titolo="OFA di inglese" etichetta="Informazioni sulle conseguenze">
                 <div className="flex flex-col gap-2">
@@ -420,7 +420,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           <ul className="flex flex-col">
             <RigaStoria tono="basso" icona="soglia" testo={`Si supera con ${REAL_TEST_PASS_MARK} risposte esatte su ${REAL_TEST_QUESTIONS}`} />
             <RigaStoria tono="basso" icona="costo" testo={`Un nuovo tentativo costa circa ${RETAKE_COST_EUR} €`} />
-            <RigaStoria tono="basso" icona="blocco" testo="Finché c'è l'OFA, nel piano di studi puoi inserire solo esami del 1° anno" />
+            <RigaStoria tono="basso" icona="blocco" testo="Finché c’è l’OFA, nel piano di studi puoi inserire solo esami del 1° anno" />
           </ul>
         </Screen>
       );
@@ -432,12 +432,12 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           piede={<PrimaryButton onClick={avanti} disabled={quiz.length === 0}>Inizia il test di livello</PrimaryButton>}
         >
           <Eroe nome="piano-superamento" min={112} />
-          <Titolo titolo="Arrivi al test sapendo a che punto sei" sotto={`${DIAGNOSTIC_LENGTH} domande e una stima subito dopo. Fra una domanda e l'altra ti chiediamo anche email PoliMi, corso e il consenso a termini e privacy.`}
+          <Titolo titolo="Arrivi al test sapendo a che punto sei" sotto={`${DIAGNOSTIC_LENGTH} domande e una stima subito dopo. Tra una domanda e l’altra ti chiediamo email PoliMi, corso e consenso a termini e privacy.`}
             destra={
               <InfoFoglio titolo="Che cosa ottieni" etichetta="Informazioni su cosa ottieni">
                 <div className="flex flex-col gap-2">
-                  <p>Il test di livello ti dà una stima onesta della probabilità di superare il test, con l'intervallo di incertezza: con dieci domande è larga, e si stringe con le simulazioni.</p>
-                  <p>AddiOFA non toglie l'OFA e non garantisce l'esito: ti aiuta a ripassare ciò che sbagli e ad arrivare preparato al test. Se lo superi, l'OFA si toglie e il piano del 2° anno si apre.</p>
+                  <p>Il test di livello stima la probabilità di superare il test. Con 10 domande la stima è larga. Si stringe con le simulazioni.</p>
+                  <p>AddiOFA ti aiuta a ripassare ciò che sbagli. Non toglie l’OFA e non garantisce l’esito: l’OFA si toglie superando il test.</p>
                 </div>
               </InfoFoglio>
             } />
@@ -469,7 +469,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           piede={esenteForse ? (
             <>
               <PrimaryButton disabled={!pronto} onClick={avanti}>Mi preparo lo stesso</PrimaryButton>
-              <SecondaryButton onClick={() => onFinish(result())}>Vai all'app</SecondaryButton>
+              <SecondaryButton onClick={() => onFinish(result())}>Vai all’app</SecondaryButton>
             </>
           ) : (
             <>
@@ -481,13 +481,13 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           <Eroe nome="studio-inglese" max={200} />
           <Titolo titolo="Da dove parti" />
           <div role="group" aria-labelledby="dom-ofa" className="flex flex-col gap-2">
-            <p id="dom-ofa" data-testo-ok className="text-s3 font-semibold text-testo">Hai l'OFA di inglese?</p>
+            <p id="dom-ofa" data-testo-ok className="text-s3 font-semibold text-testo">Hai l’OFA di inglese?</p>
             <Segmenti<'yes' | 'no' | 'unknown'> etichetta="OFA di inglese" voci={[{ id: 'yes', nome: 'Sì' }, { id: 'no', nome: 'No' }, { id: 'unknown', nome: 'Non so' }]} valore={hasOfa} onChange={setHasOfa} />
-            <p data-testo-ok className="text-s2 text-testo-tenue">Se non sei sicuro, scegli «Non so»: puoi prepararti lo stesso.</p>
+            <p data-testo-ok className="text-s2 text-testo-tenue">In dubbio, scegli «Non so». Puoi prepararti lo stesso.</p>
           </div>
           <div role="group" aria-labelledby="dom-cert" className="flex flex-col gap-2">
-            <p id="dom-cert" data-testo-ok className="text-s3 font-semibold text-testo">Hai una certificazione d'inglese?</p>
-            <Segmenti etichetta="Certificazione d'inglese" voci={[{ id: 'si', nome: 'Sì' }, { id: 'no', nome: 'No' }]} valore={hasCertification === null ? null : hasCertification ? 'si' : 'no'} onChange={id => setHasCertification(id === 'si')} />
+            <p id="dom-cert" data-testo-ok className="text-s3 font-semibold text-testo">Hai una certificazione d’inglese?</p>
+            <Segmenti etichetta="Certificazione d’inglese" voci={[{ id: 'si', nome: 'Sì' }, { id: 'no', nome: 'No' }]} valore={hasCertification === null ? null : hasCertification ? 'si' : 'no'} onChange={id => setHasCertification(id === 'si')} />
             <p data-testo-ok className="text-s2 text-testo-tenue">Per esempio Cambridge, IELTS o TOEFL.</p>
           </div>
           {esenteForse && (
@@ -495,7 +495,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
               <Icona nome="certificazione" size={24} className="mt-0.5 text-azione-testo" />
               <div className="min-w-0">
                 <p data-testo-ok className="text-s3 font-semibold text-testo">Forse non devi fare il test</p>
-                <p data-testo-ok className="mt-1 text-s2 leading-6 text-testo">Se la tua certificazione è tra quelle accettate dal Politecnico, potresti essere esentato. Controlla l'elenco e i livelli minimi sul sito del tuo corso.</p>
+                <p data-testo-ok className="mt-1 text-s2 leading-6 text-testo">Il Politecnico accetta alcune certificazioni al posto del test. Controlla l’elenco e i livelli minimi sul sito del tuo corso.</p>
               </div>
             </div>
           )}
@@ -517,7 +517,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           piede={<PrimaryButton onClick={continuaEmail}>Continua</PrimaryButton>}
         >
           <Eroe nome="verifica-utente" max={240} />
-          <Titolo etichetta={suDiTe} titolo="La tua email PoliMi" sotto={soloRegistrazione && pos === 0 ? `Manca solo la tua iscrizione: ${passi.length} passi brevi, poi torni all'app.` : 'Ci serve per creare la tua iscrizione.'} />
+          <Titolo etichetta={suDiTe} titolo="La tua email PoliMi" sotto={soloRegistrazione && pos === 0 ? `Manca solo la tua iscrizione: ${passi.length} passi brevi, poi torni all’app.` : 'Ci serve per creare la tua iscrizione.'} />
           <form noValidate onSubmit={e => { e.preventDefault(); continuaEmail(); }}>
             <CampoEmail form={reg} onChange={setReg} provato={provato}
               verificata={leggiProgetto(appState).profilo?.emailVerificata && leggiProgetto(appState).profilo?.email === reg.email.trim().toLowerCase()}
@@ -540,7 +540,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           piede={<Micro>Tocca una voce per continuare.</Micro>}
         >
           <Eroe nome="megafono" max={200} />
-          <Titolo etichetta={suDiTe} titolo="Come ci hai conosciuto?" sotto="Ci aiuta a capire dove farci trovare." />
+          <Titolo etichetta={suDiTe} titolo="Come ci hai conosciuto?" sotto="Ci aiuta a raggiungere altri studenti." />
           <ScelteProvenienza valore={reg.provenienza} onChange={id => {
             setReg({ ...reg, provenienza: id });
             salva(false);
@@ -609,7 +609,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           </>}
         >
           <Eroe nome="tutela" max={200} />
-          <Titolo etichetta={suDiTe} titolo="Termini e privacy" sotto="Serve per usare l'app: prove, sfide e classifica. Leggi prima di accettare." />
+          <Titolo etichetta={suDiTe} titolo="Termini e privacy" sotto="Ti serve per usare l’app. Leggi prima di accettare." />
           <CampiConsensi consensi={reg.consensi} onChange={c => setReg({ ...reg, consensi: c })} onOpenLegal={onOpenLegal ? setLegale : undefined} />
         </Screen>
       );

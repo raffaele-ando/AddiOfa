@@ -117,12 +117,12 @@ function Svolta({ chiave }: { chiave: string }) {
         <div ref={correzioniRef} className="mt-8 scroll-mt-3">
           {corr.fase === 'carico' && <AttesaDiscreta><p role="status" aria-label="Carico le correzioni" className="flex justify-center text-testo-tenue"><Icona nome="stato-caricamento" size={20} className="animate-spin" /></p></AttesaDiscreta>}
           {corr.fase === 'errore' && (
-            <StatoVuoto illustrazione={{ nome: 'documento-errore' }} titolo="Correzioni non disponibili" testo="Non siamo riusciti a leggerle.">
+            <StatoVuoto illustrazione={{ nome: 'documento-errore' }} titolo="Correzioni non disponibili" testo="Controlla la connessione e riprova.">
               <BottoneStudio variante="secondario" icona={<Icona nome="riprova" size={20} />} onClick={() => setTentativo(n => n + 1)}>Riprova</BottoneStudio>
             </StatoVuoto>
           )}
           {corr.fase === 'assenti' && (
-            <StatoVuoto titolo="Correzioni non salvate" testo="Questa simulazione è di una versione precedente." />
+            <StatoVuoto titolo="Correzioni non salvate" testo="Questa simulazione è stata fatta con una versione precedente dell’app." />
           )}
           {corr.fase === 'ok' && <CorrezioniComplete questions={corr.domande} perQuestion={corr.perQ} answers={corr.risposte} onOpenTheory={apriTeoria} onSegnala={id => vai('segnala', { domanda: id })} senzaLettere />}
         </div>

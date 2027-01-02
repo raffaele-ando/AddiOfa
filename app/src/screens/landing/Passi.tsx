@@ -9,9 +9,9 @@ import { SchermoEsito, SchermoRipasso, SchermoSimulazione, SchermoTest, Telefono
 // Le schermate sono d'esempio e lo dicono (scritta «Esempio» sul telefono).
 const PASSI: { titolo: string; testo: string; scheda: SchedaTelefono; Schermo: () => ReactNode }[] = [
   { titolo: 'Fai il test di livello', testo: `${DIAGNOSTIC_QUESTIONS} domande in 3 minuti: scopri a che punto sei.`, scheda: 'home', Schermo: SchermoTest },
-  { titolo: 'Ripassa gli errori', testo: 'Rivedi ciò che sbagli con quiz mirati e teoria in italiano.', scheda: 'esercizi', Schermo: SchermoRipasso },
+  { titolo: 'Ripassa gli errori', testo: 'Rivedi ciò che sbagli con esercizi mirati e lezioni in italiano.', scheda: 'esercizi', Schermo: SchermoRipasso },
   { titolo: 'Allenati con le simulazioni', testo: `Stesso formato del test: ${EXAM.questions} domande, ${EXAM.minutes} minuti, correzione dettagliata.`, scheda: 'home', Schermo: SchermoSimulazione },
-  { titolo: 'Arriva pronto', testo: `Quando le simulazioni arrivano a ${EXAM.passMark} su ${EXAM.questions}, sei in linea con la soglia del test.`, scheda: 'home', Schermo: SchermoEsito },
+  { titolo: 'Arriva al test', testo: `Quando le simulazioni arrivano a ${EXAM.passMark} su ${EXAM.questions}, sei in linea con la soglia del test.`, scheda: 'home', Schermo: SchermoEsito },
 ];
 
 export default function Passi({ onStart }: { onStart(): void }) {

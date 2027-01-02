@@ -62,7 +62,7 @@ export default function Obiettivi() {
           <span aria-hidden="true" className="shrink-0"><Illustrazione nome="obiettivo" gruppo="stati" lato={72} /></span>
           <div className="min-w-0 flex-1">
             <h2 className="text-s3 font-bold text-testo">Superare il test</h2>
-            <p className="text-s1 text-testo-tenue">{SOGLIA_TEST} risposte giuste su {DOMANDE_TEST}</p>
+            <p className="text-s1 text-testo-tenue">{SOGLIA_TEST} risposte esatte su {DOMANDE_TEST}</p>
           </div>
           {av.raggiunto && <span role="img" aria-label="Raggiunto" className="grid text-alto-numero"><Icona nome="stato-ok" size={24} /></span>}
         </div>
@@ -77,7 +77,7 @@ export default function Obiettivi() {
           </>
         ) : (
           <div className="mt-4 flex flex-col gap-3">
-            <p data-testo-ok className="text-s2 text-testo-tenue">Non c'è ancora una stima: la calcola il test di livello.</p>
+            <p data-testo-ok className="text-s2 text-testo-tenue">Per avere una stima fai il test di livello.</p>
             <BottoneSecondario icona={<Icona nome="diagnostico" size={20} />} onClick={avviaDiagnostico}>Fai il test di livello</BottoneSecondario>
           </div>
         )}
@@ -114,7 +114,7 @@ export default function Obiettivi() {
         </Carta>
 
         <Carta as="section" className="flex flex-col gap-3">
-          <Domanda id="ob-prob" sotto="Probabilità di superare il test.">Quanto vuoi esserne sicuro?</Domanda>
+          <Domanda id="ob-prob" sotto="Probabilità di superare il test.">Quale probabilità vuoi raggiungere?</Domanda>
           <Scelte nome="Probabilità da raggiungere" valori={STIMA_OPZIONI} scelto={ob.stimaTarget} onScegli={v => imposta({ stimaTarget: v })} formato={v => `${v}%`} />
           <p className="text-s2 font-semibold tabular-nums text-testo">{av.corrente !== null ? `Ora ${n.probabilitaTesto} · obiettivo ${av.target}%` : `Obiettivo ${av.target}%`}</p>
         </Carta>
@@ -133,8 +133,8 @@ export default function Obiettivi() {
         </Carta>
       </div>
       <FoglioInfo aperto={foglio} onChiudi={() => setFoglio(false)} titolo="Come funzionano gli obiettivi">
-        <p>La data è facoltativa e serve solo a te, per contare i giorni che mancano. Il tempo conta mentre fai esercizi, simulazioni e il test di livello. La probabilità è una stima: cambia solo con il test di livello e le simulazioni, non con gli esercizi, e dice quanto è probabile fare almeno {SOGLIA_TEST} risposte giuste su {DOMANDE_TEST}.</p>
-        <p className="mt-2">Le scadenze sono quelle per avere il piano completo del 2° anno (calendario 2026/27). {OFA_RULES_NOTE}</p>
+        <p>La data è facoltativa: serve a contare i giorni che mancano. Il tempo conta mentre fai esercizi, simulazioni e test di livello. La probabilità cambia solo con il test di livello e le simulazioni. Dice quanto è probabile fare almeno {SOGLIA_TEST} risposte esatte su {DOMANDE_TEST}.</p>
+        <p className="mt-2">Le scadenze valgono per il piano completo del 2° anno (calendario 2026/27). {OFA_RULES_NOTE}</p>
       </FoglioInfo>
     </Pagina>
   );

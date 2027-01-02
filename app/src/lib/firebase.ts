@@ -36,8 +36,8 @@ let handle: Promise<Auth> | null = null;
 
 async function carica(): Promise<Auth> {
   // il confronto letterale con VITE_MODE permette alla build a file unico (`demo`) di eliminare tutto il codice di Firebase
-  if (import.meta.env.VITE_MODE === 'demo') throw new LoginError('L\'accesso con Google non è disponibile qui.');
-  if (!loginDisponibile()) throw new LoginError('L\'accesso con Google non è attivo su questo sito.');
+  if (import.meta.env.VITE_MODE === 'demo') throw new LoginError('L’accesso con Google non è disponibile qui.');
+  if (!loginDisponibile()) throw new LoginError('L’accesso con Google non è attivo su questo sito.');
   if (!handle) {
     handle = (async () => {
       const [{ initializeApp }, { getAuth, browserLocalPersistence, setPersistence }] = await Promise.all([sdkApp(), sdkAuth()]);
@@ -64,16 +64,16 @@ export async function getIdToken(): Promise<string | null> {
 
 function messaggioLogin(error: { code?: string }): string {
   if (typeof window !== 'undefined' && window.self !== window.top) {
-    return 'Il login non funziona dentro un\'anteprima: apri l\'app in una scheda a parte e riprova.';
+    return 'L’accesso non funziona in questa anteprima. Apri il sito in una scheda nuova e riprova.';
   }
   if (error.code === 'auth/network-request-failed') {
-    return 'Non riesco a collegarmi per il login. Se usi un blocco delle pubblicità, prova a disattivarlo per questo sito e riprova.';
+    return 'L’accesso non risponde. Se blocchi le pubblicità, togli il blocco su questo sito e riprova.';
   }
   if (error.code === 'auth/unauthorized-domain') {
-    return 'Questo indirizzo non è autorizzato per il login: il dominio va aggiunto nelle impostazioni di Firebase.';
+    return 'L’accesso con Google non funziona da questo indirizzo. Puoi studiare lo stesso.';
   }
-  if (error.code === 'auth/popup-blocked') return 'Il browser ha bloccato la finestra di accesso: consentila e riprova.';
-  return 'Non sono riuscito a fare il login. Riprova tra poco.';
+  if (error.code === 'auth/popup-blocked') return 'Il browser ha bloccato la finestra di accesso. Consentila e riprova.';
+  return 'L’accesso non è riuscito. Riprova tra poco.';
 }
 
 /** Apre il login Google. Restituisce l'utente, null se chiudi la finestra, oppure lancia LoginError con un messaggio da mostrare. */

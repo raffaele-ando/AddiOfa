@@ -139,17 +139,17 @@ const domande = (id: string, obiettivo: number, titolo: string, icona: NomeIcona
 const argomenti = (id: string, obiettivo: number | 'tutti', titolo: string, icona: NomeIcona): DefinizioneBadge => ({
   id, gruppo: 'studio', titolo, icona,
   condizione: obiettivo === 1
-    ? `Padroneggia il primo argomento: impara l'${Math.round(SOGLIA_ARGOMENTO * 100)} % delle sue domande.`
-    : `Padroneggia ${obiettivo === 'tutti' ? 'tutti gli argomenti' : `${obiettivo} argomenti`} (almeno l'${Math.round(SOGLIA_ARGOMENTO * 100)} % delle domande di ciascuno imparate).`,
+    ? `Impara il primo argomento: almeno l’${Math.round(SOGLIA_ARGOMENTO * 100)} % delle sue domande.`
+    : `Padroneggia ${obiettivo === 'tutti' ? 'tutti gli argomenti' : `${obiettivo} argomenti`} (almeno l’${Math.round(SOGLIA_ARGOMENTO * 100)} % delle domande di ciascuno imparate).`,
   valuta: (_c, m) => {
     const o = obiettivo === 'tutti' ? Math.max(1, m.argomentiTotali) : obiettivo;
-    return conteggio(m.argomentiPadroneggiati, o, o === 1 ? 'argomento padroneggiato' : 'argomenti padroneggiati', m.argomentiPossibili);
+    return conteggio(m.argomentiPadroneggiati, o, o === 1 ? 'argomento imparato' : 'argomenti imparati', m.argomentiPossibili);
   },
 });
 
 const giorni = (id: string, obiettivo: number, titolo: string, icona: NomeIcona): DefinizioneBadge => ({
   id, gruppo: 'costanza', titolo, icona,
-  condizione: `Studia in ${obiettivo} giorni diversi. Non devono essere di fila: conta ogni giorno in cui studi.`,
+  condizione: `Studia in ${obiettivo} giorni diversi. Non serve che siano di fila.`,
   valuta: (_c, m) => conteggio(m.giorniDiStudio, obiettivo, 'giorni di studio'),
 });
 
@@ -158,7 +158,7 @@ const livello = (l: Livello, titolo: string, icona: NomeIcona): DefinizioneBadge
   condizione: `Raggiungi il livello ${l}: impara il 60 % delle domande ${l}${l === 'A1' ? '' : ` dopo aver raggiunto ${LIVELLI[LIVELLI.indexOf(l) - 1]}`}.`,
   valuta: (_c, m) => {
     const q = m.livelli.quote.find(x => x.livello === l);
-    if (!q) return { sbloccato: false, quota: 0, avanzamento: 'Livello non misurabile con queste domande', raggiungibile: false };
+    if (!q) return { sbloccato: false, quota: 0, avanzamento: 'Livello non calcolabile con queste domande', raggiungibile: false };
     const necessarie = Math.ceil(0.6 * q.totale - 1e-9);
     return {
       sbloccato: q.raggiunto,
@@ -180,24 +180,24 @@ export const BADGE: DefinizioneBadge[] = [
   argomenti('argomenti-tutti', 'tutti', 'Tutti gli argomenti', 'badge-argomenti-tutti'),
   {
     id: 'memoria-10', gruppo: 'studio', titolo: 'Memoria a lungo termine', icona: 'badge-memoria-10',
-    condizione: `Ricorda 10 domande imparate anche a distanza: il ripasso le ha portate a un intervallo di almeno ${GIORNI_MEMORIA} giorni.`,
+    condizione: `Ricorda 10 domande anche a distanza di almeno ${GIORNI_MEMORIA} giorni.`,
     valuta: (c, m) => conteggio(m.ricordateA7Giorni, 10, 'domande ricordate a lungo', c.banco.length),
   },
   {
     id: 'accuratezza-80', gruppo: 'studio', titolo: 'Accuratezza 80\u00a0%', icona: 'badge-accuratezza-80',
-    condizione: `Rispondi bene all'${Math.round(SOGLIA_ACCURATEZZA * 100)} % o più, su almeno ${MIN_RISPOSTE_ACCURATEZZA} risposte date.`,
+    condizione: `Rispondi bene all’${Math.round(SOGLIA_ACCURATEZZA * 100)} % o più, su almeno ${MIN_RISPOSTE_ACCURATEZZA} risposte date.`,
     valuta: (_c, m) => {
       if (m.risposte < MIN_RISPOSTE_ACCURATEZZA) {
         return { sbloccato: false, quota: m.risposte / MIN_RISPOSTE_ACCURATEZZA, avanzamento: `${m.risposte} su ${MIN_RISPOSTE_ACCURATEZZA} risposte date`, raggiungibile: true, numeri: { corrente: m.risposte, obiettivo: MIN_RISPOSTE_ACCURATEZZA, unita: 'risposte' } };
       }
       const perc = Math.round(m.accuratezza * 100);
       const ok = m.accuratezza >= SOGLIA_ACCURATEZZA;
-      return { sbloccato: ok, quota: Math.min(1, m.accuratezza / SOGLIA_ACCURATEZZA), avanzamento: `Ora sei al ${perc} %, serve l'${Math.round(SOGLIA_ACCURATEZZA * 100)} %`, raggiungibile: true, numeri: { corrente: perc, obiettivo: Math.round(SOGLIA_ACCURATEZZA * 100), unita: '%' } };
+      return { sbloccato: ok, quota: Math.min(1, m.accuratezza / SOGLIA_ACCURATEZZA), avanzamento: `Ora sei al ${perc} %, serve l’${Math.round(SOGLIA_ACCURATEZZA * 100)} %`, raggiungibile: true, numeri: { corrente: perc, obiettivo: Math.round(SOGLIA_ACCURATEZZA * 100), unita: '%' } };
     },
   },
   {
     id: 'ore-5', gruppo: 'studio', titolo: '5 ore di studio', icona: 'badge-ore-5',
-    condizione: 'Studia per 5 ore in tutto (tempo attivo nelle schermate di studio).',
+    condizione: 'Studia per 5 ore in tutto.',
     valuta: (_c, m) => {
       const minuti = Math.floor(m.secondiTotali / 60);
       return { sbloccato: minuti >= 300, quota: Math.min(1, minuti / 300), avanzamento: `${Math.min(minuti, 300)} su 300 minuti`, raggiungibile: true, numeri: { corrente: Math.min(minuti, 300), obiettivo: 300, unita: 'min' } };

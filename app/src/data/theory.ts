@@ -41,7 +41,7 @@ export const theoryTopics: TheoryTopic[] = [
     "regola": [
       "Si usa per abitudini, fatti sempre veri e orari fissi: *I wake up at 7*, *water boils at 100 degrees*.",
       "Alla 3ª persona singolare (*he, she, it*) il verbo prende la **-s**: *she drinks*, *he has*.",
-      "Negativa e domanda si fanno con *do/does* + forma base: *She doesn't like coffee*, *Does he live here?* Dopo *does* il verbo non ha la -s.",
+      "Negativa e domanda si fanno con *do/does* + forma base: *She doesn't like coffee*, *Does he live here?*. Dopo *does* il verbo non ha la -s.",
       "I verbi di stato (*understand, like, know*) restano al Present Simple anche quando parli di adesso.",
       "Dopo *when, as soon as, until, in case* il futuro si esprime con il presente: *I will call you as soon as I arrive*."
     ],
@@ -112,7 +112,7 @@ export const theoryTopics: TheoryTopic[] = [
       "Descrive un'azione che sta succedendo adesso (*right now, at the moment, Look!*) o una situazione temporanea.",
       "Si usa anche per un programma già fissato nel futuro vicino: *I'm going to the doctor tomorrow afternoon*.",
       "La negativa si fa con *not* dopo *be*, la domanda con l'inversione: *Is it raining?* (mai *Does it raining?*).",
-      "Non si usa con i verbi di stato (*know, like, want*); *think* con il senso di \"avere un'opinione\" resta al Present Simple, mentre *I'm thinking about...* descrive un pensiero in corso."
+      "Non si usa con i verbi di stato (*know, like, want*). *Think* con il senso di \"avere un'opinione\" resta al Present Simple. *I'm thinking about...* descrive un pensiero in corso."
     ],
     "esempi": [
       {
@@ -315,7 +315,7 @@ export const theoryTopics: TheoryTopic[] = [
     "pronta": true,
     "regola": [
       "Si forma con *was/were* + verbo in -ing: *I was watching TV*.",
-      "Descrive un'azione che era in corso in un momento del passato (*What were you doing at 8 PM?*) o due azioni che si svolgevano nello stesso tempo con *while*.",
+      "Descrive un'azione che era in corso in un momento del passato (*What were you doing at 8 PM?*). Con *while* descrive due azioni in corso nello stesso tempo.",
       "Spesso un'azione lunga (Past Continuous) viene interrotta da una breve (Past Simple): *I was watching TV when the phone rang*.",
       "La negativa è *wasn't/weren't* + -ing; la domanda si fa con l'inversione: *Was it raining?*"
     ],
@@ -452,7 +452,7 @@ export const theoryTopics: TheoryTopic[] = [
     "pronta": true,
     "regola": [
       "*Used to* + forma base indica un'abitudine o una situazione del passato che ora non c'è più: *I used to play tennis*.",
-      "Negativa e domanda si fanno con *did*: *didn't use to*, *Did you use to...?* Qui la forma è *use* senza -d, perché il passato è già in *did*.",
+      "Negativa e domanda si fanno con *did*: *didn't use to*, *Did you use to...?*. Qui la forma è *use* senza -d, perché il passato è già in *did*.",
       "*Be used to* e *get used to* + -ing significano \"essere abituato\" e \"abituarsi\": *I'm used to working nights*. Qui *to* è una preposizione, quindi segue il gerundio.",
       "*Used to* esiste solo al passato: per il presente si usa il Present Simple."
     ],
@@ -753,7 +753,7 @@ export const theoryTopics: TheoryTopic[] = [
         "perche": "Per il passato irreale ci vuole *had*, non *have*."
       }
     ],
-    "consiglio": "Se la frase parla di qualcosa che non è accaduto, cerca *had* + participio dopo *if* e *would have* + participio nell'altra parte: se ne manca una, l'opzione è sbagliata.",
+    "consiglio": "La frase parla di qualcosa che non è accaduto? Cerca *had* + participio dopo *if* e *would have* + participio nell'altra parte. Se ne manca una, l'opzione è sbagliata.",
     "domande": [
       "q381",
       "q450",
@@ -770,7 +770,7 @@ export const theoryTopics: TheoryTopic[] = [
     "regola": [
       "Si forma con *be* + participio passato: *The bridge was built in 2005.*",
       "Si usa quando interessa l'azione o chi la subisce, e chi la compie non si sa o non conta.",
-      "Il tempo si vede da *be*: *is built* (presente), *was built* (passato), *will be built* (futuro), *has been built* (Present Perfect), *is being built* (azione in corso).",
+      "Il tempo si vede da *be*: *is built* (presente), *was built* (passato), *will be built* (futuro). Altre forme: *has been built* (Present Perfect), *is being built* (azione in corso).",
       "Chi compie l'azione, se serve, si aggiunge con *by*; dopo un modale si usa *be* + participio (*must be solved*)."
     ],
     "esempi": [
@@ -836,7 +836,7 @@ export const theoryTopics: TheoryTopic[] = [
     "inCheatSheet": true,
     "pronta": true,
     "regola": [
-      "Quando riporti le parole di qualcuno con un verbo al passato (*said, told, asked*), i tempi fanno un passo indietro (*backshift*): *am/is → was*, presente → passato, *will → would*, *can → could*, *have finished → had finished*.",
+      "Quando riporti le parole di qualcuno con un verbo al passato (*said, told, asked*), i tempi fanno un passo indietro (*backshift*). Per esempio: *am/is → was*, presente → passato, *will → would*, *can → could*, *have finished → had finished*.",
       "Cambiano anche i pronomi: *I* diventa *he* o *she*.",
       "*say* non vuole la persona (*He said that…*); con la persona si usa *tell* (*He told me that…*).",
       "Nelle domande riportate l'ordine è quello della frase affermativa, senza *do/does/did*: *She asked if I liked coffee.*",
@@ -1042,7 +1042,7 @@ export const theoryTopics: TheoryTopic[] = [
     "pronta": true,
     "regola": [
       "Servono per dire che cosa pensi sia vero, in base agli indizi che hai.",
-      "*must be* = sono quasi sicuro che sia così; *can't be* = sono quasi sicuro che non sia così; *might be* (o *may*, *could*) = è possibile, ma non lo so.",
+      "*Must be* = è quasi certo che sia così. *Can't be* = è quasi certo che non sia così. *Might be* (o *may*, *could*) = è possibile, ma non lo so.",
       "Dopo il modale va la forma base senza *to*: *must be*, *can't be*.",
       "Il contrario di *must* in una deduzione è *can't*, non *mustn't*, che esprime un divieto."
     ],
@@ -1076,7 +1076,7 @@ export const theoryTopics: TheoryTopic[] = [
       {
         "sbagliato": "It mustn't be him.",
         "giusto": "It can't be him.",
-        "perche": "Per dire 'sono sicuro che non sia lui' si usa *can't*; *mustn't* è un divieto."
+        "perche": "Per dire 'è certo che non sia lui' si usa *can't*; *mustn't* è un divieto."
       },
       {
         "sbagliato": "He just ate a huge meal. He must be hungry.",
@@ -1091,10 +1091,10 @@ export const theoryTopics: TheoryTopic[] = [
       {
         "sbagliato": "I haven't checked, but she must be at home.",
         "giusto": "I haven't checked, but she might be at home.",
-        "perche": "Se non sei sicuro, *must* è troppo forte: serve *might* o *could*."
+        "perche": "In dubbio, *must* è troppo forte: serve *might* o *could*."
       }
     ],
-    "consiglio": "Misura quanto sei sicuro: molto sicuro di sì = *must*, molto sicuro di no = *can't*, non sicuro = *might*.",
+    "consiglio": "Misura la certezza: quasi certo di sì = *must*, quasi certo di no = *can't*, incerto = *might*.",
     "domande": [
       "q396",
       "q546",
@@ -1162,7 +1162,7 @@ export const theoryTopics: TheoryTopic[] = [
         "perche": "*stop to* + verbo vuol dire 'fermarsi per fare'; per 'smettere di' si usa -ing."
       }
     ],
-    "consiglio": "Impara le due liste corte (*enjoy, avoid, finish, mind* + -ing; *want, decide, hope, plan* + *to*) e ricorda che dopo una preposizione c'è sempre -ing.",
+    "consiglio": "Impara due liste corte: *enjoy, avoid, finish, mind* + -ing e *want, decide, hope, plan* + *to*. Dopo una preposizione c'è sempre -ing.",
     "domande": [
       "q398",
       "q425",
@@ -1247,8 +1247,8 @@ export const theoryTopics: TheoryTopic[] = [
     "regola": [
       "Il tag è la piccola domanda finale con cui si chiede conferma: *It's cold today, isn't it?*",
       "Frase positiva → tag negativo; frase negativa → tag positivo.",
-      "Il tag riprende lo stesso ausiliare della frase (*can → can't he*, *will → won't you*); se non c'è, si usa *do/does/did*: *She went to Paris, didn't she?*",
-      "Casi particolari: *I am → aren't I*, *Let's → shall we*, imperativo → *will you*; con *nothing, nobody, never* la frase è già negativa, quindi il tag è positivo."
+      "Il tag riprende lo stesso ausiliare della frase (*can → can't he*, *will → won't you*). Se non c'è, si usa *do/does/did*: *She went to Paris, didn't she?*",
+      "Casi particolari: *I am → aren't I*, *Let's → shall we*, imperativo → *will you*. Con *nothing, nobody, never* la frase è già negativa, quindi il tag è positivo."
     ],
     "esempi": [
       {
@@ -1367,7 +1367,7 @@ export const theoryTopics: TheoryTopic[] = [
         "perche": "Per il possesso ('di chi') si usa *whose*."
       }
     ],
-    "consiglio": "Traduci bene la parola italiana (*dove* = where, *di chi* = whose, *quanti anni* = how old) e controlla che dopo ci sia verbo + soggetto, con *do/does/did* se il verbo non è *be*.",
+    "consiglio": "Traduci bene la parola italiana (*dove* = where, *di chi* = whose, *quanti anni* = how old). Poi controlla che ci sia verbo + soggetto, con *do/does/did* se il verbo non è *be*.",
     "domande": [
       "q111",
       "q114",
@@ -1382,9 +1382,9 @@ export const theoryTopics: TheoryTopic[] = [
     "inCheatSheet": true,
     "pronta": true,
     "regola": [
-      "Si usa per dire che qualcosa esiste o si trova in un posto: *there is* con il singolare e con i non numerabili, *there are* con il plurale.",
+      "Si usa per dire che qualcosa esiste o si trova in un posto. *There is* va con il singolare e con i non numerabili, *there are* con il plurale.",
       "Nel passato diventa *there was* / *there were*; la domanda si fa invertendo: *Is there a bank here?*, *Are there any messages?*",
-      "Nelle negative e nelle domande con i plurali e i non numerabili si usa *any*: *There aren't any chairs*, *Is there any milk?* Con *no* il verbo resta affermativo: *There is no problem*.",
+      "Nelle negative e nelle domande con i plurali e i non numerabili si usa *any*: *There aren't any chairs*, *Is there any milk?*. Con *no* il verbo resta affermativo: *There is no problem*.",
       "*There* indica che qualcosa c'è, *it* parla di qualcosa che già conosci: *There is a bus at six* ma *It is late*.",
       "Non si usano *have* né *do* per dire \"c'è\": *Do there...?* e *There have...* sono sbagliati."
     ],
@@ -1655,7 +1655,7 @@ export const theoryTopics: TheoryTopic[] = [
     "inCheatSheet": true,
     "pronta": true,
     "regola": [
-      "*At* + ora o momento preciso (*at 7 o'clock, at night*); *on* + giorni e date (*on Monday, on 5 May*); *in* + mesi, anni, stagioni e parti del giorno (*in March, in 2009, in the morning*).",
+      "*At* + ora o momento preciso (*at 7 o'clock, at night*). *On* + giorni e date (*on Monday, on 5 May*). *In* + mesi, anni, stagioni e parti del giorno (*in March, in 2009, in the morning*).",
       "*For* + durata (*for two hours*); *since* + punto d'inizio (*since 2015, since Monday*). Con entrambe si usa di solito il Present Perfect.",
       "*In* + durata riferita al futuro significa «tra» (*in two minutes*); *between* non si usa in questo senso."
     ],
@@ -1722,7 +1722,7 @@ export const theoryTopics: TheoryTopic[] = [
     "inCheatSheet": true,
     "pronta": true,
     "regola": [
-      "*In* = dentro uno spazio, una città o un paese (*in the wardrobe, in London*); *on* = su una superficie (*on the table, on the wall*); *at* = in un punto preciso o in un luogo dove si svolge un'attività (*at the bus stop, at the cinema*).",
+      "*In* = dentro uno spazio, una città o un paese (*in the wardrobe, in London*). *On* = su una superficie (*on the table, on the wall*). *At* = in un punto preciso o in un luogo dove si svolge un'attività (*at the bus stop, at the cinema*).",
       "*Under* = sotto, *behind* = dietro, *next to* = accanto a, *near* = vicino a.",
       "*Between* si usa per due persone o cose, *among* per più di due, in mezzo a un gruppo."
     ],
@@ -1791,7 +1791,7 @@ export const theoryTopics: TheoryTopic[] = [
     "regola": [
       "Gli aggettivi possessivi stanno prima del nome e non vogliono l'articolo: *my, your, his, her, its, our, their* (*my car*, non *the my car*).",
       "I pronomi possessivi stanno da soli, senza nome: *mine, yours, his, hers, ours, theirs* (*This pen is mine*).",
-      "Il possessivo si accorda con il possessore, non con la cosa posseduta: *his sister* è la sorella di lui, *her brother* è il fratello di lei.",
+      "Il possessivo si accorda con il possessore, non con la cosa posseduta. *His sister* è la sorella di lui, *her brother* è il fratello di lei.",
       "*Its* (di una cosa o di un animale) non ha apostrofo; *it's* significa *it is*. Nemmeno i pronomi hanno l'apostrofo (*yours*, mai *your's*)."
     ],
     "esempi": [
@@ -1857,7 +1857,7 @@ export const theoryTopics: TheoryTopic[] = [
     "inCheatSheet": true,
     "pronta": true,
     "regola": [
-      "Per dire di chi è qualcosa si mette il possessore prima, con *'s*, e subito dopo la cosa posseduta, senza articolo: *Marco's computer*, *my mother's birthday*.",
+      "Prima va il possessore con *'s*, poi la cosa posseduta, senza articolo: *Marco's computer*, *my mother's birthday*.",
       "Se il possessore è un plurale in *-s* si aggiunge solo l'apostrofo (*my parents' house*); i plurali irregolari prendono *'s* (*children's, women's, men's*).",
       "Si usa soprattutto con persone e animali; *'s* può anche indicare un luogo o un negozio (*at Paul's*, *the baker's*).",
       "L'apostrofo si mette prima della *s* se il possessore è uno solo (*friend's*) e dopo la *s* se sono più di uno (*friends'*)."
@@ -1925,7 +1925,7 @@ export const theoryTopics: TheoryTopic[] = [
     "inCheatSheet": false,
     "pronta": true,
     "regola": [
-      "I pronomi soggetto (*I, you, he, she, it, we, they*) stanno prima del verbo; quelli complemento (*me, you, him, her, it, us, them*) stanno dopo un verbo o una preposizione.",
+      "I pronomi soggetto (*I, you, he, she, it, we, they*) stanno prima del verbo. Quelli complemento (*me, you, him, her, it, us, them*) stanno dopo un verbo o una preposizione.",
       "Corrispondono a «mi, ti, lo, la, ci, li, le» e a «a me, con noi…»: *Call me*, *with us*, *for them*.",
       "In inglese il pronome complemento va sempre dopo il verbo (*I know them*), non prima come in italiano.",
       "*It* si usa per cose e animali, *him* e *her* per le persone. Non vanno confusi con i possessivi (*my, mine*) né con i riflessivi (*myself*)."

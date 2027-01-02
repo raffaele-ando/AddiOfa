@@ -23,6 +23,6 @@
     { "sbagliato": "Why you are late?", "giusto": "Why are you late?", "perche": "Nella domanda il verbo *be* precede il soggetto." },
     { "sbagliato": "Who bag is this?", "giusto": "Whose bag is this?", "perche": "Per il possesso ('di chi') si usa *whose*." }
   ],
-  "consiglio": "Traduci bene la parola italiana (*dove* = where, *di chi* = whose, *quanti anni* = how old) e controlla che dopo ci sia verbo + soggetto, con *do/does/did* se il verbo non è *be*.",
+  "consiglio": "Traduci bene la parola italiana (*dove* = where, *di chi* = whose, *quanti anni* = how old). Poi controlla che ci sia verbo + soggetto, con *do/does/did* se il verbo non è *be*.",
   "domande": ["q111", "q114", "q199"]
 }

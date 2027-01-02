@@ -30,7 +30,7 @@ export default function ProfiloModifica() {
     onSalva={p => { if (fatto.current) return; fatto.current = true; aggiorna(s => impostaProfilo(s, p)); indietro(); }} />;
 }
 
-const SENZA_CONSENSO = 'Per salvare serve accettare termini e privacy.';
+const SENZA_CONSENSO = 'Per salvare, accetta termini e privacy.';
 
 /** Modifica dei dati della registrazione. Se l'iscrizione è collegata a un Project ID, dal modulo pubblico non si cambia più: restano percorso di studi e provenienza (via account). */
 function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
@@ -64,7 +64,7 @@ function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
         await atlas.updateMe({ corso: p.corso ?? null, sede: p.sede ?? null, scuola: p.scuola ?? null, livello: p.livello ?? null, anno: p.anno ?? null, provenienza: p.provenienza ?? null });
         return true;
       });
-      if (!r) { setErrore(acc.errore ?? 'Non riesco ad aggiornare i dati su ATLAS.'); return; }
+      if (!r) { setErrore(acc.errore ?? 'I dati su ATLAS non si sono aggiornati. Riprova.'); return; }
     } else {
       void coda.accoda(corpoIscrizione(p));
     }
@@ -74,7 +74,7 @@ function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
     <Pagina titolo="Modifica i tuoi dati" indietroA={onAnnulla}>
       <div className="mt-4 flex flex-col gap-6">
         {bloccata ? (
-          <Nota tono="neutro"><p data-testo-ok>Email, nome e consensi sono registrati su {ECOSYSTEM.engineName} e legati al tuo {ECOSYSTEM.accountName}: da qui non si cambiano. Per ritirare i consensi puoi eliminare il {ECOSYSTEM.accountName}.</p></Nota>
+          <Nota tono="neutro"><p data-testo-ok>Email, nome e consensi sono registrati su {ECOSYSTEM.engineName} e legati al tuo {ECOSYSTEM.accountName}: in questa pagina non li puoi cambiare. Per ritirare i consensi elimina il {ECOSYSTEM.accountName}.</p></Nota>
         ) : (
           <CampoEmail form={form} onChange={setForm} provato={provato} verificata={profilo.emailVerificata && profilo.email === form.email.trim().toLowerCase()} />
         )}

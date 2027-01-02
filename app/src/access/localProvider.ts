@@ -40,7 +40,7 @@ export class LocalProvider implements DataProvider {
   }
 
   async startExam(): Promise<ExamSession> {
-    if (questions.length < EXAM.questions) throw new Error('Il banco non ha abbastanza domande.');
+    if (questions.length < EXAM.questions) throw new Error('Non ci sono abbastanza domande.');
     const domande = selectExamQuestions(questions, EXAM).map(q => prepareQuestion(q));
     const id = `sim-${Date.now().toString(36)}-${casuale(4)}`;
     const startedAt = Date.now();
@@ -72,7 +72,7 @@ export class LocalProvider implements DataProvider {
 
   async submitExam(sessionId: string, answers: Record<string, number | null>, _elapsedSeconds: number): Promise<ExamResult> {
     const s = this.sessioni.get(sessionId);
-    if (!s) throw new Error('Simulazione non trovata: avviane una nuova.');
+    if (!s) throw new Error('Simulazione non trovata. Iniziane una nuova.');
     const punteggio = scoreExam(s.domande, answers);
     const perQuestion: ExamQuestionResult[] = s.domande.map(q => {
       const a = answers[q.id];

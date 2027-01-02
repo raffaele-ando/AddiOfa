@@ -88,7 +88,7 @@ export default function Frasi() {
         {elenco.length === 0 ? (
           testo.trim() || filtro === 'tutte'
             ? (
-              <StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Nessuna frase trovata" testo="Prova con un'altra parola.">
+              <StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Nessuna frase trovata" testo="Prova con un’altra parola.">
                 {testo && <Bottone variante="secondario" onClick={() => { setTesto(''); setQuante(PAGINA); }} icona={<Icona nome="chiudi" size={20} />}>Cancella la ricerca</Bottone>}
               </StatoVuoto>
             )
@@ -147,7 +147,7 @@ export default function Frasi() {
                       {f.theoryId && (
                         <button type="button" onClick={() => { playTapSound(); apriTeoria(f.theoryId); }}
                           className="mt-2 inline-flex items-center gap-2 min-h-11 text-s2 font-semibold text-azione">
-                          <Icona nome="teoria" size={20} /> Rivedi la teoria
+                          <Icona nome="teoria" size={20} /> Rivedi la lezione
                         </button>
                       )}
                     </div>

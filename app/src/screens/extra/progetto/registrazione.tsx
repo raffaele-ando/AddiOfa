@@ -132,10 +132,10 @@ export function CampoEmail({ form, onChange, provato, verificata, onInviaVerific
                 <span className="inline-flex items-center gap-1 px-3 py-1"><Icona nome="info" size={16} />Non verificata</span>
               </button>
             )}>
-            <p data-testo-ok>Controlliamo che l&apos;indirizzo finisca con @polimi.it, @mail.polimi.it o un sottodominio di polimi.it. Questo non prova che sia tuo.</p>
+            <p data-testo-ok>Controlliamo solo che l’indirizzo sia del Politecnico. Questo non prova che sia tuo.</p>
             <p data-testo-ok className="mt-2">{verificaDisponibile()
-              ? 'Puoi provarlo con «Verifica con un link»: ti scriviamo un link da aprire. Finché non l\'apri, l\'indirizzo resta «non verificata».'
-              : 'Non ti mandiamo un link di verifica, quindi l\'indirizzo resta «non verificata». Puoi continuare lo stesso.'}</p>
+              ? 'Per provarlo usa «Verifica con un link» e apri il link che ti inviamo. Fino ad allora l’email resta «non verificata».'
+              : 'Su questo sito non inviamo il link di verifica, quindi l’email resta «non verificata». Puoi continuare lo stesso.'}</p>
           </InfoFoglio>
         )}>
         <input id={`${id}-email`} type="email" inputMode="email" value={form.email} maxLength={254} autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="done"
@@ -373,7 +373,7 @@ export function CasellaConsenso({ spuntata, onChange, titolo, testo, errata }: {
 /** Il consenso unico: termini e privacy. Dentro ci sono classifica NOI, Agorà, Project ID e ATLAS, che servono a usare l'app. Casella obbligatoria, spenta all'inizio. */
 export const CONSENSO_UNICO = {
   titolo: 'Termini e privacy',
-  testo: "Accetto i Termini e l'Informativa privacy. Vale per tutto il sito, comprese sfide e classifica, e include le email con le novità all'indirizzo che indichi.",
+  testo: "Accetto i Termini e l’Informativa privacy. Vale per tutto il sito, comprese sfide e classifica. Include le email con le novità all’indirizzo che indichi.",
 };
 
 /**

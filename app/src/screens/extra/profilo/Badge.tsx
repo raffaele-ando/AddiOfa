@@ -103,7 +103,7 @@ export default function Badge() {
             </div>
             <p>{aperto.condizione}</p>
             <p className={cn('mt-2 font-bold tabular-nums', aperto.sbloccato && 'text-azione-testo')}>{aperto.sbloccato ? 'Ottenuto' : aperto.avanzamento}</p>
-            <p className="mt-2 text-testo-tenue">I badge si ottengono solo studiando davvero: non danno punti.</p>
+            <p className="mt-2 text-testo-tenue">Ottieni i badge studiando. Non danno punti.</p>
           </>
         )}
       </FoglioInfo>

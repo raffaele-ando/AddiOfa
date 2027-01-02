@@ -74,7 +74,7 @@ export default function FoglioStima({ aperto, onChiudi, tipo, risposte = DIAGNOS
       >
         <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3 shrink-0">
           <h2 id="foglio-stima-titolo" ref={titoloRef} tabIndex={-1} className="text-s3 font-bold text-testo outline-none">
-            Come viene calcolata la stima
+            Come calcoliamo la stima
           </h2>
           <button type="button" onClick={onChiudi} aria-label="Chiudi"
             className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-superficie-2 text-testo">
@@ -86,27 +86,27 @@ export default function FoglioStima({ aperto, onChiudi, tipo, risposte = DIAGNOS
           {/* Come nel concept 25: la domanda in un riquadro tinto, poi una riga per voce (icona, titolo, una frase breve). */}
           <div className="flex items-start gap-3 rounded-2xl bg-superficie-2 p-4">
             <p className="text-s2 font-semibold text-testo">
-              Se facessi oggi un test da {REAL_TEST_QUESTIONS} domande, quanto è probabile azzeccarne almeno {REAL_TEST_PASS_MARK}?
+              Se facessi oggi un test da {REAL_TEST_QUESTIONS} domande, quanto è probabile rispondere bene ad almeno {REAL_TEST_PASS_MARK}?
             </p>
           </div>
 
           <ul className="mt-4 flex flex-col gap-4">
             <Voce icona={<Icona nome="risposte" size={20} />} titolo={`Le ${risposte} risposte della stima`}>
               {soloDiagnostico
-                ? `Le esatte sul test di livello. Le domande hanno i livelli A1, A2, B1 in proporzione al banco.`
-                : `Test di livello e simulazioni insieme. Contano le ultime 3 simulazioni; dopo due, il test di livello esce. Le vuote valgono zero.`}
+                ? `Le risposte esatte nel test di livello. Le domande sono di livello A1, A2 e B1.`
+                : `Test di livello e simulazioni insieme. Contano le ultime 3 simulazioni. Dopo la seconda, il test di livello non conta più. Una domanda senza risposta vale zero.`}
             </Voce>
             <Voce icona={<Icona nome="soglia" size={20} />} titolo={`Soglia ${REAL_TEST_PASS_MARK} su ${REAL_TEST_QUESTIONS}`}>
               La soglia del test di recupero di LinguaViva. Controlla sempre quella del test che farai.
             </Voce>
             <Voce icona={<Icona nome="stima-modello" size={20} />} titolo={`Dal livello alle ${REAL_TEST_QUESTIONS} domande`}>
-              Media su tutti i livelli compatibili con le tue risposte, ciascuno con la sua probabilità di arrivare a {REAL_TEST_PASS_MARK}.
+              Consideriamo tutti i livelli compatibili con le tue risposte. Per ognuno calcoliamo la probabilità di arrivare a {REAL_TEST_PASS_MARK}, poi facciamo la media.
             </Voce>
             <Voce icona={<Icona nome="stima-intervallo" size={20} />} titolo="Punteggio probabile">
-              Intervallo all'80 %, su {REAL_TEST_QUESTIONS} domande: con poche risposte è largo (con {esempio[1].k} su {DIAGNOSTIC_LENGTH}: {formatPunteggio(largo)}) e si stringe man mano. Mai una certezza.
+              In 8 casi su 10 il punteggio su {REAL_TEST_QUESTIONS} domande cade in questo intervallo. Con {esempio[1].k} su {DIAGNOSTIC_LENGTH} è largo ({formatPunteggio(largo)}), poi si stringe con le simulazioni.
             </Voce>
             <Voce icona={<Icona nome="stima-escluso" size={20} />} titolo="Cosa non entra" tono="azione">
-              Il tempo impiegato, gli esercizi di ripasso, il confronto con altri. Ogni esatta vale uguale.
+              Il tempo impiegato, gli esercizi di ripasso e il confronto con altri. Ogni risposta esatta vale uguale.
             </Voce>
           </ul>
 
@@ -123,13 +123,13 @@ export default function FoglioStima({ aperto, onChiudi, tipo, risposte = DIAGNOS
                         </span>
                       ))}
                     </span></>
-                : <>Un quiz di {EXAM.questions} domande resta un campione: un'altra giornata può andare diversamente.</>}
+                : <>Un test di {EXAM.questions} domande è un campione. Un altro giorno il risultato può cambiare.</>}
             </Voce>
             <Voce icona={<Icona nome="stima-garanzia" size={20} />} titolo="Non è una previsione" tono="azione">
-              Progetto studentesco indipendente: non conosce domande né risultati del test vero. Il giorno della prova contano anche concentrazione e tempo ({EXAM.minutes} minuti per {EXAM.questions} domande).
+              Non conosciamo le domande né i risultati del test vero. Il giorno del test contano anche concentrazione e tempo ({EXAM.minutes} minuti per {EXAM.questions} domande).
             </Voce>
             <Voce icona={<Icona nome="stima-miglioramento" size={20} />} titolo="Migliora con le simulazioni" tono="azione">
-              Ogni simulazione aggiunge {EXAM.questions} risposte e la stima si ricalcola da sola. Puoi farne quante vuoi.
+              Ogni simulazione aggiunge {EXAM.questions} risposte e aggiorna la stima. Puoi farne quante vuoi.
             </Voce>
           </ul>
         </div>

@@ -5,8 +5,8 @@
   "regola": [
     "Il tag è la piccola domanda finale con cui si chiede conferma: *It's cold today, isn't it?*",
     "Frase positiva → tag negativo; frase negativa → tag positivo.",
-    "Il tag riprende lo stesso ausiliare della frase (*can → can't he*, *will → won't you*); se non c'è, si usa *do/does/did*: *She went to Paris, didn't she?*",
-    "Casi particolari: *I am → aren't I*, *Let's → shall we*, imperativo → *will you*; con *nothing, nobody, never* la frase è già negativa, quindi il tag è positivo."
+    "Il tag riprende lo stesso ausiliare della frase (*can → can't he*, *will → won't you*). Se non c'è, si usa *do/does/did*: *She went to Paris, didn't she?*",
+    "Casi particolari: *I am → aren't I*, *Let's → shall we*, imperativo → *will you*. Con *nothing, nobody, never* la frase è già negativa, quindi il tag è positivo."
   ],
   "esempi": [
     { "en": "You are Italian, aren't you?", "it": "Siete italiani, vero?" },

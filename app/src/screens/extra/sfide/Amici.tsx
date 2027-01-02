@@ -44,7 +44,7 @@ function RigaRivale({ r, aperto, onToggle, onRimuovi, onApri }: { r: Rivale; ape
           <ul className="flex flex-col">
             {r.voci.map(v => (
               <li key={v.id}>
-                <button type="button" aria-label={`Duello del ${dataBreve(v.quando)}`} onClick={() => { playTapSound(); onApri(v.id); }} className="brand-premibile flex w-full items-center gap-3 py-2 text-left">
+                <button type="button" aria-label={`Sfida del ${dataBreve(v.quando)}`} onClick={() => { playTapSound(); onApri(v.id); }} className="brand-premibile flex w-full items-center gap-3 py-2 text-left">
                   <span className="min-w-0 flex-1 text-s2 font-extrabold tabular-nums text-testo">
                     {v.corrette} – {v.avversario!.corrette}
                     <span className="block text-s1 font-semibold text-testo-tenue">{dataBreve(v.quando)} · {tempoBreve(v.secondi)} – {tempoBreve(v.avversario!.secondi)}</span>
@@ -73,16 +73,16 @@ export default function Amici() {
 
   const info = (
     <Regole righe={[
-      'Qui compaiono le persone con cui hai fatto un duello, quando rimandano il loro risultato.',
-      'Il saldo è visto da te: vinti, pari e persi.',
-      'Tutto resta su questo dispositivo: nessun amico è inventato e togliere qualcuno cancella solo i tuoi duelli con lui.',
+      'Chi sfidi compare quando ti rimanda il suo risultato.',
+      'Conti le tue sfide vinte, pari e perse.',
+      'Tutto resta su questo dispositivo. Se togli qualcuno, cancelli solo le vostre sfide.',
     ]} />
   );
 
   return (
     <SchedaProveSfide sezione="amici" info={info} titoloInfo="Amici">
       {rivali.length === 0 && attesa.length === 0 ? (
-        <Fermo illustrazione={{ nome: 'duello' }} titolo="Ancora nessun amico" causa="Gli amici compaiono dopo la prima sfida a due.">
+        <Fermo illustrazione={{ nome: 'duello' }} titolo="Ancora nessun amico" causa="Compaiono dopo la prima sfida con un amico.">
           <Bottone icona="duello" onClick={() => vai('sfide')}>Sfida un amico</Bottone>
         </Fermo>
       ) : (
@@ -100,8 +100,8 @@ export default function Amici() {
               <GruppoRighe etichetta="In attesa">
                 {attesa.map(v => (
                   <Riga key={v.id} icona="stato-attesa" tono="azione" onClick={() => vai('sfida-risultato', { voce: v.id })}
-                    titolo={<span aria-label={`Duello del ${dataBreve(v.quando)} in attesa`} className="tabular-nums">{v.corrette}/{v.totale}</span>}
-                    sottotitolo={`Duello del ${dataBreve(v.quando)}: aspetti il risultato dell'amico`} />
+                    titolo={<span aria-label={`Sfida del ${dataBreve(v.quando)} in attesa`} className="tabular-nums">{v.corrette}/{v.totale}</span>}
+                    sottotitolo={`Sfida del ${dataBreve(v.quando)}: aspetti il suo risultato`} />
                 ))}
               </GruppoRighe>
             </Sezione>
@@ -113,7 +113,7 @@ export default function Amici() {
       )}
 
       <ConfirmDialog open={daRimuovere !== null} title={`Togliere ${daRimuovere?.nome ?? ''}?`}
-        message="Si cancellano dal tuo storico i duelli con questa persona. Non succede niente a lei: i dati sono solo su questo dispositivo."
+        message="Cancelli le sfide con questa persona da questo dispositivo. Sul suo non cambia niente."
         confirmLabel="Togli" cancelLabel="Annulla" danger
         onCancel={() => setDaRimuovere(null)}
         onConfirm={() => { const r = daRimuovere; setDaRimuovere(null); if (r) { modifica(v => v.filter(x => x.avversario?.id !== r.id)); setAperto(null); } }} />

@@ -17,12 +17,12 @@ const FILTRI: { id: Filtro; nome: NomeIcona; aria: string; attivo: string }[] = 
   { id: 'tutte', nome: 'risposte', aria: 'Tutte', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
   { id: 'sbagliata', nome: 'chiudi', aria: 'Sbagliate', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
   { id: 'vuota', nome: 'stato-risposta-omessa', aria: 'Senza risposta', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
-  { id: 'giusta', nome: 'stato-risposta-giusta', aria: 'Giuste', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
+  { id: 'giusta', nome: 'stato-risposta-giusta', aria: 'Esatte', attivo: 'bg-azione-tinta text-azione-testo border-azione' },
 ];
 
 // Ogni riga ha la sua carta neutra: il colore sta nell'icona di stato e nelle caselle della risposta.
 const STATO = {
-  giusta: { parola: 'Giusta', nome: 'stato-risposta-giusta', badge: 'bg-alto-pieno text-alto-su' },
+  giusta: { parola: 'Esatta', nome: 'stato-risposta-giusta', badge: 'bg-alto-pieno text-alto-su' },
   sbagliata: { parola: 'Sbagliata', nome: 'chiudi', badge: 'bg-errore text-errore-su' },
   vuota: { parola: 'Senza risposta', nome: 'stato-risposta-omessa', badge: 'bg-tacca text-testo' },
 } as const satisfies Record<Stato, { parola: string; nome: NomeIcona; badge: string }>;
@@ -89,9 +89,9 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
       <div role="tabpanel" id={`${idBase}-pannello`} aria-labelledby={`${idBase}-${filtro}`} className="mt-3 space-y-3">
         {visibili.length === 0 && (
           // Nessuna sbagliata o vuota: tutto in ordine (`documento-completato`); nessuna giusta: `vuoto`.
-          <div role="status" aria-label={filtro === 'giusta' ? 'Nessuna giusta' : 'Nessuna'} className="flex flex-col items-center rounded-xl border border-dashed border-linea py-5">
+          <div role="status" aria-label={filtro === 'giusta' ? 'Nessuna esatta' : 'Nessuna'} className="flex flex-col items-center rounded-xl border border-dashed border-linea py-5">
             <Illustrazione nome={filtro === 'giusta' ? 'ricerca-scintille' : 'documento-completato'} lato={72} />
-            <span data-testo-ok className="mt-1 text-s2 font-semibold text-testo-tenue">{filtro === 'giusta' ? 'Nessuna risposta giusta' : filtro === 'sbagliata' ? 'Nessuna risposta sbagliata' : 'Nessuna domanda senza risposta'}</span>
+            <span data-testo-ok className="mt-1 text-s2 font-semibold text-testo-tenue">{filtro === 'giusta' ? 'Nessuna risposta esatta' : filtro === 'sbagliata' ? 'Nessuna risposta sbagliata' : 'Nessuna domanda senza risposta'}</span>
           </div>
         )}
         {visibili.map(({ q, n, r, stato }) => {
@@ -155,9 +155,9 @@ export default function CorrezioniComplete({ questions, perQuestion, answers, on
                     <p data-testo-ok className="rounded-xl bg-superficie-2 p-3 text-s2 font-normal leading-6 text-testo">{tipografiche(r.explanation)}</p>
                   )}
                   {r?.theoryId && onOpenTheory && (
-                    <button type="button" onClick={() => { playTapSound(); onOpenTheory(r.theoryId!); }} aria-label={`Rivedi la teoria: ${nomeArgomento(q.grammarTopic || q.category)}`}
+                    <button type="button" onClick={() => { playTapSound(); onOpenTheory(r.theoryId!); }} aria-label={`Rivedi la lezione: ${nomeArgomento(q.grammarTopic || q.category)}`}
                       className="mt-1 inline-flex min-h-11 items-center gap-2 text-s2 font-bold text-azione-testo underline underline-offset-2">
-                      <Icona nome="teoria" size={16} /> Rivedi la teoria
+                      <Icona nome="teoria" size={16} /> Rivedi la lezione
                     </button>
                   )}
                 </div>

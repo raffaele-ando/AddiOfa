@@ -37,11 +37,11 @@ test('errori: ogni codice di Firebase diventa una riga onesta, e l\'email resta 
       assert.ok(!/verificata\b/i.test(m.replace(/non verificata/gi, '')), `non deve dire «verificata»: ${m}`);
     }
   }
-  assert.match(messaggioVerifica('auth/operation-not-allowed'), /non è abilitato/);
-  assert.match(messaggioVerifica('auth/unauthorized-continue-uri'), /non è autorizzato/);
-  assert.match(messaggioVerifica('auth/network-request-failed'), /offline/);
-  assert.match(messaggioVerifica('auth/invalid-action-code', 'ritorno'), /già stato usato/);
+  assert.match(messaggioVerifica('auth/operation-not-allowed'), /non è attiva/);
+  assert.match(messaggioVerifica('auth/unauthorized-continue-uri'), /non funziona da questo indirizzo/);
+  assert.match(messaggioVerifica('auth/network-request-failed'), /connessione/);
+  assert.match(messaggioVerifica('auth/invalid-action-code', 'ritorno'), /già usato/);
   assert.match(messaggioVerifica('email-diversa', 'ritorno'), /diverso/);
-  assert.match(messaggioVerifica(undefined, 'invio'), /Non sono riuscito a inviare/);
-  assert.match(messaggioVerifica(undefined, 'ritorno'), /completare/);
+  assert.match(messaggioVerifica(undefined, 'invio'), /Il link non è partito/);
+  assert.match(messaggioVerifica(undefined, 'ritorno'), /La verifica non è riuscita/);
 });

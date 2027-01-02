@@ -32,6 +32,6 @@ export function rigaContatto(): string[] {
 
 /** Come si cancella un'iscrizione inviata senza Project ID: sempre la strada dentro l'app; il contatto si aggiunge solo se c'è. */
 export function testoCancellazioneIscrizione(): string {
-  const strada = 'accedi con Google da «Project ID», collega la tua iscrizione ed elimina il Project ID: ATLAS cancella l\'account, i permessi, il punteggio e l\'iscrizione con il suo registro dei consensi';
-  return CONTACT_EMAIL ? `${strada[0].toUpperCase()}${strada.slice(1)}. Oppure scrivi a ${CONTACT_EMAIL} dall\'indirizzo che hai usato per iscriverti.` : `${strada[0].toUpperCase()}${strada.slice(1)}.`;
+  const strada = 'accedi con Google da «Project ID», collega la tua iscrizione ed elimina il Project ID. ATLAS cancella account, permessi, punteggio, iscrizione e registro dei consensi';
+  return CONTACT_EMAIL ? `${strada[0].toUpperCase()}${strada.slice(1)}. Oppure scrivi a ${CONTACT_EMAIL} dall’indirizzo che hai usato per iscriverti.` : `${strada[0].toUpperCase()}${strada.slice(1)}.`;
 }

@@ -168,7 +168,7 @@ function PerArgomento({ onTutti }: { onTutti: () => void }) {
     <Carta as="section">
       <h2 className="text-s3 font-bold text-testo">Per argomento</h2>
       {deboli.length === 0 ? (
-        <p data-testo-ok className="mt-2 text-s2 text-testo-tenue">Compare dopo tre risposte sullo stesso argomento.</p>
+        <p data-testo-ok className="mt-2 text-s2 text-testo-tenue">Compare dopo 3 risposte sullo stesso argomento.</p>
       ) : (
         <>
           <p className="mt-1 text-s1 text-testo-tenue">I più deboli per primi</p>
@@ -217,7 +217,7 @@ function PerLivello() {
         ))}
       </ul>
       {/* lo stesso conto di Profilo e Badge: un livello si raggiunge imparando il 60 % delle sue domande */}
-      <p data-testo-ok className="mt-3 text-s1 text-testo-tenue">Un livello si raggiunge imparando il {Math.round(SOGLIA_LIVELLO * 100)} % delle sue domande: è il numero che contano Profilo e Badge.</p>
+      <p data-testo-ok className="mt-3 text-s1 text-testo-tenue">Un livello si raggiunge imparando il {Math.round(SOGLIA_LIVELLO * 100)} % delle sue domande: Profilo e Badge usano lo stesso numero.</p>
     </Carta>
   );
 }

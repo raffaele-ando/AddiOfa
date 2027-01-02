@@ -16,7 +16,7 @@ export function chiaveBanner(stima: Stima | null, livello: Livello): ChiaveBanne
 export function testiFascia(chiave: ChiaveBanner, stima: Stima | null, areeConDati: boolean): { titolo: string; riga: string } {
   switch (chiave) {
     case 'nuovo': return { titolo: 'Da iniziare', riga: `Con ${DIAGNOSTIC_QUESTIONS} domande ottieni la prima stima.` };
-    case 'partenza': return { titolo: 'In partenza', riga: `Stima su ${DIAGNOSTIC_QUESTIONS} domande: si affina con altre risposte.` };
+    case 'partenza': return { titolo: 'In partenza', riga: `Stima su ${DIAGNOSTIC_QUESTIONS} domande: più rispondi, più è precisa.` };
     case 'margine': return { titolo: 'Da ripassare', riga: areeConDati ? 'Parti dalle aree in cima all’elenco.' : 'Allenati ancora per far salire la stima.' };
     case 'soglia': return { titolo: 'Vicino alla soglia', riga: stima ? `Punteggio probabile ${formatPunteggio(stima.intervallo)}, soglia ${REAL_TEST_PASS_MARK}.` : `Soglia ${REAL_TEST_PASS_MARK} su ${EXAM.questions}.` };
     case 'strada': return { titolo: 'In linea', riga: stima?.fonte === 'diagnostico' ? 'Conferma la stima con una simulazione.' : 'Mantieni il ritmo con una simulazione.' };

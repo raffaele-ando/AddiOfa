@@ -60,7 +60,7 @@ export default function Profilo() {
   // Project ID: cosa c'è davvero su questo dispositivo, in una riga
   const sInvio = descriviInvio(invio, Date.now());
   const idValore = collegamento?.handle ? `@${collegamento.handle}` : iscrizione ? 'Iscrizione salvata' : 'Non ancora creato';
-  const idStato = collegamento ? 'Collegato' : iscrizione ? sInvio.titolo : 'Completa l\'iscrizione';
+  const idStato = collegamento ? 'Collegato' : iscrizione ? sInvio.titolo : 'Completa l’iscrizione';
 
   return (
     <Pagina titolo="Profilo" indietro={indietro} destra={
@@ -76,7 +76,7 @@ export default function Profilo() {
         <span className="min-w-0 flex-1">
           <span className="line-clamp-2 break-words text-s4 font-extrabold text-testo">{senzaNome ? 'Aggiungi il tuo nome' : nomeVisibile(profilo)}</span>
           <span data-testo-ok className="mt-1 line-clamp-2 text-s2 text-testo-tenue">
-            {profilo.corso || (senzaNome ? 'e il corso, per personalizzare l\'app' : 'Aggiungi il corso di studi')}
+            {profilo.corso || (senzaNome ? 'e il corso, per personalizzare l’app' : 'Aggiungi il corso di studi')}
           </span>
         </span>
         <Icona nome="avanti" size={20} className="shrink-0 text-testo-tenue" />
@@ -139,7 +139,7 @@ export default function Profilo() {
             <IconaTono tono="azione"><Icona nome="obiettivi" size={20} /></IconaTono>
             <div className="min-w-0 flex-1">
               <p className="text-s2 leading-6 font-bold text-testo">Superare il test</p>
-              <p className="text-s1 text-testo-tenue">{SOGLIA_TEST} risposte giuste su {DOMANDE_TEST}</p>
+              <p className="text-s1 text-testo-tenue">{SOGLIA_TEST} risposte esatte su {DOMANDE_TEST}</p>
             </div>
           </div>
           {av.corrente !== null ? (
@@ -149,7 +149,7 @@ export default function Profilo() {
             </>
           ) : (
             <div className="mt-3 flex items-center justify-between gap-3">
-              <p data-testo-ok className="min-w-0 flex-1 text-s2 text-testo-tenue">Non c'è ancora una stima. Si calcola dal test di livello.</p>
+              <p data-testo-ok className="min-w-0 flex-1 text-s2 text-testo-tenue">Per avere una stima fai il test di livello.</p>
               <button type="button" onClick={() => { playTapSound(); avviaDiagnostico(); }}
                 className="brand-premibile inline-flex min-h-11 shrink-0 items-center rounded-xl border border-tacca bg-superficie px-4 text-s2 font-bold text-testo">Fai il test di livello</button>
             </div>
@@ -196,8 +196,8 @@ export default function Profilo() {
       <Sezione id="pr-aiuto" titolo="Aiuto">
         <GruppoRighe etichetta="Aiuto">
           {SCHERMATE.faq && <Riga icona="faq" titolo="Domande frequenti" onClick={() => vai('faq')} />}
-          {SCHERMATE.segnala && <Riga icona="segnala" titolo="Segnala un problema o un'idea" onClick={() => vai('segnala')} />}
-          <Riga icona="presentazione" titolo="Cos'è AddiOFA" onClick={apriLanding} />
+          {SCHERMATE.segnala && <Riga icona="segnala" titolo="Segnala un problema o un’idea" onClick={() => vai('segnala')} />}
+          <Riga icona="presentazione" titolo="Cos’è AddiOFA" onClick={apriLanding} />
         </GruppoRighe>
       </Sezione>
 

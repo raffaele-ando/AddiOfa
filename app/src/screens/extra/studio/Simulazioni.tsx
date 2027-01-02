@@ -40,7 +40,7 @@ export default function Simulazioni() {
       <Carta tono="azione" className="mt-4">
         <div className="flex items-center gap-4">
           <Illustrazione nome="simulazione-esame" lato={96} />
-          <ul className="flex min-w-0 flex-1 flex-col gap-3" aria-label="Com'è fatta la simulazione">
+          <ul className="flex min-w-0 flex-1 flex-col gap-3" aria-label="Com’è fatta la simulazione">
             <Dato icona="risposte" tono="azione">{f.questions} domande</Dato>
             <Dato icona="tempo" tono="azione">{f.minutes} minuti</Dato>
             <Dato icona="soglia" tono="azione">Si supera con {f.passMark}</Dato>
@@ -59,7 +59,7 @@ export default function Simulazioni() {
           )}
         </div>
         {elenco.length === 0 ? (
-          <p data-testo-ok className="rounded-2xl border border-linea bg-superficie p-4 text-center text-s2 leading-6 text-testo-tenue">Non hai ancora svolto simulazioni.</p>
+          <p data-testo-ok className="rounded-2xl border border-linea bg-superficie p-4 text-center text-s2 leading-6 text-testo-tenue">Non hai ancora fatto simulazioni.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {elenco.map(s => {

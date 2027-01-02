@@ -85,7 +85,7 @@ export async function chiama<T>(percorso: string, init: RequestInit = {}, autent
   const headers = new Headers(init.headers);
   const token = opz.token !== undefined ? opz.token : await getIdToken();
   if (token) headers.set('Authorization', `Bearer ${token}`);
-  else if (autenticata) throw new AtlasErrore(401, 'login richiesto');
+  else if (autenticata) throw new AtlasErrore(401, 'Accedi per continuare');
   if (init.body) headers.set('Content-Type', 'application/json');
   const f = opz.fetchImpl ?? fetch;
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;

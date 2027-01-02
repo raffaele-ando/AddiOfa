@@ -31,29 +31,29 @@ export type FaseVerifica = 'invio' | 'ritorno';
 export function messaggioVerifica(codice: string | undefined, fase: FaseVerifica = 'invio'): string {
   switch (codice) {
     case 'auth/operation-not-allowed':
-      return 'L\'accesso con link non è abilitato nel progetto: per ora l\'email resta non verificata.';
+      return 'La verifica con un link non è attiva su questo sito. L’email resta non verificata.';
     case 'auth/unauthorized-continue-uri':
     case 'auth/invalid-continue-uri':
     case 'auth/missing-continue-uri':
-      return 'Questo indirizzo del sito non è autorizzato per il link: l\'email resta non verificata.';
+      return 'La verifica non funziona da questo indirizzo. L’email resta non verificata.';
     case 'auth/network-request-failed':
-      return 'Sei offline o il servizio non risponde: l\'email resta non verificata. Riprova più tardi.';
+      return 'Il servizio non risponde. Controlla la connessione e riprova più tardi.';
     case 'auth/too-many-requests':
     case 'auth/quota-exceeded':
-      return 'Troppi tentativi o limite del servizio raggiunto: riprova più tardi.';
+      return 'Troppi tentativi. Riprova più tardi.';
     case 'auth/invalid-email':
-      return 'L\'indirizzo non è valido per l\'invio del link.';
+      return 'A questo indirizzo non si può inviare il link. Controllalo.';
     case 'auth/expired-action-code':
-      return 'Il link è scaduto: chiedine uno nuovo.';
+      return 'Il link è scaduto. Chiedine uno nuovo.';
     case 'auth/invalid-action-code':
-      return 'Il link non è valido o è già stato usato: chiedine uno nuovo.';
+      return 'Il link non è valido o l’hai già usato. Chiedine uno nuovo.';
     case 'auth/user-disabled':
-      return 'Questo indirizzo non può essere verificato.';
+      return 'Non possiamo verificare questo indirizzo.';
     case 'nessuna-email-salvata':
-      return 'Apri il link dallo stesso browser in cui l\'hai chiesto: qui non so a quale indirizzo si riferisce.';
+      return 'Apri il link nello stesso browser da cui l’hai chiesto.';
     case 'email-diversa':
-      return 'Il link è per un indirizzo diverso da quello del profilo: l\'email resta non verificata.';
+      return 'Il link è per un indirizzo diverso da quello del profilo. L’email resta non verificata.';
     default:
-      return fase === 'invio' ? 'Non sono riuscito a inviare il link: l\'email resta non verificata.' : 'Non sono riuscito a completare la verifica: l\'email resta non verificata.';
+      return fase === 'invio' ? 'Il link non è partito. L’email resta non verificata.' : 'La verifica non è riuscita. L’email resta non verificata.';
   }
 }

@@ -198,7 +198,7 @@ export default function SfidaGioco() {
   };
 
   const rimaste = domande.length - Object.keys(risposte).length;
-  const titoloSfida = tipo === 'giorno' ? 'Sfida del giorno' : ruolo === 'sfidato' ? `Duello con ${avversario?.nome ?? ''}` : 'Duello';
+  const titoloSfida = tipo === 'giorno' ? 'Sfida del giorno' : ruolo === 'sfidato' ? `Sfida con ${avversario?.nome ?? ''}` : 'Duello';
   const cornice = 'relative h-full w-full bg-fondo text-testo sm:rounded-2xl sm:border sm:border-linea overflow-hidden flex flex-col';
   const corniceVelata = cornice.replace('bg-superficie', 'bg-fondo');
 
@@ -238,11 +238,11 @@ export default function SfidaGioco() {
     const regole = (
       <Regole righe={[
         tipo === 'giorno' ? 'Le stesse domande per tutti, oggi.'
-          : ruolo === 'sfidato' ? `Giochi le stesse domande di ${avversario?.nome}: il suo risultato lo vedi alla fine.`
-          : 'Giochi, poi mandi il link a un amico: gioca le stesse domande e vi confrontate.',
+          : ruolo === 'sfidato' ? `Giochi le stesse domande di ${avversario?.nome}. Vedi il suo risultato alla fine.`
+          : 'Prima giochi tu, poi mandi il link a un amico. Gioca le stesse domande e vi confrontate.',
         'Puoi tornare sulle domande e cambiare risposta finché non consegni.',
-        'Le correzioni arrivano alla consegna.',
-        'Conta quante risposte giuste dai e in quanto tempo: a parità di risposte vince chi è più veloce.',
+        'Vedi le correzioni dopo la consegna.',
+        'Vince chi dà più risposte esatte. A parità, chi è più veloce.',
       ]} />
     );
     const aiuto = tipo === 'giorno' ? 'Rispondi più che puoi.' : ruolo === 'sfidato' ? `Giochi le stesse domande di ${avversario?.nome}.` : 'Poi mandi il link a un amico.';
@@ -275,7 +275,7 @@ export default function SfidaGioco() {
       open={conferma !== null}
       title={conferma === 'esci' ? 'Uscire dalla sfida?' : 'Consegnare adesso?'}
       message={conferma === 'esci'
-        ? 'La partita non viene salvata. Potrai rigiocarla da capo.'
+        ? 'Perdi le risposte date finora. Puoi rigiocare da capo.'
         : `Hai ancora ${rimaste} ${rimaste === 1 ? 'domanda' : 'domande'} senza risposta. Dopo la consegna non si torna indietro.`}
       confirmLabel={conferma === 'esci' ? 'Esci' : 'Consegna'}
       cancelLabel={conferma === 'esci' ? 'Resta' : 'Torna alle domande'}

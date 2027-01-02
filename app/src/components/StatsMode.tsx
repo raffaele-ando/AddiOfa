@@ -65,7 +65,7 @@ function Conto({ tipo, n, piccolo }: { tipo: 'giuste' | 'sbagliate' | 'omesse'; 
     : (n > 0 ? 'bg-medio-tinta text-medio-testo border-medio/30' : 'bg-superficie text-testo-tenue border-linea');
   const icona = tipo === 'giuste' ? 'stato-risposta-giusta' : tipo === 'sbagliate' ? 'chiudi' : 'stato-risposta-omessa';
   return (
-    <span role="img" aria-label={`${n} ${tipo}`} className={cn('inline-flex items-center gap-1 text-s1 font-bold tabular-nums px-2 py-0.5 rounded-xl border', stile)}>
+    <span role="img" aria-label={`${n} ${tipo === 'giuste' ? 'esatte' : tipo === 'omesse' ? 'senza risposta' : tipo}`} className={cn('inline-flex items-center gap-1 text-s1 font-bold tabular-nums px-2 py-0.5 rounded-xl border', stile)}>
       <Icona nome={icona} size={piccolo ? 12 : 13} />{n}
     </span>
   );

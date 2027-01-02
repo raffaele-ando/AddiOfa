@@ -8,34 +8,36 @@ export const cookie: LegalDoc = {
     {
       titolo: 'In breve',
       paragrafi: [
-        'AddiOFA non usa cookie di tracciamento, di profilazione o di terze parti, né strumenti di statistica o pubblicità: per questo non vedi nessun banner. Salva alcune cose nella memoria del browser, solo per farti ritrovare ciò che hai fatto.',
+        'AddiOFA non usa cookie di tracciamento, di profilazione o di terze parti. Non usa strumenti di statistica o pubblicità. Per questo non vedi nessun banner.',
+        'Salva alcuni dati nella memoria del browser, solo per farti ritrovare ciò che hai fatto.',
       ],
     },
     {
       titolo: 'Che cosa salviamo nel dispositivo',
       paragrafi: [
-        'Usiamo la memoria locale del browser (localStorage), che resta sul tuo dispositivo e non viene inviata a nessuno quando apri una pagina. Sono dati tecnici, necessari al servizio che hai chiesto. Le chiavi principali sono:',
+        'Usiamo la memoria locale del browser (localStorage). Resta sul tuo dispositivo e non parte quando apri una pagina. Sono dati tecnici, necessari al servizio che hai chiesto. Ecco i principali, con il nome che hanno nel browser:',
       ],
       elenco: [
-        'ofa_polimi_app_state: progressi di studio, simulazioni, profilo, obiettivi, badge, sfide e i dati della tua registrazione (email, nome ricavato dall\'email, percorso di studi, provenienza, consensi).',
-        `addiofa_progetto_coda: lo stato dell'invio dell'iscrizione a ${ECOSYSTEM.engineName} («inviata» o «in attesa di collegamento»), con i dati da inviare finché non sono partiti.`,
-        'addiofa_verifica_email: solo se chiedi il link di verifica dell\'email, l\'indirizzo a cui l\'hai chiesto, finché non apri il link; poi si cancella.',
+        'ofa_polimi_app_state: progressi, simulazioni, profilo, obiettivi, badge e sfide. Contiene anche l’iscrizione: email, nome, percorso di studi, provenienza e consensi.',
+        `addiofa_progetto_coda: lo stato dell’invio dell’iscrizione ad ${ECOSYSTEM.engineName} e, finché non partono, i dati da inviare.`,
+        'addiofa_verifica_email: l’indirizzo per cui chiedi il link di verifica. Si cancella quando apri il link.',
         'theme: tema chiaro o scuro.',
         'sound_muted: suoni attivi o spenti.',
-        'Poche altre chiavi tecniche dello stesso tipo, per esempio l\'ultimo diagnostico.',
+        'Pochi altri dati tecnici dello stesso tipo, per esempio l’ultimo test di livello.',
       ],
     },
     {
       titolo: 'Se accedi con Google',
       paragrafi: [
-        `Solo se scegli «Accedi con Google» per il ${ECOSYSTEM.accountName}, la finestra di accesso è di Google e vale la sua informativa; Firebase salva nel browser (IndexedDB) i dati dell'accesso per ricordarti. Sono dati tecnici necessari all'accesso che hai chiesto. Esci dall'account per cancellarli.`,
+        `Solo se scegli «Accedi con Google» per il ${ECOSYSTEM.accountName}, la finestra di accesso è di Google e vale la sua informativa. Firebase, il servizio di Google per gli accessi, salva nel browser (IndexedDB) i dati per ricordarti. Sono dati tecnici, necessari all’accesso che hai chiesto. Per cancellarli, esci dall’account.`,
       ],
     },
     {
       titolo: 'Come cancellarli',
       paragrafi: [
-        'Dalle Impostazioni di AddiOFA («Cancella i dati di questo dispositivo») cancelli tutti i dati di questo dispositivo, compresi la registrazione e il collegamento; oppure dalle impostazioni del browser cancella i dati del sito. Cancellandoli perdi i progressi salvati: esportali prima se vuoi tenerli.',
-        'Per ogni altro trattamento di dati personali vedi l\'informativa sulla privacy.',
+        'In AddiOFA apri Impostazioni e scegli «Cancella i dati di questo dispositivo». Cancelli anche l’iscrizione salvata e il collegamento. In alternativa, cancella i dati del sito dalle impostazioni del browser.',
+        'Cancellandoli perdi i progressi. Se vuoi tenerli, esportali prima.',
+        'Per ogni altro trattamento di dati personali vedi l’informativa sulla privacy.',
       ],
     },
   ],

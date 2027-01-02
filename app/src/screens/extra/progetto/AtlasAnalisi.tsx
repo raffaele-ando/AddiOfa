@@ -37,17 +37,17 @@ export default function AtlasAnalisi() {
   const [vista, setVista] = useState<Vista>('probabilita');
   const [come, setCome] = useState(false);
   const { stima } = an;
-  const info = <PulsanteInfo onClick={() => setCome(true)} etichetta="Come è calcolata l'analisi" />;
+  const info = <PulsanteInfo onClick={() => setCome(true)} etichetta="Come calcoliamo l’analisi" />;
   const fogliCome = (
-    <FoglioInfo aperto={come} onChiudi={() => setCome(false)} titolo="Come è calcolata">
+    <FoglioInfo aperto={come} onChiudi={() => setCome(false)} titolo="Come la calcoliamo">
       <ul className="flex list-disc flex-col gap-2 pl-5 text-s2">
         <li>È la probabilità di fare almeno {REAL_TEST_PASS_MARK} risposte esatte su {REAL_TEST_QUESTIONS}, la soglia del test di recupero.</li>
-        <li>Parte da ciò che non sai ancora sulla tua accuratezza e la aggiorna con ogni risposta. Con poche risposte la stima è larga: si stringe a ogni simulazione.</li>
-        <li>Entrano le risposte del test di livello e delle ultime 3 simulazioni. Con almeno 2 simulazioni il test di livello esce dal calcolo.</li>
-        <li>Le domande lasciate senza risposta in simulazione contano come errori, perché al test valgono zero. Negli argomenti non sono errori di conoscenza.</li>
-        <li>«Da migliorare» significa meno dell&apos;{SOGLIA_DA_MIGLIORARE}% di risposte esatte, con almeno {MIN_RISPOSTE_ARGOMENTO} risposte.</li>
-        <li>Tutto è calcolato sul tuo dispositivo, solo sulle tue risposte. {ECOSYSTEM.engineName} è il nome dell&apos;algoritmo di ripasso: qui non c&apos;è nessun chatbot, nessun invio e nessun confronto con altri studenti.</li>
-        <li>È una stima, non una promessa: non dice come andrà il test vero.</li>
+        <li>Ogni risposta aggiorna la stima. Con poche risposte è larga, poi si stringe a ogni simulazione.</li>
+        <li>Contano il test di livello e le ultime 3 simulazioni. Dopo la seconda simulazione il test di livello non conta più.</li>
+        <li>Una domanda senza risposta conta come errore, perché al test vale zero. Negli argomenti non conta.</li>
+        <li>«Da migliorare» significa meno dell’{SOGLIA_DA_MIGLIORARE}% di risposte esatte, con almeno {MIN_RISPOSTE_ARGOMENTO} risposte.</li>
+        <li>Calcoliamo tutto sul tuo dispositivo, solo con le tue risposte. {ECOSYSTEM.engineName} è il nome del metodo che sceglie cosa ripassare. Non invia le risposte e non ti confronta con altri studenti.</li>
+        <li>È una stima: non dice come andrà il test vero.</li>
       </ul>
     </FoglioInfo>
   );
@@ -55,7 +55,7 @@ export default function AtlasAnalisi() {
   if (!an.haDati) {
     return (
       <Pagina titolo={ECOSYSTEM.engineName} destra={info}>
-        <Vuoto className="mt-6" illustrazione="progressi-statistiche" titolo="Ancora nessuna risposta" causa="L'analisi parte dal test di livello o dai primi esercizi."
+        <Vuoto className="mt-6" illustrazione="progressi-statistiche" titolo="Ancora nessuna risposta" causa="L’analisi parte dal test di livello o dai primi esercizi."
           azioni={<>
             <BottoneAzione icona={<Icona nome="diagnostico" size={20} />} onClick={avviaDiagnostico}>Fai il test di livello</BottoneAzione>
             <BottoneSecondario icona={<Icona nome="studia" size={20} />} onClick={() => avviaEsercizi('smart')}>Allenati</BottoneSecondario>
@@ -88,18 +88,18 @@ export default function AtlasAnalisi() {
               <p data-testo-ok className="mt-2 text-center text-s1 text-testo-tenue">{dettaglio}: si basa su {stima.risposte} risposte tra test di livello e simulazioni.</p>
               <details className="group mt-2 text-center">
                 <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 text-s2 font-bold text-azione-testo [&::-webkit-details-marker]:hidden">Dettagli<Icona nome="espandi" size={16} className="group-open:rotate-180" /></summary>
-                <p data-testo-ok className="text-s1 text-testo-tenue">Intervallo di affidabilità (80%): {intervallo}.</p>
+                <p data-testo-ok className="text-s1 text-testo-tenue">Intervallo all’80 %: {intervallo}.</p>
               </details>
             </Carta>
           ) : (
-            <Vuoto className="mt-4" titolo="La stima non c'è ancora" causa="La calcolano il test di livello e le simulazioni."
+            <Vuoto className="mt-4" titolo="Ancora nessuna stima" causa="La calcolano il test di livello e le simulazioni."
               azioni={<BottoneAzione icona={<Icona nome="diagnostico" size={20} />} onClick={avviaDiagnostico}>Fai il test di livello</BottoneAzione>} />
           )}
 
           <Sezione id="an-fattori" titolo="Come calcoliamo la stima">
             <Carta>
               <ul className="flex list-disc flex-col gap-2 pl-5 text-s2 text-testo marker:text-testo-tenue">
-                <li data-testo-ok>{stima ? descriviFonte(stima) : 'Senza test di livello né simulazioni non c\'è una stima.'}</li>
+                <li data-testo-ok>{stima ? descriviFonte(stima) : 'Senza test di livello né simulazioni non c’è una stima.'}</li>
                 <li data-testo-ok>Più rispondi, più la stima si stringe.</li>
                 <li data-testo-ok>Il ripasso non entra: sceglie le domande più difficili.</li>
               </ul>
@@ -120,7 +120,7 @@ export default function AtlasAnalisi() {
                     </li>
                   ))}
                 </ol>
-                <p data-testo-ok className="mt-2 text-s1 text-testo-tenue">Solo stime misurate, mai previsioni.</p>
+                <p data-testo-ok className="mt-2 text-s1 text-testo-tenue">Ogni punto è una stima già calcolata, non una previsione.</p>
               </Carta>
             </Sezione>
           )}
@@ -171,7 +171,7 @@ export default function AtlasAnalisi() {
                     const p = priorita(a.percento);
                     return (
                       <li key={a.id}>
-                        <button type="button" onClick={() => { playTapSound(); apriTeoria(a.id); }} aria-label={`${i + 1}. ${a.titolo}: ${p.parola}. Apri la teoria`}
+                        <button type="button" onClick={() => { playTapSound(); apriTeoria(a.id); }} aria-label={`${i + 1}. ${a.titolo}: ${p.parola}. Apri la lezione`}
                           className="brand-premibile flex min-h-16 w-full items-center gap-3 rounded-2xl border border-linea bg-superficie p-4 text-left">
                           <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-superficie-2 text-s2 font-extrabold tabular-nums text-testo">{i + 1}</span>
                           <span className="min-w-0 flex-1">
@@ -187,11 +187,11 @@ export default function AtlasAnalisi() {
               </Sezione>
             </>
           ) : (
-            <Vuoto className="mt-4" titolo="Il piano non c'è ancora" causa="Compare dopo le prime risposte su un argomento." />
+            <Vuoto className="mt-4" titolo="Ancora nessun piano" causa="Compare dopo le prime risposte su un argomento." />
           )}
           <div className="mt-6 flex flex-col gap-3">
             <BottoneAzione onClick={() => avviaEsercizi('weakness')} icona={<Icona nome="modo-punti-deboli" size={20} />}>Allenati sui punti deboli</BottoneAzione>
-            <BottoneSecondario onClick={() => apriTeoria()} icona={<Icona nome="teoria" size={20} />}>Apri la teoria</BottoneSecondario>
+            <BottoneSecondario onClick={() => apriTeoria()} icona={<Icona nome="teoria" size={20} />}>Apri la lezione</BottoneSecondario>
           </div>
         </>
       )}

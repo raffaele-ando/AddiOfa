@@ -18,9 +18,9 @@ export const CONSEGUENZE: Conseguenza[] = [
 export function TestoOfa() {
   return (
     <div className="flex flex-col gap-2">
-      <p>L'OFA di inglese è un obbligo formativo aggiuntivo: per toglierlo si supera un test di recupero ({EXAM.questions} domande in {EXAM.minutes} minuti, soglia {EXAM.passMark} su {EXAM.questions}).</p>
-      <p>Se non lo superi, un nuovo tentativo costa circa {RETAKE_COST_EUR} € presso gli enti convenzionati e finché c'è l'OFA nel piano degli studi puoi inserire solo esami del 1° anno.</p>
-      <p>AddiOFA non cambia le regole né sostituisce il test: ti aiuta a sapere a che punto sei prima di affrontarlo.</p>
+      <p>L’OFA di inglese è un obbligo formativo aggiuntivo. Si toglie superando un test di recupero ({EXAM.questions} domande in {EXAM.minutes} minuti, soglia {EXAM.passMark} su {EXAM.questions}).</p>
+      <p>Se non lo superi, un nuovo tentativo costa circa {RETAKE_COST_EUR} € presso gli enti convenzionati. Finché c’è l’OFA, nel piano di studi puoi inserire solo esami del 1° anno.</p>
+      <p>AddiOFA non sostituisce il test. Ti aiuta a sapere a che punto sei prima di farlo.</p>
     </div>
   );
 }

@@ -39,7 +39,7 @@ export function controllaEmailPolimi(grezza: string): EsitoEmail {
 
 export const TESTO_MOTIVO_EMAIL: Record<MotivoEmail, string> = {
   vuota: 'Scrivi la tua email del Politecnico.',
-  formato: 'L\'indirizzo non sembra corretto.',
+  formato: 'Controlla l’indirizzo: manca qualcosa.',
   dominio: 'Serve un indirizzo @polimi.it o @mail.polimi.it.',
 };
 

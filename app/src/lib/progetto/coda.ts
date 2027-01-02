@@ -99,22 +99,22 @@ export type ChiaveStato = 'inviata' | 'in-attesa' | 'invio' | 'rifiutata' | 'sol
 export interface StatoVisibile { chiave: ChiaveStato; titolo: string; dettaglio: string }
 
 const DETTAGLIO_MOTIVO: Record<MotivoAttesa, string> = {
-  'non-configurato': 'ATLAS, il servizio che riceve le iscrizioni, non è collegato a questo sito: i dati restano su questo dispositivo.',
-  offline: 'Sei offline: riprovo appena torna la connessione.',
-  rete: 'ATLAS non risponde: riprovo da solo.',
-  server: 'ATLAS ha dato un errore: riprovo da solo.',
-  limite: 'Troppe richieste in poco tempo: riprovo tra poco.',
+  'non-configurato': 'ATLAS, il servizio che riceve le iscrizioni, non è attivo su questo sito. I dati restano su questo dispositivo.',
+  offline: 'Sei offline. L’invio riparte quando torna la connessione.',
+  rete: 'ATLAS non risponde. L’invio riparte da solo.',
+  server: 'ATLAS ha un problema. L’invio riparte da solo.',
+  limite: 'Troppe richieste in poco tempo. L’invio riparte tra poco.',
 };
 
 /** Lo stato come lo legge l'utente, in una riga vera. `rec` assente = profilo salvato ma mai messo in coda. */
 export function descriviInvio(rec: RecordInvio | null, ora: number): StatoVisibile {
-  if (!rec) return { chiave: 'solo-locale', titolo: 'Solo su questo dispositivo', dettaglio: 'L\'iscrizione non è stata inviata.' };
+  if (!rec) return { chiave: 'solo-locale', titolo: 'Solo su questo dispositivo', dettaglio: 'L’iscrizione non è stata inviata.' };
   const data = (t?: number) => (t ? new Date(t).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
   switch (rec.stato) {
     case 'inviata':
       return { chiave: 'inviata', titolo: 'Inviata', dettaglio: `Inviata ad ATLAS il ${data(rec.inviataIl)}.` };
     case 'invio':
-      return { chiave: 'invio', titolo: 'Invio in corso', dettaglio: 'Sto inviando l\'iscrizione ad ATLAS.' };
+      return { chiave: 'invio', titolo: 'Invio in corso', dettaglio: 'L’iscrizione sta andando ad ATLAS.' };
     case 'rifiutata':
       return { chiave: 'rifiutata', titolo: 'Non accettata', dettaglio: `ATLAS non ha accettato i dati${rec.messaggio ? `: ${rec.messaggio}` : ''}. Correggili e salva di nuovo.` };
     default: {

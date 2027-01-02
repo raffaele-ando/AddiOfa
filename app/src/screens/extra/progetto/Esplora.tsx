@@ -35,7 +35,7 @@ export default function Esplora() {
   ];
 
   return (
-    <Pagina titolo="Community" sottotitolo="Account, classifica e community per chi prepara l'OFA.">
+    <Pagina titolo="Community" sottotitolo="Account, classifica e community per chi prepara l’OFA.">
       <Testata nome="community" lato={160} className="mt-4" />
       <ul className="mt-6 flex flex-col gap-3">
         {carte.map(c => (

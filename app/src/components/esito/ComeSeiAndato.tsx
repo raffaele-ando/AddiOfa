@@ -52,7 +52,7 @@ export default function ComeSeiAndato({ righe }: { righe: RigaProva[] }) {
   const visibili = tutti ? argomenti : argomenti.slice(0, ARGOMENTI_VISIBILI);
   return (
     <section aria-labelledby="titolo-come" className="flex flex-col gap-3 rounded-2xl border border-linea bg-superficie p-4 text-left">
-      <h3 id="titolo-come" className="text-s3 font-bold text-testo">Come sei andato</h3>
+      <h3 id="titolo-come" className="text-s3 font-bold text-testo">Il tuo risultato in dettaglio</h3>
       {livelli.length > 0 && (
         <div className="flex flex-col gap-3">
           <h4 className="text-s1 font-semibold text-testo-tenue">Per livello</h4>
@@ -86,7 +86,7 @@ export function AzioniEsito({ onCorrezioni, onNuova }: { onCorrezioni?: () => vo
       {onNuova && (
         <button type="button" onClick={() => { playTapSound(); onNuova(); }}
           className={cn('flex min-h-12 items-center justify-center gap-2 rounded-xl text-s2 font-bold transition-colors duration-100', onCorrezioni ? 'border border-tacca bg-superficie text-testo' : 'bg-azione text-azione-su')}>
-          <Icona nome="simulazioni" size={20} />Fai un'altra simulazione
+          <Icona nome="simulazioni" size={20} />Fai un’altra simulazione
         </button>
       )}
     </div>

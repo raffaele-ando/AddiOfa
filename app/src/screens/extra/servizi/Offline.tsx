@@ -22,7 +22,7 @@ export default function Offline() {
     <StatoPagina
       illustrazione="rete-presente" figuraLato={96}
       titolo="Sei di nuovo online"
-      testo="La connessione è tornata: sfide e iscrizione funzionano di nuovo."
+      testo="Sfide e iscrizione funzionano di nuovo."
       azioni={[
         { testo: 'Riprendi da dove eri', onClick: indietro, icona: <Icona nome="indietro" size={20} /> },
         { testo: 'Vai alla Home', onClick: vaiHome, tipo: 'secondaria', icona: <Icona nome="home" size={20} /> },
@@ -31,8 +31,8 @@ export default function Offline() {
     <StatoPagina
       illustrazione="rete-assente" figuraLato={96}
       titolo="Sei offline"
-      testo="Domande, correzione e progressi funzionano lo stesso. Sfide e classifica servono la rete."
-      info={<p>Quello che hai già fatto è salvato su questo dispositivo e non si perde. Le domande sono già nel sito: se la pagina è aperta puoi continuare a studiare.</p>}
+      testo="Domande, correzioni e progressi funzionano lo stesso. Per sfide e classifica serve la rete."
+      info={<p>I tuoi progressi sono salvi su questo dispositivo. Se la pagina è aperta, puoi continuare a studiare.</p>}
       azioni={[
         { testo: 'Continua a studiare', onClick: () => avviaEsercizi('smart'), icona: <Icona nome="studia" size={20} /> },
         { testo: 'Riprova la connessione', onClick: () => window.location.reload(), tipo: 'secondaria', icona: <Icona nome="riprova" size={20} /> },

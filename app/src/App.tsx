@@ -347,7 +347,7 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
       // prima di sostituire i progressi di questo dispositivo si chiede conferma
       setDaImportare(await importData(file));
     } catch {
-      toast('Non riesco a leggere il file: controlla che sia un salvataggio di AddiOFA.', 'errore');
+      toast('Questo file non si legge. Scegli un file salvato da AddiOFA.', 'errore');
     }
   };
 
@@ -482,7 +482,7 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
           onVai={vaiExtra}
           onOpenLegal={apriLegale}
           onImport={() => fileInputRef.current?.click()}
-          onExport={() => { exportData(appState); toast('Copia salvata: addiofa_progressi.json, nei download.', 'ok'); }}
+          onExport={() => { exportData(appState); toast('Copia salvata nei download: addiofa_progressi.json.', 'ok'); }}
         />
       ))}
       {view === 'onboarding' && (
@@ -551,7 +551,7 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
         onChange={handleImport}
       />
       <ConfirmDialog open={daImportare !== null} title="Sostituire i progressi?"
-        message="I progressi salvati su questo dispositivo vengono sostituiti da quelli del file. Se vuoi tenerli, esportali prima."
+        message="Il file prende il posto dei progressi salvati su questo dispositivo. Se vuoi tenerli, esportali prima."
         confirmLabel="Sostituisci" onConfirm={confermaImport} onCancel={() => setDaImportare(null)} />
     </Layout>
   );

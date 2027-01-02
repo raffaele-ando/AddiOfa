@@ -75,7 +75,7 @@ export default function ProjectId() {
           coda.svuota();
           torna('Account eliminato da ATLAS.');
         }}>
-        <p data-testo-ok>Si cancellano da {ECOSYSTEM.engineName}: account, permessi, punteggio NOI e l&apos;iscrizione collegata, con il registro dei tuoi consensi. I dati su questo dispositivo restano.</p>
+        <p data-testo-ok>Si cancellano da {ECOSYSTEM.engineName}: account, permessi, punteggio NOI e l’iscrizione collegata, con il registro dei tuoi consensi. I dati su questo dispositivo restano.</p>
       </Conferma>
     );
   }
@@ -92,7 +92,7 @@ export default function ProjectId() {
       <Sezione id="pid-iscrizione" titolo="I tuoi dati">
         {!profilo ? (
           <>
-            <Nota><p data-testo-ok>Non hai ancora scritto la tua email: manca l&apos;iscrizione.</p></Nota>
+            <Nota><p data-testo-ok>Non hai ancora scritto la tua email: manca l’iscrizione.</p></Nota>
             <BottoneAzione onClick={() => vai('completa-profilo')}>Completa il profilo</BottoneAzione>
           </>
         ) : (
@@ -112,7 +112,7 @@ export default function ProjectId() {
               {!profilo.emailVerificata && (verificaDisponibile() || link.fase === 'errore') && (
                 <>
                   {verificaDisponibile() && <BottoneSecondario onClick={() => { void chiediLink(); }} disabled={link.fase === 'invio'} icona={<Icona nome="email" size={20} />}>{link.fase === 'invio' ? 'Invio…' : 'Verifica con un link'}</BottoneSecondario>}
-                  {link.fase === 'inviato' && <p role="status" data-testo-ok className="text-s1 font-semibold text-alto-testo">Link inviato. Aprilo dalla posta: l&apos;email resta non verificata finché non lo fai.</p>}
+                  {link.fase === 'inviato' && <p role="status" data-testo-ok className="text-s1 font-semibold text-alto-testo">Link inviato. Aprilo dalla posta per verificare l’email.</p>}
                   {link.fase === 'errore' && <ErroreRiga testo={link.messaggio ?? ''} />}
                 </>
               )}
@@ -146,7 +146,7 @@ export default function ProjectId() {
 
       {/* una sola esportazione e una sola cancellazione, nelle Impostazioni: comprendono anche iscrizione e collegamento */}
       <Sezione id="pid-dati" titolo="Esporta e cancella">
-        <p data-testo-ok className="-mt-1 text-s2 text-testo-tenue">Si fanno dalle Impostazioni, insieme ai progressi: la copia e la cancellazione comprendono anche l&apos;iscrizione e il collegamento.</p>
+        <p data-testo-ok className="-mt-1 text-s2 text-testo-tenue">Lo fai dalle Impostazioni. Comprende progressi, iscrizione e collegamento.</p>
         <div className="flex flex-col gap-2">
           <GruppoRighe etichetta="Esporta e cancella">
             <Riga icona="impostazioni" titolo="Esporta o cancella i tuoi dati" onClick={() => apriImpostazioni()} />
@@ -166,18 +166,18 @@ function AccountBlocco({ acc, collegamento, profilo, onCollega, onPermesso, onSc
 }) {
   void profilo;
   if (!acc.atlasOnline) {
-    return <Nota tono="neutro"><p data-testo-ok>Il collegamento ad {ECOSYSTEM.engineName} non è attivo: i dati non sono stati inviati e restano su questo dispositivo.</p></Nota>;
+    return <Nota tono="neutro"><p data-testo-ok>Il collegamento ad {ECOSYSTEM.engineName} non è attivo. I tuoi dati restano su questo dispositivo.</p></Nota>;
   }
   if (!acc.loginDisponibile) {
-    return <Nota tono="neutro"><p data-testo-ok>L&apos;accesso con Google non è attivo su questo sito.</p></Nota>;
+    return <Nota tono="neutro"><p data-testo-ok>L’accesso con Google non è attivo su questo sito.</p></Nota>;
   }
   if (acc.controllo) {
-    return <AttesaDiscreta><div role="status" aria-label="Controllo l'accesso" className="mx-auto my-3 h-7 w-7 animate-spin rounded-full border-[3px] border-azione/30 border-t-azione" /></AttesaDiscreta>;
+    return <AttesaDiscreta><div role="status" aria-label="Controllo l’accesso" className="mx-auto my-3 h-7 w-7 animate-spin rounded-full border-[3px] border-azione/30 border-t-azione" /></AttesaDiscreta>;
   }
   if (!acc.utente) {
     return (
       <>
-        {collegamento && <Nota tono="neutro"><p data-testo-ok>Su questo dispositivo risulti collegato, ma non hai effettuato l&apos;accesso.</p></Nota>}
+        {collegamento && <Nota tono="neutro"><p data-testo-ok>Il collegamento c’è, ma devi accedere di nuovo.</p></Nota>}
         <BottoneAzione onClick={() => { void acc.accedi().then(ok => { if (ok && !collegamento) onCollega(); }); }} icona={<Icona nome="projectid" size={20} />} disabled={acc.occupato}>Accedi con Google</BottoneAzione>
         {acc.errore && <ErroreRiga testo={acc.errore} />}
       </>
@@ -259,7 +259,7 @@ function Consenso({ profilo, acc, onAnnulla, onFatto }: {
           
         </ul>
       </Sezione>
-      <p data-testo-ok className="mt-3 text-s1 text-testo-tenue">Versione del consenso {CONSENT_VERSION}. Per ritirarlo elimina l&apos;account da questa pagina.</p>
+      <p data-testo-ok className="mt-3 text-s1 text-testo-tenue">Versione del consenso {CONSENT_VERSION}. Per ritirarlo elimina l’account da questa pagina.</p>
       {acc.errore && <div className="mt-3"><ErroreRiga testo={acc.errore} /></div>}
       <div className="mt-6 flex flex-col gap-3">
         <BottoneAzione onClick={conferma} disabled={acc.occupato}>{acc.occupato ? 'Collego…' : 'Accetto e collego'}</BottoneAzione>

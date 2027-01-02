@@ -44,7 +44,7 @@ export default function CheatSheet({ onBack }: { onBack: () => void }) {
           </div>
         ))}
         {rules.length === 0 && (
-          <StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Nessun risultato" testo="Prova con un'altra parola.">
+          <StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Nessun risultato" testo="Prova con un’altra parola.">
             <Bottone variante="secondario" onClick={() => setQuery('')} icona={<Icona nome="chiudi" size={20} />}>Cancella la ricerca</Bottone>
           </StatoVuoto>
         )}

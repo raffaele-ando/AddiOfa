@@ -41,7 +41,7 @@ export default function LezioneDettaglio() {
     return (
       <Pagina titolo="Lezione" onIndietro={indietro}>
         <div className="mt-6">
-          <StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Lezione non trovata" testo="Scegline un'altra dal percorso.">
+          <StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Lezione non trovata" testo="Scegline un’altra dal percorso.">
             <Bottone onClick={() => vai('percorso')} icona={<Icona nome="percorso" size={20} />}>Apri il percorso</Bottone>
           </StatoVuoto>
         </div>

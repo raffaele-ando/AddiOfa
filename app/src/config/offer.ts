@@ -16,10 +16,10 @@ export const RETAKE_COST_EUR = 30;
 // Conseguenze dell'OFA: devono restare vere e verificabili, niente allarmismi inventati
 export const OFA_CONSEQUENCES = [
   `Il test di recupero presso gli enti convenzionati costa circa ${RETAKE_COST_EUR} € a tentativo`,
-  "Finché l'OFA non è tolto, nel piano degli studi puoi inserire solo esami del 1° anno",
+  "Finché c’è l’OFA, nel piano di studi puoi inserire solo esami del 1° anno",
   "Le scadenze per avere il piano completo del 2° anno cadono tra fine agosto e fine settembre",
 ];
-export const OFA_RULES_NOTE = 'Le regole possono cambiare: controlla sempre il regolamento aggiornato del tuo corso sul sito del Politecnico.';
+export const OFA_RULES_NOTE = 'Le regole possono cambiare. Controlla il regolamento aggiornato del tuo corso sul sito del Politecnico.';
 
 // Scadenze del calendario ufficiale 2026/27 per avere il piano completo del 2° anno
 export const OFA_DEADLINES = [

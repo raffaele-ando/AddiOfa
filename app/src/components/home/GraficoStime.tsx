@@ -26,7 +26,7 @@ export default function GraficoStime({ punti, onInfo }: { punti: PuntoStima[]; o
       <span className="inline-flex items-center gap-2">
         Andamento
         {onInfo && n > 0 && (
-          <button type="button" onClick={() => { playTapSound(); onInfo(); }} aria-label="Come è calcolata la stima"
+          <button type="button" onClick={() => { playTapSound(); onInfo(); }} aria-label="Come calcoliamo la stima"
             className="grid place-items-center w-11 h-11 -m-3 rounded-full text-testo-tenue hover:text-testo"><Icona nome="info" size={20} /></button>
         )}
       </span>

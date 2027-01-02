@@ -6,8 +6,8 @@ export type TipoSegnalazione = 'domanda' | 'spiegazione' | 'app' | 'idea';
 export const TIPI_SEGNALAZIONE: readonly { id: TipoSegnalazione; nome: string; aiuto: string }[] = [
   { id: 'domanda', nome: 'Domanda sbagliata', aiuto: 'Testo, opzioni o risposta esatta che non tornano.' },
   { id: 'spiegazione', nome: 'Spiegazione poco chiara', aiuto: 'La spiegazione è sbagliata, incompleta o confusa.' },
-  { id: 'app', nome: 'Problema dell\'app', aiuto: 'Qualcosa non funziona, si blocca o si vede male.' },
-  { id: 'idea', nome: 'Suggerimento', aiuto: 'Un\'idea per migliorare l\'app.' },
+  { id: 'app', nome: 'Problema dell’app', aiuto: 'Qualcosa non funziona, si blocca o si vede male.' },
+  { id: 'idea', nome: 'Suggerimento', aiuto: 'Un’idea per migliorare l’app.' },
 ];
 
 export const LUNGHEZZA_MIN = 5;

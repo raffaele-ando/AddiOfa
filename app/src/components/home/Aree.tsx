@@ -67,7 +67,7 @@ export default function Aree({ categorie, livelli, onVai }: { categorie: Fattore
         </div>
       ) : (
         <>
-          {onVai && <p data-testo-ok className="-mt-2 text-s1 text-testo-tenue">Tocca un'area per allenarti su quella: 10 domande a tempo.</p>}
+          {onVai && <p data-testo-ok className="-mt-2 text-s1 text-testo-tenue">Tocca un’area per allenarti: 10 domande a tempo.</p>}
           {/* tipi di domanda e livelli sono due cose diverse: due gruppi, ognuno col suo nome */}
           {([['Per tipo di domanda', righe.filter(f => !eLivello(f))], ['Per livello', righe.filter(eLivello)]] as const).filter(([, g]) => g.length > 0).map(([titolo, gruppo], i) => (
             <div key={titolo} className={`flex flex-col gap-2 ${i > 0 ? 'mt-3' : ''}`}>

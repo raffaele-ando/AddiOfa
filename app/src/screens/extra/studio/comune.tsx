@@ -80,7 +80,7 @@ export function OpzioneRisposta({ lettera, testo, stato, disabilitata, onClick }
       className={cn('flex min-h-14 w-full items-center gap-4 rounded-2xl border-[1.5px] p-3 text-left text-testo transition-colors duration-100', c.riga)}>
       <span aria-hidden="true" className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-s2 font-bold transition-colors duration-100', c.cerchio)}>{lettera}</span>
       <span data-testo-ok className="min-w-0 flex-1 text-s2 font-semibold">{testo}</span>
-      {stato === 'giusta' && <><Icona nome="stato-risposta-giusta" size={20} className="shrink-0 text-alto-testo" /><span className="sr-only">Giusta</span></>}
+      {stato === 'giusta' && <><Icona nome="stato-risposta-giusta" size={20} className="shrink-0 text-alto-testo" /><span className="sr-only">Esatta</span></>}
       {stato === 'sbagliata' && <><Icona nome="chiudi" size={20} className="shrink-0 text-errore-testo" /><span className="sr-only">Sbagliata</span></>}
     </button>
   );

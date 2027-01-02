@@ -72,19 +72,19 @@ export const SCOPES: ScopeInfo[] = [
   {
     id: 'profile',
     title: 'Profilo di base',
-    description: `Nome, foto ed email del tuo ${ECOSYSTEM.accountName}, per creare l'account e riconoscerti.`,
+    description: `Nome, foto ed email del tuo ${ECOSYSTEM.accountName}, per creare l’account e riconoscerti.`,
     required: true,
   },
   {
     id: 'progress.share',
     title: `Progressi condivisi tra le app ${ECOSYSTEM.name}`,
-    description: 'Domande imparate, simulazioni e statistiche disponibili anche nelle altre app collegate.',
+    description: 'Ritrovi domande imparate, simulazioni e statistiche nelle altre app collegate.',
     required: false,
   },
   {
     id: 'noi.leaderboard',
     title: `Classifica ${ECOSYSTEM.rankingName}`,
-    description: 'Il tuo @nome utente, le domande imparate e il miglior punteggio in simulazione sono visibili agli altri.',
+    description: 'Gli altri vedono @nome utente, domande imparate e miglior punteggio in simulazione.',
     required: false,
   },
   {

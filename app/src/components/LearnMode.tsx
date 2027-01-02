@@ -262,7 +262,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
   if (loadState === 'error') {
     return (
       <Screen className="items-center justify-center text-center">
-        <StatoVuoto pagina illustrazione={{ nome: 'documento-errore' }} titolo="Domande non caricate" testo="Non siamo riusciti a leggerle. Riprova.">
+        <StatoVuoto pagina illustrazione={{ nome: 'documento-errore' }} titolo="Domande non caricate" testo="Controlla la connessione e riprova.">
           <Bottone onClick={() => setLoadKey(k => k + 1)} icona={<Icona nome="riprova" size={20} />}>Riprova</Bottone>
           <Bottone variante="secondario" onClick={onExit} icona={<Icona nome="indietro" size={20} />}>Indietro</Bottone>
         </StatoVuoto>
@@ -323,7 +323,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
       } catch {
         checkingRef.current = false;
         setChecking(false);
-        setCheckError('Non riesco a controllare la risposta. Riprova.');
+        setCheckError('La risposta non è stata controllata. Riprova.');
         return;
       }
     }
@@ -443,13 +443,13 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
   const inAllarme = timeLeft <= timeLimit / 3;
   const inAllarmeForte = timeLeft <= timeLimit / 6;
   const timerAttivo = !hasChecked && !checking && attempts === 0;
-  const titoloPannello = isCorrect ? 'Giusta' : tempoScaduto ? 'Tempo scaduto' : 'Sbagliata';
+  const titoloPannello = isCorrect ? 'Esatta' : tempoScaduto ? 'Tempo scaduto' : 'Sbagliata';
   const rispostaEsatta = result && !isCorrect && !optionsRevealed && correctDisplay >= 0 ? question.options[correctDisplay] : null;
 
   return (
     <div ref={radice} className="flex flex-col h-full w-full bg-fondo overflow-hidden transition-colors duration-100">
-      <ConfirmDialog open={chiediUscita} title="Uscire dall'allenamento?"
-        message="Le risposte date finora restano nei tuoi progressi; il riepilogo di questa sessione si perde."
+      <ConfirmDialog open={chiediUscita} title="Uscire dall’allenamento?"
+        message="Le risposte date finora restano nei tuoi progressi. Perdi solo il riepilogo di questo allenamento."
         confirmLabel="Esci" cancelLabel="Resta" onConfirm={() => { setChiediUscita(false); onExit(); }} onCancel={() => setChiediUscita(false)} />
       {/* Testata: esci, avanzamento, serie, tempo (con unità) e, sotto, il consumo del tempo */}
       <header className="relative shrink-0 border-b border-linea">
@@ -461,7 +461,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
             <div className="bg-azione h-full rounded-full" style={{ width: `${progress}%` }} />
           </div>
           {streak > 1 && (
-            <div className="flex items-center gap-1 text-medio-testo font-bold text-s2" role="img" aria-label={`${streak} giuste di fila`}>
+            <div className="flex items-center gap-1 text-medio-testo font-bold text-s2" role="img" aria-label={`${streak} esatte di fila`}>
               <Icona nome="serie" size={16} />
               <span className="tabular-nums">{streak}</span>
             </div>
@@ -588,7 +588,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
             <>
               <p id="etichetta-fiducia" data-testo-ok className="text-s1 font-semibold text-testo-tenue">
                 {daControllare
-                  ? <><span className="text-testo">Quanto sei sicuro di questa risposta?</span> Tocca per controllare.</>
+                  ? <><span className="text-testo">Quanto conosci questa risposta?</span> Tocca per controllare.</>
                   : (!optionsRevealed ? 'Prima componi la frase' : 'Scegli una risposta')}
               </p>
               <div role="group" aria-labelledby="etichetta-fiducia" className="grid grid-cols-3 gap-2">
@@ -610,7 +610,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
                 </span>
                 <p role="status" className={cn('flex-1 text-s2 leading-6 font-bold', isCorrect ? 'text-alto-testo' : 'text-errore-testo')}>{titoloPannello}</p>
                 {isCorrect && streak > 2 && (
-                  <span role="img" aria-label={`${streak} giuste di fila`} className="inline-flex items-center gap-1 text-s2 font-bold tabular-nums text-medio-testo"><Icona nome="serie" size={20} />{streak}</span>
+                  <span role="img" aria-label={`${streak} esatte di fila`} className="inline-flex items-center gap-1 text-s2 font-bold tabular-nums text-medio-testo"><Icona nome="serie" size={20} />{streak}</span>
                 )}
               </div>
               {rispostaEsatta && (
@@ -627,7 +627,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
                 {result?.theoryId && onOpenTheory && (
                   <button type="button" onClick={() => { playTapSound(); onOpenTheory(result.theoryId!); }}
                     className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-tacca bg-superficie px-4 text-s2 font-bold text-testo transition-colors duration-100">
-                    <Icona nome="teoria" size={20} />Rivedi la teoria
+                    <Icona nome="teoria" size={20} />Rivedi la lezione
                   </button>
                 )}
                 {/* dopo un errore la risposta giusta è già in vista: l'azione principale è andare avanti, «Riprova» resta sotto */}
@@ -651,7 +651,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
 }
 
 const FIDUCIA = [
-  { id: 'low' as const, livello: 1, nome: 'Tirato a caso', pronto: 'border-azione bg-azione-tinta', colore: 'text-azione-testo' },
+  { id: 'low' as const, livello: 1, nome: 'Ho tirato a indovinare', pronto: 'border-azione bg-azione-tinta', colore: 'text-azione-testo' },
   { id: 'medium' as const, livello: 2, nome: 'Non del tutto', pronto: 'border-azione bg-azione-tinta', colore: 'text-azione-testo' },
   { id: 'high' as const, livello: 3, nome: 'Sicuro', pronto: 'border-azione bg-azione-tinta', colore: 'text-azione-testo' },
 ];
@@ -715,18 +715,18 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
         <div className="contenuto-stretto px-4 py-4 flex flex-col gap-4">
           <div className="flex flex-col items-center text-center">
             <span aria-hidden="true" className="grid place-items-center"><Illustrazione nome={totale > 0 && corrette / totale >= 25 / 30 ? 'celebrazione-fiocco' : 'quiz-test-lista'} lato={96} /></span>
-            <h2 ref={titoloFine} tabIndex={-1} className="mt-1 text-s3 font-bold text-testo outline-none">Sessione completata</h2>
-            <p role="img" aria-label={`${corrette} giuste su ${totale} al primo tentativo`} className="mt-1 text-s6 font-extrabold tabular-nums text-testo">
+            <h2 ref={titoloFine} tabIndex={-1} className="mt-1 text-s3 font-bold text-testo outline-none">Allenamento completato</h2>
+            <p role="img" aria-label={`${corrette} esatte su ${totale} al primo tentativo`} className="mt-1 text-s6 font-extrabold tabular-nums text-testo">
               {corrette}<span className="text-s4 font-bold text-testo-tenue">/{totale}</span>
             </p>
-            <p className="text-s1 font-semibold text-testo-tenue">giuste al primo tentativo</p>
+            <p className="text-s1 font-semibold text-testo-tenue">esatte al primo tentativo</p>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
-            <div role="group" aria-label={`${corrette} giuste al primo tentativo`} className={tessera}>
+            <div role="group" aria-label={`${corrette} esatte al primo tentativo`} className={tessera}>
               <span className="w-9 h-9 rounded-full flex items-center justify-center bg-alto-tinta text-alto-testo"><Icona nome="stato-risposta-giusta" size={20} /></span>
               <span aria-hidden className="text-s4 font-extrabold tabular-nums leading-none text-testo">{corrette}</span>
-              <span aria-hidden className={parola}>Giuste</span>
+              <span aria-hidden className={parola}>Esatte</span>
             </div>
             <div role="group" aria-label={`${daRiprendere.length} da riprendere`} className={tessera}>
               <span className="w-9 h-9 rounded-full flex items-center justify-center bg-superficie-2 text-testo-tenue"><Icona nome="stato-da-ripassare" size={20} /></span>
@@ -777,7 +777,7 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
               {regola && onOpenTheory && (
                 <button type="button" onClick={() => { playTapSound(); onOpenTheory(regola.theoryId); }}
                   className="mt-3 w-full inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-tacca px-3 text-testo font-bold text-s2 transition-colors duration-100">
-                  <Icona nome="teoria" size={20} /><span data-testo-ok>Rivedi la teoria: {regola.nome}</span>
+                  <Icona nome="teoria" size={20} /><span data-testo-ok>Rivedi la lezione: {regola.nome}</span>
                 </button>
               )}
             </section>

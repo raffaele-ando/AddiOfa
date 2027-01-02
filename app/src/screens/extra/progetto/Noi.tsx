@@ -16,10 +16,10 @@ import { cn } from '../../../lib/utils';
 
 const TESTO_STATO: Record<StatoNoi, { titolo: string; testo: string }> = {
   'non-collegato': { titolo: 'Non attiva su questo sito', testo: `La classifica ${ECOSYSTEM.rankingName} non è attiva su questo sito. I tuoi numeri restano su questo dispositivo.` },
-  'senza-accesso': { titolo: 'Solo lettura', testo: 'In questa versione non c\'è l\'accesso con Google: puoi leggere la classifica ma non entrarci.' },
-  'da-accedere': { titolo: 'Non hai effettuato l\'accesso', testo: `Per entrare in classifica serve il ${ECOSYSTEM.accountName}. Poi decidi tu se aderire.` },
-  'da-aderire': { titolo: 'Non hai aderito', testo: 'Finché non aderisci, nessuno vede il tuo nome utente né i tuoi numeri. Se entri, saranno visibili il tuo @nome utente, le domande imparate e il miglior punteggio.' },
-  aderito: { titolo: 'Hai aderito', testo: 'Il tuo @nome utente, le domande imparate e il miglior punteggio sono visibili agli altri partecipanti. Puoi uscire quando vuoi.' },
+  'senza-accesso': { titolo: 'Solo lettura', testo: 'Su questo sito non c’è l’accesso con Google. Puoi leggere la classifica, ma non entrarci.' },
+  'da-accedere': { titolo: 'Accedi per partecipare', testo: `Per entrare in classifica serve il ${ECOSYSTEM.accountName}. Poi decidi se partecipare.` },
+  'da-aderire': { titolo: 'Non partecipi', testo: 'Nessuno vede i tuoi numeri finché non partecipi. Se partecipi, gli altri vedono @nome utente, domande imparate e miglior punteggio.' },
+  aderito: { titolo: 'Partecipi', testo: 'Gli altri partecipanti vedono @nome utente, domande imparate e miglior punteggio. Puoi uscire quando vuoi.' },
 };
 
 type Dati = { fase: 'carico' } | { fase: 'ok'; classifica: Leaderboard } | { fase: 'errore'; testo: string };
@@ -114,7 +114,7 @@ export default function Noi() {
             <p data-testo-ok className="mt-1 text-s1 text-testo-tenue">{haSimulazioni ? 'miglior simulazione' : 'nessuna simulazione'}</p>
           </Carta>
         </div>
-        {(stato === 'da-accedere' || stato === 'da-aderire') && <p data-testo-ok className="text-s1 text-testo-tenue">Alla classifica arrivano solo se aderisci.</p>}
+        {(stato === 'da-accedere' || stato === 'da-aderire') && <p data-testo-ok className="text-s1 text-testo-tenue">Vanno in classifica solo se partecipi.</p>}
       </Sezione>
 
       {errore && <p role="alert" data-testo-ok className="mt-4 rounded-xl border border-errore/30 bg-errore-tinta p-3 text-center text-s2 font-bold text-errore-testo dark:bg-superficie">{errore}</p>}

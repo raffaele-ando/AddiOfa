@@ -44,7 +44,7 @@ export default function Lezioni({ lezioni, onApri, onTutte }: {
   return (
     <section aria-labelledby="titolo-lezioni" className="flex flex-col gap-3">
       <TitoloSezione id="titolo-lezioni" destra={onTutte ? <LinkTutte onClick={onTutte} aria="Tutte le lezioni" testo="Tutte le lezioni" /> : undefined}>Prossima lezione</TitoloSezione>
-      {lezioni.length > 0 && <p data-testo-ok className="-mt-2 text-s1 text-testo-tenue">Il percorso va in ordine, dalla prima lezione non imparata.</p>}
+      {lezioni.length > 0 && <p data-testo-ok className="-mt-2 text-s1 text-testo-tenue">Le lezioni vanno in ordine. Parti dalla prima che non hai imparato.</p>}
       {lezioni.length === 0 ? (
         <div role="status" className="flex items-center gap-3 rounded-2xl border border-linea bg-superficie p-4">
           <Icona nome="stato-imparata" size={20} className="shrink-0 text-alto-numero" />
@@ -67,7 +67,7 @@ export function DalTest({ lezioni, onApri }: { lezioni: LezionePercorso[]; onApr
   return (
     <section aria-labelledby="titolo-dal-test" className="flex flex-col gap-3">
       <TitoloSezione id="titolo-dal-test">Dal test di livello</TitoloSezione>
-      <p data-testo-ok className="-mt-2 text-s1 text-testo-tenue">Gli argomenti che hai sbagliato nel test: riprendili quando vuoi, prima del percorso.</p>
+      <p data-testo-ok className="-mt-2 text-s1 text-testo-tenue">Gli argomenti che hai sbagliato nel test di livello. Riprendili quando vuoi.</p>
       <ul className="flex flex-col gap-3">
         {lezioni.map(l => <li key={l.topic.id}><RigaLezione lezione={l} onApri={() => onApri(l.topic.id)} /></li>)}
       </ul>

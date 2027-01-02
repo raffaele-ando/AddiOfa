@@ -20,6 +20,6 @@
     { "sbagliato": "If we had left earlier, we didn't miss the train.", "giusto": "If we had left earlier, we wouldn't have missed the train.", "perche": "Nella principale serve *would have* + participio, non il Past Simple." },
     { "sbagliato": "If I have seen the message, I would have replied.", "giusto": "If I had seen the message, I would have replied.", "perche": "Per il passato irreale ci vuole *had*, non *have*." }
   ],
-  "consiglio": "Se la frase parla di qualcosa che non è accaduto, cerca *had* + participio dopo *if* e *would have* + participio nell'altra parte: se ne manca una, l'opzione è sbagliata.",
+  "consiglio": "La frase parla di qualcosa che non è accaduto? Cerca *had* + participio dopo *if* e *would have* + participio nell'altra parte. Se ne manca una, l'opzione è sbagliata.",
   "domande": ["q381", "q450", "q459"]
 }

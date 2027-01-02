@@ -40,7 +40,7 @@ export default function SeNonSuperi({ onStart }: { onStart(): void }) {
           Cos’è l’<Evidenza>OFA di inglese?</Evidenza>
         </TitoloSezione>
         <p className="mt-4 max-w-xl text-s2 leading-6 text-testo-tenue lg:text-s3">
-          L’OFA è un obbligo formativo aggiuntivo. Finché non superi il test d’inglese, il tuo piano di studi resta limitato agli esami del primo anno. Ogni nuovo tentativo costa.
+          L’OFA è un obbligo formativo aggiuntivo. Finché non superi il test, nel piano di studi puoi inserire solo esami del 1° anno. Ogni nuovo tentativo costa.
         </p>
       </div>
 

@@ -38,7 +38,7 @@ export default function Admin() {
   return (
     <Pagina titolo="Iscrizioni">
       <form className="mt-4 flex flex-col gap-3" onSubmit={e => { e.preventDefault(); if (!occupato && password.trim().length >= 8) void scarica(false); }}>
-        <label htmlFor="admin-password" className="text-s2 font-bold text-testo">Password dell'autore</label>
+        <label htmlFor="admin-password" className="text-s2 font-bold text-testo">Password dell’autore</label>
         <input id="admin-password" type="password" autoComplete="off" value={password} onChange={e => setPassword(e.target.value)}
           className="w-full rounded-xl border border-bordo-campo bg-superficie px-4 py-3 text-s2 text-testo" />
         <BottoneAzione onClick={() => void scarica(false)} disabled={occupato || password.trim().length < 8}>Scarica tutte le iscrizioni</BottoneAzione>

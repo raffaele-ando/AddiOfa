@@ -50,4 +50,4 @@ export function RigaIntervallo({ intervallo, className }: { intervallo: Interval
 }
 
 /** La regola di "domanda imparata" (isLearned in lib/spacedRepetition.ts), scritta una volta sola per tutta l'app. */
-export const REGOLA_IMPARATA = 'Una domanda conta come imparata quando l’hai risposta bene due volte, a distanza di almeno mezza giornata.';
+export const REGOLA_IMPARATA = 'Una domanda è imparata quando rispondi bene due volte, ad almeno mezza giornata di distanza.';

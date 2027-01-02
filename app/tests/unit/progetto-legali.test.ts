@@ -53,7 +53,7 @@ test('termini: dicono chi lo pubblica e che non è affiliato al Politecnico', ()
 
 test('informativa breve (passo dei consensi): titolare, dove vanno i dati, uso dei consensi', () => {
   assert.ok(INFORMATIVA_BREVE.includes(`Titolare: ${TITOLARE.nome}`));
-  assert.ok(/inviati ad ATLAS/.test(INFORMATIVA_BREVE));
+  assert.ok(/Li inviamo ad ATLAS/.test(INFORMATIVA_BREVE));
   assert.ok(/restano su questo dispositivo/.test(INFORMATIVA_BREVE));
   assert.equal(INFORMATIVA_BREVE.includes('Contatto:'), CONTACT_EMAIL !== undefined);
 });

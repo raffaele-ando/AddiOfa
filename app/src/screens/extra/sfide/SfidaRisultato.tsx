@@ -36,7 +36,7 @@ function RivediRisposte({ voce, primario }: { voce: VoceSfida; primario: boolean
   if (stato === 'errore' || !c) {
     return (
       <Carta tono="medio" className="flex flex-col gap-3">
-        <p role="alert" className="flex items-center gap-2 text-s2 font-bold text-medio-testo"><Icona nome="stato-errore" size={20} className="shrink-0 text-errore-testo" />Non riesco a caricare le correzioni.</p>
+        <p role="alert" className="flex items-center gap-2 text-s2 font-bold text-medio-testo"><Icona nome="stato-errore" size={20} className="shrink-0 text-errore-testo" />Le correzioni non si sono caricate. Riprova.</p>
         <Bottone variante="secondario" icona="riprova" onClick={() => void apri()}>Riprova</Bottone>
       </Carta>
     );
@@ -58,7 +58,7 @@ export default function SfidaRisultato() {
   if (!voce) {
     return (
       <Pagina titolo="Sfida" onBack={indietro}>
-        <Fermo illustrazione={{ nome: 'ricerca-scintille' }} titolo="Sfida non trovata" causa="Il link non è valido o la sfida non è più disponibile.">
+        <Fermo illustrazione={{ nome: 'ricerca-scintille' }} titolo="Sfida non trovata" causa="Il link non è valido o la sfida non c’è più.">
           <Bottone icona="sfide" onClick={() => vai('sfide')}>Vai alle sfide</Bottone>
         </Fermo>
       </Pagina>
@@ -77,8 +77,8 @@ export default function SfidaRisultato() {
     ? linkSfida(indirizzoApp(), codificaSfida({ tipo: sfidato ? 'r' : 'd', seme: voce.seme, banco: impronta, id: profilo.id, nome: nomeMio, ...mio }))
     : '';
   const testo = sfidato
-    ? 'Ho giocato la tua sfida su AddiOFA. Apri il link per vedere come è andata.'
-    : 'Ti sfido su AddiOFA: 10 domande d\'inglese, le stesse per tutti e due. Io ho già giocato. Riesci a battermi?';
+    ? 'Ho giocato la tua sfida su AddiOFA. Apri il link per vedere il confronto.'
+    : 'Ti sfido su AddiOFA: 10 domande d’inglese, le stesse per tutti e due. Io ho già giocato. Riesci a battermi?';
 
   const apriRisposta = () => {
     const cod = estraiCodice(incolla);
@@ -95,10 +95,10 @@ export default function SfidaRisultato() {
 
   const regole = (
     <Regole righe={[
-      'Vince chi dà più risposte giuste; a parità, chi è più veloce.',
-      'Il risultato dell\'amico arriva dal suo link: nessun server lo verifica.',
-      ...(condivisione ? ['Il link contiene il tuo nome e il tuo risultato: chi lo apre vede il confronto. Nessun account, nessun server.'] : []),
-      ...(!sfidato && !avv ? ['Il tuo amico gioca le tue stesse domande e ti rimanda il suo risultato con un altro link: incollalo qui per vedere il confronto.'] : []),
+      'Vince chi dà più risposte esatte. A parità, chi è più veloce.',
+      'Il risultato dell’altra persona arriva dal suo link. Non lo verifichiamo.',
+      ...(condivisione ? ['Il link contiene il tuo nome e il tuo risultato. Chi lo apre vede il confronto.'] : []),
+      ...(!sfidato && !avv ? ['Chi sfidi gioca le stesse domande e ti rimanda un link. Incollalo in questa pagina per vedere il confronto.'] : []),
     ]} />
   );
 
@@ -126,11 +126,11 @@ export default function SfidaRisultato() {
                 <FoglioCondividi aperto={foglio} onChiudi={() => setFoglio(false)} testo={testo} url={url} titolo="Condividi" />
               </>
             ) : (
-              <p role="alert" className="flex items-center gap-2 text-s2 font-bold text-errore-testo"><Icona nome="stato-errore" size={20} />Non riesco a creare il link. Riprova dopo aver giocato di nuovo.</p>
+              <p role="alert" className="flex items-center gap-2 text-s2 font-bold text-errore-testo"><Icona nome="stato-errore" size={20} />Il link non è pronto. Gioca di nuovo la sfida e riprova.</p>
             )}
             {!sfidato && !avv && (
               <Carta className="flex flex-col gap-3">
-                <h2 className="text-s3 font-bold text-testo">Il tuo amico ha giocato?</h2>
+                <h2 className="text-s3 font-bold text-testo">Hai ricevuto il risultato?</h2>
                 <Campo id="incolla-risposta" etichetta="Link con il suo risultato" valore={incolla} onCambia={v => { setIncolla(v); setErroreIncolla(null); }}
                   segnaposto="Incolla qui il link" errore={erroreIncolla} onInvio={apriRisposta} />
                 <Bottone icona="avanti" variante="secondario" disabled={!incolla.trim()} onClick={apriRisposta}>Vedi il confronto</Bottone>
@@ -144,7 +144,7 @@ export default function SfidaRisultato() {
           {!duello && (
             <>
               <Bottone variante="secondario" icona="duello" onClick={() => vai('sfide')}>Sfida un amico</Bottone>
-              <Bottone variante="testo" icona="indietro" onClick={() => vai('sfide')}>Torna alle Sfide</Bottone>
+              <Bottone variante="testo" icona="indietro" onClick={() => vai('sfide')}>Torna alle sfide</Bottone>
             </>
           )}
         </div>

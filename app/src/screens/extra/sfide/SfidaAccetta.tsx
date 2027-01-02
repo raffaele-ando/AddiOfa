@@ -51,10 +51,10 @@ export default function SfidaAccetta() {
   }, [dati, risposta]);
 
   if (!dati) {
-    return <Messaggio illustrazione="documento-errore" titolo="Link non valido" testo="Chiedi a chi te l'ha mandato di rimandarlo." />;
+    return <Messaggio illustrazione="documento-errore" titolo="Link non valido" testo="Chiedi a chi te l’ha mandato di rimandarlo." />;
   }
   if (dati.banco !== impronta) {
-    return <Messaggio tono="medio" illustrazione="documento-errore" titolo="Versioni diverse" testo="Chi ti sfida ha una versione diversa: aggiorna la pagina e riprova." />;
+    return <Messaggio tono="medio" illustrazione="documento-errore" titolo="Versioni diverse" testo="Chi ti sfida usa una versione diversa. Aggiorna la pagina e riprova." />;
   }
 
   // ---- Il risultato di un amico a una tua sfida
@@ -79,7 +79,7 @@ export default function SfidaAccetta() {
   const proprio = voci.find(v => v.id === idVoce('duello', dati.seme, 'sfidante'));
 
   if (mioSuo || (proprio && dati.tipo === 'd')) {
-    return <Messaggio tono="azione" illustrazione="attesa-caricamento" titolo="Questa è una tua sfida" testo="L'hai creata tu: la gioca chi la riceve."
+    return <Messaggio tono="azione" illustrazione="attesa-caricamento" titolo="Questa è una tua sfida" testo="L’hai creata tu. La gioca chi riceve il link."
       azione={proprio && <Bottone icona="correzioni" onClick={() => vai('sfida-risultato', { voce: proprio.id })}>Vedi il tuo risultato</Bottone>} />;
   }
   if (giaGiocata) {
@@ -109,9 +109,9 @@ export default function SfidaAccetta() {
     <Regole righe={[
       `Le stesse ${DOMANDE_SFIDA} domande per tutti e due.`,
       `${SECONDI_SFIDA / 60} minuti, senza correzioni finché non consegni.`,
-      'Vince chi dà più risposte giuste; a parità, il più veloce.',
-      `${dati.nome} ha già giocato: il suo risultato lo vedi alla fine, a confronto con il tuo.`,
-      `Nessun account e nessun server: il link contiene solo il nome di ${dati.nome}, il suo risultato e le domande. Alla fine potrai rimandargli il tuo con un altro link.`,
+      'Vince chi dà più risposte esatte. A parità, chi è più veloce.',
+      `${dati.nome} ha già giocato. Vedi il suo risultato alla fine, accanto al tuo.`,
+      `Non serve un account. Il link contiene solo il nome di ${dati.nome}, il suo risultato e le domande. Alla fine puoi rimandare il tuo con un altro link.`,
     ]} />
   );
 

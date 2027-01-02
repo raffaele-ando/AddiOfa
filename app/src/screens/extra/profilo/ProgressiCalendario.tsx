@@ -144,7 +144,7 @@ export default function ProgressiCalendario() {
           <Barre giorni={giorni} valore={g => g.minuti} titolo="Minuti per giorno" tono="azione" />
         </>
       ) : (
-        <Carta><Vuoto titolo="Nessuna attività" causa="Qui compaiono le risposte e i minuti di ogni giorno." /></Carta>
+        <Carta><Vuoto titolo="Nessuna attività" causa="Quando studi, compaiono le risposte e i minuti di ogni giorno." /></Carta>
       )}
     </div>
   );

@@ -18,11 +18,11 @@ import { Regole, SchedaProveSfide } from './scheda';
 function RigaStorico({ voce, onApri }: { voce: VoceSfida; onApri: () => void }) {
   const avv = voce.avversario;
   const giorno = voce.tipo === 'giorno';
-  const aria = giorno ? `Sfida del giorno, ${dataBreve(voce.quando)}` : avv ? `Duello con ${avv.nome}, ${dataBreve(voce.quando)}` : `Duello in attesa, ${dataBreve(voce.quando)}`;
+  const aria = giorno ? `Sfida del giorno, ${dataBreve(voce.quando)}` : avv ? `Sfida con ${avv.nome}, ${dataBreve(voce.quando)}` : `Sfida in attesa, ${dataBreve(voce.quando)}`;
   return (
     <Riga icona={giorno ? 'sfida-giorno' : 'sfide'} tono="azione" onClick={onApri}
       titolo={<span aria-label={aria} className="tabular-nums">{avv ? `${voce.corrette} – ${avv.corrette}` : `${voce.corrette}/${voce.totale}`}</span>}
-      sottotitolo={<span className="tabular-nums">{giorno ? 'Sfida del giorno' : avv ? `Duello con ${avv.nome}` : 'Duello'} · <span className="whitespace-nowrap">{dataBreve(voce.quando)}</span> · <span className="whitespace-nowrap">{tempoBreve(voce.secondi)}</span></span>}
+      sottotitolo={<span className="tabular-nums">{giorno ? 'Sfida del giorno' : avv ? `Sfida con ${avv.nome}` : 'Duello'} · <span className="whitespace-nowrap">{dataBreve(voce.quando)}</span> · <span className="whitespace-nowrap">{tempoBreve(voce.secondi)}</span></span>}
       destra={(
         <span className="flex shrink-0 items-center gap-1">
           {avv ? <PillolaEsito esito={confronta(voce, avv)} /> : !giorno ? <span className="inline-flex items-center gap-1 rounded-full bg-superficie-2 px-2 py-0.5 text-s1 font-bold text-testo-tenue"><Icona nome="stato-attesa" size={16} />In attesa</span> : null}
@@ -60,11 +60,11 @@ export default function Sfide() {
   const info = (
     <Regole righe={[
       `${DOMANDE_SFIDA} domande, ${SECONDI_SFIDA / 60} minuti, senza correzioni finché non consegni.`,
-      'Sfida del giorno: le stesse domande per tutti, una al giorno.',
-      'Sfida un amico: giochi tu, mandi il link a un amico, gioca le stesse domande e vedete chi ha vinto.',
-      'Vince chi dà più risposte giuste; a parità, il più veloce.',
-      'Nessun account e nessun server: il link contiene solo il tuo nome, le domande e il tuo risultato. Il risultato dell\'amico arriva dal suo link e non è verificato.',
-      'Di solito basta toccare il link ricevuto: l\'app si apre da sola sulla sfida.',
+      'Sfida del giorno: le stesse domande per tutti, una sfida al giorno.',
+      'Sfida un amico: giochi tu, poi mandi il link. Gioca le stesse domande e vedete chi vince.',
+      'Vince chi dà più risposte esatte. A parità, chi è più veloce.',
+      'Non serve un account. Il link contiene solo il tuo nome, le domande e il tuo risultato. Il risultato dell’altra persona arriva dal suo link e non lo verifichiamo.',
+      'Di solito basta toccare il link ricevuto: si apre la sfida.',
     ]} />
   );
 
@@ -97,7 +97,7 @@ export default function Sfide() {
       {/* Due righe uguali: i campi di testo si aprono in un foglio */}
       <div className="mt-3">
         <GruppoRighe etichetta="Sfide con gli amici">
-          <Riga icona="duello" tono="azione" titolo="Sfida un amico" sottotitolo={`Un duello da ${DOMANDE_SFIDA} domande: gli mandi un link.`} onClick={() => setFoglio('amico')} />
+          <Riga icona="duello" tono="azione" titolo="Sfida un amico" sottotitolo={`Una sfida da ${DOMANDE_SFIDA} domande. Mandi un link.`} onClick={() => setFoglio('amico')} />
           <Riga icona="incolla" tono="azione" titolo="Ho ricevuto una sfida" sottotitolo="Incolla il link per accettarla." onClick={() => setFoglio('link')} />
         </GruppoRighe>
       </div>
@@ -114,7 +114,7 @@ export default function Sfide() {
 
       <FoglioInfo aperto={foglio === 'amico'} onChiudi={() => setFoglio(null)} titolo="Sfida un amico">
         <p data-testo-ok className="text-testo-tenue">Giochi le {DOMANDE_SFIDA} domande, poi mandi il link a chi vuoi sfidare.</p>
-        <Campo className="mt-4" id="nome-sfida" etichetta="Il nome che vede il tuo amico" valore={nome} onCambia={v => { setNome(v); setErroreNome(null); }}
+        <Campo className="mt-4" id="nome-sfida" etichetta="Il nome che vede chi sfidi" valore={nome} onCambia={v => { setNome(v); setErroreNome(null); }}
           segnaposto="Anche un soprannome" maxLength={NOME_MAX} errore={erroreNome} onInvio={iniziaDuello} />
         <Bottone className="mt-4 sm:max-w-none" icona="crea-link" onClick={iniziaDuello}>Gioca e crea il link</Bottone>
       </FoglioInfo>

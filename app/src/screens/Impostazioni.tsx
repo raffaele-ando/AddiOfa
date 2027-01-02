@@ -73,7 +73,7 @@ export default function Impostazioni({ onBack, onImport, onExport, onReset }: Pr
       toast('Progressi copiati.', 'ok');
     } catch {
       setTestoCopia(testo);
-      toast('Appunti non disponibili: copia il testo qui sotto.', 'info');
+      toast('La copia non è riuscita. Copia a mano il testo qui sotto.', 'info');
     }
   };
   const cancellaDati = () => {
@@ -118,17 +118,17 @@ export default function Impostazioni({ onBack, onImport, onExport, onReset }: Pr
           <Riga icona="app" titolo="Versione" destra={
             <span className="flex shrink-0 items-center gap-1">
               <span className="text-s2 text-testo-tenue tabular-nums">{VERSIONE_APP}</span>
-              <PulsanteInfo onClick={() => setInfo(true)} etichetta="Informazioni sull'app" className="-mr-2" />
+              <PulsanteInfo onClick={() => setInfo(true)} etichetta="Informazioni sull’app" className="-mr-2" />
             </span>
           } />
         </GruppoRighe>
       </Sezione>
       <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Informazioni">
         <p>{AVVERTENZA_INDIPENDENZA}</p>
-        <p className="mt-2">Progressi e obiettivi restano su questo dispositivo: esportali per tenerne una copia o spostarli. L'iscrizione (nome, email, corso) va ad ATLAS quando è collegato; finché non parte resta salvata qui.</p>
+        <p className="mt-2">Progressi e obiettivi restano su questo dispositivo. Esportali per averne una copia o spostarli. L’iscrizione (nome, email, corso) va ad ATLAS, quando è attivo. Fino ad allora resta su questo dispositivo.</p>
       </FoglioInfo>
       <ConfirmDialog open={chiediCancella} danger title="Cancellare i dati?"
-        message="Vengono cancellati progressi, simulazioni, profilo, iscrizione non ancora inviata, obiettivi e badge salvati qui. Non si può tornare indietro: se vuoi una copia, esportali prima."
+        message="Cancelli progressi, simulazioni, profilo, obiettivi, badge e iscrizione non ancora inviata. Non puoi tornare indietro. Se vuoi una copia, esportali prima."
         confirmLabel="Cancella" onConfirm={cancellaDati} onCancel={() => setChiediCancella(false)} />
     </Pagina>
   );
