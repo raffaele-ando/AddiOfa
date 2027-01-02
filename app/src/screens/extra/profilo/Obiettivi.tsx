@@ -10,9 +10,8 @@ import {
   type ObiettiviDati,
 } from '../../../lib/profilo/obiettivi';
 import { DOMANDE_TEST, SOGLIA_TEST } from '../../../lib/profilo/numeri';
-import { BarraTono, Carta, FoglioInfo, PulsanteInfo } from '../ui';
+import { BarraTono, Carta, Foglio, PulsanteInfo, Pulsante } from '../ui';
 import { useExtra, useExtraDati } from '../contesto';
-import { BottoneSecondario } from '../servizi/componenti';
 import CampoData from './CampoData';
 import { Pagina, useNumeri, useOggi } from './componenti';
 
@@ -78,7 +77,7 @@ export default function Obiettivi() {
         ) : (
           <div className="mt-4 flex flex-col gap-3">
             <p data-testo-ok className="text-s2 text-testo-tenue">Per avere una stima fai il test di livello.</p>
-            <BottoneSecondario icona={<Icona nome="diagnostico" size={20} />} onClick={avviaDiagnostico}>Fai il test di livello</BottoneSecondario>
+            <Pulsante variante="secondario" icona="diagnostico" onClick={avviaDiagnostico}>Fai il test di livello</Pulsante>
           </div>
         )}
       </Carta>
@@ -132,10 +131,10 @@ export default function Obiettivi() {
           </dl>
         </Carta>
       </div>
-      <FoglioInfo aperto={foglio} onChiudi={() => setFoglio(false)} titolo="Come funzionano gli obiettivi">
+      <Foglio aperto={foglio} onChiudi={() => setFoglio(false)} titolo="Come funzionano gli obiettivi">
         <p>La data è facoltativa: serve a contare i giorni che mancano. Il tempo conta mentre fai esercizi, simulazioni e test di livello. La probabilità cambia solo con il test di livello e le simulazioni. Dice quanto è probabile fare almeno {SOGLIA_TEST} risposte esatte su {DOMANDE_TEST}.</p>
         <p className="mt-2">Le scadenze valgono per il piano completo del 2° anno (calendario 2026/27). {OFA_RULES_NOTE}</p>
-      </FoglioInfo>
+      </Foglio>
     </Pagina>
   );
 }

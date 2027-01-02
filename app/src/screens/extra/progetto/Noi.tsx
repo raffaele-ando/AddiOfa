@@ -2,11 +2,10 @@
 // con una riga e non mostra nessuna posizione, nessun utente, nessun numero inventato. Partecipare è un permesso a parte, spento di partenza.
 import { useCallback, useEffect, useState } from 'react';
 import { AttesaDiscreta } from '../../../components/AttesaDiscreta';
-import { Icona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
 import { SCHERMATE } from '../registro';
-import { BottoneSecondario, Nota, Pagina, Sezione, Testata } from './comuni';
-import { Carta } from '../ui';
+import { Nota, Pagina, Sezione, Testata } from './comuni';
+import { Carta, Pulsante } from '../ui';
 import { linkRemoto, messaggioErrore, useAccesso, useSincronizzaCollegamento } from './hooks';
 import { atlas, type Leaderboard } from '../../../lib/atlas';
 import { leggiProgetto } from '../../../lib/progetto/profilo';
@@ -73,7 +72,7 @@ export default function Noi() {
           {dati.fase === 'errore' && (
             <div role="alert" className="flex flex-col items-center gap-2 rounded-xl border border-errore/30 bg-errore-tinta p-4 text-center dark:bg-superficie">
               <p data-testo-ok className="text-s2 font-bold text-errore-testo">{dati.testo}</p>
-              <BottoneSecondario onClick={() => { void carica(); }} icona={<Icona nome="riprova" size={20} />}>Riprova</BottoneSecondario>
+              <Pulsante variante="secondario" onClick={() => { void carica(); }} icona="riprova">Riprova</Pulsante>
             </div>
           )}
           {c && c.me && (
@@ -116,8 +115,8 @@ export default function Noi() {
         {(stato === 'da-accedere' || stato === 'da-aderire') && <p data-testo-ok className="text-s1 text-testo-tenue">Vanno in classifica solo se partecipi.</p>}
       </Sezione>
       <div className="mt-6 flex flex-col gap-3">
-        {(stato === 'da-accedere' || stato === 'da-aderire') && <BottoneSecondario onClick={() => vai('projectid')} icona={<Icona nome="projectid" size={20} />}>{ECOSYSTEM.accountName}</BottoneSecondario>}
-        {'classifica' in SCHERMATE && <BottoneSecondario onClick={() => vai('classifica')} icona={<Icona nome="classifica" size={20} />}>Classifica tra amici</BottoneSecondario>}
+        {(stato === 'da-accedere' || stato === 'da-aderire') && <Pulsante variante="secondario" onClick={() => vai('projectid')} icona="projectid">{ECOSYSTEM.accountName}</Pulsante>}
+        {'classifica' in SCHERMATE && <Pulsante variante="secondario" onClick={() => vai('classifica')} icona="classifica">Classifica tra amici</Pulsante>}
       </div>
     </Pagina>
   );

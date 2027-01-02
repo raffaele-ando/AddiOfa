@@ -4,6 +4,7 @@ import { Illustrazione } from '../brand/Illustrazione';
 import { cn } from '../lib/utils';
 import { playTapSound } from '../lib/audio';
 import { useSchermoAlto } from '../hooks/useSchermoAlto';
+import { TastoIcona } from '../screens/extra/ui';
 
 // Mattoncini condivisi dalle schermate del funnel (onboarding, piani, prontuario), nello stile del Brand Kit.
 //
@@ -57,13 +58,7 @@ export function TopBar({ step, totalSteps, onBack, destra, centro }: { step?: nu
   return (
     <div className="flex items-center gap-2 shrink-0 h-14">
       {onBack ? (
-        <button
-          onClick={() => { playTapSound(); onBack(); }}
-          className="grid h-11 w-11 -ml-3 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo transition-colors duration-100"
-          aria-label="Indietro"
-        >
-          <Icona nome="indietro" size={24} />
-        </button>
+        <TastoIcona icona="indietro" etichetta="Indietro" onClick={onBack} lato={24} className="-ml-3" />
       ) : (
         <span aria-hidden="true" className="block h-11 w-11 -ml-3 shrink-0" />
       )}
@@ -163,7 +158,7 @@ export function ChoiceCard({ selected, onClick, title, subtitle, avanza }: {
 }
 
 /** Scelta fra poche voci corte in una riga (Sì / No / Non so, livello, anno): pillole larghe uguali, altezza 56 px. */
-export function Segmenti<T extends string | number>({ voci, valore, onChange, etichetta, className, compatto, disabled }: {
+export function SceltaRapida<T extends string | number>({ voci, valore, onChange, etichetta, className, compatto, disabled }: {
   voci: { id: T; nome: string }[];
   valore: T | null | undefined;
   onChange: (id: T) => void;

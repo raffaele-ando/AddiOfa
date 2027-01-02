@@ -2,7 +2,7 @@
 // Le regole non stanno in pagina (esito, simulazioni): si aprono qui. Il foglio copre la sola pagina (il genitore è `relative`).
 import { useEffect, useState, type ReactNode } from 'react';
 import type { ExamFormat } from '../../config/offer';
-import { FoglioInfo, IconaTono } from '../../screens/extra/ui';
+import { Foglio, IconaTono } from '../../screens/extra/ui';
 import { Icona } from '../../brand/icone/Icona';
 import FoglioStima from '../FoglioStima';
 
@@ -33,7 +33,7 @@ export default function InfoPunteggio({ format, aperto, onChiudi, risposteStima,
   }
 
   return (
-    <FoglioInfo aperto={aperto} onChiudi={onChiudi} titolo="Regole">
+    <Foglio aperto={aperto} onChiudi={onChiudi} titolo="Regole">
       <RegoleFormato format={format} nota={nota} />
       {risposteStima !== undefined && (
         <button type="button" onClick={() => setStima(true)}
@@ -43,6 +43,6 @@ export default function InfoPunteggio({ format, aperto, onChiudi, risposteStima,
           <Icona nome="avanti" size={20} className="shrink-0 text-testo-tenue" />
         </button>
       )}
-    </FoglioInfo>
+    </Foglio>
   );
 }

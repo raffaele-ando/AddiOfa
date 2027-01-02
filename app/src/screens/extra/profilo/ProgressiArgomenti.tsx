@@ -5,10 +5,10 @@ import { MIN_RISPOSTE } from '../../../components/home/stima';
 import { REAL_TEST_PASS_MARK, REAL_TEST_QUESTIONS } from '../../../config/offer';
 import { playTapSound } from '../../../lib/audio';
 import { analizzaLivello, argomentiRadar, MIN_RISPOSTE_ARGOMENTO, SOGLIA_DA_MIGLIORARE, type ArgomentoAnalisi } from '../../../lib/servizi/analisi';
-import { BarraTono, Carta, FoglioInfo, TONI, type Tono } from '../ui';
+import { BarraTono, Carta, Foglio, TONI, type Tono, Pulsante } from '../ui';
 import { useExtra } from '../contesto';
 import Radar from '../servizi/Radar';
-import { BottoneAzione, Vuoto } from '../servizi/componenti';
+import { Vuoto } from '../servizi/componenti';
 import { SOGLIA_DA_RIPASSARE } from '../servizi/tono';
 
 const TONO_LIVELLO: Record<string, Tono> = { A1: 'viola', A2: 'viola', B1: 'viola' };
@@ -53,7 +53,7 @@ export default function ProgressiArgomenti() {
   if (!an.haDati) {
     return (
       <Vuoto className="mt-4" illustrazione="progressi-statistiche" titolo="Ancora nessun argomento" causa="Un argomento compare dopo 3 risposte."
-        azioni={<BottoneAzione icona={<Icona nome="studia" size={20} />} onClick={() => avviaEsercizi('smart')}>Inizia a studiare</BottoneAzione>} />
+        azioni={<Pulsante icona="studia" onClick={() => avviaEsercizi('smart')}>Inizia a studiare</Pulsante>} />
     );
   }
 
@@ -87,7 +87,7 @@ export default function ProgressiArgomenti() {
       <button type="button" onClick={() => { playTapSound(); setInfo(true); }}
         className="brand-premibile mx-auto inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-s2 font-semibold text-testo-tenue hover:text-testo"><Icona nome="info" size={20} />Come la calcoliamo</button>
 
-      <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Come la calcoliamo">
+      <Foglio aperto={info} onChiudi={() => setInfo(false)} titolo="Come la calcoliamo">
         <ul className="flex list-disc flex-col gap-2 pl-5">
           <li>Contiamo le tue risposte, argomento per argomento. I conti si fanno sul tuo dispositivo, senza confronti con altri studenti.</li>
           <li>Un argomento è solido da {SOGLIA_DA_MIGLIORARE} % di risposte esatte (più o meno la soglia del test), da ripassare sotto {SOGLIA_DA_RIPASSARE} %. La linea tratteggiata del radar è l'{SOGLIA_DA_MIGLIORARE} %.</li>
@@ -96,7 +96,7 @@ export default function ProgressiArgomenti() {
           <li>Nella stima una domanda senza risposta conta come errore, perché al test vale zero. Negli argomenti non conta.</li>
           <li>La stima di superare il test è la probabilità di fare almeno {REAL_TEST_PASS_MARK} risposte esatte su {REAL_TEST_QUESTIONS}. Non dice come andrà il test vero.</li>
         </ul>
-      </FoglioInfo>
+      </Foglio>
     </div>
   );
 }

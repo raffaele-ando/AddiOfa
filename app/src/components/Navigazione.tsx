@@ -2,6 +2,7 @@ import { playTapSound } from '../lib/audio';
 import { Icona, type NomeIcona } from '../brand/icone/Icona';
 import { cn } from '../lib/utils';
 import Marchio from '../brand/Marchio';
+import { TastoProfilo } from '../screens/extra/ui';
 
 export type Scheda = 'home' | 'esercizi' | 'sfide';
 
@@ -37,10 +38,7 @@ export default function Navigazione({ attiva, onVai, onProfilo }: { attiva: Sche
         );
       })}
       {onProfilo && (
-        <button type="button" onClick={() => { playTapSound(); onProfilo(); }} aria-label="Profilo"
-          className="velo-dentro brand-premibile -mr-1 ml-auto hidden h-11 w-11 place-items-center rounded-full lg:grid">
-          <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="profilo" size={20} /></span>
-        </button>
+        <TastoProfilo onClick={onProfilo} className="-mr-1 ml-auto hidden lg:grid" />
       )}
     </nav>
   );

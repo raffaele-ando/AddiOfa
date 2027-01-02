@@ -10,7 +10,7 @@ import { calcolaStima } from '../components/home/stima';
 import { FONT } from '../brand/tokens';
 import { Icona, type NomeIcona } from '../brand/icone/Icona';
 import Navigazione, { Scheda } from '../components/Navigazione';
-import { IconaTono, TestataScheda, type Tono } from './extra/ui';
+import { IconaTono, TestataScheda, type Tono, Pulsante } from './extra/ui';
 import { Arte } from './extra/studio/comune';
 import { nomeArgomento } from '../lib/studio/nomiArgomenti';
 import { ordinaPercorso } from '../lib/studio/percorso';
@@ -105,11 +105,10 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
               </div>
               <Arte nome="quiz-test-lista" lato={72} />
             </div>
-            <button type="button" onClick={() => { playTapSound(); avvia('smart'); }}
-              className="brand-premibile mt-4 flex h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100">
+            <Pulsante onClick={() => avvia('smart')} className="mt-4" icona="studia">
               {/* la stessa etichetta del pulsante della Home */}
-              <Icona nome="studia" size={20} />{conStima ? 'Continua l’allenamento' : 'Inizia ad allenarti'}
-            </button>
+              {conStima ? 'Continua l’allenamento' : 'Inizia ad allenarti'}
+            </Pulsante>
           </section>
 
           <h2 className="mt-8 text-s3 font-bold text-testo">Scegli come allenarti</h2>
@@ -147,10 +146,7 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
               </select>
               <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 grid place-items-center text-testo-tenue"><Icona nome="espandi" size={20} /></span>
               </span>
-              <button type="button" disabled={!filtro} onClick={() => { playTapSound(); avvia('category', filtro); }}
-                className="brand-premibile flex h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su disabled:border disabled:border-linea disabled:bg-superficie-2 disabled:text-testo-tenue">
-                <Icona nome="studia" size={20} />Inizia con questo argomento
-              </button>
+              <Pulsante disabled={!filtro} onClick={() => avvia('category', filtro)} icona="studia">Inizia con questo argomento</Pulsante>
               {!filtro && <p data-testo-ok className="text-center text-s1 text-testo-tenue sm:text-left">Scegli prima un argomento dall’elenco.</p>}
             </div>
           )}

@@ -10,7 +10,7 @@ import { leggiProgetto } from '../../../lib/progetto/profilo';
 import { AVVERTENZA_INDIPENDENZA, LEGAL_TABS } from '../../../legal';
 import { ICONE_LEGALI } from '../../Footer';
 import { SCHERMATE } from '../registro';
-import { BarraTono, Carta, GruppoRighe, IconaTono, Riga, Sezione } from '../ui';
+import { BarraTono, Carta, GruppoRighe, IconaTono, Riga, Sezione, TastoIcona } from '../ui';
 import { useExtra, useExtraDati } from '../contesto';
 import { useInvio } from '../progetto/hooks';
 import { Avatar, IconaBadge, Pagina, badgeInVista, useBadge, useBanco, useNumeri, useOggi, useProfilo } from './componenti';
@@ -64,10 +64,7 @@ export default function Profilo() {
 
   return (
     <Pagina titolo="Profilo" indietro={indietro} destra={
-      <button type="button" onClick={() => { playTapSound(); apriImpostazioni(); }} aria-label="Impostazioni"
-        className="brand-premibile grid h-11 w-11 place-items-center rounded-full bg-superficie-2 text-testo">
-        <Icona nome="impostazioni" size={20} />
-      </button>
+      <TastoIcona icona="impostazioni" etichetta="Impostazioni" onClick={apriImpostazioni} pieno />
     }>
       {/* identità: tutta la card apre la modifica */}
       <button type="button" onClick={() => { playTapSound(); vai('profilo-modifica'); }} aria-label="Modifica il profilo"

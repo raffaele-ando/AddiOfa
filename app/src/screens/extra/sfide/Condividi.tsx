@@ -2,9 +2,10 @@
 // Solo le scelte (canali e copia): il messaggio parte con il canale scelto. Senza niente da condividere non è un vicolo cieco: dice perché e porta a farlo.
 import { useExtra } from '../contesto';
 import { OpzioniCondivisione } from './FoglioCondividi';
-import { Bottone, Fermo, Pagina } from './comuni';
+import { Fermo, Pagina } from './comuni';
 import { indirizzoApp } from './dati';
 import { elencoSimulazioni } from '../../../lib/studio/simulazioni';
+import { Pulsante } from '../ui';
 
 export default function Condividi() {
   const { params, indietro, vai, avviaSimulazione, appState } = useExtra();
@@ -17,8 +18,8 @@ export default function Condividi() {
       <div className="mt-2">
         {!url && !testo ? (
           <Fermo illustrazione={{ nome: 'messaggi-supporto' }} titolo="Niente da condividere" causa="Fai una sfida o una simulazione, poi manda il risultato.">
-            <Bottone icona="simulazioni" onClick={avviaSimulazione}>Fai una simulazione</Bottone>
-            <Bottone variante="secondario" icona="sfide" onClick={() => vai('sfide')}>Vai alle sfide</Bottone>
+            <Pulsante icona="simulazioni" onClick={avviaSimulazione}>Fai una simulazione</Pulsante>
+            <Pulsante variante="secondario" icona="sfide" onClick={() => vai('sfide')}>Vai alle sfide</Pulsante>
           </Fermo>
         ) : (
           <>

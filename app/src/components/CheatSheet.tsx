@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { cheatSheet } from '../data/cheatSheet';
 import { RichText } from './ui';
-import { Pagina } from '../screens/extra/ui';
+import { Pagina, TastoIcona, Pulsante } from '../screens/extra/ui';
 import { Icona } from '../brand/icone/Icona';
-import { Bottone, StatoVuoto } from '../screens/extra/studio/comune';
+import { StatoVuoto } from '../screens/extra/studio/comune';
 
 /** Riepilogo di grammatica (il vecchio «Prontuario»): le regole che tornano più spesso. L'argomento è blu (studio), la trappola ha il filo corallo a sinistra: una sola riga di colore per carta. Il testo delle regole è contenuto. */
 export default function CheatSheet({ onBack }: { onBack: () => void }) {
@@ -21,10 +21,7 @@ export default function CheatSheet({ onBack }: { onBack: () => void }) {
           placeholder="Cerca una regola" autoComplete="off" spellCheck={false}
           className="w-full h-12 rounded-xl border border-bordo-campo bg-superficie pl-10 pr-10 text-s2 text-testo placeholder:text-testo-tenue [&::-webkit-search-cancel-button]:hidden" />
         {query && (
-          <button type="button" onClick={() => setQuery('')} aria-label="Cancella"
-            className="absolute right-0.5 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full text-testo-tenue hover:text-testo">
-            <Icona nome="chiudi" size={16} />
-          </button>
+          <TastoIcona icona="chiudi" etichetta="Cancella" onClick={() => setQuery('')} lato={16} className="absolute right-0.5 top-1/2 -translate-y-1/2" />
         )}
       </div>
 
@@ -45,7 +42,7 @@ export default function CheatSheet({ onBack }: { onBack: () => void }) {
         ))}
         {rules.length === 0 && (
           <StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Nessun risultato" testo="Prova con un’altra parola.">
-            <Bottone variante="secondario" onClick={() => setQuery('')} icona={<Icona nome="chiudi" size={20} />}>Cancella la ricerca</Bottone>
+            <Pulsante variante="secondario" onClick={() => setQuery('')} icona="chiudi">Cancella la ricerca</Pulsante>
           </StatoVuoto>
         )}
       </div>

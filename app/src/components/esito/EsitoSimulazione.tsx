@@ -5,8 +5,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ExamResult, PublicQuestion } from '../../access/provider';
 import type { ExamFormat } from '../../config/offer';
-import { Icona } from '../../brand/icone/Icona';
-import { playTapSound } from '../../lib/audio';
 import RiepilogoEsito from './RiepilogoEsito';
 import CorrezioniComplete from './CorrezioniComplete';
 import InfoPunteggio from './InfoPunteggio';
@@ -14,7 +12,7 @@ import { TessereEsito } from './TessereEsito';
 import ConfrontoPrecedente, { type PuntiConfronto } from './ConfrontoPrecedente';
 import ComeSeiAndato, { AzioniEsito } from './ComeSeiAndato';
 import { IllustrazioneAnimata } from '../../brand/IllustrazioneAnimata';
-import { PulsanteInfo } from '../../screens/extra/ui';
+import { PulsanteInfo, TastoIcona } from '../../screens/extra/ui';
 
 interface Props {
   format: ExamFormat;
@@ -57,9 +55,7 @@ export default function EsitoSimulazione({ format, result, questions, answers, e
       <div className="h-full overflow-y-auto scrollbar-hide">
         <div className="contenuto px-4 sm:px-8 pt-[max(12px,env(safe-area-inset-top))] pb-8 flex flex-col gap-3">
           <header className="flex items-center gap-1 min-h-11">
-            <button type="button" onClick={() => { playTapSound(); onExit(); }} aria-label="Indietro" className="brand-premibile -ml-3 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo">
-              <Icona nome="indietro" size={24} />
-            </button>
+            <TastoIcona icona="indietro" etichetta="Indietro" onClick={onExit} lato={24} className="-ml-3" />
             <h2 ref={titoloRef} tabIndex={-1} className="min-w-0 flex-1 text-s4 font-extrabold tracking-[-0.02em] text-testo outline-none">Risultato</h2>
             <PulsanteInfo onClick={() => setInfo(true)} etichetta="Regole della simulazione" />
           </header>

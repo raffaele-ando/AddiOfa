@@ -8,8 +8,8 @@ import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
 import { confronta, duelliInAttesa, ricavaRivali, tempoBreve, type Rivale } from '../../../lib/sfide/risultati';
 import { useStorico } from './dati';
-import { GruppoRighe, Riga, Sezione } from '../ui';
-import { Avatar, Bottone, Fermo, PillolaEsito, dataBreve } from './comuni';
+import { GruppoRighe, Riga, Sezione, Pulsante } from '../ui';
+import { Avatar, Fermo, PillolaEsito, dataBreve } from './comuni';
 import { Regole, SchedaProveSfide } from './scheda';
 
 /** Il saldo di una persona: vinti, pari, persi, ognuno con la sua icona e il suo colore; solo quelli che ci sono. */
@@ -83,7 +83,7 @@ export default function Amici() {
     <SchedaProveSfide sezione="amici" info={info} titoloInfo="Amici">
       {rivali.length === 0 && attesa.length === 0 ? (
         <Fermo illustrazione={{ nome: 'duello' }} titolo="Ancora nessun amico" causa="Compaiono dopo la prima sfida con un amico.">
-          <Bottone icona="duello" onClick={() => vai('sfide')}>Sfida un amico</Bottone>
+          <Pulsante icona="duello" onClick={() => vai('sfide')}>Sfida un amico</Pulsante>
         </Fermo>
       ) : (
         <>
@@ -107,7 +107,7 @@ export default function Amici() {
             </Sezione>
           )}
           <div className="mt-6">
-            <Bottone variante="secondario" icona="duello" onClick={() => vai('sfide')}>Sfida un amico</Bottone>
+            <Pulsante variante="secondario" icona="duello" onClick={() => vai('sfide')}>Sfida un amico</Pulsante>
           </div>
         </>
       )}

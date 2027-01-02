@@ -1,5 +1,5 @@
 // Anteprima delle schermate di studio con il provider vero (access/), regolata dall'URL.
-// Uso: /tests/anteprime/studio.html?s=exam|learn|practice|stats|cheat
+// Uso: /tests/anteprime/studio.html?s=exam|learn|practice|cheat
 //   &sims=1   una simulazione già fatta (storico con 1 voce)
 //   &mode=smart|weakness|blitz|recall|category   (solo s=learn)   &cat=topic:Present Simple  (solo s=learn&mode=category)
 //   &fallisci=start|submit|grade|domande   forza un errore del provider alla prima chiamata
@@ -19,7 +19,6 @@ import { bankMeta } from '../../src/lib/spacedRepetition';
 import { questions as banco } from '../../src/data/questions';
 import ExamMode from '../../src/components/ExamMode';
 import LearnMode from '../../src/components/LearnMode';
-import StatsMode from '../../src/components/StatsMode';
 import CheatSheet from '../../src/components/CheatSheet';
 
 const q = new URLSearchParams(location.search);
@@ -90,13 +89,6 @@ function App() {
       onUpdateAppState={st => { setStato(st); }} onExit={esci} onOpenTheory={q.get('teoria') === '1' ? teoria : undefined} />;
   } else if (s === 'practice') {
     corpo = <div className="p-6 text-sm">Il menu degli esercizi ora sta nella pagina Esercizi (screens/Esercizi.tsx).</div>;
-  } else if (s === 'stats') {
-    const conDati: AppState = q.get('dati') === '1' ? {
-      ...stato,
-      stats: Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`q${i + 1}`, { correct: i % 3 === 0 ? 0 : 2, incorrect: i % 3 === 0 ? 2 : 1, lastSeen: Date.now(), box: i % 4, easiness: 2.1 }])),
-      history: [...stato.history, ...storicoFinto(2)],
-    } : stato;
-    corpo = <StatsMode appState={conDati} onExit={esci} />;
   } else {
     corpo = <CheatSheet onBack={esci} />;
   }

@@ -1,6 +1,6 @@
-import { Icona } from '../../brand/icone/Icona';
 import type { Livello } from './stima';
 import { formatProbabilita } from '../../lib/diagnostic';
+import { PulsanteInfo } from '../../screens/extra/ui';
 
 // Geometria del concept 14 (390 x 858): semicerchio con centro a (195.5, 281.2), raggio 141, arco spesso 25.7.
 // Tutto fermo: il valore è già quello finale. I testi sono veri (non tracciati) e scalano con la larghezza (unità cqw).
@@ -98,11 +98,8 @@ export default function Misuratore({ percento, livello, etichetta, sotto, onInfo
 
       {/* (i): apre il foglio che spiega la stima */}
       {onInfo && !vuoto && (
-        <button type="button" onClick={onInfo} aria-label="Come calcoliamo la stima"
-          className="absolute -translate-x-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full text-testo-tenue hover:text-testo"
-          style={{ left: `${(195 / 390) * 100}%`, top: pct(194) }}>
-          <Icona nome="info" size={20} />
-        </button>
+        <PulsanteInfo onClick={onInfo} etichetta="Come calcoliamo la stima"
+          className="absolute mr-0 -translate-x-1/2 -translate-y-1/2" style={{ left: `${(195 / 390) * 100}%`, top: pct(194) }} />
       )}
 
       {vuoto ? (

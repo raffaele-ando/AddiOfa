@@ -4,11 +4,11 @@
 import { useMemo, useState } from 'react';
 import { Icona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
-import { BottoneAzione, BottoneSecondario, Pagina } from './comuni';
+import { Pagina } from './comuni';
 import { StimaSezione } from '../../../components/home/Stima';
 import { RigaIntervallo, RISPOSTE_PER_STIMA_STRETTA } from '../../../components/home/comune';
 import { livelloDi, MIN_RISPOSTE } from '../../../components/home/stima';
-import { BarraTono, Carta, FoglioInfo, PulsanteInfo, Segmenti, Sezione } from '../ui';
+import { BarraTono, Carta, Foglio, PulsanteInfo, Segmenti, Sezione, Pulsante } from '../ui';
 import ProgressiArgomenti from '../profilo/ProgressiArgomenti';
 import { Vuoto } from '../servizi/componenti';
 import { TESTO_TONO } from '../servizi/tono';
@@ -39,7 +39,7 @@ export default function AtlasAnalisi() {
   const { stima } = an;
   const info = <PulsanteInfo onClick={() => setCome(true)} etichetta="Come calcoliamo l’analisi" />;
   const fogliCome = (
-    <FoglioInfo aperto={come} onChiudi={() => setCome(false)} titolo="Come la calcoliamo">
+    <Foglio aperto={come} onChiudi={() => setCome(false)} titolo="Come la calcoliamo">
       <ul className="flex list-disc flex-col gap-2 pl-5 text-s2">
         <li>È la probabilità di fare almeno {REAL_TEST_PASS_MARK} risposte esatte su {REAL_TEST_QUESTIONS}, la soglia del test di recupero.</li>
         <li>Ogni risposta aggiorna la stima. Con poche risposte è larga, poi si stringe a ogni simulazione.</li>
@@ -49,7 +49,7 @@ export default function AtlasAnalisi() {
         <li>Calcoliamo tutto sul tuo dispositivo, solo con le tue risposte. {ECOSYSTEM.engineName} è il nome del metodo che sceglie cosa ripassare. Non invia le risposte e non ti confronta con altri studenti.</li>
         <li>È una stima: non dice come andrà il test vero.</li>
       </ul>
-    </FoglioInfo>
+    </Foglio>
   );
 
   if (!an.haDati) {
@@ -57,8 +57,8 @@ export default function AtlasAnalisi() {
       <Pagina titolo={ECOSYSTEM.engineName} destra={info}>
         <Vuoto className="mt-6" illustrazione="progressi-statistiche" titolo="Ancora nessuna risposta" causa="L’analisi parte dal test di livello o dai primi esercizi."
           azioni={<>
-            <BottoneAzione icona={<Icona nome="diagnostico" size={20} />} onClick={avviaDiagnostico}>Fai il test di livello</BottoneAzione>
-            <BottoneSecondario icona={<Icona nome="studia" size={20} />} onClick={() => avviaEsercizi('smart')}>Allenati</BottoneSecondario>
+            <Pulsante icona="diagnostico" onClick={avviaDiagnostico}>Fai il test di livello</Pulsante>
+            <Pulsante variante="secondario" icona="studia" onClick={() => avviaEsercizi('smart')}>Allenati</Pulsante>
           </>} />
         {fogliCome}
       </Pagina>
@@ -93,7 +93,7 @@ export default function AtlasAnalisi() {
             </Carta>
           ) : (
             <Vuoto className="mt-4" titolo="Ancora nessuna stima" causa="La calcolano il test di livello e le simulazioni."
-              azioni={<BottoneAzione icona={<Icona nome="diagnostico" size={20} />} onClick={avviaDiagnostico}>Fai il test di livello</BottoneAzione>} />
+              azioni={<Pulsante icona="diagnostico" onClick={avviaDiagnostico}>Fai il test di livello</Pulsante>} />
           )}
 
           <Sezione id="an-fattori" titolo="Come calcoliamo la stima">
@@ -190,8 +190,8 @@ export default function AtlasAnalisi() {
             <Vuoto className="mt-4" titolo="Ancora nessun piano" causa="Compare dopo le prime risposte su un argomento." />
           )}
           <div className="mt-6 flex flex-col gap-3">
-            <BottoneAzione onClick={() => avviaEsercizi('weakness')} icona={<Icona nome="modo-punti-deboli" size={20} />}>Allenati sui punti deboli</BottoneAzione>
-            <BottoneSecondario onClick={() => apriTeoria()} icona={<Icona nome="teoria" size={20} />}>Apri la lezione</BottoneSecondario>
+            <Pulsante onClick={() => avviaEsercizi('weakness')} icona="modo-punti-deboli">Allenati sui punti deboli</Pulsante>
+            <Pulsante variante="secondario" onClick={() => apriTeoria()} icona="teoria">Apri la lezione</Pulsante>
           </div>
         </>
       )}

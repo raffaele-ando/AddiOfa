@@ -1,5 +1,5 @@
 // Pezzi comuni alle schermate delle sfide: carta, bottoni (verbo o solo icona), campi, numeri con icona, avatar, pannello dell'esito.
-// Niente frasi: l'icona dice che cosa è, il numero quanto; le regole stanno dietro la «i» (PulsanteInfo + FoglioInfo).
+// Niente frasi: l'icona dice che cosa è, il numero quanto; le regole stanno dietro la «i» (PulsanteInfo + Foglio).
 import type { ReactNode } from 'react';
 import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
 import { Illustrazione } from '../../../brand/Illustrazione';
@@ -9,8 +9,8 @@ import { cn } from '../../../lib/utils';
 import { fraseEsito, tempoBreve, type Esito, type Risultato } from '../../../lib/sfide/risultati';
 
 export { Pagina as PaginaBase, Sezione } from '../ui';
-import { Carta as CartaBase, Pagina as PaginaUi, Pulsante, Vuoto } from '../ui';
-import type { PropsPagina, VariantePulsante } from '../ui';
+import { Carta as CartaBase, Pagina as PaginaUi, Vuoto } from '../ui';
+import type { PropsPagina } from '../ui';
 
 /** Pagina delle sfide: la pagina comune a fondo velato. */
 export function Pagina(props: PropsPagina) { return <PaginaUi velata {...props} />; }
@@ -18,14 +18,6 @@ export function Pagina(props: PropsPagina) { return <PaginaUi velata {...props} 
 /** Card bianca del sistema (ui.tsx): `tono` solo per la card in evidenza. */
 export function Carta({ children, className, tono = 'neutro' }: { children: ReactNode; className?: string; tono?: 'neutro' | Tono }) {
   return <CartaBase tono={tono} className={className}>{children}</CartaBase>;
-}
-
-/** Pulsante: SEMPRE con un verbo scritto (l'icona è facoltativa, a sinistra). Uno solo pieno per schermata. */
-export function Bottone({ icona, ...resto }: {
-  children: ReactNode; onClick?: () => void; variante?: VariantePulsante; disabled?: boolean; className?: string;
-  icona?: NomeIcona; type?: 'button' | 'submit';
-}) {
-  return <Pulsante {...resto} icona={icona && <Icona nome={icona} size={20} />} />;
 }
 
 /** Campo di testo con la sua etichetta scritta sopra (non solo il segnaposto: dopo averlo scritto l'etichetta resta). */

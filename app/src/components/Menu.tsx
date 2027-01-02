@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AppState } from '../types';
-import { Icona } from '../brand/icone/Icona';
-import { playTapSound } from '../lib/audio';
 import { FONT } from '../brand/tokens';
 import Marchio from '../brand/Marchio';
 import Navigazione, { Scheda } from './Navigazione';
@@ -17,6 +15,7 @@ import { chiaveBanner, ctaPrincipale, variazioneDaPrima } from './home/stato';
 import { lezioniPercorso } from '../lib/studio/percorso';
 import { elencoSimulazioni } from '../lib/studio/simulazioni';
 import { useColonnaLarga } from './Layout';
+import { TastoProfilo } from '../screens/extra/ui';
 
 interface MenuProps {
   appState: AppState;
@@ -118,11 +117,7 @@ export default function Menu({ appState, onStartSmart, onOpenTheory, onOpenTheor
             {/* da 1024 px marchio e profilo stanno nella barra delle sezioni, in alto come in tutte le schede */}
             <Marchio disposizione="orizzontale" altezza={28} />
             {onOpenImpostazioni && (
-              <button type="button" onClick={() => { playTapSound(); onOpenImpostazioni(); }} aria-label="Profilo"
-                className="velo-dentro brand-premibile -m-1 grid h-11 w-11 place-items-center rounded-full">
-                {/* area di tocco 44 px, cerchio disegnato 36 px */}
-                <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="profilo" size={20} /></span>
-              </button>
+              <TastoProfilo onClick={onOpenImpostazioni} />
             )}
           </header>
 

@@ -8,7 +8,6 @@ import {
 import {
   normalizzaObiettivi, giorniMancanti, avanzamentoGiornaliero, giorniConObiettivo, avanzamentoStima, OBIETTIVI_INIZIALI,
 } from '../../src/lib/profilo/obiettivi';
-import { simulazioniRecenti } from '../../src/lib/profilo/attivita';
 import { chiaveGiorno } from '../../src/lib/utils';
 import { statoVuoto, simulazione } from './aiuti';
 
@@ -102,16 +101,6 @@ test('ultimi giorni: ordine dal più vecchio, oggi compreso, minuti arrotondati'
   assert.equal(g[6].domande, 7);
   assert.deepEqual(totaliPeriodo(g), { domande: 10, secondi: 650, simulazioni: 0, giorniDiStudio: 2, giorni: 7 });
   assert.equal(ultimiGiorniAttivita(new Map(), OGGI, 30).length, 30);
-});
-
-test('simulazioni recenti: dalla più nuova, con soglia e esito', () => {
-  const stato = statoVuoto({ history: [simulazione({ id: 'a', date: 10, esatte: 20 }), simulazione({ id: 'b', date: 30, esatte: 27 }), simulazione({ id: 'c', date: 20, esatte: 25 })] });
-  const r = simulazioniRecenti(stato, 2);
-  assert.deepEqual(r.map(x => x.id), ['b', 'c']);
-  assert.deepEqual(r.map(x => x.superata), [true, true]);
-  assert.equal(r[0].soglia, 25);
-  assert.equal(simulazioniRecenti(stato)[2].superata, false);
-  assert.deepEqual(simulazioniRecenti(statoVuoto()), []);
 });
 
 test('obiettivi: valori di partenza e dati rovinati', () => {

@@ -6,7 +6,7 @@ import { EVENTO_INDIETRO } from '../../../lib/utils';
 import { AttesaDiscreta } from '../../../components/AttesaDiscreta';
 import { Icona } from '../../../brand/icone/Icona';
 import { Illustrazione } from '../../../brand/Illustrazione';
-import { FoglioInfo, PulsanteInfo } from '../ui';
+import { Foglio, PulsanteInfo, TastoIcona, Pulsante } from '../ui';
 import { useExtra } from '../contesto';
 import { provider } from '../../../access';
 import type { PublicQuestion } from '../../../access/provider';
@@ -20,7 +20,7 @@ import { decodificaSfida, pulisciNome } from '../../../lib/sfide/codice';
 import { idVoce, type RuoloSfida, type TipoSfida, type VoceSfida } from '../../../lib/sfide/risultati';
 import { useBancoSfide, useProfiloSfide, useStorico } from './dati';
 import { correggi, preparaDomande, ricordaCorrezioni, type DomandeSfida } from './correzioni';
-import { Bottone, DatiSfida } from './comuni';
+import { DatiSfida } from './comuni';
 import { Regole } from './scheda';
 
 type Fase = 'carico' | 'pronto' | 'in-corso' | 'consegna' | 'errore-carico' | 'errore-consegna';
@@ -223,9 +223,9 @@ export default function SfidaGioco() {
             <Illustrazione nome="documento-errore" lato={96} />
             <h1 role="alert" className="max-w-sm text-s3 font-bold text-testo">{errore}</h1>
             <div className="flex w-full max-w-xs flex-col gap-3">
-              {fase === 'errore-consegna' && <Bottone icona="riprova" onClick={() => void consegna()}>Riprova a consegnare</Bottone>}
-              {fase === 'errore-carico' && !erroreIniziale && <Bottone icona="riprova" onClick={() => void prepara()}>Riprova</Bottone>}
-              <Bottone variante="secondario" icona="indietro" onClick={indietro}>Torna indietro</Bottone>
+              {fase === 'errore-consegna' && <Pulsante icona="riprova" onClick={() => void consegna()}>Riprova a consegnare</Pulsante>}
+              {fase === 'errore-carico' && !erroreIniziale && <Pulsante icona="riprova" onClick={() => void prepara()}>Riprova</Pulsante>}
+              <Pulsante variante="secondario" icona="indietro" onClick={indietro}>Torna indietro</Pulsante>
             </div>
           </>
         )}
@@ -250,9 +250,7 @@ export default function SfidaGioco() {
       <div className={corniceVelata} style={{ fontFamily: FONT }}>
         {/* testata fissa, blocco al centro, pulsante fisso in basso: niente vuoto fra il testo e il pulsante */}
         <div className="contenuto-stretto flex shrink-0 items-center justify-between px-4 sm:px-8 pt-[max(12px,env(safe-area-inset-top))]">
-          <button type="button" onClick={() => { playTapSound(); indietro(); }} aria-label="Indietro" className="brand-premibile -ml-3 grid h-11 w-11 place-items-center rounded-full text-testo-tenue hover:text-testo">
-            <Icona nome="indietro" size={24} />
-          </button>
+          <TastoIcona icona="indietro" etichetta="Indietro" onClick={() => indietro()} lato={24} className="-ml-3" />
           <PulsanteInfo onClick={() => setInfo(true)} etichetta="Regole" />
         </div>
         <div className="contenuto-stretto flex flex-1 min-h-0 flex-col items-center justify-center px-4 sm:px-8 text-center">
@@ -262,9 +260,9 @@ export default function SfidaGioco() {
           <p data-testo-ok className="mt-1 text-s2 text-testo-tenue">{aiuto}</p>
         </div>
         <div className="shrink-0 border-t border-linea px-4 sm:px-8 pt-3 pb-[max(16px,env(safe-area-inset-bottom))]">
-          <div className="contenuto-stretto"><Bottone className="sm:mx-auto sm:flex" icona={tipo === 'giorno' ? 'sfida-giorno' : 'sfide'} onClick={avvia}>Inizia la sfida</Bottone></div>
+          <div className="contenuto-stretto"><Pulsante className="sm:mx-auto sm:flex" icona={tipo === 'giorno' ? 'sfida-giorno' : 'sfide'} onClick={avvia}>Inizia la sfida</Pulsante></div>
         </div>
-        <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Regole">{regole}</FoglioInfo>
+        <Foglio aperto={info} onChiudi={() => setInfo(false)} titolo="Regole">{regole}</Foglio>
       </div>
     );
   }

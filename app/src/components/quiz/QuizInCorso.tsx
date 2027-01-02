@@ -6,7 +6,7 @@ import type { PublicQuestion } from '../../access/provider';
 import { Icona } from '../../brand/icone/Icona';
 import { playTapSound } from '../../lib/audio';
 import { cn } from '../../lib/utils';
-import { FoglioInfo } from '../../screens/extra/ui';
+import { Foglio, TastoIcona } from '../../screens/extra/ui';
 import { OpzioneRisposta, TestoDomanda } from '../../screens/extra/studio/comune';
 
 export interface PropsQuiz {
@@ -48,9 +48,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
       <header className="shrink-0 border-b border-linea">
         <div className="contenuto-stretto flex flex-col gap-2 px-4 pb-3 pt-2">
           <div className="flex items-center justify-between">
-            <button type="button" onClick={onEsci} aria-label={etichettaEsci} className="-ml-3 grid h-11 w-11 place-items-center rounded-full text-testo-tenue transition-colors duration-100 hover:text-testo">
-              <Icona nome="chiudi" size={24} />
-            </button>
+            <TastoIcona icona="chiudi" etichetta={etichettaEsci} onClick={onEsci} lato={24} className="-ml-3" />
             <div role="timer" aria-label="Tempo rimasto"
               className={cn('flex items-center gap-2 rounded-full px-4 py-1 text-s2 font-bold tabular-nums transition-colors duration-100',
                 corallo ? 'bg-basso-pieno text-basso-su' : ambra ? 'bg-medio-pieno text-medio-su' : 'bg-superficie-2 text-testo')}>
@@ -103,7 +101,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
       </div>
 
       {/* Griglia delle domande: tessere da 48 px, con stato (risposta, saltata, da vedere) detto anche a parole */}
-      <FoglioInfo aperto={griglia} onChiudi={() => setGriglia(false)} titolo="Vai a una domanda">
+      <Foglio aperto={griglia} onChiudi={() => setGriglia(false)} titolo="Vai a una domanda">
         <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-s1 font-semibold text-testo">
           <li className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-4 rounded border-2 border-azione bg-azione" />Risposte <span className="tabular-nums">{date}</span></li>
           <li className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-4 w-4 rounded border-2 border-dashed border-oro bg-medio-tinta" />Saltate <span className="tabular-nums">{nSaltate}</span></li>
@@ -130,7 +128,7 @@ export default function QuizInCorso({ domande, risposte, indice, viste, restano,
           className="mt-6 flex h-12 w-full items-center justify-center rounded-xl border border-tacca text-s2 font-bold text-testo transition-colors duration-100">
           Consegna
         </button>
-      </FoglioInfo>
+      </Foglio>
     </div>
   );
 }

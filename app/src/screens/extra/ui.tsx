@@ -5,7 +5,8 @@
 // mai un'illustrazione o un'icona decorativa; il sottotitolo è una frase sola; la barra in basso la mette l'App.
 // Superfici: fondo unico, card bianche con filo di 1 px e nessuna ombra (l'ombra è solo di ciò che sta sopra la pagina).
 // Icone e illustrazioni: icone a tratto per azioni, righe e metadati; illustrazioni solo per gli stati vuoto/errore (96-120 px) e per la testata di Community.
-import { useEffect, useRef, type KeyboardEvent as TastoReact, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type KeyboardEvent as TastoReact, type ReactElement, type ReactNode, type Ref } from 'react';
+import { createPortal } from 'react-dom';
 import { Icona, type NomeIcona } from '../../brand/icone/Icona';
 import { Illustrazione } from '../../brand/Illustrazione';
 import { FONT } from '../../brand/tokens';
@@ -38,10 +39,7 @@ export function Pagina({ titolo, sottotitolo, onBack, destra, velata, piede, chi
         <div className="contenuto px-4 sm:px-8 pt-[max(12px,env(safe-area-inset-top))] pb-8">
           <header className="flex items-start gap-1">
             {onBack && (
-              <button type="button" onClick={() => { playTapSound(); onBack(); }} aria-label="Indietro"
-                className="brand-premibile -ml-3 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo">
-                <Icona nome="indietro" size={24} />
-              </button>
+              <TastoIcona icona="indietro" etichetta="Indietro" onClick={onBack} lato={24} className="-ml-3" />
             )}
             <div className="min-w-0 flex-1">
               <h1 className="flex min-h-11 items-center text-s4 font-extrabold tracking-[-0.02em] text-testo">{titolo}</h1>
@@ -93,24 +91,27 @@ export function Carta({ children, className, tono = 'neutro', as: Tag = 'div' }:
   return <Tag className={cn('rounded-2xl border p-4', stile[tono], className)}>{children}</Tag>;
 }
 
-export type VariantePulsante = 'primario' | 'secondario' | 'tinta' | 'testo';
+export type VariantePulsante = 'primario' | 'secondario' | 'tinta' | 'testo' | 'pericolo';
 
 /** IL pulsante dell'app: 48 px (al massimo 360 di larghezza da tablet in su), raggio 12, testo 15/700, sempre con un verbo; l'icona (20 px) è facoltativa, a sinistra. Uno solo `primario` per schermata.
  *  Spento = superficie tenue e testo tenue, leggibile (mai il blu sbiadito). Il solo pulsante più alto è PrimaryButton (56 px, passi a tutto schermo). */
-export function Pulsante({ children, onClick, variante = 'primario', disabled, className, icona, type = 'button' }: {
-  children: ReactNode; onClick?: () => void; variante?: VariantePulsante; disabled?: boolean; className?: string; icona?: ReactNode; type?: 'button' | 'submit';
+export function Pulsante({ children, onClick, variante = 'primario', disabled, className, icona, type = 'button', ref }: {
+  children: ReactNode; onClick?: () => void; variante?: VariantePulsante; disabled?: boolean; className?: string;
+  /** Il nome di un'icona (20 px) o un elemento già pronto. */
+  icona?: NomeIcona | ReactElement; type?: 'button' | 'submit'; ref?: Ref<HTMLButtonElement>;
 }) {
   const v = {
     primario: 'bg-azione text-azione-su',
     secondario: 'border border-tacca bg-superficie text-testo',
     tinta: 'bg-azione-tinta text-azione-testo',
     testo: 'bg-transparent text-azione-testo',
+    pericolo: 'bg-errore text-errore-su',
   } as const;
   return (
-    <button type={type} disabled={disabled} onClick={onClick ? () => { playTapSound(); onClick(); } : undefined}
+    <button ref={ref} type={type} disabled={disabled} onClick={onClick ? () => { playTapSound(); onClick(); } : undefined}
       className={cn('brand-premibile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-s2 font-bold transition-colors duration-100 sm:max-w-[360px]',
         'disabled:pointer-events-none disabled:border disabled:border-linea disabled:bg-superficie-2 disabled:text-testo-tenue', v[variante], className)}>
-      {icona}{children}
+      {typeof icona === 'string' ? <Icona nome={icona} size={20} /> : icona}{children}
     </button>
   );
 }
@@ -297,48 +298,71 @@ export function TestataScheda({ titolo, onProfilo, destra }: { titolo: string; o
       <div className="flex items-center gap-2">
         {destra && <span className="mr-2 lg:mr-0">{destra}</span>}
         {/* da 1024 px il profilo sta nella barra delle sezioni in alto */}
-        <button type="button" onClick={() => { playTapSound(); onProfilo(); }} aria-label="Profilo"
-          className="velo-dentro brand-premibile -m-1 grid h-11 w-11 place-items-center rounded-full lg:hidden">
-          {/* area di tocco 44 px, cerchio disegnato 36 px */}
-          <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="profilo" size={20} /></span>
-        </button>
+        <TastoProfilo onClick={onProfilo} className="lg:hidden" />
       </div>
     </header>
   );
 }
 
-/** Pulsante tondo «i»: le spiegazioni lunghe non stanno scritte in pagina, si aprono qui (foglio). Area di tocco 44 px. */
-export function PulsanteInfo({ onClick, etichetta = 'Informazioni', className }: { onClick: () => void; etichetta?: string; className?: string }) {
+/**
+ * Pulsante tondo con la sola icona: Indietro, Chiudi, Cancella, Impostazioni. L'unico modo di farlo: area di tocco 44 px ed etichetta obbligatoria.
+ * `pieno` mette il fondo grigio (chiusura dei fogli, comandi a destra del titolo). Ai margini della pagina si allinea con `className="-ml-3"`.
+ */
+export function TastoIcona({ icona, etichetta, onClick, lato = 20, pieno, disabled, className, style }: {
+  icona: NomeIcona; etichetta: string; onClick: () => void; lato?: 16 | 20 | 24; pieno?: boolean; disabled?: boolean; className?: string; style?: CSSProperties;
+}) {
   return (
-    <button type="button" onClick={() => { playTapSound(); onClick(); }} aria-label={etichetta}
-      className={cn('brand-premibile -mr-2 grid h-11 w-11 place-items-center rounded-full text-testo-tenue hover:text-testo', className)}>
-      <Icona nome="info" size={20} />
+    <button type="button" onClick={() => { playTapSound(); onClick(); }} aria-label={etichetta} disabled={disabled} style={style}
+      className={cn('brand-premibile grid h-11 w-11 shrink-0 place-items-center rounded-full disabled:opacity-30',
+        pieno ? 'bg-superficie-2 text-testo' : 'text-testo-tenue hover:text-testo', className)}>
+      <Icona nome={icona} size={lato} />
     </button>
   );
 }
 
-/** Foglio in basso (al centro da 640 px) con una spiegazione a richiesta. Si chiude con la X, toccando fuori o con Esc. Niente `alert/confirm`. */
-export function FoglioInfo({ aperto, onChiudi, titolo, children }: { aperto: boolean; onChiudi: () => void; titolo: string; children: ReactNode }) {
-  // il fuoco entra nel foglio (sul primo campo, se c'è, altrimenti su Chiudi), Tab resta dentro, Esc chiude; alla chiusura torna dov'era
+/** La «i»: le spiegazioni lunghe non stanno scritte in pagina, si aprono qui (`Foglio`). */
+export function PulsanteInfo({ onClick, etichetta = 'Informazioni', className, style }: { onClick: () => void; etichetta?: string; className?: string; style?: CSSProperties }) {
+  return <TastoIcona icona="info" etichetta={etichetta} onClick={onClick} className={cn('-mr-2', className)} style={style} />;
+}
+
+/** Il profilo a destra del titolo, sul telefono: area di tocco 44 px, cerchio disegnato 36 px. */
+export function TastoProfilo({ onClick, className }: { onClick: () => void; className?: string }) {
+  return (
+    <button type="button" onClick={() => { playTapSound(); onClick(); }} aria-label="Profilo"
+      className={cn('velo-dentro brand-premibile -m-1 grid h-11 w-11 place-items-center rounded-full', className)}>
+      <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="profilo" size={20} /></span>
+    </button>
+  );
+}
+
+/**
+ * L'unico foglio a comparsa: dal basso sul telefono, al centro da 640 px. Titolo e Chiudi restano fermi, scorre il contenuto; `piede` è un'azione fissa in fondo.
+ * Si chiude con la X, toccando fuori o con Esc. Il fuoco entra nel foglio (sul primo campo da scrivere, altrimenti su Chiudi), Tab resta dentro,
+ * alla chiusura torna dov'era. Sta sul body: nessun contenitore che scorre o ritaglia lo sposta. Per chiedere una conferma: `ConfirmDialog`.
+ */
+export function Foglio({ aperto, onChiudi, titolo, piede, children }: { aperto: boolean; onChiudi: () => void; titolo: string; piede?: ReactNode; children: ReactNode }) {
   const foglio = useRef<HTMLDivElement>(null);
   useTrappolaFuoco(foglio, aperto, onChiudi);
   useEffect(() => {
     if (!aperto) return;
     const prima = document.activeElement as HTMLElement | null;
     const el = foglio.current;
-    (el?.querySelector<HTMLElement>('input, textarea, select') ?? el?.querySelector<HTMLElement>('button'))?.focus({ preventScroll: true });
+    (el?.querySelector<HTMLElement>('input:not([readonly]), textarea:not([readonly]), select') ?? el?.querySelector<HTMLElement>('button'))?.focus({ preventScroll: true });
     return () => { prima?.focus?.({ preventScroll: true }); };
   }, [aperto]);
   if (!aperto) return null;
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 sm:items-center sm:p-6" onClick={e => { if (e.target === e.currentTarget) onChiudi(); }}>
-      <div ref={foglio} role="dialog" aria-modal="true" aria-label={titolo} className="max-h-[80%] w-full max-w-[480px] overflow-y-auto rounded-t-2xl border-t border-linea bg-superficie p-4 pb-8 text-testo sm:rounded-2xl sm:border sm:p-6 shadow-xl dark:shadow-none">
-        <div className="mb-3 flex items-center justify-between gap-3">
+      <div ref={foglio} role="dialog" aria-modal="true" aria-label={titolo}
+        className="flex max-h-[88%] w-full max-w-[480px] flex-col rounded-t-2xl border-t border-linea bg-superficie text-testo shadow-xl dark:shadow-none sm:rounded-2xl sm:border">
+        <div className="flex shrink-0 items-center justify-between gap-3 px-4 pb-2 pt-4 sm:px-6 sm:pt-6">
           <h2 className="text-s3 font-bold">{titolo}</h2>
-          <button type="button" onClick={onChiudi} aria-label="Chiudi" className="brand-premibile grid h-11 w-11 shrink-0 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="chiudi" size={20} /></button>
+          <TastoIcona icona="chiudi" etichetta="Chiudi" onClick={onChiudi} pieno />
         </div>
-        <div className="text-s2 leading-6 text-testo">{children}</div>
+        <div className={cn('min-h-0 overflow-y-auto px-4 pt-1 text-s2 leading-6 sm:px-6', piede ? 'pb-2' : 'pb-8 sm:pb-6')}>{children}</div>
+        {piede && <div className="shrink-0 px-4 pb-4 pt-3 sm:px-6 sm:pb-6">{piede}</div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

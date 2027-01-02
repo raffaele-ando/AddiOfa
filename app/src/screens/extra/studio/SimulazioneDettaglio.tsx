@@ -18,8 +18,8 @@ import CorrezioniComplete from '../../../components/esito/CorrezioniComplete';
 import InfoPunteggio from '../../../components/esito/InfoPunteggio';
 import { TessereEsito } from '../../../components/esito/TessereEsito';
 import ConfrontoPrecedente from '../../../components/esito/ConfrontoPrecedente';
-import { Pagina, dataBreve, StatoVuoto, Bottone as BottoneStudio } from './comune';
-import { PulsanteInfo } from '../ui';
+import { Pagina, dataBreve, StatoVuoto } from './comune';
+import { Pulsante, PulsanteInfo } from '../ui';
 import type { ExamHistory } from '../../../types';
 
 // ---- Correzioni di una simulazione svolta
@@ -118,7 +118,7 @@ function Svolta({ chiave }: { chiave: string }) {
           {corr.fase === 'carico' && <AttesaDiscreta><p role="status" aria-label="Carico le correzioni" className="flex justify-center text-testo-tenue"><Icona nome="stato-caricamento" size={20} className="animate-spin" /></p></AttesaDiscreta>}
           {corr.fase === 'errore' && (
             <StatoVuoto illustrazione={{ nome: 'documento-errore' }} titolo="Correzioni non disponibili" testo="Controlla la connessione e riprova.">
-              <BottoneStudio variante="secondario" icona={<Icona nome="riprova" size={20} />} onClick={() => setTentativo(n => n + 1)}>Riprova</BottoneStudio>
+              <Pulsante variante="secondario" icona="riprova" onClick={() => setTentativo(n => n + 1)}>Riprova</Pulsante>
             </StatoVuoto>
           )}
           {corr.fase === 'assenti' && (
@@ -137,7 +137,7 @@ function NonTrovata({ onIndietro, onSimulazioni }: { onIndietro: () => void; onS
     <Pagina titolo="Simulazione" onIndietro={onIndietro}>
       <div className="mt-6">
         <StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Simulazione non trovata" testo="Non è più salvata su questo dispositivo.">
-          <BottoneStudio onClick={onSimulazioni} icona={<Icona nome="simulazioni" size={20} />}>Vai alle simulazioni</BottoneStudio>
+          <Pulsante onClick={onSimulazioni} icona="simulazioni">Vai alle simulazioni</Pulsante>
         </StatoVuoto>
       </div>
     </Pagina>

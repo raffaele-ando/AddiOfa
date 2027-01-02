@@ -3,7 +3,7 @@ import { Icona } from '../../../brand/icone/Icona';
 import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
 import { GRUPPI_BADGE, type BadgeValutato } from '../../../lib/profilo/badge';
-import { BarraTono, Carta, FoglioInfo, IconaTono, Segmenti, TONI, TitoloSezione } from '../ui';
+import { BarraTono, Carta, Foglio, IconaTono, Segmenti, TONI, TitoloSezione } from '../ui';
 import { useExtra } from '../contesto';
 import { IconaBadge, Pagina, TONO_GRUPPO, useBadge } from './componenti';
 
@@ -95,7 +95,7 @@ export default function Badge() {
           </section>
         );
       })}
-      <FoglioInfo aperto={!!aperto} onChiudi={() => setAperto(null)} titolo={aperto?.titolo ?? ''}>
+      <Foglio aperto={!!aperto} onChiudi={() => setAperto(null)} titolo={aperto?.titolo ?? ''}>
         {aperto && (
           <>
             <div className="mb-3 flex items-center justify-center">
@@ -106,7 +106,7 @@ export default function Badge() {
             <p className="mt-2 text-testo-tenue">Ottieni i badge studiando. Non danno punti.</p>
           </>
         )}
-      </FoglioInfo>
+      </Foglio>
     </Pagina>
   );
 }

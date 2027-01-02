@@ -79,7 +79,7 @@ JS = r"""() => {
  const vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>1&&r.height>1&&c.visibility!=='hidden'&&c.display!=='none'&&opac(e)>.05&&r.bottom>0&&r.top<innerHeight};
  const txt=e=>(e.innerText||e.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim().slice(0,48);
  const M=[],D=[],E=[];const m=(t,val,e)=>M.push([t,String(val),txt(e)]);const d=(t,info,e)=>D.push({t,info,testo:txt(e),cls:(e.className?.baseVal??e.className??'').toString().slice(0,110)});
- for(const e of document.querySelectorAll('#root *')){
+ for(const e of document.querySelectorAll('#root *, body > .fixed, body > .fixed *')){
   if(!vis(e)||e.closest('[data-telefono]'))continue;const c=getComputedStyle(e),r=e.getBoundingClientRect(),tag=e.tagName;
   if(e.closest('svg')&&tag!=='svg')continue;
   const proprio=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim());
@@ -102,7 +102,7 @@ JS = r"""() => {
  // margine della pagina: x minima di titoli e cornici
  const xs=[...document.querySelectorAll('h1,h2,[data-visto]')].filter(vis).map(e=>Math.round(e.getBoundingClientRect().x));if(xs.length)m('margine-pagina',Math.min(...xs),document.querySelector('h1,h2')||document.body);
  if(document.documentElement.scrollWidth>innerWidth)d('scorrimento-orizzontale',document.documentElement.scrollWidth,document.body);
- let fine=0;for(const e of document.querySelectorAll('#root *')){if(!vis(e))continue;const t=e.children.length===0?e.getBoundingClientRect():null;if(t&&t.bottom<innerHeight-90)fine=Math.max(fine,t.bottom)}
+ let fine=0;for(const e of document.querySelectorAll('#root *, body > .fixed, body > .fixed *')){if(!vis(e))continue;const t=e.children.length===0?e.getBoundingClientRect():null;if(t&&t.bottom<innerHeight-90)fine=Math.max(fine,t.bottom)}
  return {M,D,E,fine:innerHeight<1000?innerHeight:Math.min(innerHeight,Math.max(500,Math.ceil(fine)+30))};
 }"""
 

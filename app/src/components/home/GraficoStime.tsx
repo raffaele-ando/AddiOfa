@@ -5,8 +5,8 @@ import { TitoloSezione } from './Stima';
 import { PIENO_FASCIA } from './comune';
 import { scalaGrafico } from './stato';
 import { formatProbabilita } from '../../lib/diagnostic';
-import { playTapSound } from '../../lib/audio';
 import { cn } from '../../lib/utils';
+import { PulsanteInfo } from '../../screens/extra/ui';
 
 // Disegno su 320 x 96: il grafico sta in una carta; la scala è ADATTIVA (da minimo-10 a massimo+10, almeno 30 punti, tra 0 e 100),
 // così due misure vicine non fanno una linea piatta né un salto finto. Le linee e i punti sono solo misure: nessuna proiezione.
@@ -26,8 +26,7 @@ export default function GraficoStime({ punti, onInfo }: { punti: PuntoStima[]; o
       <span className="inline-flex items-center gap-2">
         Andamento
         {onInfo && n > 0 && (
-          <button type="button" onClick={() => { playTapSound(); onInfo(); }} aria-label="Come calcoliamo la stima"
-            className="grid place-items-center w-11 h-11 -m-3 rounded-full text-testo-tenue hover:text-testo"><Icona nome="info" size={20} /></button>
+          <PulsanteInfo onClick={onInfo} etichetta="Come calcoliamo la stima" className="-m-3" />
         )}
       </span>
     </TitoloSezione>

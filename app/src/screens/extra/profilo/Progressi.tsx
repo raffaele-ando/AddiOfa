@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { Icona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
-import { BottoneAzione, BottoneSecondario, Vuoto } from '../servizi/componenti';
-import { Segmenti } from '../ui';
+import { Vuoto } from '../servizi/componenti';
+import { Segmenti, Pulsante } from '../ui';
 import { Pagina } from './componenti';
 import PanoramicaProgressi from './PanoramicaProgressi';
 import ProgressiArgomenti from './ProgressiArgomenti';
@@ -31,8 +30,8 @@ export default function Progressi() {
         <Vuoto className="mt-6" illustrazione="progressi-statistiche" titolo="Ancora nessun progresso"
           causa="Compaiono dopo le prime risposte o il test di livello."
           azioni={<>
-            <BottoneAzione icona={<Icona nome="diagnostico" size={20} />} onClick={avviaDiagnostico}>Fai il test di livello</BottoneAzione>
-            <BottoneSecondario icona={<Icona nome="studia" size={20} />} onClick={() => avviaEsercizi('smart')}>Inizia a studiare</BottoneSecondario>
+            <Pulsante icona="diagnostico" onClick={avviaDiagnostico}>Fai il test di livello</Pulsante>
+            <Pulsante variante="secondario" icona="studia" onClick={() => avviaEsercizi('smart')}>Inizia a studiare</Pulsante>
           </>} />
       ) : (<>
         <Segmenti<Sezione> className="mt-3" nome="Vista" voci={VOCI} valore={sezione} onScegli={setSezione} />
@@ -41,7 +40,7 @@ export default function Progressi() {
         {sezione === 'calendario' && <ProgressiCalendario />}
         {sezione === 'panoramica' && (
           <div className="mt-4">
-            <BottoneSecondario icona={<Icona nome="diagnostico" size={20} />} onClick={avviaDiagnostico}>Rifai il test di livello</BottoneSecondario>
+            <Pulsante variante="secondario" icona="diagnostico" onClick={avviaDiagnostico}>Rifai il test di livello</Pulsante>
           </div>
         )}
       </>)}

@@ -1,6 +1,7 @@
 // Messaggi brevi dentro la pagina (al posto di alert, che nell'Artifact non esiste).
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Icona, type NomeIcona } from '../brand/icone/Icona';
+import { TastoIcona } from '../screens/extra/ui';
 
 type Tipo = 'ok' | 'errore' | 'info';
 interface Messaggio { id: number; testo: string; tipo: Tipo }
@@ -53,9 +54,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <div key={m.id} className="pointer-events-auto w-full max-w-sm flex items-start gap-3 rounded-2xl bg-superficie-2 border border-linea px-4 py-3 shadow-lg dark:shadow-none">
               <Icona nome={ICONE[m.tipo]} size={20} className={`mt-0.5 shrink-0 ${COLORI[m.tipo]}`} />
               <p className="flex-1 min-w-0 text-s2 text-testo break-words">{m.testo}</p>
-              <button type="button" onClick={() => chiudi(m.id)} aria-label="Chiudi il messaggio" className="-my-3 -mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-xl text-testo-tenue hover:text-testo">
-                <Icona nome="chiudi" size={20} />
-              </button>
+              <TastoIcona icona="chiudi" etichetta="Chiudi il messaggio" onClick={() => chiudi(m.id)} className="-my-3 -mr-2" />
             </div>
           );
         })}

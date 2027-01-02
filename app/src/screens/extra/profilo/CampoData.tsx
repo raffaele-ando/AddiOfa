@@ -7,7 +7,7 @@ import { Icona } from '../../../brand/icone/Icona';
 import { playTapSound } from '../../../lib/audio';
 import { chiaveGiorno, cn } from '../../../lib/utils';
 import { INTESTAZIONE_SETTIMANA, NOMI_MESI, leggiData, meseCalendario, spostaMese } from '../../../lib/profilo/giorni';
-import { FoglioInfo } from '../ui';
+import { Foglio, TastoIcona } from '../ui';
 
 const NOMI_GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 const dataLunga = (d: Date) => `${NOMI_GIORNI[d.getDay()]} ${d.getDate()} ${NOMI_MESI[d.getMonth()]} ${d.getFullYear()}`;
@@ -64,13 +64,11 @@ export default function CampoData({ valore, onCambia, anni, className }: { valor
         <Icona nome="espandi" size={20} className="shrink-0 text-testo-tenue" />
       </button>
 
-      <FoglioInfo aperto={aperto} onChiudi={() => setAperto(false)} titolo="Data del test">
+      <Foglio aperto={aperto} onChiudi={() => setAperto(false)} titolo="Data del test">
         <div className="flex items-center justify-between gap-2">
-          <button type="button" onClick={() => vai(-1)} disabled={!puoPrec} aria-label="Mese precedente"
-            className="grid h-11 w-11 place-items-center rounded-xl text-testo disabled:opacity-30"><Icona nome="indietro" size={24} /></button>
+          <TastoIcona icona="indietro" etichetta="Mese precedente" onClick={() => vai(-1)} lato={24} disabled={!puoPrec} />
           <p aria-live="polite" className="text-s3 font-bold text-testo">{mese.etichetta}</p>
-          <button type="button" onClick={() => vai(1)} disabled={!puoSucc} aria-label="Mese successivo"
-            className="grid h-11 w-11 place-items-center rounded-xl text-testo disabled:opacity-30"><Icona nome="avanti" size={24} /></button>
+          <TastoIcona icona="avanti" etichetta="Mese successivo" onClick={() => vai(1)} lato={24} disabled={!puoSucc} />
         </div>
         <div aria-hidden="true" className="mt-2 grid grid-cols-7 text-center text-s1 font-semibold text-testo-tenue">
           {INTESTAZIONE_SETTIMANA.map((g, i) => <span key={i} className="py-1">{g}</span>)}
@@ -91,7 +89,7 @@ export default function CampoData({ valore, onCambia, anni, className }: { valor
           })}
         </div>
         <p data-testo-ok className="mt-3 text-s1 text-testo-tenue">Il giorno con il bordo è oggi.</p>
-      </FoglioInfo>
+      </Foglio>
     </>
   );
 }

@@ -12,7 +12,8 @@ import { cn } from '../../../lib/utils';
 import { RegoleFormato } from '../../../components/esito/InfoPunteggio';
 import { Carta } from '../sfide/comuni';
 import { SchedaProveSfide } from '../sfide/scheda';
-import { Bottone, IconaTono, dataBreve, minSec, type Tono } from './comune';
+import { IconaTono, dataBreve, minSec, type Tono } from './comune';
+import { Pulsante } from '../ui';
 
 function Dato({ icona, tono, children }: { icona: NomeIcona; tono: Tono; children: React.ReactNode }) {
   return (
@@ -46,7 +47,7 @@ export default function Simulazioni() {
             <Dato icona="soglia" tono="azione">Si supera con {f.passMark}</Dato>
           </ul>
         </div>
-        <Bottone className="mt-4" icona={<Icona nome="simulazioni" size={20} />} onClick={avviaSimulazione}>Inizia la simulazione</Bottone>
+        <Pulsante className="mt-4" icona="simulazioni" onClick={avviaSimulazione}>Inizia la simulazione</Pulsante>
       </Carta>
 
       <section aria-labelledby="titolo-svolte" className="mt-8 flex flex-col gap-3">

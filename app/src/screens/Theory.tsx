@@ -8,6 +8,7 @@ import { FONT } from '../brand/tokens';
 import { Icona } from '../brand/icone/Icona';
 import { ChipLivello, Arte, TesseraLezione, StatoVuoto } from './extra/studio/comune';
 import { ordinaPercorso, titoloBreve } from '../lib/studio/percorso';
+import { TastoIcona } from './extra/ui';
 
 interface TheoryProps {
   onBack(): void;
@@ -32,10 +33,7 @@ function Cornice({ titolo, titoloRef, onBack, children, intestazione, arte }: {
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
         <div className="contenuto px-4 sm:px-8 pt-[max(12px,env(safe-area-inset-top))] pb-8">
           <header className="flex items-start gap-1">
-            <button type="button" onClick={() => { playTapSound(); onBack(); }} aria-label="Indietro"
-              className="brand-premibile -ml-3 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo">
-              <Icona nome="indietro" size={24} />
-            </button>
+            <TastoIcona icona="indietro" etichetta="Indietro" onClick={onBack} lato={24} className="-ml-3" />
             <div className="min-w-0 flex-1">
               <h1 ref={titoloRef} tabIndex={-1} className="text-s4 font-extrabold tracking-[-0.02em] text-testo outline-none break-words min-h-11 flex items-center">{titolo}</h1>
               {intestazione}

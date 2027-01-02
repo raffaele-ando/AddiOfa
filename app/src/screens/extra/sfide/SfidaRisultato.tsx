@@ -9,13 +9,13 @@ import { useExtra } from '../contesto';
 import { provider } from '../../../access';
 import CorrezioniComplete from '../../../components/esito/CorrezioniComplete';
 import { SECONDI_SFIDA } from '../../../lib/sfide/seme';
-import { FoglioInfo, PulsanteInfo } from '../ui';
+import { Foglio, PulsanteInfo, Pulsante } from '../ui';
 import { codificaSfida, estraiCodice, linkSfida } from '../../../lib/sfide/codice';
 import { confronta, tempoBreve, type VoceSfida } from '../../../lib/sfide/risultati';
 import { indirizzoApp, useBancoSfide, useProfiloSfide, useStorico } from './dati';
 import { caricaCorrezioni, type Correzioni } from './correzioni';
 import FoglioCondividi from './FoglioCondividi';
-import { Bottone, Campo, Carta, Fermo, Pagina, PannelloEsito, Tempo } from './comuni';
+import { Campo, Carta, Fermo, Pagina, PannelloEsito, Tempo } from './comuni';
 import { Regole } from './scheda';
 
 function RivediRisposte({ voce, primario }: { voce: VoceSfida; primario: boolean }) {
@@ -31,13 +31,13 @@ function RivediRisposte({ voce, primario }: { voce: VoceSfida; primario: boolean
       setStato('errore');
     }
   };
-  if (stato === 'chiuso') return <Bottone variante={primario ? 'primario' : 'secondario'} icona="correzioni" onClick={() => void apri()}>Rivedi le risposte</Bottone>;
+  if (stato === 'chiuso') return <Pulsante variante={primario ? 'primario' : 'secondario'} icona="correzioni" onClick={() => void apri()}>Rivedi le risposte</Pulsante>;
   if (stato === 'carico') return <AttesaDiscreta><p role="status" aria-label="Carico" className="flex items-center justify-center py-3 text-testo-tenue"><Icona nome="stato-caricamento" size={20} className="animate-spin" /></p></AttesaDiscreta>;
   if (stato === 'errore' || !c) {
     return (
       <Carta tono="medio" className="flex flex-col gap-3">
         <p role="alert" className="flex items-center gap-2 text-s2 font-bold text-medio-testo"><Icona nome="stato-errore" size={20} className="shrink-0 text-errore-testo" />Le correzioni non si sono caricate. Riprova.</p>
-        <Bottone variante="secondario" icona="riprova" onClick={() => void apri()}>Riprova</Bottone>
+        <Pulsante variante="secondario" icona="riprova" onClick={() => void apri()}>Riprova</Pulsante>
       </Carta>
     );
   }
@@ -59,7 +59,7 @@ export default function SfidaRisultato() {
     return (
       <Pagina titolo="Sfida" onBack={indietro}>
         <Fermo illustrazione={{ nome: 'ricerca-scintille' }} titolo="Sfida non trovata" causa="Il link non è valido o la sfida non c’è più.">
-          <Bottone icona="sfide" onClick={() => vai('sfide')}>Vai alle sfide</Bottone>
+          <Pulsante icona="sfide" onClick={() => vai('sfide')}>Vai alle sfide</Pulsante>
         </Fermo>
       </Pagina>
     );
@@ -122,7 +122,7 @@ export default function SfidaRisultato() {
           <div className="mt-4 flex flex-col gap-3">
             {url ? (
               <>
-                <Bottone icona="condividi" onClick={() => setFoglio(true)}>Condividi</Bottone>
+                <Pulsante icona="condividi" onClick={() => setFoglio(true)}>Condividi</Pulsante>
                 <FoglioCondividi aperto={foglio} onChiudi={() => setFoglio(false)} testo={testo} url={url} titolo="Condividi" />
               </>
             ) : (
@@ -133,7 +133,7 @@ export default function SfidaRisultato() {
                 <h2 className="text-s3 font-bold text-testo">Hai ricevuto il risultato?</h2>
                 <Campo id="incolla-risposta" etichetta="Link con il suo risultato" valore={incolla} onCambia={v => { setIncolla(v); setErroreIncolla(null); }}
                   segnaposto="Incolla qui il link" errore={erroreIncolla} onInvio={apriRisposta} />
-                <Bottone icona="avanti" variante="secondario" disabled={!incolla.trim()} onClick={apriRisposta}>Vedi il confronto</Bottone>
+                <Pulsante icona="avanti" variante="secondario" disabled={!incolla.trim()} onClick={apriRisposta}>Vedi il confronto</Pulsante>
               </Carta>
             )}
           </div>
@@ -143,13 +143,13 @@ export default function SfidaRisultato() {
           <RivediRisposte voce={voce} primario={!condivisione} />
           {!duello && (
             <>
-              <Bottone variante="secondario" icona="duello" onClick={() => vai('sfide')}>Sfida un amico</Bottone>
-              <Bottone variante="testo" icona="indietro" onClick={() => vai('sfide')}>Torna alle sfide</Bottone>
+              <Pulsante variante="secondario" icona="duello" onClick={() => vai('sfide')}>Sfida un amico</Pulsante>
+              <Pulsante variante="testo" icona="indietro" onClick={() => vai('sfide')}>Torna alle sfide</Pulsante>
             </>
           )}
         </div>
       </Pagina>
-      <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Regole">{regole}</FoglioInfo>
+      <Foglio aperto={info} onChiudi={() => setInfo(false)} titolo="Regole">{regole}</Foglio>
     </div>
   );
 }

@@ -7,7 +7,7 @@ import { Icona } from '../brand/icone/Icona';
 import { IllustrazioneAnimata } from '../brand/IllustrazioneAnimata';
 import { Illustrazione } from '../brand/Illustrazione';
 import { Screen, TopBar } from './ui';
-import { Bottone, StatoVuoto } from '../screens/extra/studio/comune';
+import { StatoVuoto } from '../screens/extra/studio/comune';
 import ConfirmDialog from './ConfirmDialog';
 import EsitoSimulazione from './esito/EsitoSimulazione';
 import { provider } from '../access';
@@ -18,6 +18,7 @@ import { loadState } from '../lib/storage';
 import { elencoSimulazioni } from '../lib/studio/simulazioni';
 import { calcolaStima } from './home/stima';
 import type { PuntiConfronto } from './esito/ConfrontoPrecedente';
+import { Pulsante } from '../screens/extra/ui';
 
 interface ExamModeProps {
   onComplete: (
@@ -371,8 +372,8 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, onSegnala, 
             <AttesaDiscreta><div role="status" aria-label="Preparo le domande"><IllustrazioneAnimata nome="attesa-caricamento" lato={96} /></div></AttesaDiscreta>
           ) : (
             <StatoVuoto pagina illustrazione={{ nome: 'documento-errore' }} titolo="La simulazione non parte" testo="Le domande non si sono caricate. Riprova.">
-              <Bottone onClick={() => void avvia()} icona={<Icona nome="riprova" size={20} />}>Riprova</Bottone>
-              <Bottone variante="secondario" onClick={esci} icona={<Icona nome="indietro" size={20} />}>Indietro</Bottone>
+              <Pulsante onClick={() => void avvia()} icona="riprova">Riprova</Pulsante>
+              <Pulsante variante="secondario" onClick={esci} icona="indietro">Indietro</Pulsante>
             </StatoVuoto>
           )}
         </div>
@@ -399,8 +400,8 @@ export default function ExamMode({ onComplete, onExit, onOpenTheory, onSegnala, 
           </div>
         ) : (
           <StatoVuoto pagina illustrazione={{ nome: 'documento-errore' }} titolo="Consegna non riuscita" testo="Le tue risposte sono ancora qui.">
-            <Bottone onClick={() => void finish()} icona={<Icona nome="riprova" size={20} />}>Riprova a consegnare</Bottone>
-            <Bottone variante="secondario" onClick={esci} icona={<Icona nome="chiudi" size={20} />}>Esci senza salvare</Bottone>
+            <Pulsante onClick={() => void finish()} icona="riprova">Riprova a consegnare</Pulsante>
+            <Pulsante variante="secondario" onClick={esci} icona="chiudi">Esci senza salvare</Pulsante>
           </StatoVuoto>
         )}
       </Screen>

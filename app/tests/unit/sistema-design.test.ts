@@ -76,3 +76,11 @@ test('colori, tema scuro: ogni superficie stacca da quella sotto', () => {
 test('stati dei pulsanti: una regola sola in brand.css, nessun hover:bg-* nei componenti', () => {
   zero('hover', trova(/(?<![\w-])hover:bg-/, ['brand/']));
 });
+test('pezzi comuni: un solo foglio a comparsa e un solo tasto tondo con icona (screens/extra/ui.tsx)', () => {
+  const pezzi = ['screens/extra/ui.tsx', 'brand/'];
+  zero('foglio', trova(/role="(alert)?dialog"[^>]*aria-modal|aria-modal/, [...pezzi, 'components/ConfirmDialog.tsx', 'components/Onboarding.tsx']));
+  // il menu della landing ha `aria-expanded`: è un comando diverso
+  const tondo = testi.filter(t => ![...pezzi, 'screens/landing/Barra.tsx'].some(e => t.nome.includes(e)))
+    .flatMap(t => [...t.testo.matchAll(/<button\b(?:(?!<\/?button)[\s\S])*?\b(?:h-11 w-11|w-11 h-11)\b/g)].map(m => `${t.nome}:${t.testo.slice(0, m.index).split('\n').length}`));
+  zero('tasto tondo', tondo);
+});

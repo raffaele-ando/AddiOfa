@@ -2,9 +2,8 @@
 // Si apre da Profilo (tocco sulla carta del nome) e da Project ID («Modifica i dati»): prima erano due moduli diversi (nome e corso a testo libero
 // da una parte, la cascata completa dall'altra). Salvando si aggiorna l'iscrizione nel dispositivo e, se serve, si rimette in coda per ATLAS.
 import { useEffect, useRef, useState } from 'react';
-import { Icona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
-import { BottoneAzione, BottoneSecondario, Nota, Pagina, RigaDato } from '../progetto/comuni';
+import { Nota, Pagina, RigaDato } from '../progetto/comuni';
 import { CampiConsensi, CampoEmail, campiPercorso, formDa, nomeEffettivo, PassoPercorso, ScelteProvenienza, type FormRegistrazione } from '../progetto/registrazione';
 import { useAccesso } from '../progetto/hooks';
 import { atlas, type MeRisposta } from '../../../lib/atlas';
@@ -14,6 +13,7 @@ import { controllaDatiMinimi } from '../../../lib/progetto/validazione';
 import { CORSO_ALTRO_ID, esitoPercorso } from '../../../lib/progetto/percorso';
 import { fonteCorsi, riepilogoPercorso } from '../../../lib/progetto/percorsoDati';
 import { ECOSYSTEM } from '../../../config/ecosystem';
+import { Pulsante } from '../ui';
 
 const ErroreRiga = ({ testo }: { testo: string }) => <p role="alert" data-testo-ok className="rounded-xl border border-errore/30 bg-errore-tinta p-3 text-center text-s2 font-bold text-errore-testo dark:bg-superficie">{testo}</p>;
 
@@ -84,8 +84,8 @@ function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
           {cambiaPercorso ? (
             <>
             <PassoPercorso scelte={form.percorso} onChange={percorso => { setErrore(null); setCorsoToccato(true); setForm(f => ({ ...f, percorso })); }} onFine={() => undefined}
-              fine={<BottoneSecondario onClick={() => setCambiaPercorso(false)}>Fatto</BottoneSecondario>} />
-            {!nuovoCorso && corrente.length > 0 && <BottoneSecondario onClick={() => { setErrore(null); setCorsoToccato(false); setForm(f => ({ ...f, percorso: {} })); setCambiaPercorso(false); }}>Tieni quello di prima</BottoneSecondario>}
+              fine={<Pulsante variante="secondario" onClick={() => setCambiaPercorso(false)}>Fatto</Pulsante>} />
+            {!nuovoCorso && corrente.length > 0 && <Pulsante variante="secondario" onClick={() => { setErrore(null); setCorsoToccato(false); setForm(f => ({ ...f, percorso: {} })); setCambiaPercorso(false); }}>Tieni quello di prima</Pulsante>}
             </>
           ) : (
             <>
@@ -94,7 +94,7 @@ function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
                   {corrente.map(r => <RigaDato key={r.etichetta} etichetta={r.etichetta} valore={r.valore} />)}
                 </ul>
               )}
-              <BottoneSecondario onClick={() => { setForm(f => ({ ...f, percorso: {} })); setCambiaPercorso(true); }} icona={<Icona nome="modifica" size={20} />}>{corrente.length ? 'Cambia' : 'Scegli'}</BottoneSecondario>
+              <Pulsante variante="secondario" onClick={() => { setForm(f => ({ ...f, percorso: {} })); setCambiaPercorso(true); }} icona="modifica">{corrente.length ? 'Cambia' : 'Scegli'}</Pulsante>
             </>
           )}
         </section>
@@ -107,8 +107,8 @@ function ModuloDati({ profilo, remota, acc, onAnnulla, onSalva, apriLegale }: {
         {!bloccata && <CampiConsensi consensi={form.consensi} errata={errore === SENZA_CONSENSO} onChange={c => { setErrore(null); setForm({ ...form, consensi: c }); }} onOpenLegal={() => apriLegale('privacy')} />}
         {(errore || acc.errore) && <ErroreRiga testo={errore ?? acc.errore ?? ''} />}
         <div className="flex flex-col gap-3">
-          <BottoneAzione onClick={salva} disabled={acc.occupato}>Salva</BottoneAzione>
-          <BottoneSecondario onClick={onAnnulla}>Annulla</BottoneSecondario>
+          <Pulsante onClick={salva} disabled={acc.occupato}>Salva</Pulsante>
+          <Pulsante variante="secondario" onClick={onAnnulla}>Annulla</Pulsante>
         </div>
       </div>
     </Pagina>

@@ -11,9 +11,10 @@ import { Screen } from './ui';
 import ConfirmDialog from './ConfirmDialog';
 import { IllustrazioneAnimata } from '../brand/IllustrazioneAnimata';
 import { Illustrazione } from '../brand/Illustrazione';
-import { Bottone, OpzioneRisposta, StatoVuoto, TestoDomanda, tipografiche, type StatoOpzione } from '../screens/extra/studio/comune';
+import { OpzioneRisposta, StatoVuoto, TestoDomanda, tipografiche, type StatoOpzione } from '../screens/extra/studio/comune';
 import { indiceDiRipresa } from '../lib/studio/ripresa';
 import { nomeArgomento } from '../lib/studio/nomiArgomenti';
+import { Pulsante, TastoIcona } from '../screens/extra/ui';
 
 interface LearnModeProps {
   appState: AppState;
@@ -246,8 +247,8 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
     return (
       <Screen className="items-center justify-center text-center">
         <StatoVuoto pagina illustrazione={{ nome: 'documento-completato' }} titolo="Niente da ripassare" testo="Non hai domande sbagliate da rivedere.">
-          <Bottone onClick={() => { setMode('smart'); setLoadKey(k => k + 1); }} icona={<Icona nome="studia" size={20} />}>Allenamento consigliato</Bottone>
-          <Bottone variante="secondario" onClick={onExit} icona={<Icona nome="indietro" size={20} />}>Indietro</Bottone>
+          <Pulsante onClick={() => { setMode('smart'); setLoadKey(k => k + 1); }} icona="studia">Allenamento consigliato</Pulsante>
+          <Pulsante variante="secondario" onClick={onExit} icona="indietro">Indietro</Pulsante>
         </StatoVuoto>
       </Screen>
     );
@@ -263,8 +264,8 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
     return (
       <Screen className="items-center justify-center text-center">
         <StatoVuoto pagina illustrazione={{ nome: 'documento-errore' }} titolo="Domande non caricate" testo="Controlla la connessione e riprova.">
-          <Bottone onClick={() => setLoadKey(k => k + 1)} icona={<Icona nome="riprova" size={20} />}>Riprova</Bottone>
-          <Bottone variante="secondario" onClick={onExit} icona={<Icona nome="indietro" size={20} />}>Indietro</Bottone>
+          <Pulsante onClick={() => setLoadKey(k => k + 1)} icona="riprova">Riprova</Pulsante>
+          <Pulsante variante="secondario" onClick={onExit} icona="indietro">Indietro</Pulsante>
         </StatoVuoto>
       </Screen>
     );
@@ -454,9 +455,7 @@ export default function LearnMode({ appState, mode: modoIniziale, category, onUp
       {/* Testata: esci, avanzamento, serie, tempo (con unità) e, sotto, il consumo del tempo */}
       <header className="relative shrink-0 border-b border-linea">
         <div className="contenuto-stretto flex h-14 items-center gap-2 px-4">
-          <button onClick={() => { playTapSound(); esci(); }} aria-label="Esci" className="-ml-3 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo transition-colors duration-100">
-            <Icona nome="chiudi" size={24} />
-          </button>
+          <TastoIcona icona="chiudi" etichetta="Esci" onClick={esci} lato={24} className="-ml-3" />
           <div className="flex-1 bg-tacca h-2 rounded-full overflow-hidden" role="progressbar" aria-label="Avanzamento" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={currentIndex}>
             <div className="bg-azione h-full rounded-full" style={{ width: `${progress}%` }} />
           </div>
@@ -787,14 +786,8 @@ function FineSessione({ corrette, totale, secondi, prima, dopo, gruppo, daRipren
 
       <div className="shrink-0 border-t border-linea bg-fondo py-3 pb-[max(12px,env(safe-area-inset-bottom))]">
         <div className="contenuto-stretto flex flex-col gap-2 px-4">
-          <button type="button" onClick={() => { playTapSound(); onContinua(); }}
-            className="w-full inline-flex h-12 items-center justify-center gap-3 bg-azione text-azione-su rounded-xl px-4 font-bold text-s2 transition-colors duration-100">
-            <Icona nome="studia" size={20} />Altre {QUANTE} domande
-          </button>
-          <button type="button" onClick={() => { playTapSound(); onExit(); }}
-            className="w-full inline-flex h-12 items-center justify-center gap-2 bg-superficie border border-tacca text-testo font-bold text-s2 rounded-xl transition-colors duration-100">
-            <Icona nome="home" size={20} />Torna alla Home
-          </button>
+          <Pulsante onClick={onContinua} className="sm:max-w-none" icona="studia">Altre {QUANTE} domande</Pulsante>
+          <Pulsante onClick={onExit} variante="secondario" className="sm:max-w-none" icona="home">Torna alla Home</Pulsante>
         </div>
       </div>
     </div>

@@ -7,7 +7,7 @@ import { cn } from '../../../lib/utils';
 import { type Tono } from '../ui';
 
 import { Etichetta as EtichettaBase } from '../servizi/componenti';
-export { Pagina, Sezione, Nota, BottoneAzione, BottoneSecondario, copiaTesto } from '../servizi/componenti';
+export { Pagina, Sezione, Nota, copiaTesto } from '../servizi/componenti';
 
 /** Tono di uno stato: i toni delle fasce più `errore` (rosso: solo per ciò che è andato storto, mai per la fascia «bassa»). */
 export type TonoStato = Tono | 'neutro' | 'errore';
@@ -24,17 +24,6 @@ export function Testata({ nome, lato = 96, className }: { nome: string; lato?: n
     <div className={cn('mt-2 flex justify-center', className)}>
       <Illustrazione nome={nome} lato={lato} />
     </div>
-  );
-}
-
-/** Interruttore con i token del tema (spento di partenza). */
-export function Interruttore({ acceso, onChange, etichetta, disabled }: { acceso: boolean; onChange: (v: boolean) => void; etichetta: string; disabled?: boolean }) {
-  return (
-    <button type="button" role="switch" aria-checked={acceso} aria-label={etichetta} disabled={disabled}
-      onClick={() => { playTapSound(); onChange(!acceso); }}
-      className={cn('relative h-7 w-12 shrink-0 rounded-full border-2 transition-colors duration-100 disabled:opacity-50', acceso ? 'border-azione bg-azione' : 'border-bordo-campo bg-superficie-2')}>
-      <span className={cn('absolute left-0.5 top-0.5 h-5 w-5 rounded-full shadow', acceso ? 'translate-x-5 bg-azione-su' : 'bg-bordo-campo')} />
-    </button>
   );
 }
 

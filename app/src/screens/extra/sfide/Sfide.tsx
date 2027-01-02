@@ -10,8 +10,8 @@ import { nuovoSeme, semeDelGiorno, DOMANDE_SFIDA, SECONDI_SFIDA } from '../../..
 import { estraiCodice, pulisciNome, NOME_MAX } from '../../../lib/sfide/codice';
 import { confronta, idVoce, tempoBreve, type VoceSfida } from '../../../lib/sfide/risultati';
 import { useProfiloSfide, useStorico } from './dati';
-import { FoglioInfo, GruppoRighe, Riga, Sezione } from '../ui';
-import { Bottone, Campo, Carta, DatiSfida, PillolaEsito, dataBreve } from './comuni';
+import { Foglio, GruppoRighe, Riga, Sezione, Pulsante } from '../ui';
+import { Campo, Carta, DatiSfida, PillolaEsito, dataBreve } from './comuni';
 import { Regole, SchedaProveSfide } from './scheda';
 
 /** Una riga dello storico: la tessera dice il tipo (verde il giorno, corallo il duello), a destra la parola dell'esito. */
@@ -90,7 +90,7 @@ export default function Sfide() {
             <Icona nome="avanti" size={20} className="text-testo-tenue" />
           </button>
         ) : (
-          <Bottone className="mt-4" icona="sfida-giorno" onClick={() => vai('sfida-gioco', { tipo: 'giorno', seme: semeDelGiorno() })}>Gioca la sfida</Bottone>
+          <Pulsante className="mt-4" icona="sfida-giorno" onClick={() => vai('sfida-gioco', { tipo: 'giorno', seme: semeDelGiorno() })}>Gioca la sfida</Pulsante>
         )}
       </Carta>
 
@@ -112,18 +112,18 @@ export default function Sfide() {
         )}
       </Sezione>
 
-      <FoglioInfo aperto={foglio === 'amico'} onChiudi={() => setFoglio(null)} titolo="Sfida un amico">
+      <Foglio aperto={foglio === 'amico'} onChiudi={() => setFoglio(null)} titolo="Sfida un amico">
         <p data-testo-ok className="text-testo-tenue">Giochi le {DOMANDE_SFIDA} domande, poi mandi il link a chi vuoi sfidare.</p>
         <Campo className="mt-4" id="nome-sfida" etichetta="Il nome che vede chi sfidi" valore={nome} onCambia={v => { setNome(v); setErroreNome(null); }}
           segnaposto="Anche un soprannome" maxLength={NOME_MAX} errore={erroreNome} onInvio={iniziaDuello} />
-        <Bottone className="mt-4 sm:max-w-none" icona="crea-link" onClick={iniziaDuello}>Gioca e crea il link</Bottone>
-      </FoglioInfo>
-      <FoglioInfo aperto={foglio === 'link'} onChiudi={() => setFoglio(null)} titolo="Ho ricevuto una sfida">
+        <Pulsante className="mt-4 sm:max-w-none" icona="crea-link" onClick={iniziaDuello}>Gioca e crea il link</Pulsante>
+      </Foglio>
+      <Foglio aperto={foglio === 'link'} onChiudi={() => setFoglio(null)} titolo="Ho ricevuto una sfida">
         <Campo id="link-sfida" etichetta="Il link della sfida" valore={link} onCambia={v => { setLink(v); setErroreLink(null); }}
           segnaposto="Incolla qui il link" errore={erroreLink} onInvio={apriLink} />
-        <Bottone className="mt-4 sm:max-w-none" icona="avanti" disabled={!link.trim()} onClick={apriLink}>Apri la sfida</Bottone>
+        <Pulsante className="mt-4 sm:max-w-none" icona="avanti" disabled={!link.trim()} onClick={apriLink}>Apri la sfida</Pulsante>
         {!link.trim() && <p data-testo-ok className="mt-2 text-center text-s1 text-testo-tenue">Incolla il link che ti hanno mandato.</p>}
-      </FoglioInfo>
+      </Foglio>
     </SchedaProveSfide>
   );
 }

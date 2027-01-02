@@ -11,8 +11,8 @@ import { decodificaSfida, pulisciNome, NOME_MAX } from '../../../lib/sfide/codic
 import { DOMANDE_SFIDA, SECONDI_SFIDA } from '../../../lib/sfide/seme';
 import { agganciaRisposta, confronta, idVoce, tempoBreve } from '../../../lib/sfide/risultati';
 import { useBancoSfide, useProfiloSfide, useStorico } from './dati';
-import { FoglioInfo, PulsanteInfo, type Tono } from '../ui';
-import { Bottone, Campo, Carta, DatiSfida, Fermo, PannelloEsito, Pagina, Tempo } from './comuni';
+import { Foglio, PulsanteInfo, type Tono, Pulsante } from '../ui';
+import { Campo, Carta, DatiSfida, Fermo, PannelloEsito, Pagina, Tempo } from './comuni';
 import { Regole } from './scheda';
 
 /** Uno stato che ferma la strada: l'illustrazione dello stato (documento con la croce per link rotto e versioni diverse, clessidra per «tua sfida»),
@@ -23,7 +23,7 @@ function Messaggio({ titolo, testo, illustrazione, azione }: { titolo: string; t
     <Pagina titolo="Sfida" onBack={vaiHome}>
       <Fermo illustrazione={{ nome: illustrazione }} titolo={titolo} causa={testo}>
         {azione}
-        <Bottone variante={azione ? 'secondario' : 'primario'} icona="sfide" onClick={() => vai('sfide')}>Vai alle sfide</Bottone>
+        <Pulsante variante={azione ? 'secondario' : 'primario'} icona="sfide" onClick={() => vai('sfide')}>Vai alle sfide</Pulsante>
       </Fermo>
     </Pagina>
   );
@@ -66,8 +66,8 @@ export default function SfidaAccetta() {
       <Pagina titolo={`${dati.nome} ha giocato`} onBack={() => vai('sfide')}>
         <PannelloEsito className="mt-6" esito={esito} nomeMio={io.nome ?? 'Tu'} io={io} nomeAltro={dati.nome} altro={altro} />
         <div className="mt-4 flex gap-2">
-          <Bottone icona="correzioni" onClick={() => vai('sfida-risultato', { voce: mioDuello.id })}>Rivedi le risposte</Bottone>
-          <Bottone variante="secondario" icona="amici" className="w-auto shrink-0 px-4" onClick={() => vai('amici')}>Amici</Bottone>
+          <Pulsante icona="correzioni" onClick={() => vai('sfida-risultato', { voce: mioDuello.id })}>Rivedi le risposte</Pulsante>
+          <Pulsante variante="secondario" icona="amici" className="w-auto shrink-0 px-4" onClick={() => vai('amici')}>Amici</Pulsante>
         </div>
       </Pagina>
     );
@@ -80,7 +80,7 @@ export default function SfidaAccetta() {
 
   if (mioSuo || (proprio && dati.tipo === 'd')) {
     return <Messaggio tono="azione" illustrazione="attesa-caricamento" titolo="Questa è una tua sfida" testo="L’hai creata tu. La gioca chi riceve il link."
-      azione={proprio && <Bottone icona="correzioni" onClick={() => vai('sfida-risultato', { voce: proprio.id })}>Vedi il tuo risultato</Bottone>} />;
+      azione={proprio && <Pulsante icona="correzioni" onClick={() => vai('sfida-risultato', { voce: proprio.id })}>Vedi il tuo risultato</Pulsante>} />;
   }
   if (giaGiocata) {
     return (
@@ -93,7 +93,7 @@ export default function SfidaAccetta() {
           <Illustrazione nome={giaGiocata.totale > 0 && giaGiocata.corrette / giaGiocata.totale >= 25 / 30 ? 'celebrazione-fiocco' : 'quiz-test-lista'} lato={96} />
         </Carta>
         <div className="mt-4">
-          <Bottone icona="correzioni" onClick={() => vai('sfida-risultato', { voce: giaGiocata.id })}>Vedi il risultato</Bottone>
+          <Pulsante icona="correzioni" onClick={() => vai('sfida-risultato', { voce: giaGiocata.id })}>Vedi il risultato</Pulsante>
         </div>
       </Pagina>
     );
@@ -122,10 +122,10 @@ export default function SfidaAccetta() {
         <Carta className="mt-4 flex flex-col gap-3">
           <Campo id="nome-accetta" etichetta="Il nome che vede chi ti sfida" valore={nome} onCambia={v => { setNome(v); setErroreNome(null); }}
             segnaposto="Anche un soprannome" maxLength={NOME_MAX} errore={erroreNome} onInvio={gioca} />
-          <Bottone icona="sfide" onClick={gioca}>Accetta la sfida</Bottone>
+          <Pulsante icona="sfide" onClick={gioca}>Accetta la sfida</Pulsante>
         </Carta>
       </Pagina>
-      <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Regole">{regole}</FoglioInfo>
+      <Foglio aperto={info} onChiudi={() => setInfo(false)} titolo="Regole">{regole}</Foglio>
     </div>
   );
 }

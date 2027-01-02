@@ -4,7 +4,7 @@ import { AppState, OnboardingResult, Question } from '../types';
 import { DISCLAIMER, OFA_CONSEQUENCES, OFA_RULES_NOTE, EXAM, REAL_TEST_PASS_MARK, REAL_TEST_QUESTIONS, RETAKE_COST_EUR } from '../config/offer';
 import { pickDiagnosticQuestions, estimatePassProbability, intervalloStima, DIAGNOSTIC_LENGTH } from '../lib/diagnostic';
 import { updateStats } from '../lib/spacedRepetition';
-import { Screen, TopBar, PrimaryButton, SecondaryButton, Segmenti, TastoTesto, Titolo, Eroe, RigaStoria } from './ui';
+import { Screen, TopBar, PrimaryButton, SecondaryButton, SceltaRapida, TastoTesto, Titolo, Eroe, RigaStoria } from './ui';
 import Misuratore from './home/Misuratore';
 import { Icona, type NomeIcona } from '../brand/icone/Icona';
 import Marchio from '../brand/Marchio';
@@ -28,6 +28,7 @@ import { CONSENSI_VUOTI } from '../lib/progetto/profilo';
 import { nomeArgomento } from '../lib/studio/nomiArgomenti';
 import { EVENTO_INDIETRO } from '../lib/utils';
 import { OpzioneRisposta, TestoDomanda } from '../screens/extra/studio/comune';
+import { TastoIcona } from '../screens/extra/ui';
 
 interface OnboardingProps {
   appState: AppState;
@@ -395,10 +396,7 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
         <Screen
           testata={<div className="flex h-14 shrink-0 items-center gap-1">
             {onEsci && (
-              <button type="button" onClick={onEsci} aria-label="Indietro"
-                className="grid h-11 w-11 -ml-3 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo transition-colors duration-100">
-                <Icona nome="indietro" size={24} />
-              </button>
+              <TastoIcona icona="indietro" etichetta="Indietro" onClick={onEsci} lato={24} className="-ml-3" />
             )}
             <Marchio disposizione="orizzontale" altezza={34} />
           </div>}
@@ -482,12 +480,12 @@ export default function Onboarding({ appState, onUpdateAppState, onFinish, soloR
           <Titolo titolo="Da dove parti" />
           <div role="group" aria-labelledby="dom-ofa" className="flex flex-col gap-2">
             <p id="dom-ofa" data-testo-ok className="text-s3 font-semibold text-testo">Hai l’OFA di inglese?</p>
-            <Segmenti<'yes' | 'no' | 'unknown'> etichetta="OFA di inglese" voci={[{ id: 'yes', nome: 'Sì' }, { id: 'no', nome: 'No' }, { id: 'unknown', nome: 'Non so' }]} valore={hasOfa} onChange={setHasOfa} />
+            <SceltaRapida<'yes' | 'no' | 'unknown'> etichetta="OFA di inglese" voci={[{ id: 'yes', nome: 'Sì' }, { id: 'no', nome: 'No' }, { id: 'unknown', nome: 'Non so' }]} valore={hasOfa} onChange={setHasOfa} />
             <p data-testo-ok className="text-s2 text-testo-tenue">In dubbio, scegli «Non so». Puoi prepararti lo stesso.</p>
           </div>
           <div role="group" aria-labelledby="dom-cert" className="flex flex-col gap-2">
             <p id="dom-cert" data-testo-ok className="text-s3 font-semibold text-testo">Hai una certificazione d’inglese?</p>
-            <Segmenti etichetta="Certificazione d’inglese" voci={[{ id: 'si', nome: 'Sì' }, { id: 'no', nome: 'No' }]} valore={hasCertification === null ? null : hasCertification ? 'si' : 'no'} onChange={id => setHasCertification(id === 'si')} />
+            <SceltaRapida etichetta="Certificazione d’inglese" voci={[{ id: 'si', nome: 'Sì' }, { id: 'no', nome: 'No' }]} valore={hasCertification === null ? null : hasCertification ? 'si' : 'no'} onChange={id => setHasCertification(id === 'si')} />
             <p data-testo-ok className="text-s2 text-testo-tenue">Per esempio Cambridge, IELTS o TOEFL.</p>
           </div>
           {esenteForse && (

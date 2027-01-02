@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { BADGE } from '../../src/lib/profilo/badge';
 import { ICONE } from '../../src/brand/icone/nomi.generato';
-import { FAMIGLIE } from '../../src/lib/studio/famiglie';
 import { normalizzaProfilo } from '../../src/lib/profilo/dati';
 
 test('ogni badge ha la sua icona: esiste nel registro, non è di un altro badge e nessun altro nome la riusa', () => {
@@ -20,10 +19,6 @@ test('ogni badge ha la sua icona: esiste nel registro, non è di un altro badge 
 test('i nomi del registro non puntano mai alla stessa icona lucide', () => {
   const valori = Object.values(ICONE);
   assert.equal(new Set(valori).size, valori.length);
-});
-
-test('le famiglie di lezioni sono solo raggruppamenti: nessuna immagine', () => {
-  for (const f of FAMIGLIE) assert.equal('illustrazione' in f, false);
 });
 
 test('un profilo salvato con un avatar illustrato si legge senza errori e torna alla lettera', () => {

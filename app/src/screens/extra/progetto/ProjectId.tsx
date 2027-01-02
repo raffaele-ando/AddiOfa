@@ -3,10 +3,10 @@
 // tutti spenti di partenza) e «I tuoi dati» (esporta, scollega, cancella dal dispositivo, elimina l'account). Se ATLAS o Google non sono configurati, lo dice con una riga vera.
 import { useState } from 'react';
 import { AttesaDiscreta } from '../../../components/AttesaDiscreta';
-import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
+import { type NomeIcona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
-import { GruppoRighe, Riga } from '../ui';
-import { BottoneAzione, BottoneRiga, BottoneSecondario, Etichetta, Nota, Pagina, RigaDato, Sezione, copiaTesto, type TonoStato } from './comuni';
+import { GruppoRighe, Riga, Pulsante } from '../ui';
+import { BottoneRiga, Etichetta, Nota, Pagina, RigaDato, Sezione, copiaTesto, type TonoStato } from './comuni';
 import { useAccesso, useInvio, useRitornoVerifica, useSincronizzaCollegamento } from './hooks';
 import { atlas, type MeRisposta } from '../../../lib/atlas';
 import { coda, descriviInvio, type ChiaveStato } from '../../../lib/progetto/coda';
@@ -15,8 +15,6 @@ import { nomeProvenienza } from '../../../lib/progetto/corsi';
 import { riepilogoPercorso } from '../../../lib/progetto/percorsoDati';
 import { inviaLinkVerifica, verificaDisponibile } from '../../../lib/firebase';
 import { CONSENT_VERSION, ECOSYSTEM, REQUIRED_SCOPES, SCOPES, type ScopeId } from '../../../config/ecosystem';
-import { playTapSound } from '../../../lib/audio';
-import { cn } from '../../../lib/utils';
 
 type Vista = 'principale' | 'consenso' | 'elimina-account';
 
@@ -93,7 +91,7 @@ export default function ProjectId() {
         {!profilo ? (
           <>
             <Nota><p data-testo-ok>Non hai ancora scritto la tua email: manca l’iscrizione.</p></Nota>
-            <BottoneAzione onClick={() => vai('completa-profilo')}>Completa il profilo</BottoneAzione>
+            <Pulsante onClick={() => vai('completa-profilo')}>Completa il profilo</Pulsante>
           </>
         ) : (
           <>
@@ -111,17 +109,17 @@ export default function ProjectId() {
             <div className="flex flex-col gap-2">
               {!profilo.emailVerificata && (verificaDisponibile() || link.fase === 'errore') && (
                 <>
-                  {verificaDisponibile() && <BottoneSecondario onClick={() => { void chiediLink(); }} disabled={link.fase === 'invio'} icona={<Icona nome="email" size={20} />}>{link.fase === 'invio' ? 'Invio…' : 'Verifica con un link'}</BottoneSecondario>}
+                  {verificaDisponibile() && <Pulsante variante="secondario" onClick={() => { void chiediLink(); }} disabled={link.fase === 'invio'} icona="email">{link.fase === 'invio' ? 'Invio…' : 'Verifica con un link'}</Pulsante>}
                   {link.fase === 'inviato' && <p role="status" data-testo-ok className="text-s1 font-semibold text-alto-testo">Link inviato. Aprilo dalla posta per verificare l’email.</p>}
                   {link.fase === 'errore' && <ErroreRiga testo={link.messaggio ?? ''} />}
                 </>
               )}
-              {puoRiprovare && <BottoneSecondario onClick={() => { void coda.riprova(); }} icona={<Icona nome="riprova" size={20} />}>Riprova ora</BottoneSecondario>}
+              {puoRiprovare && <Pulsante variante="secondario" onClick={() => { void coda.riprova(); }} icona="riprova">Riprova ora</Pulsante>}
               {statoInvio.chiave === 'solo-locale' && acc.atlasOnline && !iscrizioneRemota && (
-                <BottoneSecondario onClick={() => { void coda.accoda(corpoIscrizione(profilo), { forza: true }); }} icona={<Icona nome="invia-dati" size={20} />}>{`Invia ad ${ECOSYSTEM.engineName}`}</BottoneSecondario>
+                <Pulsante variante="secondario" onClick={() => { void coda.accoda(corpoIscrizione(profilo), { forza: true }); }} icona="invia-dati">{`Invia ad ${ECOSYSTEM.engineName}`}</Pulsante>
               )}
               {/* un solo modulo per i dati personali: lo stesso di Profilo → Modifica */}
-              <BottoneSecondario onClick={() => vai('profilo-modifica')} icona={<Icona nome="modifica" size={20} />}>Modifica i dati</BottoneSecondario>
+              <Pulsante variante="secondario" onClick={() => vai('profilo-modifica')} icona="modifica">Modifica i dati</Pulsante>
             </div>
           </>
         )}
@@ -171,7 +169,7 @@ function AccountBlocco({ acc, collegamento, profilo, onCollega, onScollega, onEl
     return (
       <>
         {collegamento && <Nota tono="neutro"><p data-testo-ok>Il collegamento c’è, ma devi accedere di nuovo.</p></Nota>}
-        <BottoneAzione onClick={() => { void acc.accedi().then(ok => { if (ok && !collegamento) onCollega(); }); }} icona={<Icona nome="projectid" size={20} />} disabled={acc.occupato}>Accedi con Google</BottoneAzione>
+        <Pulsante onClick={() => { void acc.accedi().then(ok => { if (ok && !collegamento) onCollega(); }); }} icona="projectid" disabled={acc.occupato}>Accedi con Google</Pulsante>
         {acc.errore && <ErroreRiga testo={acc.errore} />}
       </>
     );
@@ -192,7 +190,7 @@ function AccountBlocco({ acc, collegamento, profilo, onCollega, onScollega, onEl
       </div>
       {acc.errore && <ErroreRiga testo={acc.errore} />}
       {!collegamento ? (
-        <BottoneAzione onClick={onCollega}>Collega AddiOFA</BottoneAzione>
+        <Pulsante onClick={onCollega}>Collega AddiOFA</Pulsante>
       ) : (
         <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-superficie" aria-label="Permessi">
           {SCOPES.map(s => (
@@ -254,8 +252,8 @@ function Consenso({ profilo, acc, onAnnulla, onFatto }: {
       <p data-testo-ok className="mt-3 text-s1 text-testo-tenue">Versione del consenso {CONSENT_VERSION}. Per ritirarlo elimina l’account da questa pagina.</p>
       {acc.errore && <div className="mt-3"><ErroreRiga testo={acc.errore} /></div>}
       <div className="mt-6 flex flex-col gap-3">
-        <BottoneAzione onClick={conferma} disabled={acc.occupato}>{acc.occupato ? 'Collego…' : 'Accetto e collego'}</BottoneAzione>
-        <BottoneSecondario onClick={onAnnulla} disabled={acc.occupato}>Annulla</BottoneSecondario>
+        <Pulsante onClick={conferma} disabled={acc.occupato}>{acc.occupato ? 'Collego…' : 'Accetto e collego'}</Pulsante>
+        <Pulsante variante="secondario" onClick={onAnnulla} disabled={acc.occupato}>Annulla</Pulsante>
       </div>
     </Pagina>
   );
@@ -269,9 +267,8 @@ function Conferma({ titolo, children, etichetta, onConferma, onAnnulla, occupato
       <div role="alertdialog" aria-label={titolo} className="mt-6 rounded-xl border border-errore/30 bg-errore-tinta p-4 text-s2 text-testo dark:bg-superficie">{children}</div>
       {errore && <div className="mt-3"><ErroreRiga testo={errore} /></div>}
       <div className="mt-6 flex flex-col gap-3">
-        <button type="button" disabled={occupato} onClick={() => { playTapSound(); onConferma(); }}
-          className={cn('brand-premibile w-full min-h-12 rounded-xl bg-errore px-4 py-3 text-s2 font-bold text-errore-su disabled:opacity-50')}>{occupato ? 'Attendi…' : etichetta}</button>
-        <BottoneSecondario onClick={onAnnulla} disabled={occupato}>Annulla</BottoneSecondario>
+        <Pulsante variante="pericolo" disabled={occupato} onClick={onConferma} className="sm:max-w-none">{occupato ? 'Attendi…' : etichetta}</Pulsante>
+        <Pulsante variante="secondario" onClick={onAnnulla} disabled={occupato}>Annulla</Pulsante>
       </div>
     </Pagina>
   );

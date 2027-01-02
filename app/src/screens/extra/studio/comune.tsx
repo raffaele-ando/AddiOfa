@@ -7,7 +7,7 @@ import type { KitId } from '../../../brand/risorse';
 export { TitoloSezione } from '../../../components/home/Stima';
 export { Carta, Barra, COLORE_DATO } from '../../../components/home/comune';
 
-import { Pagina as PaginaBase, Pulsante, Vuoto, TONI, IconaTono, BarraTono, type Tono } from '../ui';
+import { Pagina as PaginaBase, Vuoto, TONI, IconaTono, BarraTono, type Tono } from '../ui';
 export { TONI, IconaTono, BarraTono };
 export type { Tono };
 /** Pagina di studio: la pagina comune, con i nomi delle prop usati da queste schermate. */
@@ -15,13 +15,6 @@ export function Pagina({ titolo, sotto, onIndietro, destra, children }: {
   titolo: string; sotto?: ReactNode; onIndietro?: () => void; destra?: ReactNode; children: ReactNode; larghezza?: number;
 }) {
   return <PaginaBase titolo={titolo} sottotitolo={sotto} onBack={onIndietro} destra={destra}>{children}</PaginaBase>;
-}
-
-/** Il pulsante dell'app (ui.tsx), con i nomi usati qui. */
-export function Bottone({ variante = 'primario', ...resto }: {
-  children: ReactNode; onClick: () => void; variante?: 'primario' | 'secondario'; disabled?: boolean; className?: string; icona?: ReactNode;
-}) {
-  return <Pulsante {...resto} variante={variante} />;
 }
 
 /** Un'illustrazione del Brand Kit scelta per nome (kit blu piatto di default; `luminoso` per le testate da 160 px in su). */

@@ -28,6 +28,7 @@ import Legal from './screens/Legal';
 import { ExtraProvider, type ExtraCtx } from './screens/extra/contesto';
 import { SCHERMATE } from './screens/extra/registro';
 import { schermataPronta, teoriaPronta } from './screens/extra/pronte';
+import { Pulsante } from './screens/extra/ui';
 const TheoryPigra = lazy(() => import('./screens/Theory'));
 // la teoria già pronta all'avvio (screens/extra/pronte.ts): niente caricamento quando si apre
 function Theory(p: { initialTopicId?: string; onBack: () => void }) {
@@ -461,7 +462,7 @@ function AppInner({ appState, setAppState }: { appState: AppState; setAppState: 
       {view === 'extra' && !SCHERMATE[extra.id] && conBarra('home', (
         <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
           <p className="text-s2 font-bold text-testo">Questa pagina non esiste.</p>
-          <button type="button" onClick={() => setView('menu')} className="min-h-11 rounded-xl bg-azione px-5 py-3 text-s2 font-bold text-azione-su">Vai alla Home</button>
+          <Pulsante onClick={() => setView('menu')}>Vai alla Home</Pulsante>
         </div>
       ))}
       {view === 'extra' && SCHERMATE[extra.id] && (() => {

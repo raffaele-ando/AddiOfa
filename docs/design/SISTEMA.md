@@ -46,6 +46,15 @@ Una regola sola, in `app/src/brand/brand.css`: nessun `hover:bg-*` scritto nei c
 - **Fuoco da tastiera**: anello blu di 2 px staccato di 2 px; dentro una card che ritaglia sta all'interno, così si vede intero [WCAG 2.4.7].
 - **Calendari**: il giorno scelto ha l'anello blu, oggi quello grigio.
 
+## Componenti
+Si crea un componente se l'elemento si ripete almeno 3 volte o ha un comportamento suo (apertura, fuoco, stato). Un paragrafo, un titolo o un blocco usato una volta si scrivono direttamente: un componente in più allungherebbe solo il codice.
+I pezzi comuni stanno in `app/src/screens/extra/ui.tsx`; prima di scriverne uno nuovo si guarda lì.
+- **`Pulsante`**: primario, secondario, tinta, testo, pericolo. L'icona si passa per nome (`icona="copia"`).
+- **`TastoIcona`**: tondo con la sola icona (Indietro, Chiudi, Cancella). `PulsanteInfo` è la «i», `TastoProfilo` il profilo.
+- **`Foglio`**: ogni finestra a comparsa; gestisce fuoco, Tab, Esc e chiusura. Per chiedere una conferma c'è `ConfirmDialog`.
+- **`Segmenti`** cambia vista; **`SceltaRapida`** (`components/ui.tsx`) è la risposta a una domanda del percorso iniziale.
+La prova `sistema-design.test.ts` blocca fogli e tasti tondi scritti a mano.
+
 ## Illustrazioni
 - Un solo kit (`kit-blu`). Spiegano o segnano un momento: onboarding, stato vuoto, errore, fine sessione, risultato, traguardo, azione principale di una pagina. Mai per riempire, mai nelle righe, nelle impostazioni o durante una domanda.
 - Tre misure: 72 (card), 96 (stato vuoto), 160 e oltre (onboarding, esito).

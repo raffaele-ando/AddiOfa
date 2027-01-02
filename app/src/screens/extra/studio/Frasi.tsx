@@ -8,7 +8,8 @@ import { estraiFrasi, filtraFrasi, contaFrasi, statoFrase, type Frase, type Filt
 import { useSintesi } from '../../../lib/studio/sintesi';
 import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
-import { Pagina, StatoVuoto, Bottone, tipografiche } from './comune';
+import { Pagina, StatoVuoto, tipografiche } from './comune';
+import { TastoIcona, Pulsante } from '../ui';
 
 // Si calcolano una volta sola: il banco non cambia mentre l'app è aperta.
 let cache: Frase[] | null = null;
@@ -62,10 +63,7 @@ export default function Frasi() {
           aria-label="Cerca una frase" placeholder="Cerca una frase" autoComplete="off" spellCheck={false}
           className="w-full h-12 rounded-xl border border-bordo-campo bg-superficie pl-10 pr-10 text-s2 text-testo placeholder:text-testo-tenue [&::-webkit-search-cancel-button]:hidden" />
         {testo && (
-          <button type="button" onClick={() => { setTesto(''); setQuante(PAGINA); }} aria-label="Cancella"
-            className="absolute right-0.5 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full text-testo-tenue hover:text-testo">
-            <Icona nome="chiudi" size={16} />
-          </button>
+          <TastoIcona icona="chiudi" etichetta="Cancella" onClick={() => { setTesto(''); setQuante(PAGINA); }} lato={16} className="absolute right-0.5 top-1/2 -translate-y-1/2" />
         )}
       </div>
 
@@ -89,12 +87,12 @@ export default function Frasi() {
           testo.trim() || filtro === 'tutte'
             ? (
               <StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Nessuna frase trovata" testo="Prova con un’altra parola.">
-                {testo && <Bottone variante="secondario" onClick={() => { setTesto(''); setQuante(PAGINA); }} icona={<Icona nome="chiudi" size={20} />}>Cancella la ricerca</Bottone>}
+                {testo && <Pulsante variante="secondario" onClick={() => { setTesto(''); setQuante(PAGINA); }} icona="chiudi">Cancella la ricerca</Pulsante>}
               </StatoVuoto>
             )
             : (
               <StatoVuoto illustrazione={VUOTI[filtro].nome ? { nome: VUOTI[filtro].nome! } : undefined} titolo={VUOTI[filtro].titolo} testo={VUOTI[filtro].testo}>
-                <Bottone variante="secondario" onClick={() => { setFiltro('tutte'); setQuante(PAGINA); }}>Vedi tutte le frasi</Bottone>
+                <Pulsante variante="secondario" onClick={() => { setFiltro('tutte'); setQuante(PAGINA); }}>Vedi tutte le frasi</Pulsante>
               </StatoVuoto>
             )
         ) : (

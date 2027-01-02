@@ -2,6 +2,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { ignoraClicBrevemente } from '../lib/utils';
 import { useTrappolaFuoco } from '../hooks/useTrappolaFuoco';
+import { Pulsante } from '../screens/extra/ui';
 
 interface Props {
   open: boolean;
@@ -19,7 +20,12 @@ interface Props {
 export default function ConfirmDialog({ open, title, message, confirmLabel = 'Conferma', cancelLabel = 'Annulla', danger, illustrazione, onConfirm, onCancel }: Props) {
   // il fuoco parte dalla scelta che non perde nulla (Annulla, Resta, Torna alle domande), mai dal pulsante che consegna o cancella
   const ref = useRef<HTMLButtonElement>(null);
-  useEffect(() => { if (open) ref.current?.focus(); }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const prima = document.activeElement as HTMLElement | null;
+    ref.current?.focus();
+    return () => { prima?.focus?.({ preventScroll: true }); };
+  }, [open]);
   const scatola = useRef<HTMLDivElement>(null);
   useTrappolaFuoco(scatola, open, onCancel);
   if (!open) return null;
@@ -30,8 +36,8 @@ export default function ConfirmDialog({ open, title, message, confirmLabel = 'Co
         <h2 id="dlg-titolo" className="text-s3 font-bold text-testo">{title}</h2>
         {message && <p className="mt-2 text-s2 text-testo-tenue">{message}</p>}
         <div className="mt-6 flex gap-3 max-[379px]:flex-col">
-          <button ref={ref} type="button" onClick={onCancel} className="min-h-12 flex-1 rounded-xl border border-tacca px-3 py-3 text-s2 font-bold text-testo">{cancelLabel}</button>
-          <button type="button" onClick={() => { ignoraClicBrevemente(); onConfirm(); }} className={`min-h-12 flex-1 rounded-xl py-3 text-s2 font-bold ${danger ? 'bg-errore text-errore-su' : 'bg-azione text-azione-su'}`}>{confirmLabel}</button>
+          <Pulsante ref={ref} variante="secondario" onClick={onCancel} className="flex-1 sm:max-w-none">{cancelLabel}</Pulsante>
+          <Pulsante variante={danger ? 'pericolo' : 'primario'} onClick={() => { ignoraClicBrevemente(); onConfirm(); }} className="flex-1 sm:max-w-none">{confirmLabel}</Pulsante>
         </div>
       </div>
     </div>

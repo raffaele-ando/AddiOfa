@@ -7,7 +7,7 @@ import {
   type GiornoRecente,
 } from '../../../lib/profilo/giorni';
 import { normalizzaObiettivi, type ObiettiviDati, OBIETTIVI_INIZIALI } from '../../../lib/profilo/obiettivi';
-import { Carta, Segmenti, TONI, TitoloSezione, type Tono } from '../ui';
+import { Carta, Segmenti, TONI, TastoIcona, TitoloSezione, type Tono } from '../ui';
 import { useExtra, useExtraDati } from '../contesto';
 import { Vuoto } from '../servizi/componenti';
 import { useOggi } from './componenti';
@@ -85,9 +85,9 @@ export default function ProgressiCalendario() {
     <div className="mt-4 flex flex-col gap-3">
       <Carta className="px-2">
         <div className="flex items-center justify-between">
-          <button type="button" onClick={() => sposta(-1)} aria-label="Mese precedente" className="brand-premibile w-11 h-11 rounded-full grid place-items-center text-azione-testo"><Icona nome="indietro" size={24} /></button>
+          <TastoIcona icona="indietro" etichetta="Mese precedente" onClick={() => sposta(-1)} lato={24} />
           <h3 className="text-s2 font-bold text-testo" aria-live="polite">{mese.etichetta}</h3>
-          <button type="button" onClick={() => sposta(1)} aria-label="Mese successivo" className="brand-premibile w-11 h-11 rounded-full grid place-items-center text-azione-testo"><Icona nome="avanti" size={24} /></button>
+          <TastoIcona icona="avanti" etichetta="Mese successivo" onClick={() => sposta(1)} lato={24} />
         </div>
         <div className="mt-1 grid grid-cols-7 text-center text-s1 font-semibold text-testo-tenue" aria-hidden="true">
           {INTESTAZIONE_SETTIMANA.map((l, i) => <span key={i} className="py-1">{l}</span>)}

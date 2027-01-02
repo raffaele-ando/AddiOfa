@@ -27,7 +27,7 @@ export function Disegno({ nome, lato = 140, kit = 'kit-blu', className }: { nome
   );
 }
 
-import { Carta, Pagina as PaginaBase, Pulsante, Sezione as SezioneBase, TONI, type Tono } from '../ui';
+import { Carta, Pagina as PaginaBase, Sezione as SezioneBase, TONI, type Tono } from '../ui';
 export { Carta };
 /** Pagina dei servizi: la pagina comune a fondo velato; la freccia torna alla schermata precedente (o a `indietroA`). `destra` è un comando piccolo (la «i»); `piede` il pulsante fisso. */
 export function Pagina({ titolo, sottotitolo, children, indietroA, destra, piede }: {
@@ -60,20 +60,6 @@ export function Nota({ children, tono = 'neutro', className }: { children: React
 export function Etichetta({ tono = 'neutro', children, className }: { tono?: Tono | 'neutro'; children: ReactNode; className?: string }) {
   const stile = tono === 'neutro' ? 'bg-superficie-2 text-testo-tenue' : `${TONI[tono].tinta} ${TONI[tono].testo}`;
   return <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-s1 font-semibold', stile, className)}>{children}</span>;
-}
-
-/** Pulsante principale: blu pieno, 48 px, a tutta larghezza, sempre con un verbo scritto (l'icona è facoltativa, a sinistra). */
-export function BottoneAzione({ children, onClick, disabled, className, icona }: {
-  children: ReactNode; onClick: () => void; disabled?: boolean; className?: string; icona?: ReactNode;
-}) {
-  return <Pulsante variante="primario" onClick={onClick} disabled={disabled} className={className} icona={icona}>{children}</Pulsante>;
-}
-
-/** Pulsante secondario: stessa altezza e forma, superficie con bordo e testo scuro. */
-export function BottoneSecondario({ children, onClick, disabled, className, icona }: {
-  children: ReactNode; onClick: () => void; disabled?: boolean; className?: string; icona?: ReactNode;
-}) {
-  return <Pulsante variante="secondario" onClick={onClick} disabled={disabled} className={className} icona={icona}>{children}</Pulsante>;
 }
 
 /** Copia un testo negli appunti; se il browser lo vieta restituisce false e la schermata mostra il testo selezionabile. */

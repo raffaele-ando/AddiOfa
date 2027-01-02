@@ -1,10 +1,11 @@
 // Il foglio di condivisione: link per WhatsApp, Telegram e Messaggi, «Altre» (se il dispositivo lo permette); il link si copia con il pulsante accanto.
 // Instagram non ha un indirizzo di condivisione per il web: non lo si finge, si copia il link. Niente spiegazioni in pagina.
 // Si usa come schermata (`condividi`, parametri `testo` e `url`) e come foglio dentro un'altra schermata (risultato di una sfida).
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
 import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
+import { Foglio, Pulsante } from '../ui';
 
 /** Apre il link di condivisione: sempre da un clic dell'utente (un pulsante, non un collegamento scritto nella pagina). */
 function apriLink(l: { id: string; href: string }) {
@@ -86,35 +87,16 @@ export function OpzioniCondivisione({ testo, url, mostraAnteprima = true, inFogl
         <label htmlFor="condividi-link" className="text-s2 font-bold text-testo">Il link</label>
         <input id="condividi-link" ref={campo} readOnly value={url} onFocus={e => e.currentTarget.select()}
           className="h-12 min-w-0 rounded-xl border border-bordo-campo bg-superficie px-4 text-s1 font-semibold text-testo" />
-        <button type="button" onClick={() => { playTapSound(); void copia(); }}
-          className={cn('brand-premibile flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su', !inFoglio && 'sm:max-w-[360px]')}>
-          <Icona nome="copia" size={20} />Copia il link
-        </button>
+        <Pulsante onClick={() => { void copia(); }} className={inFoglio ? 'sm:max-w-none' : undefined} icona="copia">Copia il link</Pulsante>
         <p role="status" className="empty:-mt-3 text-s1 font-bold text-alto-testo">{stato}</p>
       </div>
     </div>
   );
 }
 
-/** Foglio a comparsa dal basso (con sfondo che si chiude toccandolo o con Esc). */
+/** Le stesse opzioni nel foglio a comparsa. */
 export default function FoglioCondividi({ aperto, onChiudi, testo, url, titolo = 'Condividi' }: {
   aperto: boolean; onChiudi: () => void; testo: string; url: string; titolo?: string;
 }) {
-  const chiudi = useRef<HTMLButtonElement>(null);
-  useEffect(() => { if (aperto) chiudi.current?.focus(); }, [aperto]);
-  if (!aperto) return null;
-  return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onChiudi}>
-      <div role="dialog" aria-modal="true" aria-labelledby="foglio-condividi-titolo" onClick={e => e.stopPropagation()}
-        onKeyDown={e => { if (e.key === 'Escape') onChiudi(); }}
-        className="w-full max-w-[480px] max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-superficie border border-linea p-4 sm:p-6 shadow-xl dark:shadow-none">
-        <div className="flex items-center justify-between gap-3 mb-4">
-          <h2 id="foglio-condividi-titolo" className="text-s3 font-extrabold text-testo">{titolo}</h2>
-          <button ref={chiudi} type="button" onClick={() => { playTapSound(); onChiudi(); }} aria-label="Chiudi"
-            className="brand-premibile grid h-11 w-11 shrink-0 place-items-center rounded-full bg-superficie-2 text-testo"><Icona nome="chiudi" size={20} /></button>
-        </div>
-        <OpzioniCondivisione testo={testo} url={url} inFoglio />
-      </div>
-    </div>
-  );
+  return <Foglio aperto={aperto} onChiudi={onChiudi} titolo={titolo}><OpzioniCondivisione testo={testo} url={url} inFoglio /></Foglio>;
 }

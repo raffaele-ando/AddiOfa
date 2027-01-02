@@ -14,7 +14,7 @@ export function useTrappolaFuoco(ref: RefObject<HTMLElement | null>, attivo: boo
       if (!el) return;
       if (e.key === 'Escape' && onEsc) { e.preventDefault(); onEsc(); return; }
       if (e.key !== 'Tab') return;
-      const voci = [...el.querySelectorAll<HTMLElement>(FOCALIZZABILI)].filter(v => v.offsetParent !== null || v === document.activeElement);
+      const voci = [...el.querySelectorAll<HTMLElement>(FOCALIZZABILI)].filter(v => v.tabIndex >= 0 && (v.offsetParent !== null || v === document.activeElement)); // nei calendari i giorni non attivi hanno tabindex -1
       if (voci.length === 0) { e.preventDefault(); return; }
       const prima = voci[0], ultima = voci[voci.length - 1];
       const dentro = el.contains(document.activeElement);

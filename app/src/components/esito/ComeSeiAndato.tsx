@@ -6,6 +6,7 @@ import { Icona } from '../../brand/icone/Icona';
 import { playTapSound } from '../../lib/audio';
 import { nomeArgomento } from '../../lib/studio/nomiArgomenti';
 import { Barra, COLORE_DATO } from '../home/comune';
+import { Pulsante } from '../../screens/extra/ui';
 
 /** Una domanda della prova: livello, argomento (o categoria) e se la risposta era esatta. */
 export interface RigaProva { livello?: string; argomento?: string; esatta: boolean }
@@ -79,15 +80,9 @@ export default function ComeSeiAndato({ righe }: { righe: RigaProva[] }) {
 export function AzioniEsito({ onCorrezioni, onNuova }: { onCorrezioni?: () => void; onNuova?: () => void }) {
   return (
     <div className={cn('grid gap-3', onCorrezioni && onNuova ? 'sm:max-w-[732px] sm:grid-cols-2' : 'sm:max-w-[360px]')}>
-      {onCorrezioni && <button type="button" onClick={() => { playTapSound(); onCorrezioni(); }}
-        className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-azione text-s2 font-bold text-azione-su transition-colors duration-100">
-        <Icona nome="correzioni" size={20} />Vedi le correzioni
-      </button>}
+      {onCorrezioni && <Pulsante onClick={onCorrezioni} icona="correzioni">Vedi le correzioni</Pulsante>}
       {onNuova && (
-        <button type="button" onClick={() => { playTapSound(); onNuova(); }}
-          className={cn('flex min-h-12 items-center justify-center gap-2 rounded-xl text-s2 font-bold transition-colors duration-100', onCorrezioni ? 'border border-tacca bg-superficie text-testo' : 'bg-azione text-azione-su')}>
-          <Icona nome="simulazioni" size={20} />Fai un’altra simulazione
-        </button>
+        <Pulsante variante={onCorrezioni ? 'secondario' : 'primario'} onClick={onNuova} icona="simulazioni">Fai un’altra simulazione</Pulsante>
       )}
     </div>
   );

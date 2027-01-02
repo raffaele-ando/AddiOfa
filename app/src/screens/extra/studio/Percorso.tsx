@@ -7,7 +7,8 @@ import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
 import { lezioniPercorso, prossimaLezione, titoloBreve, type LezionePercorso } from '../../../lib/studio/percorso';
 import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
-import { Pagina, Bottone, StatoVuoto, BarraTono, ChipLivello, TesseraLezione, Arte } from './comune';
+import { Pagina, StatoVuoto, BarraTono, ChipLivello, TesseraLezione, Arte } from './comune';
+import { Pulsante } from '../ui';
 
 const LIVELLI = ['A1', 'A2', 'B1'] as const;
 
@@ -59,7 +60,7 @@ export default function Percorso() {
     <Pagina titolo="Percorso" onIndietro={indietro}>
       {lezioni.length === 0 ? (
         <div className="mt-6"><StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Nessuna lezione" testo="Le lezioni non si sono caricate. Riprova.">
-          <Bottone variante="secondario" onClick={indietro} icona={<Icona nome="indietro" size={20} />}>Indietro</Bottone>
+          <Pulsante variante="secondario" onClick={indietro} icona="indietro">Indietro</Pulsante>
         </StatoVuoto></div>
       ) : (
         <div className="mt-4 rounded-2xl border border-azione/25 bg-azione-tinta p-4 dark:border-linea dark:bg-superficie">
@@ -76,7 +77,7 @@ export default function Percorso() {
             <>
               <p data-testo-ok className="mt-3 text-s2 text-testo-tenue">{daCapo ? 'Inizia dalla prima' : 'Prossima'}: <span className="font-bold text-testo">{titoloBreve(prossima.topic)}</span></p>
               <div className="mt-3">
-                <Bottone onClick={() => vaiLezione(prossima)} icona={<Icona nome="studia" size={20} />}>{daCapo ? 'Inizia' : 'Continua'}</Bottone>
+                <Pulsante onClick={() => vaiLezione(prossima)} icona="studia">{daCapo ? 'Inizia' : 'Continua'}</Pulsante>
               </div>
             </>
           )}

@@ -3,8 +3,8 @@
 import { useId, useMemo, useState } from 'react';
 import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
 import { useExtra, useExtraDati } from '../contesto';
-import { Disegno, Pagina, copiaTesto, BottoneAzione } from './componenti';
-import { FoglioInfo, PulsanteInfo, TONI, type Tono } from '../ui';
+import { Disegno, Pagina, copiaTesto } from './componenti';
+import { Foglio, PulsanteInfo, TONI, type Tono, Pulsante } from '../ui';
 import { questions } from '../../../data/questions';
 import { TestoDomanda } from '../studio/comune';
 import { CONTACT_EMAIL } from '../../../config/offer';
@@ -41,10 +41,8 @@ function BloccoTesto({ testo, id }: { testo: string; id: string }) {
       <label htmlFor={id} className="sr-only">Testo da copiare</label>
       <textarea id={id} data-testo-ok readOnly value={testo} rows={Math.min(9, testo.split('\n').length + 1)} onFocus={e => e.currentTarget.select()}
         className="w-full resize-none rounded-xl border border-bordo-campo bg-superficie p-3 text-s1 text-testo" />
-      <button type="button" onClick={async () => { playTapSound(); setEsito((await copiaTesto(testo)) ? 'ok' : 'no'); }}
-        className="brand-premibile mt-2 flex min-h-12 w-full sm:max-w-[360px] items-center justify-center gap-2 rounded-xl bg-azione px-4 py-3 text-s2 font-bold text-azione-su">
-        <Icona nome={esito === 'ok' ? 'stato-ok' : 'copia'} size={20} />{esito === 'ok' ? 'Copiato' : 'Copia il testo'}
-      </button>
+      <Pulsante onClick={async () => { setEsito((await copiaTesto(testo)) ? 'ok' : 'no'); }} className="mt-2"
+        icona={<Icona nome={esito === 'ok' ? 'stato-ok' : 'copia'} size={20} />}>{esito === 'ok' ? 'Copiato' : 'Copia il testo'}</Pulsante>
       {esito === 'no' && <p className="mt-2 inline-flex items-center gap-1 text-s1 text-testo-tenue" role="status"><Icona nome="stato-attenzione" size={16} />Selezionalo a mano</p>}
       {mailto && (
         <a href={mailto} onClick={() => playTapSound()}
@@ -136,7 +134,7 @@ export default function Segnala() {
             <p className="text-right text-s1 tabular-nums text-testo-tenue">{testo.length}/{LUNGHEZZA_MAX}</p>
           </div>
           <div className="mt-3">
-            <BottoneAzione disabled={!testoValido(testo)} icona={<Icona nome="segnala" size={20} />} onClick={invia}>Prepara il testo</BottoneAzione>
+            <Pulsante disabled={!testoValido(testo)} icona="segnala" onClick={invia}>Prepara il testo</Pulsante>
             <p data-testo-ok className="mt-2 text-center text-s1 text-testo-tenue sm:text-left">{testoValido(testo) ? 'Non parte da sola: al passo dopo la mandi tu per email.' : `Scrivi almeno ${LUNGHEZZA_MIN} caratteri per preparare il testo.`}</p>
           </div>
         </>
@@ -174,10 +172,10 @@ export default function Segnala() {
         </section>
       )}
 
-      <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Segnala">
+      <Foglio aperto={info} onChiudi={() => setInfo(false)} titolo="Segnala">
         <p>Una domanda sbagliata, una spiegazione confusa o un problema dell’app. La segnalazione resta <strong>solo su questo dispositivo</strong>. Ti prepariamo un testo da copiare.</p>
         <p className="mt-2">L’app non invia la segnalazione da sola. «Manda per email» apre la tua posta con il testo già scritto{CONTACT_EMAIL ? `, indirizzato a ${CONTACT_EMAIL}` : ''}. Il testo contiene solo ciò che hai scritto e l’eventuale domanda. Non contiene progressi né dati personali.</p>
-      </FoglioInfo>
+      </Foglio>
     </Pagina>
   );
 }

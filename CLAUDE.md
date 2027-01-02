@@ -37,6 +37,7 @@ Gli script Python della grafica si lanciano **da `grafica/`**: `python3 strument
 
 - Codice nuovo in **TypeScript**, interfaccia in **React**: app, server (`atlas/`), strumenti (`tools/`, `contenuti/strumenti/`). Controlli severi ovunque (`strict`, niente `any`, niente variabili inutilizzate): `npm run lint`.
 - Gli strumenti `.ts` li esegue Node da solo (22.18 o più recente), senza compilarli: solo sintassi che si può togliere (niente `enum`), import con estensione `.ts`.
+- Un **componente** se l'elemento si ripete almeno 3 volte o ha un comportamento; altrimenti si scrive direttamente. Pezzi comuni in `app/src/screens/extra/ui.tsx` (`Pulsante`, `TastoIcona`, `Foglio`…), regole in `docs/design/SISTEMA.md`.
 - **Python** solo per le immagini e per le prove a schermo (`grafica/`, `tools/*.py`). **CSS** per gli stili, **SQL** per le migrazioni, **JavaScript** solo per lo script del tema in `app/index.html` (parte prima di React) e per i due file che avviano le prove (`app/tests/unit/*.mjs`).
 
 ## Cose pesanti da non aprire (e perché)

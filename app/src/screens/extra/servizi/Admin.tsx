@@ -2,7 +2,8 @@
 // (si apre in Excel o Fogli Google). La password non si salva: resta solo nel campo finché la pagina è aperta.
 import { useState } from 'react';
 import { ATLAS_API_URL } from '../../../config/ecosystem';
-import { BottoneAzione, BottoneSecondario, Pagina } from './componenti';
+import { Pagina } from './componenti';
+import { Pulsante } from '../ui';
 
 type Esito = { tipo: 'ok' | 'errore'; testo: string } | null;
 
@@ -41,8 +42,8 @@ export default function Admin() {
         <label htmlFor="admin-password" className="text-s2 font-bold text-testo">Password dell’autore</label>
         <input id="admin-password" type="password" autoComplete="off" value={password} onChange={e => setPassword(e.target.value)}
           className="w-full rounded-xl border border-bordo-campo bg-superficie px-4 py-3 text-s2 text-testo" />
-        <BottoneAzione onClick={() => void scarica(false)} disabled={occupato || password.trim().length < 8}>Scarica tutte le iscrizioni</BottoneAzione>
-        <BottoneSecondario onClick={() => void scarica(true)} disabled={occupato || password.trim().length < 8}>Solo chi ha il consenso ai messaggi</BottoneSecondario>
+        <Pulsante onClick={() => void scarica(false)} disabled={occupato || password.trim().length < 8}>Scarica tutte le iscrizioni</Pulsante>
+        <Pulsante variante="secondario" onClick={() => void scarica(true)} disabled={occupato || password.trim().length < 8}>Solo chi ha il consenso ai messaggi</Pulsante>
         {password.trim().length < 8 && <p data-testo-ok className="text-s1 text-testo-tenue">Scrivi la password (almeno 8 caratteri) per scaricare.</p>}
         {esito && <p role="status" data-testo-ok className={esito.tipo === 'ok' ? 'text-s2 font-bold text-alto-testo' : 'text-s2 font-bold text-errore-testo'}>{esito.testo}</p>}
         <button type="submit" hidden aria-hidden="true" tabIndex={-1} />

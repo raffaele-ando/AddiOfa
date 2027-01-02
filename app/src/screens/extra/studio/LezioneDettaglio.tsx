@@ -6,7 +6,8 @@ import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
 import { lezioniPercorso, filtroArgomento, titoloBreve } from '../../../lib/studio/percorso';
 import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
-import { Pagina, Bottone, StatoVuoto, BarraTono, IconaTono, ChipLivello, Arte, type Tono } from './comune';
+import { Pagina, StatoVuoto, BarraTono, IconaTono, ChipLivello, Arte, type Tono } from './comune';
+import { Pulsante } from '../ui';
 
 const CLASSE_RIGA = 'w-full flex items-center gap-3 rounded-2xl border border-linea bg-superficie p-4 text-left';
 
@@ -42,7 +43,7 @@ export default function LezioneDettaglio() {
       <Pagina titolo="Lezione" onIndietro={indietro}>
         <div className="mt-6">
           <StatoVuoto illustrazione={{ nome: 'ricerca-scintille' }} titolo="Lezione non trovata" testo="Scegline un’altra dal percorso.">
-            <Bottone onClick={() => vai('percorso')} icona={<Icona nome="percorso" size={20} />}>Apri il percorso</Bottone>
+            <Pulsante onClick={() => vai('percorso')} icona="percorso">Apri il percorso</Pulsante>
           </StatoVuoto>
         </div>
       </Pagina>
@@ -96,7 +97,7 @@ export default function LezioneDettaglio() {
         <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-linea bg-superficie px-4 py-4">
           <Arte nome="documento-completato" gruppo="stati" lato={96} />
           {successiva && (
-            <Bottone onClick={() => vai('lezione-dettaglio', { id: successiva.topic.id })} icona={<Icona nome="avanti" size={20} />}>Lezione successiva</Bottone>
+            <Pulsante onClick={() => vai('lezione-dettaglio', { id: successiva.topic.id })} icona="avanti">Lezione successiva</Pulsante>
           )}
         </div>
       )}

@@ -6,10 +6,11 @@ import { useExtra } from '../contesto';
 import { cn, formatNumber } from '../../../lib/utils';
 import { costruisciClassifica, posizione, tempoBreve, type RigaClassifica } from '../../../lib/sfide/risultati';
 import { useProfiloSfide, useStorico } from './dati';
-import { Avatar, Bottone, Carta, Fermo } from './comuni';
+import { Avatar, Carta, Fermo } from './comuni';
 import ClassificaNoi from './ClassificaNoi';
 import { Regole, SchedaProveSfide } from './scheda';
 import { DOMANDE_SFIDA } from '../../../lib/sfide/seme';
+import { Pulsante } from '../ui';
 
 /** Podio (solo con almeno tre persone vere): il primo in ambra con la medaglia, gli altri neutri; chi sei tu ha l'avatar blu.
  *  Ordine come nel concept: secondo, primo, terzo. Con meno di tre persone non si disegna: c'è l'elenco con la riga «Tu». */
@@ -69,7 +70,7 @@ export default function Classifica() {
     <SchedaProveSfide sezione="classifica" info={info} titoloInfo="Classifica">
       {righe.length === 0 ? (
         <Fermo illustrazione={{ nome: 'successo' }} titolo="Nessuna classifica per ora" causa="Compare dopo la prima sfida con un amico.">
-          <Bottone icona="duello" onClick={() => vai('sfide')}>Sfida un amico</Bottone>
+          <Pulsante icona="duello" onClick={() => vai('sfide')}>Sfida un amico</Pulsante>
         </Fermo>
       ) : (
         <div className="mt-4 flex flex-col gap-3">

@@ -8,7 +8,7 @@ import { cn } from '../lib/utils';
 import { AVVERTENZA_INDIPENDENZA } from '../legal';
 import ConfirmDialog from '../components/ConfirmDialog';
 import { loadState } from '../lib/storage';
-import { Carta, FoglioInfo, GruppoRighe, Pagina, PulsanteInfo, Riga, Segmenti, Sezione } from './extra/ui';
+import { Carta, Foglio, GruppoRighe, Pagina, PulsanteInfo, Riga, Segmenti, Sezione } from './extra/ui';
 
 // Stessa versione di package.json (l'app non legge il file a runtime)
 const VERSIONE_APP = '1.0.0';
@@ -123,10 +123,10 @@ export default function Impostazioni({ onBack, onImport, onExport, onReset }: Pr
           } />
         </GruppoRighe>
       </Sezione>
-      <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Informazioni">
+      <Foglio aperto={info} onChiudi={() => setInfo(false)} titolo="Informazioni">
         <p>{AVVERTENZA_INDIPENDENZA}</p>
         <p className="mt-2">Progressi e obiettivi restano su questo dispositivo. Esportali per averne una copia o spostarli. L’iscrizione (nome, email, corso) va ad ATLAS, quando è attivo. Fino ad allora resta su questo dispositivo.</p>
-      </FoglioInfo>
+      </Foglio>
       <ConfirmDialog open={chiediCancella} danger title="Cancellare i dati?"
         message="Cancelli progressi, simulazioni, profilo, obiettivi, badge e iscrizione non ancora inviata. Non puoi tornare indietro. Se vuoi una copia, esportali prima."
         confirmLabel="Cancella" onConfirm={cancellaDati} onCancel={() => setChiediCancella(false)} />

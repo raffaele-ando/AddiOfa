@@ -38,10 +38,9 @@ export default defineConfig(() => {
     build: {
       rollupOptions: {
         output: {
-          // Bundle diviso in file a parte, meglio in cache: il banco (domande e teoria, cambia solo con i contenuti) e i grafici
+          // Bundle diviso in file a parte, meglio in cache: il banco (domande e teoria, cambia solo con i contenuti)
           manualChunks(id: string) {
             if (id.includes('/src/data/questions.ts') || id.includes('/src/data/theory.ts')) return 'banco';
-            if (id.includes('/node_modules/recharts/') || id.includes('/node_modules/d3-') || id.includes('/node_modules/victory-vendor/')) return 'charts';
             return undefined;
           },
         },

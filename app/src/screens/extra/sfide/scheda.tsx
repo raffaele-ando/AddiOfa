@@ -3,10 +3,9 @@
 // `SchedaProveSfide` resta per la scheda Simulazioni (area studio), che la usa con `sezione="prove"`: lì la testata è quella di prima e il fondo resta bianco
 // (passando `velata` prende il fondo velato come le altre pagine).
 import { useState, type ReactNode } from 'react';
-import { Icona } from '../../../brand/icone/Icona';
 import { FONT } from '../../../brand/tokens';
 import { useExtra } from '../contesto';
-import { FoglioInfo, PulsanteInfo, Segmenti, TestataScheda } from '../ui';
+import { Foglio, PulsanteInfo, Segmenti, TestataScheda, TastoIcona } from '../ui';
 
 export type SezioneScheda = 'prove' | 'sfide' | 'amici' | 'classifica';
 
@@ -42,10 +41,7 @@ export function SchedaProveSfide({ sezione, info, titoloInfo = 'Regole', velata,
           {prove ? (
             // Le simulazioni si aprono dalla Home: freccia di ritorno e «i», niente selettore né profilo (Sfide ha la sua voce in barra).
             <header className="flex items-center gap-1">
-              <button type="button" onClick={() => indietro()} aria-label="Indietro"
-                className="brand-premibile -ml-3 grid h-11 w-11 shrink-0 place-items-center rounded-full text-testo-tenue hover:text-testo">
-                <Icona nome="indietro" size={24} />
-              </button>
+              <TastoIcona icona="indietro" etichetta="Indietro" onClick={() => indietro()} lato={24} className="-ml-3" />
               <h1 className="min-w-0 flex-1 text-s4 font-extrabold tracking-[-0.02em] text-testo">Simulazioni</h1>
               {info && <PulsanteInfo onClick={() => setAperto(true)} etichetta={`Come funziona: ${titoloInfo}`} />}
             </header>
@@ -60,7 +56,7 @@ export function SchedaProveSfide({ sezione, info, titoloInfo = 'Regole', velata,
           {children}
         </div>
       </div>
-      {info && <FoglioInfo aperto={aperto} onChiudi={() => setAperto(false)} titolo={titoloInfo}>{info}</FoglioInfo>}
+      {info && <Foglio aperto={aperto} onChiudi={() => setAperto(false)} titolo={titoloInfo}>{info}</Foglio>}
     </div>
   );
 }

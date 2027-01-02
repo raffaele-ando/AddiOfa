@@ -3,8 +3,8 @@
 import { useId, useMemo, useState } from 'react';
 import { Icona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
-import { Pagina, BottoneSecondario, Vuoto } from './componenti';
-import { FiltriChip, FoglioInfo, PulsanteInfo } from '../ui';
+import { Pagina, Vuoto } from './componenti';
+import { FiltriChip, Foglio, PulsanteInfo, Pulsante, TastoIcona } from '../ui';
 import { CATEGORIE_FAQ, cercaFaq, vociFaq, type CategoriaFaq, type VoceFaq } from '../../../lib/servizi/faq';
 import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
@@ -54,9 +54,7 @@ export default function Faq() {
           <input id={campo} type="search" value={testo} onChange={e => setTesto(e.target.value)} placeholder="Cerca nelle domande" autoComplete="off" maxLength={80}
             className="h-12 min-w-0 flex-1 bg-transparent text-s2 text-testo placeholder:text-testo-tenue outline-none [&::-webkit-search-cancel-button]:hidden" />
           {testo && (
-            <button type="button" onClick={() => setTesto('')} aria-label="Cancella la ricerca" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-testo-tenue">
-              <Icona nome="chiudi" size={20} />
-            </button>
+            <TastoIcona icona="chiudi" etichetta="Cancella la ricerca" onClick={() => setTesto('')} />
           )}
         </div>
       </div>
@@ -69,12 +67,12 @@ export default function Faq() {
         </ul>
       ) : (
         <Vuoto className="mt-4" illustrazione="ricerca-scintille" titolo="Nessun risultato" causa="Prova con altre parole o scrivici cosa cerchi."
-          azioni={<BottoneSecondario icona={<Icona nome="segnala" size={20} />} onClick={() => vai('segnala', { tipo: 'idea' })}>Scrivici un’idea</BottoneSecondario>} />
+          azioni={<Pulsante variante="secondario" icona="segnala" onClick={() => vai('segnala', { tipo: 'idea' })}>Scrivici un’idea</Pulsante>} />
       )}
 
-      <FoglioInfo aperto={info} onChiudi={() => setInfo(false)} titolo="Avvertenze">
+      <Foglio aperto={info} onChiudi={() => setInfo(false)} titolo="Avvertenze">
         <p>Le regole del test possono cambiare. Controlla il regolamento aggiornato del tuo corso.</p>
-      </FoglioInfo>
+      </Foglio>
     </Pagina>
   );
 }

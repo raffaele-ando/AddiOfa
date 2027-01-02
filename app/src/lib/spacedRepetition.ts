@@ -77,7 +77,7 @@ export function getQuestionStats(stats: UserStats | undefined | null, questionId
   };
 }
 
-// ---- "Domanda imparata": UNA sola definizione, usata da Menu, Home, StatsMode, FineSessione, App
+// ---- "Domanda imparata": UNA sola definizione, usata da Menu, Home, FineSessione, App
 /** Ripetizioni consecutive riuscite (box di SM-2) da cui una domanda conta come imparata. */
 export const LEARNED_BOX = 2;
 

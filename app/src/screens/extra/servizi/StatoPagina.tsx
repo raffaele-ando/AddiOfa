@@ -2,12 +2,12 @@
 // offline = globo, errore = foglio con croce), titolo 20/700 senza punto, UNA riga di causa sempre visibile (`testo`), azioni con un verbo (la prima è piena).
 // Gli approfondimenti stanno dietro la «i» (`info`). Non legge nessun contesto: la usano anche l'ErrorBoundary
 // (che sta fuori da tutto) e il Suspense di avvio.
-import { ReactNode, useState } from 'react';
+import { useState, type ReactElement, type ReactNode } from 'react';
+import type { NomeIcona } from '../../../brand/icone/Icona';
 import { Disegno } from './componenti';
-import { FoglioInfo, PulsanteInfo } from '../ui';
+import { Foglio, PulsanteInfo, Pulsante } from '../ui';
 import { FONT } from '../../../brand/tokens';
 import type { KitId } from '../../../brand/risorse';
-import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
 
 export interface AzioneStato {
@@ -15,7 +15,7 @@ export interface AzioneStato {
   onClick: () => void;
   /** Primaria (blu pieno) o secondaria (superficie-2). Default: la prima è primaria. */
   tipo?: 'primaria' | 'secondaria';
-  icona?: ReactNode;
+  icona?: NomeIcona | ReactElement;
 }
 
 export default function StatoPagina({ illustrazione, kit, titolo, testo, azioni = [], ruolo = 'status', pienaAltezza = true, figuraLato = 112, info, children }: {
@@ -51,17 +51,13 @@ export default function StatoPagina({ illustrazione, kit, titolo, testo, azioni 
             {azioni.map((a, i) => {
               const primaria = (a.tipo ?? (i === 0 ? 'primaria' : 'secondaria')) === 'primaria';
               return (
-                <button key={a.testo} type="button" onClick={() => { playTapSound(); a.onClick(); }}
-                  className={cn('brand-premibile w-full min-h-12 rounded-xl px-4 py-3 text-s2 font-bold flex items-center justify-center gap-2',
-                    primaria ? 'bg-azione text-azione-su' : 'border border-tacca bg-superficie text-testo')}>
-                  {a.icona}{a.testo}
-                </button>
+                <Pulsante key={a.testo} variante={primaria ? 'primario' : 'secondario'} onClick={a.onClick} icona={a.icona} className="sm:max-w-none">{a.testo}</Pulsante>
               );
             })}
           </div>
         )}
       </div>
-      {info && <FoglioInfo aperto={aperta} onChiudi={() => setAperta(false)} titolo={titolo}>{info}</FoglioInfo>}
+      {info && <Foglio aperto={aperta} onChiudi={() => setAperta(false)} titolo={titolo}>{info}</Foglio>}
     </div>
   );
 }
