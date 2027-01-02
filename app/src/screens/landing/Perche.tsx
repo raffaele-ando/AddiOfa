@@ -2,7 +2,7 @@ import { EXAM } from '../../config/offer';
 import { questions } from '../../data/questions';
 import bannerEdificio from '../../brand/essenziali/landing/banner-edificio.webp';
 import type { LegalSection } from '../../types';
-import { BottoneLink, InfoFoglio, Occhiello, Sezione, TITOLO_H2 } from './comune';
+import { BottoneLink, InfoFoglio, Occhiello, Sezione } from './comune';
 
 // «Perché fidarti»: il dato del test (soglia 25 su 30, in un anello) e un riquadro con tre fatti veri (domande con spiegazione, dati nel dispositivo,
 // progetto indipendente). Niente slogan: ogni riga si può verificare. Il numero delle domande viene da data/questions.

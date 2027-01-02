@@ -1,4 +1,4 @@
-// GENERATO da tools/genera-icone.mjs: non modificare. Nome semantico -> icona lucide.
+// GENERATO da tools/genera-icone.ts: non modificare. Nome semantico -> icona lucide.
 export const ICONE = {
   "accuratezza": "chart-pie",
   "amici": "users",

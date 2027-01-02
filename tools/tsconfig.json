@@ -1,0 +1,21 @@
+{
+  // Strumenti del repository (tools/ e contenuti/strumenti/): li esegue Node direttamente, senza compilarli. Controllo: npm run lint dalla radice.
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "typeRoots": ["../app/node_modules/@types"],
+    "paths": { "svgo": ["../app/node_modules/svgo/./lib/svgo.d.ts"] },
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["./*.ts", "../contenuti/strumenti/*.ts"]
+}

@@ -1,13 +1,13 @@
 // Genera, da contenuti/, i due file che usa l'app (sito statico, nessun server):
 //   app/src/data/questions.ts   (banco domande, senza le duplicate: tutte aperte, nessun «nucleo»)
 //   app/src/data/theory.ts      (schede di teoria dei 31 argomenti)
-// Uso: node contenuti/strumenti/genera.mjs [--escludi-da-riscrivere]
+// Uso: node contenuti/strumenti/genera.ts [--escludi-da-riscrivere]
 //   --escludi-da-riscrivere: lascia fuori le domande con stato 'da-riscrivere' (per la pubblicazione, quando la provenienza non è chiarita)
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  RADICE, leggiDomande, leggiSpiegazioni, leggiArgomenti, leggiSchedeTeoria, numeroId, duplicataDi,
-} from './lib.mjs';
+  RADICE, leggiDomande, leggiSpiegazioni, leggiArgomenti, leggiSchedeTeoria, numeroId, duplicataDi, type Domanda,
+} from './lib.ts';
 
 const escludiSospette = process.argv.includes('--escludi-da-riscrivere');
 const INTESTAZIONE = '// GENERATO da contenuti/ con npm run contenuti: non modificare a mano.\n';
@@ -19,13 +19,13 @@ const schede = leggiSchedeTeoria();
 
 const schedaPerId = new Map(schede.map((s) => [s.id, s]));
 // una domanda è collegata alla teoria se esiste la scheda del suo argomento
-const teoriaDi = new Map();
+const teoriaDi = new Map<string, string>();
 for (const a of argomenti) if (schedaPerId.has(a.id)) teoriaDi.set(a.grammarTopic, a.id);
 
 const incluse = tutte.filter((q) => duplicataDi(q.stato) === null && !(escludiSospette && q.stato === 'da-riscrivere'));
 
 const finali = incluse.map((q) => {
-  const out = {
+  const out: Omit<Domanda, 'stato' | 'core'> & { theoryId?: string } = {
     id: q.id,
     prompt: q.prompt,
     options: q.options,

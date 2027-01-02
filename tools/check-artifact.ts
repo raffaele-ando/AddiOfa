@@ -1,5 +1,5 @@
 // Controlla app/dist-demo/artifact.html prima di pubblicarlo come Artifact: peso, rete esterna e funzioni vietate.
-// Esce con codice 1 se qualcosa non va; stampa sempre un riepilogo. Uso: node tools/check-artifact.mjs [file]
+// Esce con codice 1 se qualcosa non va; stampa sempre un riepilogo. Uso: node tools/check-artifact.ts [file]
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +15,7 @@ const byte = Buffer.byteLength(testo);
 const mb = byte / 1048576;
 
 // Ogni regola: nome, espressione, cosa significa. Il conteggio è sul testo intero (JavaScript compreso).
-const divieti = [
+const divieti: [nome: string, regola: RegExp][] = [
   ['host esterno: fonts.googleapis', /fonts\.googleapis/g],
   ['host esterno: fonts.gstatic', /fonts\.gstatic/g],
   ['host esterno: identitytoolkit', /identitytoolkit/g],
@@ -52,7 +52,7 @@ for (const [nome, re] of divieti) {
 }
 
 // Informazioni utili a capire il peso (non fanno fallire il controllo).
-const dataUri = [...testo.matchAll(/data:([\w/+.-]+)[;,]/g)].reduce((m, x) => ((m[x[1]] = (m[x[1]] ?? 0) + 1), m), {});
+const dataUri = [...testo.matchAll(/data:([\w/+.-]+)[;,]/g)].reduce<Record<string, number>>((m, x) => ((m[x[1]] = (m[x[1]] ?? 0) + 1), m), {});
 console.log(`Risorse incorporate (data:): ${Object.entries(dataUri).map(([t, n]) => `${t} x${n}`).join(', ') || 'nessuna'}`);
 console.log(`Righe ${testo.split('\n').length}; <script>: ${(testo.match(/<script/g) ?? []).length}; <style>: ${(testo.match(/<style/g) ?? []).length}`);
 console.log(errori ? `\nCONTROLLO FALLITO (${errori})` : '\nControllo superato');

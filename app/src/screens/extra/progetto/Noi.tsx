@@ -5,21 +5,21 @@ import { AttesaDiscreta } from '../../../components/AttesaDiscreta';
 import { Icona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
 import { SCHERMATE } from '../registro';
-import { BottoneAzione, BottoneSecondario, Nota, Pagina, Sezione, Testata } from './comuni';
+import { BottoneSecondario, Nota, Pagina, Sezione, Testata } from './comuni';
 import { Carta } from '../ui';
 import { linkRemoto, messaggioErrore, useAccesso, useSincronizzaCollegamento } from './hooks';
 import { atlas, type Leaderboard } from '../../../lib/atlas';
-import { aggiornaProgetto, leggiProgetto } from '../../../lib/progetto/profilo';
+import { leggiProgetto } from '../../../lib/progetto/profilo';
 import { statoNoi, valoriNoi, type StatoNoi } from '../../../lib/progetto/noi';
-import { ECOSYSTEM, REQUIRED_SCOPES, type ScopeId } from '../../../config/ecosystem';
+import { ECOSYSTEM } from '../../../config/ecosystem';
 import { cn } from '../../../lib/utils';
 
 const TESTO_STATO: Record<StatoNoi, { titolo: string; testo: string }> = {
   'non-collegato': { titolo: 'Non attiva su questo sito', testo: `La classifica ${ECOSYSTEM.rankingName} non è attiva su questo sito. I tuoi numeri restano su questo dispositivo.` },
   'senza-accesso': { titolo: 'Solo lettura', testo: 'Su questo sito non c’è l’accesso con Google. Puoi leggere la classifica, ma non entrarci.' },
-  'da-accedere': { titolo: 'Accedi per partecipare', testo: `Per entrare in classifica serve il ${ECOSYSTEM.accountName}. Poi decidi se partecipare.` },
+  'da-accedere': { titolo: 'Accedi per partecipare', testo: `Per entrare in classifica serve il ${ECOSYSTEM.accountName}. Collegando AddiOFA partecipi alla classifica.` },
   'da-aderire': { titolo: 'Non partecipi', testo: 'Nessuno vede i tuoi numeri finché non partecipi. Se partecipi, gli altri vedono @nome utente, domande imparate e miglior punteggio.' },
-  aderito: { titolo: 'Partecipi', testo: 'Gli altri partecipanti vedono @nome utente, domande imparate e miglior punteggio. Puoi uscire quando vuoi.' },
+  aderito: { titolo: 'Partecipi', testo: 'Gli altri partecipanti vedono @nome utente, domande imparate e miglior punteggio. Per uscire, scollega AddiOFA da Project ID.' },
 };
 
 type Dati = { fase: 'carico' } | { fase: 'ok'; classifica: Leaderboard } | { fase: 'errore'; testo: string };
@@ -37,7 +37,6 @@ export default function Noi() {
   const mio = valoriNoi(appState);
   const haSimulazioni = (appState.history ?? []).length > 0;
   const [dati, setDati] = useState<Dati>({ fase: 'carico' });
-  const [errore, setErrore] = useState<string | null>(null);
 
   // Con ATLAS configurato: se si partecipa si aggiorna prima il proprio punteggio (i numeri veri di questo dispositivo), poi si legge la classifica.
   const carica = useCallback(async () => {
@@ -116,8 +115,6 @@ export default function Noi() {
         </div>
         {(stato === 'da-accedere' || stato === 'da-aderire') && <p data-testo-ok className="text-s1 text-testo-tenue">Vanno in classifica solo se partecipi.</p>}
       </Sezione>
-
-      {errore && <p role="alert" data-testo-ok className="mt-4 rounded-xl border border-errore/30 bg-errore-tinta p-3 text-center text-s2 font-bold text-errore-testo dark:bg-superficie">{errore}</p>}
       <div className="mt-6 flex flex-col gap-3">
         {(stato === 'da-accedere' || stato === 'da-aderire') && <BottoneSecondario onClick={() => vai('projectid')} icona={<Icona nome="projectid" size={20} />}>{ECOSYSTEM.accountName}</BottoneSecondario>}
         {'classifica' in SCHERMATE && <BottoneSecondario onClick={() => vai('classifica')} icona={<Icona nome="classifica" size={20} />}>Classifica tra amici</BottoneSecondario>}

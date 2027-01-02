@@ -106,7 +106,7 @@ def converti(svg: str, tieni: tuple[str, ...]) -> str:
 
 
 # ritocchi dopo la conversione: (cosa, con cosa). Nel «vuoto» la nuvola È il soggetto: si chiama `nuvola-triste` perché
-# tools/togli-nuvole.mjs toglie ogni elemento con id «nuvola» (la nuvoletta di sfondo) e la farebbe sparire; e il suo azzurro
+# tools/togli-nuvole.ts toglie ogni elemento con id «nuvola» (la nuvoletta di sfondo) e la farebbe sparire; e il suo azzurro
 # è più deciso, per reggere sul fondo chiaro dell'app.
 RITOCCHI: dict[str, list[tuple[str, str]]] = {
     "vuoto": [('id="nuvola"', 'id="nuvola-triste"'),

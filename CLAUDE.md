@@ -15,7 +15,7 @@ Sito web (PWA) gratuito per preparare il test d'inglese dell'OFA del Politecnico
 | `contenuti/` | Fonte unica di domande, teoria e spiegazioni; genera i file in `app/src/data/` e il seed del Worker | si cambiano i contenuti |
 | `grafica/` | Officina grafica: `brand/` (risultati), `strumenti/` (programmi Python), `sapere/` (metodo), `fonti/` (immagini di partenza) | si ridisegna o si estrae grafica |
 | `docs/` | `business/` (piano, conti, ricerche), `design/` (catalogo dei concept), `lavoro/` (note degli agenti), `strategia/`, `dati/` (graduatorie), `archivio/` (storico) | si leggono o scrivono documenti |
-| `tools/` | Script di repository (`sincronizza-essenziali.sh`, `check-links.mjs`, build demo) | si automatizza |
+| `tools/` | Script di repository (`sincronizza-essenziali.ts`, `check-links.ts`, build demo) | si automatizza |
 | `.claude/skills/` | `metodo-di-studio`, `ricreare-grafica` | si usano le skill |
 
 ## Comandi
@@ -32,6 +32,12 @@ Gli script Python della grafica si lanciano **da `grafica/`**: `python3 strument
 - Un documento nuovo va in `docs/` (non alla radice); uno vecchio e superato va in `docs/archivio/`.
 - Ogni cartella con più di 5 file ha un `README.md` o `NOTE.md` di tre righe: cosa contiene e come si rigenera.
 - Le grafiche che l'app spedisce stanno in `app/src/brand/essenziali/`, copiate da `grafica/brand/` con `npm run grafica:sync`. Non si importa mai da `grafica/` nel codice dell'app.
+
+## Linguaggi
+
+- Codice nuovo in **TypeScript**, interfaccia in **React**: app, server (`atlas/`), strumenti (`tools/`, `contenuti/strumenti/`). Controlli severi ovunque (`strict`, niente `any`, niente variabili inutilizzate): `npm run lint`.
+- Gli strumenti `.ts` li esegue Node da solo (22.18 o più recente), senza compilarli: solo sintassi che si può togliere (niente `enum`), import con estensione `.ts`.
+- **Python** solo per le immagini e per le prove a schermo (`grafica/`, `tools/*.py`). **CSS** per gli stili, **SQL** per le migrazioni, **JavaScript** solo per lo script del tema in `app/index.html` (parte prima di React) e per i due file che avviano le prove (`app/tests/unit/*.mjs`).
 
 ## Cose pesanti da non aprire (e perché)
 

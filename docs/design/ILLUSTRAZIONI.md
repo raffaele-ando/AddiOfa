@@ -31,7 +31,7 @@ import { Illustrazione } from '../brand/Illustrazione';
 
 ## 2. Inventario
 
-Formato: SVG pulito (nitido a ogni dimensione) con variante scura. Tutte spedite in `app/src/brand/essenziali/disegni/` (0,7 MB in totale con il kit rosso, ottimizzate con `ottimizza-svg.mjs`). «Concept» = numero NN di `grafica/fonti/design-concept/` da cui vengono (vedi `grafica/fonti/INDICE.md`). «Usata oggi» = compare in un file di `app/src` fuori da `brand/` (stato del 16/10: le schermate si stanno riscrivendo).
+Formato: SVG pulito (nitido a ogni dimensione) con variante scura. Tutte spedite in `app/src/brand/essenziali/disegni/` (0,7 MB in totale con il kit rosso, ottimizzate con `ottimizza-svg.ts`). «Concept» = numero NN di `grafica/fonti/design-concept/` da cui vengono (vedi `grafica/fonti/INDICE.md`). «Usata oggi» = compare in un file di `app/src` fuori da `brand/` (stato del 16/10: le schermate si stanno riscrivendo).
 
 | nome | kit / gruppo | concept | cosa raffigura | formato | dimensione | spedita | usata oggi |
 |---|---|---|---|---|---|---|---|
@@ -281,7 +281,7 @@ python3 strumenti/brand/blu_da_rosso.py       # varianti blu del kit rosso -> di
 python3 strumenti/brand/porta_in_disegni.py   # cappello, composizione, 14 sfere, kit luminoso -> disegni/
 python3 strumenti/brand/scuro_svg.py          # tutte le varianti .scuro.svg (tabella REGOLE e scuro_sfera)
 python3 strumenti/brand/controlla_temi.py ../app/src/brand/essenziali/disegni --foglio /tmp/foglio.png
-cd .. && bash tools/sincronizza-essenziali.sh # copia in app/src/brand/essenziali (ottimizza, toglie le nuvolette)
+cd .. && node tools/sincronizza-essenziali.ts # copia in app/src/brand/essenziali (ottimizza, toglie le nuvolette)
 python3 tools/controlla-illustrazioni.py
 ```
 

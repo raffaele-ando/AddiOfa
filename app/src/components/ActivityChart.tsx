@@ -1,4 +1,3 @@
-import React from 'react';
 import { chiaveGiorno } from '../lib/utils';
 
 interface ActivityChartProps {
@@ -60,7 +59,7 @@ export function ActivityChart({ dailyActivity }: ActivityChartProps) {
         </div>
         
         <div className="grid grid-cols-7 grid-rows-4 gap-1 sm:gap-1 flex-1 min-h-0">
-          {days.map((day, i) => (
+          {days.map((day) => (
             <div 
               key={day.date}
               title={`${day.date}: ${day.count} ${day.count === 1 ? 'domanda' : 'domande'}`}

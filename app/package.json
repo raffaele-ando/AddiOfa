@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
@@ -13,19 +13,15 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test": "node --import ./tests/unit/register.mjs --test \"tests/unit/*.test.ts\"",
-    "build:demo": "vite build --config vite.demo.config.ts && node ../tools/make-artifact.mjs && node ../tools/check-artifact.mjs",
-    "check:demo": "node ../tools/check-artifact.mjs"
+    "build:demo": "vite build --config vite.demo.config.ts && node ../tools/make-artifact.ts && node ../tools/check-artifact.ts",
+    "check:demo": "node ../tools/check-artifact.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
     "@tailwindcss/vite": "^4.1.14",
-    "@types/canvas-confetti": "^1.9.0",
     "@vitejs/plugin-react": "^5.0.4",
-    "canvas-confetti": "^1.9.4",
     "clsx": "^2.1.1",
     "firebase": "^12.16.0",
-    "lucide-react": "^0.546.0",
-    "motion": "^12.23.24",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "recharts": "^3.10.0",
@@ -40,8 +36,8 @@
     "@types/node": "^22.14.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
-    "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
+    "lucide-react": "^0.546.0",
     "svgo": "^3.3.5",
     "tailwindcss": "^4.1.14",
     "typescript": "~5.8.2",

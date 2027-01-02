@@ -1,20 +1,22 @@
 // Genera app/src/data/corsi.ts da contenuti/corsi/corsi-polimi.json (elenco dei corsi del Politecnico di Milano
 // per la scelta guidata scuola > sede > livello > corso > anno nella registrazione).
-// Uso: node contenuti/strumenti/genera-corsi.mjs
+// Uso: node contenuti/strumenti/genera-corsi.ts
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+interface DatiCorsi { versione: string; verificatoIl: string; scuole: unknown[]; sedi: unknown[]; corsi: unknown[]; inEsaurimento: unknown[] }
 
 const RADICE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ORIGINE = path.join(RADICE, 'contenuti', 'corsi', 'corsi-polimi.json');
 const DESTINAZIONE = path.join(RADICE, 'app', 'src', 'data', 'corsi.ts');
 
-const dati = JSON.parse(fs.readFileSync(ORIGINE, 'utf8'));
+const dati = JSON.parse(fs.readFileSync(ORIGINE, 'utf8')) as DatiCorsi;
 for (const chiave of ['versione', 'verificatoIl', 'scuole', 'sedi', 'corsi', 'inEsaurimento']) {
   if (!(chiave in dati)) throw new Error(`corsi-polimi.json: manca «${chiave}» (esegui prima npm run contenuti:corsi:valida)`);
 }
 
-const json = (v) => JSON.stringify(v, null, 2);
+const json = (v: unknown) => JSON.stringify(v, null, 2);
 
 const testo = `// GENERATO da contenuti/corsi/corsi-polimi.json con npm run contenuti:corsi: non modificare a mano.
 // Corsi di laurea del Politecnico di Milano, a.a. ${dati.versione}, verificati il ${dati.verificatoIl} sulle pagine ufficiali.

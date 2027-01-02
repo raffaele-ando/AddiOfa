@@ -1,6 +1,6 @@
 # Audit: una icona / una illustrazione = un solo significato
 
-Agente AUDIT-USO, 31/10/2026. Verifica di sola lettura su `app/src` (nessuna modifica al codice dell'app, nessun git, nessun file cancellato). Ho lanciato `node tools/genera-icone.mjs` (lo script riscrive i file generati; è deterministico e non ho usato git per confermare che i byte siano identici; esito: «145 icone, 145 file svg», nessun doppione di icona lucide nel registro) e `python3 tools/controlla-illustrazioni.py` (solo lettura). Le correzioni qui sotto sono PROPOSTE: non applicate.
+Agente AUDIT-USO, 31/10/2026. Verifica di sola lettura su `app/src` (nessuna modifica al codice dell'app, nessun git, nessun file cancellato). Ho lanciato `node tools/genera-icone.ts` (lo script riscrive i file generati; è deterministico e non ho usato git per confermare che i byte siano identici; esito: «145 icone, 145 file svg», nessun doppione di icona lucide nel registro) e `python3 tools/controlla-illustrazioni.py` (solo lettura). Le correzioni qui sotto sono PROPOSTE: non applicate.
 
 Regola applicata: è violazione quando lo stesso asset serve funzioni, voci o categorie diverse (anche: stato usato come azione; più elementi di una lista con la stessa immagine). Non è violazione lo stesso significato in più schermate né la stessa icona ripetuta nella stessa funzione. I kit blu e luminoso contano come lo stesso soggetto.
 

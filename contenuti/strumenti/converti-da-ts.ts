@@ -1,10 +1,10 @@
 // Si usa UNA volta sola: converte il vecchio banco (app/src/data/questions.ts scritto a mano) in contenuti/domande/qNNN-qMMM.json.
 // Se questions.ts è già stato rigenerato, legge la versione dell'ultimo commit di git.
-// Uso: node contenuti/strumenti/converti-da-ts.mjs [--forza]   (--forza sovrascrive i blocchi già presenti)
+// Uso: node contenuti/strumenti/converti-da-ts.ts [--forza]   (--forza sovrascrive i blocchi già presenti)
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
-import { RADICE, DIR_DOMANDE, scriviJson, fileBlocchi } from './lib.mjs';
+import { RADICE, DIR_DOMANDE, scriviJson, fileBlocchi, type Domanda } from './lib.ts';
 
 const forza = process.argv.includes('--forza');
 if (fileBlocchi(DIR_DOMANDE).length && !forza) {
@@ -20,9 +20,9 @@ if (testo.includes('GENERATO da contenuti/')) {
   console.log('questions.ts è già generato: uso la versione di HEAD.');
 }
 const inizio = testo.indexOf('export const questions: Question[] = ') + 'export const questions: Question[] = '.length;
-const vecchie = JSON.parse(testo.slice(inizio).trim().replace(/;\s*$/, ''));
+const vecchie = JSON.parse(testo.slice(inizio).trim().replace(/;\s*$/, '')) as Domanda[];
 
-const DA_RISCRIVERE = (n) => n <= 60 || (n >= 607 && n <= 636); // provenienza dubbia (stato_app.md §1.4)
+const DA_RISCRIVERE = (n: number) => n <= 60 || (n >= 607 && n <= 636); // provenienza dubbia (stato_app.md §1.4)
 const nuove = vecchie.map((q) => {
   const n = Number(q.id.slice(1));
   return {

@@ -4,7 +4,7 @@ import { cn } from '../../lib/utils';
 
 /**
  * Icona dell'app (kit lucide, ISC). Una funzione = un'icona: i nomi sono semantici (`<Icona nome="simulazioni" />`) e stanno in
- * app/src/brand/icone/registro/*.json; `node tools/genera-icone.mjs` controlla che due funzioni non usino la stessa icona.
+ * app/src/brand/icone/registro/*.json; `node tools/genera-icone.ts` controlla che due funzioni non usino la stessa icona.
  * Si disegna come maschera di un SVG-indirizzo (nessun tracciato nel codice) e prende il colore del testo (`text-*`).
  */
 const URL_SVG = import.meta.glob('./svg/*.svg', { query: '?url', import: 'default', eager: true }) as Record<string, string>;

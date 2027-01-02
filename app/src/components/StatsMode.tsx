@@ -5,7 +5,6 @@ import { cn } from '../lib/utils';
 import { confidenceFromEasiness, bankMeta, isLearned } from '../lib/spacedRepetition';
 import { provider } from '../access';
 import { ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
-import { FoglioInfo, TONI } from '../screens/extra/ui';
 import { Tessere, AndamentoSimulazioni } from '../screens/extra/studio/StatistichePezzi';
 import { ChipLivello } from '../screens/extra/studio/comune';
 import { playTapSound } from '../lib/audio';
@@ -213,7 +212,7 @@ export default function StatsMode({ appState, onExit, incorporata, onDiagnostico
                 <XAxis type="number" axisLine={false} tickLine={false} tick={{ fontSize: '0.75rem', fill: ASSE, fontWeight: 'bold' }} allowDecimals={false} />
                 <YAxis type="category" dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: '0.75rem', fill: ASSE, fontWeight: 'bold' }} />
                 <Tooltip isAnimationActive={false} cursor={{ fill: CURSORE }} contentStyle={TOOLTIP}
-                  formatter={(value: number, name: string) => [value, name === 'daImparare' ? 'Da imparare' : name]} />
+                  formatter={(value, name) => [value, name === 'daImparare' ? 'Da imparare' : name]} />
                 <Bar isAnimationActive={false} dataKey="imparate" name="Imparate" stackId="a" fill={ALTO} radius={[0, 0, 0, 0]} maxBarSize={30} />
                 <Bar isAnimationActive={false} dataKey="daImparare" name="Da imparare" stackId="a" fill={TRACCIA} radius={[0, 4, 4, 0]} maxBarSize={30} />
               </BarChart>

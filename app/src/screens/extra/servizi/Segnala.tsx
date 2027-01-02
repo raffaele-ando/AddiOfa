@@ -4,7 +4,7 @@ import { useId, useMemo, useState } from 'react';
 import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
 import { useExtra, useExtraDati } from '../contesto';
 import { Disegno, Pagina, copiaTesto, BottoneAzione } from './componenti';
-import { FoglioInfo, IconaTono, PulsanteInfo, TONI, type Tono } from '../ui';
+import { FoglioInfo, PulsanteInfo, TONI, type Tono } from '../ui';
 import { questions } from '../../../data/questions';
 import { TestoDomanda } from '../studio/comune';
 import { CONTACT_EMAIL } from '../../../config/offer';

@@ -1,4 +1,4 @@
-// Una funzione = un'icona, un'immagine = un significato: i controlli che si possono fare sui dati (il resto lo fa tools/genera-icone.mjs e la lettura degli usi).
+// Una funzione = un'icona, un'immagine = un significato: i controlli che si possono fare sui dati (il resto lo fa tools/genera-icone.ts e la lettura degli usi).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

@@ -1,4 +1,4 @@
-// Grafica spedita con l'app, copiata da grafica/brand/ con tools/sincronizza-essenziali.sh (illustrazioni pulite chiare e scure,
+// Grafica spedita con l'app, copiata da grafica/brand/ con tools/sincronizza-essenziali.ts (illustrazioni pulite chiare e scure,
 // glifi delle icone, logo). Kit blu (illustrazioni, stati, sfere) = quello dell'app; kit luminoso = gli stessi soggetti per i formati grandi;
 // kit rosso = solo catalogo ?brand. Elenco, descrizioni e dove va ognuna: catalogo.ts e docs/design/ILLUSTRAZIONI.md.
 // I PNG originali e gli SVG ricalcati (25 MB) restano in grafica/brand/ e non entrano nel bundle.

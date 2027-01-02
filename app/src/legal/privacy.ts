@@ -95,7 +95,7 @@ export const privacy: LegalDoc = {
         'Impostazioni › «Esporta i tuoi dati»: una copia dei dati del dispositivo (progressi, profilo, iscrizione).',
         '«Project ID» › «Copia i dati su ATLAS»: una copia dei dati su ATLAS. Serve l’accesso.',
         '«Project ID» › «Modifica», se l’iscrizione non è collegata: correggi email, nome, percorso di studi, come ci hai conosciuto e consensi. Quando salvi, l’iscrizione si aggiorna e registriamo il cambio dei consensi.',
-        '«Project ID» › «Modifica», se l’iscrizione è collegata: cambi percorso di studi e come ci hai conosciuto. Nella stessa pagina ritiri i permessi uno per uno.',
+        '«Project ID» › «Modifica», se l’iscrizione è collegata: cambi percorso di studi e come ci hai conosciuto. I permessi sono compresi nel consenso unico: per toglierli tutti scollega AddiOFA o elimina il Project ID.',
         'Email, nome e consensi di un’iscrizione collegata, compreso quello ai messaggi: li ritiri eliminando il Project ID.',
         `Impostazioni › «Cancella i dati di questo dispositivo» toglie i dati dal tuo dispositivo.`,
         `Per cancellare ciò che è già su ${A}. ${testoCancellazioneIscrizione()}`,

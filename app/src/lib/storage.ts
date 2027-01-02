@@ -81,7 +81,6 @@ export function saveState(state: AppState) {
 export function updateStreak(state: AppState): AppState {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const ONE_DAY = 86400000;
 
   const newState = { ...state };
   newState.streak = Math.max(0, Math.floor(finito(newState.streak, 0)));

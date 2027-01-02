@@ -12,7 +12,7 @@ Cosa fa
 
 Idempotenza
   Gli SVG ricolorati portano il marcatore `<!--ricolorato:v1-->` in testa: un file che lo ha già non si riprocessa.
-  `tools/sincronizza-essenziali.sh` ricopia gli originali da grafica/brand/ e poi lancia questo script, quindi `npm run grafica:sync` dà sempre lo stesso risultato.
+  `tools/sincronizza-essenziali.ts` ricopia gli originali da grafica/brand/ e poi lancia questo script, quindi `npm run grafica:sync` dà sempre lo stesso risultato.
   Le sorgenti in grafica/brand/ non si modificano mai.
 
 Uso (dalla radice del repository)

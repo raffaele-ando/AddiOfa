@@ -4,7 +4,7 @@ import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
 import { Illustrazione } from '../../../brand/Illustrazione';
 import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
-import { TONI, type Tono } from '../ui';
+import { type Tono } from '../ui';
 
 import { Etichetta as EtichettaBase } from '../servizi/componenti';
 export { Pagina, Sezione, Nota, BottoneAzione, BottoneSecondario, copiaTesto } from '../servizi/componenti';

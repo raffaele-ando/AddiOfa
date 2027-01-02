@@ -1,10 +1,10 @@
 // Crea (o rinfresca gli elenchi di id di) contenuti/teoria/argomenti.json. Titoli, slug e collegamenti al prontuario sono scritti qui;
-// dopo la prima creazione il file si può modificare a mano. Uso: node contenuti/strumenti/crea-argomenti.mjs
+// dopo la prima creazione il file si può modificare a mano. Uso: node contenuti/strumenti/crea-argomenti.ts
 import path from 'node:path';
-import { DIR_TEORIA, leggiDomande, scriviJson, duplicataDi, numeroId } from './lib.mjs';
+import { DIR_TEORIA, leggiDomande, scriviJson, duplicataDi, numeroId, type Argomento, type Domanda, type Livello } from './lib.ts';
 
 // grammarTopic (nome nelle domande) -> [slug, titolo italiano, voce di app/src/data/cheatSheet.ts o null]
-const ARGOMENTI = [
+const ARGOMENTI: [grammarTopic: string, slug: string, titolo: string, voce: string | null][] = [
   ['Present Simple', 'present-simple', 'Present Simple: abitudini e fatti', 'Present Simple'],
   ['Present Continuous', 'present-continuous', 'Present Continuous: azioni in corso', 'Present Continuous'],
   ['Present Perfect', 'present-perfect', 'Present Perfect: esperienze e durata', 'Present Perfect / Past Simple'],
@@ -39,19 +39,19 @@ const ARGOMENTI = [
 ];
 
 const domande = leggiDomande();
-const livelloDi = (qs) => {
+const livelloDi = (qs: Domanda[]): Livello => {
   const c = { A1: 0, A2: 0, B1: 0 };
   for (const q of qs) c[q.level]++;
   // il livello più frequente; a parità vince quello più facile
-  return ['A1', 'A2', 'B1'].reduce((m, l) => (c[l] > c[m] ? l : m), 'A1');
+  return (['A1', 'A2', 'B1'] as const).reduce<Livello>((m, l) => (c[l] > c[m] ? l : m), 'A1');
 };
-const perNum = (a, b) => numeroId(a) - numeroId(b);
+const perNum = (a: string, b: string) => numeroId(a) - numeroId(b);
 
 const nomi = new Set(domande.map((q) => q.grammarTopic));
 for (const [g] of ARGOMENTI) nomi.delete(g);
 if (nomi.size) { console.error('Argomenti senza voce:', [...nomi]); process.exit(1); }
 
-const out = ARGOMENTI.map(([grammarTopic, id, titolo, voce]) => {
+const out: Argomento[] = ARGOMENTI.map(([grammarTopic, id, titolo, voce]) => {
   const qs = domande.filter((q) => q.grammarTopic === grammarTopic && duplicataDi(q.stato) === null);
   return {
     id,

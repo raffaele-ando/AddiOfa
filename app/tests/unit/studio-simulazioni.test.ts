@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { elencoSimulazioni, trovaSimulazione, perArgomentoSimulazione, riepilogo, entrataStorico } from '../../src/lib/studio/simulazioni';
-import { statoVuoto, simulazione } from './aiuti';
+import { simulazione } from './aiuti';
 import type { ExamHistory } from '../../src/types';
 
 test('elenco: dalla più recente, numerazione cronologica, superata se almeno 25', () => {

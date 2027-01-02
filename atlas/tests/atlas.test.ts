@@ -7,6 +7,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { avvia, iscrizione, postJson, wranglerD1, RADICE, type Istanza } from './aiuti.ts';
 
+// Le risposte del Worker come le leggono le prove (solo i campi controllati qui sotto).
+interface Profilo { nome: string; scuola: string | null; sede: string | null; livello: string | null; corso: string | null; anno: number | null }
+interface RispostaMe {
+  account: { polimiEmail: string | null };
+  profile: Profilo | null;
+  consensi: { noi: boolean; atlas: boolean; comunicazioni: boolean } | null;
+  signup: { nome: string; email: string; corso: string | null; emailVerificata: boolean } | null;
+}
+interface VoceConsenso { action: string; scopes: string; consent_version: string; created_at: number }
+interface RispostaExport extends RispostaMe { signupConsentLog: VoceConsenso[]; consentLog: VoceConsenso[] }
+interface RispostaClassifica { total: number; entries: { rank: number; mastered: number; bestSim: number; isMe: boolean }[]; me: { rank: number } | null }
+
 const ADMIN = 'segreto-di-prova-con-abbastanza-caratteri';
 const SITO = 'https://addiofa.example';
 
@@ -338,20 +350,20 @@ describe('Project ID e collegamento con l\'iscrizione', () => {
     await dev.chiama('/v1/signups', { ...postJson(iscrizione({ email: 'maria@polimi.it', nome: 'Maria B.', corso: 'Informatica', sede: 'bovisa', scuola: 'ing-ind-inf', livello: 'triennale', anno: 1 })), ip: nuovoIp() });
     const r = await link(MARIA, { polimiEmail: ' Maria@POLIMI.it ' });
     assert.equal(r.status, 200);
-    const me = (await (await dev.chiama('/v1/me', { token: MARIA, ip: nuovoIp() })).json()) as any;
+    const me = (await (await dev.chiama('/v1/me', { token: MARIA, ip: nuovoIp() })).json()) as RispostaMe;
     assert.equal(me.account.polimiEmail, 'maria@polimi.it');
     assert.deepEqual(me.profile, { nome: 'Maria B.', scuola: 'ing-ind-inf', sede: 'bovisa', livello: 'triennale', corso: 'Informatica', anno: 1 });
     assert.deepEqual(me.consensi, { noi: true, atlas: true, comunicazioni: true });
-    assert.equal(me.signup.email, 'maria@polimi.it');
-    assert.equal(me.signup.emailVerificata, false);
+    assert.equal(me.signup?.email, 'maria@polimi.it');
+    assert.equal(me.signup?.emailVerificata, false);
 
     // una nuova iscrizione con consensi cambiati non passa più dal modulo pubblico (è collegata a un login)
     await dev.chiama('/v1/signups', { ...postJson(iscrizione({ email: 'maria@polimi.it', nome: 'Hacker' })), ip: nuovoIp() });
-    const dopo = (await (await dev.chiama('/v1/me', { token: MARIA, ip: nuovoIp() })).json()) as any;
-    assert.equal(dopo.profile.nome, 'Maria B.');
+    const dopo = (await (await dev.chiama('/v1/me', { token: MARIA, ip: nuovoIp() })).json()) as RispostaMe;
+    assert.equal(dopo.profile?.nome, 'Maria B.');
 
-    const ex = (await (await dev.chiama('/v1/me/export', { token: MARIA, ip: nuovoIp() })).json()) as any;
-    assert.equal(ex.signup.corso, 'Informatica');
+    const ex = (await (await dev.chiama('/v1/me/export', { token: MARIA, ip: nuovoIp() })).json()) as RispostaExport;
+    assert.equal(ex.signup?.corso, 'Informatica');
     assert.equal(ex.signupConsentLog.length, 1);
     assert.equal(ex.signupConsentLog[0].action, 'grant');
     assert.deepEqual(JSON.parse(ex.signupConsentLog[0].scopes), ['noi.leaderboard', 'atlas.personalize', 'comunicazioni']);
@@ -360,7 +372,7 @@ describe('Project ID e collegamento con l\'iscrizione', () => {
 
   test('un secondo account non si prende un\'iscrizione già collegata', async () => {
     assert.equal((await link(LUCA, { polimiEmail: 'maria@polimi.it' })).status, 200);
-    const me = (await (await dev.chiama('/v1/me', { token: LUCA, ip: nuovoIp() })).json()) as any;
+    const me = (await (await dev.chiama('/v1/me', { token: LUCA, ip: nuovoIp() })).json()) as RispostaMe;
     assert.equal(me.signup, null);
     assert.equal(me.consensi, null);
   });
@@ -369,9 +381,9 @@ describe('Project ID e collegamento con l\'iscrizione', () => {
     const BEA = 'test:bea:Bea';
     assert.equal((await link(BEA, { polimiEmail: 'bea@gmail.com' })).status, 400);
     assert.equal((await link(BEA, { polimiEmail: 'bea@polimi.it' })).status, 200);
-    assert.equal(((await (await dev.chiama('/v1/me', { token: BEA, ip: nuovoIp() })).json()) as any).signup, null);
+    assert.equal(((await (await dev.chiama('/v1/me', { token: BEA, ip: nuovoIp() })).json()) as RispostaMe).signup, null);
     await dev.chiama('/v1/signups', { ...postJson(iscrizione({ email: 'bea@polimi.it', nome: 'Bea' })), ip: nuovoIp() });
-    const me = (await (await dev.chiama('/v1/me', { token: BEA, ip: nuovoIp() })).json()) as any;
+    const me = (await (await dev.chiama('/v1/me', { token: BEA, ip: nuovoIp() })).json()) as RispostaMe;
     assert.equal(me.signup?.nome, 'Bea');
   });
 
@@ -382,8 +394,8 @@ describe('Project ID e collegamento con l\'iscrizione', () => {
     await dev.chiama('/v1/signups', { ...postJson(corpo), ip: nuovoIp() }); // uguale: nessuna voce nuova
     await dev.chiama('/v1/signups', { ...postJson({ ...corpo, consentVersion: 'iscrizione-2026-12-01' }), ip: nuovoIp() });
     await link(NINA, { polimiEmail: 'nina@polimi.it' });
-    const ex = (await (await dev.chiama('/v1/me/export', { token: NINA, ip: nuovoIp() })).json()) as any;
-    assert.deepEqual(ex.signupConsentLog.map((l: any) => l.action), ['grant', 'update']);
+    const ex = (await (await dev.chiama('/v1/me/export', { token: NINA, ip: nuovoIp() })).json()) as RispostaExport;
+    assert.deepEqual(ex.signupConsentLog.map((l) => l.action), ['grant', 'update']);
     assert.equal(ex.signupConsentLog[1].consent_version, 'iscrizione-2026-12-01');
     assert.ok(ex.signupConsentLog[1].created_at > 0);
     assert.deepEqual(ex.consensi, { noi: true, atlas: true, comunicazioni: true });
@@ -395,7 +407,7 @@ describe('Project ID e collegamento con l\'iscrizione', () => {
       body: JSON.stringify({ corso: 'Ingegneria Elettrica', sede: 'leonardo', livello: 'magistrale', anno: 2 }),
     });
     assert.equal(r.status, 200);
-    const j = (await r.json()) as any;
+    const j = (await r.json()) as RispostaMe;
     assert.deepEqual(j.profile, { nome: 'Maria B.', scuola: 'ing-ind-inf', sede: 'leonardo', livello: 'magistrale', corso: 'Ingegneria Elettrica', anno: 2 });
     const senza = await dev.chiama('/v1/me', {
       method: 'PATCH', token: 'test:zeno:Zeno', ip: nuovoIp(), headers: { 'Content-Type': 'application/json' },
@@ -442,20 +454,20 @@ describe('classifica NOI (invariata)', () => {
     assert.equal((await punteggio('test:c1:Carla', { mastered: 99, bestSim: 30 })).status, 403);
     assert.equal((await punteggio('test:a1:Anna', { mastered: 9999, bestSim: 1 })).status, 400);
 
-    const lista = (await (await dev.chiama('/v1/noi/addiofa/leaderboard', { token: 'test:a1:Anna', ip: nuovoIp() })).json()) as any;
+    const lista = (await (await dev.chiama('/v1/noi/addiofa/leaderboard', { token: 'test:a1:Anna', ip: nuovoIp() })).json()) as RispostaClassifica;
     assert.equal(lista.total, 2);
-    assert.deepEqual(lista.entries.map((e: any) => [e.rank, e.mastered, e.bestSim, e.isMe]), [[1, 40, 29, false], [2, 40, 27, true]]);
-    assert.equal(lista.me.rank, 2);
+    assert.deepEqual(lista.entries.map((e) => [e.rank, e.mastered, e.bestSim, e.isMe]), [[1, 40, 29, false], [2, 40, 27, true]]);
+    assert.equal(lista.me?.rank, 2);
 
     await put('test:a1:Anna', ['profile']);
-    const dopo = (await (await dev.chiama('/v1/noi/addiofa/leaderboard', { ip: nuovoIp() })).json()) as any;
+    const dopo = (await (await dev.chiama('/v1/noi/addiofa/leaderboard', { ip: nuovoIp() })).json()) as RispostaClassifica;
     assert.equal(dopo.total, 1);
   });
 
   test('scopes e health', async () => {
-    const h = (await (await dev.chiama('/v1/health')).json()) as any;
+    const h = (await (await dev.chiama('/v1/health')).json()) as { ok: boolean };
     assert.equal(h.ok, true);
-    const s = (await (await dev.chiama('/v1/scopes')).json()) as any;
+    const s = (await (await dev.chiama('/v1/scopes')).json()) as { scopes: Record<string, unknown> };
     assert.ok(s.scopes['noi.leaderboard']);
   });
 });

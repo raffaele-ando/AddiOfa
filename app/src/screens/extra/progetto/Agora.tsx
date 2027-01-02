@@ -9,7 +9,7 @@ import { AGORA_URL, ECOSYSTEM } from '../../../config/ecosystem';
 import { playTapSound } from '../../../lib/audio';
 
 export default function Agora() {
-  const { appState, vai } = useExtra();
+  const { vai } = useExtra();
   const invio = useInvio();
   return (
     <Pagina titolo={ECOSYSTEM.agoraName}>

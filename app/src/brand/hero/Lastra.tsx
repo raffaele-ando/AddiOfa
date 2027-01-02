@@ -1,5 +1,4 @@
 import logo3d from '../essenziali/logo/addiofa-logo-scena.svg?url';
-import { useId } from 'react';
 
 /**
  * La lastra blu con la porta di luce a forma di stella: è l'icona di AddiOFA ingrandita, ridisegnata leggera

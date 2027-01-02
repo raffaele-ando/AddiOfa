@@ -1,7 +1,7 @@
 // Foglio dal basso che spiega la stima di superare il test. I numeri vengono dal codice che calcola
 // (lib/diagnostic.ts, config/offer.ts): se cambiano le soglie, cambia anche il testo.
 import { ReactNode, useEffect, useRef } from 'react';
-import { Icona, type NomeIcona } from '../brand/icone/Icona';
+import { Icona } from '../brand/icone/Icona';
 import { estimatePassProbability, intervalloStima, formatProbabilita, formatPunteggio, DIAGNOSTIC_LENGTH } from '../lib/diagnostic';
 import { EXAM, REAL_TEST_PASS_MARK, REAL_TEST_QUESTIONS } from '../config/offer';
 import { TONI, type Tono } from '../screens/extra/ui';

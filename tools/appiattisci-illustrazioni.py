@@ -17,7 +17,7 @@ Cosa fa (su ogni .svg della cartella, in luogo; le sfere restano escluse)
 Uso (dalla radice del repository)
   python3 tools/appiattisci-illustrazioni.py <cartella>           # trasforma in luogo e stampa il riepilogo
   python3 tools/appiattisci-illustrazioni.py <cartella> --prova   # non scrive nulla, stampa solo i conti
-  Lo lancia tools/sincronizza-essenziali.sh su app/src/brand/essenziali/disegni e .../glifi, prima di ricolora-illustrazioni.py.
+  Lo lancia tools/sincronizza-essenziali.ts su app/src/brand/essenziali/disegni e .../glifi, prima di ricolora-illustrazioni.py.
   Esce con codice 1 se resta un riferimento url(#...) a qualcosa che non è un gradiente (es. un pattern) o uno stile con url(.
 """
 import pathlib

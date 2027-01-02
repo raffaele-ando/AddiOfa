@@ -74,7 +74,7 @@ export default function Esercizi({ appState, onAvvia, onStartLearn, onStartError
   const livelli = useMemo(() => Array.from(new Set(meta.map(q => q.level))).filter(Boolean).sort(), [meta]);
   // stessi nomi e stesso ordine del Percorso; un argomento del banco senza scheda resta in fondo con il suo nome
   const argomenti = useMemo(() => {
-    const nelBanco = new Set(meta.map(q => q.grammarTopic).filter(Boolean));
+    const nelBanco = new Set(meta.map(q => q.grammarTopic).filter((t): t is string => !!t));
     const ordinati = ordinaPercorso().map(t => t.grammarTopic).filter(t => nelBanco.has(t));
     return [...ordinati, ...[...nelBanco].filter(t => !ordinati.includes(t))];
   }, [meta]);

@@ -1,4 +1,4 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react';
+import { Component, ErrorInfo, ReactNode } from 'react';
 import { Icona } from '../brand/icone/Icona';
 import StatoPagina from '../screens/extra/servizi/StatoPagina';
 import { eErroreDiAggiornamento, ricaricaDopoAggiornamento } from '../lib/aggiornamento';

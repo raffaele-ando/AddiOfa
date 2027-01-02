@@ -36,7 +36,7 @@ Stanno solo nel browser di ciascuno (`localStorage`): non passano da nessun serv
 
 ## Comodità: la versione a pagina unica
 
-`npm run build:demo` (dalla cartella `app/`) produce `app/dist-demo/index.html`, un solo file con tutto incorporato (JavaScript, CSS, font, immagini), e `app/dist-demo/artifact.html`, la stessa pagina nel formato per essere incollata in una pagina claude.ai (senza `<html>`, `<head>`, `<body>`). Poi `tools/check-artifact.mjs` controlla peso (limite 8 MB, obiettivo 3 MB), rete esterna e funzioni vietate (`alert(`, `confirm(`, `prompt(`, `serviceWorker.register`, `window.print`, host esterni). È la stessa app: nessuna funzione è tolta o simulata. Se cambia la grafica, rilanciare prima `npm run grafica:sync` dalla radice.
+`npm run build:demo` (dalla cartella `app/`) produce `app/dist-demo/index.html`, un solo file con tutto incorporato (JavaScript, CSS, font, immagini), e `app/dist-demo/artifact.html`, la stessa pagina nel formato per essere incollata in una pagina claude.ai (senza `<html>`, `<head>`, `<body>`). Poi `tools/check-artifact.ts` controlla peso (limite 8 MB, obiettivo 3 MB), rete esterna e funzioni vietate (`alert(`, `confirm(`, `prompt(`, `serviceWorker.register`, `window.print`, host esterni). È la stessa app: nessuna funzione è tolta o simulata. Se cambia la grafica, rilanciare prima `npm run grafica:sync` dalla radice.
 
 ## ATLAS: iscrizioni, Project ID, classifica NOI
 

@@ -2,10 +2,8 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { Icona } from '../../../brand/icone/Icona';
 import { useExtra } from '../contesto';
-import { FONT } from '../../../brand/tokens';
 import { Illustrazione } from '../../../brand/Illustrazione';
 import type { KitId } from '../../../brand/risorse';
-import { playTapSound } from '../../../lib/audio';
 import { cn } from '../../../lib/utils';
 
 /** Tema scuro attivo (classe `dark` sulla radice), con ascolto dei cambi. */

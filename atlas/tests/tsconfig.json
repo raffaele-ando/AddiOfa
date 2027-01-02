@@ -1,0 +1,6 @@
+{
+  // Le prove girano in Node (non nel Worker): tipi di Node al posto di quelli di Cloudflare.
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "types": ["node"], "allowImportingTsExtensions": true },
+  "include": ["."]
+}

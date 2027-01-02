@@ -130,13 +130,6 @@ export default function ProjectId() {
       <Sezione id="pid-account" titolo={acc.atlasOnline && acc.loginDisponibile ? 'Accesso con Google' : 'Accesso con Google (non attivo)'}>
         <AccountBlocco acc={acc} collegamento={collegamento} profilo={profilo}
           onCollega={() => setVista('consenso')}
-          onPermesso={async (id, acceso) => {
-            const scopi = new Set(collegamento?.scopes ?? REQUIRED_SCOPES);
-            if (acceso) scopi.add(id); else scopi.delete(id);
-            const elenco = Array.from(scopi);
-            const r = await acc.esegui(() => atlas.setLink(ECOSYSTEM.appId, elenco));
-            if (r) salvaCollegamento(elenco, r);
-          }}
           onScollega={async () => {
             const ok = await acc.esegui(async () => { await atlas.removeLink(ECOSYSTEM.appId); return true; });
             if (ok) { aggiorna(s => aggiornaProgetto(s, p => { const { collegamento: _c, ...resto } = p; return resto; })); setEsito('Scollegato.'); }
@@ -160,9 +153,9 @@ export default function ProjectId() {
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
-function AccountBlocco({ acc, collegamento, profilo, onCollega, onPermesso, onScollega, onElimina }: {
+function AccountBlocco({ acc, collegamento, profilo, onCollega, onScollega, onElimina }: {
   acc: ReturnType<typeof useAccesso>; collegamento: Collegamento | undefined; profilo: Profilo | undefined;
-  onCollega: () => void; onPermesso: (id: ScopeId, acceso: boolean) => void; onScollega: () => void; onElimina: () => void;
+  onCollega: () => void; onScollega: () => void; onElimina: () => void;
 }) {
   void profilo;
   if (!acc.atlasOnline) {
@@ -199,7 +192,7 @@ function AccountBlocco({ acc, collegamento, profilo, onCollega, onPermesso, onSc
       </div>
       {acc.errore && <ErroreRiga testo={acc.errore} />}
       {!collegamento ? (
-        <BottoneAzione onClick={onCollega}>Scegli cosa condividere</BottoneAzione>
+        <BottoneAzione onClick={onCollega}>Collega AddiOFA</BottoneAzione>
       ) : (
         <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-superficie" aria-label="Permessi">
           {SCOPES.map(s => (
@@ -245,7 +238,7 @@ function Consenso({ profilo, acc, onAnnulla, onFatto }: {
         <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-full bg-azione-tinta text-s3 font-extrabold text-azione-testo">{(u.displayName || u.email || '?').charAt(0).toUpperCase()}</span>
         <span className="min-w-0"><span className="block truncate font-bold text-testo">{u.displayName}</span><span className="block truncate text-s1 text-testo-tenue">{u.email}</span></span>
       </div>
-      <Sezione id="cons-permessi" titolo="Cosa condividere">
+      <Sezione id="cons-permessi" titolo="Cosa condividi">
         <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-superficie">
           {SCOPES.map(s => (
             <li key={s.id} className="flex items-start gap-3 p-4">
@@ -256,7 +249,6 @@ function Consenso({ profilo, acc, onAnnulla, onFatto }: {
               <Obbligatorio />
             </li>
           ))}
-          
         </ul>
       </Sezione>
       <p data-testo-ok className="mt-3 text-s1 text-testo-tenue">Versione del consenso {CONSENT_VERSION}. Per ritirarlo elimina l’account da questa pagina.</p>

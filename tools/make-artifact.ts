@@ -1,6 +1,6 @@
 // Trasforma dist-demo/index.html (build "demo" a file unico) nel formato dell'Artifact:
 // niente <!doctype>/<html>/<head>/<body>, <title> in cima, stile e script incorporati.
-// Uso: node tools/make-artifact.mjs   → app/dist-demo/artifact.html
+// Uso: node tools/make-artifact.ts   → app/dist-demo/artifact.html
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

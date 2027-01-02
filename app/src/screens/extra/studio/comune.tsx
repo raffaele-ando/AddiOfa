@@ -1,9 +1,7 @@
 // Mattoncini comuni alle schermate di studio: pagina con intestazione, bottoni, barre. Tutto con i token (chiaro e scuro).
 import type { ReactNode } from 'react';
-import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
+import { Icona } from '../../../brand/icone/Icona';
 import { cn } from '../../../lib/utils';
-import { playTapSound } from '../../../lib/audio';
-import { FONT } from '../../../brand/tokens';
 import { Illustrazione } from '../../../brand/Illustrazione';
 import type { KitId } from '../../../brand/risorse';
 export { TitoloSezione } from '../../../components/home/Stima';

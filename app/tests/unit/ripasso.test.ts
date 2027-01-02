@@ -8,7 +8,7 @@ import {
 } from '../../src/lib/spacedRepetition';
 import { chiaveGiorno } from '../../src/lib/utils';
 import { statoVuoto, GIORNO } from './aiuti';
-import type { AppState, UserStats } from '../../src/types';
+import type { UserStats } from '../../src/types';
 
 const bancoIds = poolMeta().map(m => m.id);
 const ADESSO = Date.UTC(2026, 9, 11, 10, 0, 0);
@@ -125,10 +125,6 @@ test('confidenceFromEasiness: da 0 a 100, anche con valori strani', () => {
 });
 
 // ---- updateStats
-
-function dopo(stato: AppState, ...passi: Parameters<typeof updateStats> extends [AppState, ...infer R] ? R[] : never): AppState {
-  return passi.reduce((s, p) => updateStats(s, ...p), stato);
-}
 
 test('updateStats con id che non è nel banco e senza domanda: funziona e registra la risposta', () => {
   const s = updateStats(statoVuoto(), 'id-inesistente', true, 4000);

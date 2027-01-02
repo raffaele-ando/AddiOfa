@@ -23,4 +23,4 @@ Regole: una funzione, un posto; le statistiche solo nel profilo; la barra non ha
 - Ingresso → landing (`?landing`), onboarding con registrazione (nome, email PoliMi, corso, consensi), diagnostico, calcolo, risultato; stati `stato-vuoto`, `offline`, `splash`.
 
 ## 3. Testo e icone
-Titolo di 1-2 parole, etichette di 1-2 parole, spiegazioni solo dietro ⓘ, pulsanti con verbo o icona; stati vuoti: illustrazione + 2-4 parole; errori ≤ 8 parole. `python3 tools/controlla-testo.py` segnala i blocchi lunghi fuori da `data-testo-ok`. Icone: lucide via `<Icona>`, registro per area in `app/src/brand/icone/registro/*.json`, `node tools/genera-icone.mjs` blocca le icone usate per due funzioni.
+Titolo di 1-2 parole, etichette di 1-2 parole, spiegazioni solo dietro ⓘ, pulsanti con verbo o icona; stati vuoti: illustrazione + 2-4 parole; errori ≤ 8 parole. `python3 tools/controlla-testo.py` segnala i blocchi lunghi fuori da `data-testo-ok`. Icone: lucide via `<Icona>`, registro per area in `app/src/brand/icone/registro/*.json`, `node tools/genera-icone.ts` blocca le icone usate per due funzioni.

@@ -1,38 +1,45 @@
 // Controlla contenuti/corsi/corsi-polimi.json: esce con codice 1 se ci sono errori.
-// Uso: node contenuti/strumenti/valida-corsi.mjs
+// Uso: node contenuti/strumenti/valida-corsi.ts
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { Corso, CorsoInEsaurimento, Scuola, Sede } from '../../app/src/data/corsi.ts';
+import { messaggio } from './lib.ts';
+
+interface DatiCorsi {
+  versione?: string; verificatoIl?: string; scuole: Scuola[]; sedi: Sede[]; corsi: Corso[]; inEsaurimento: CorsoInEsaurimento[];
+  dubbi: unknown[]; fonti: string[];
+}
 
 const RADICE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ORIGINE = path.join(RADICE, 'contenuti', 'corsi', 'corsi-polimi.json');
 
-const errori = [];
-const err = (m) => errori.push(m);
+const errori: string[] = [];
+const err = (m: string) => errori.push(m);
 const LIVELLI = ['triennale', 'magistrale', 'ciclo-unico'];
 const LINGUE = ['it', 'en', 'it-en'];
-const nonVuota = (s) => typeof s === 'string' && s.trim().length > 0;
-const urlUfficiale = (s) => nonVuota(s) && /^https:\/\/([a-z0-9-]+\.)*polimi\.it\//.test(s);
+const nonVuota = (s: unknown): s is string => typeof s === 'string' && s.trim().length > 0;
+const urlUfficiale = (s: unknown): boolean => nonVuota(s) && /^https:\/\/([a-z0-9-]+\.)*polimi\.it\//.test(s);
 
-let dati;
-try { dati = JSON.parse(fs.readFileSync(ORIGINE, 'utf8')); } catch (e) {
-  console.error(`corsi-polimi.json non leggibile: ${e.message}`);
+let dati: DatiCorsi;
+try { dati = JSON.parse(fs.readFileSync(ORIGINE, 'utf8')) as DatiCorsi; } catch (e) {
+  console.error(`corsi-polimi.json non leggibile: ${messaggio(e)}`);
   process.exit(1);
 }
 
 if (!/^\d{4}\/\d{2}$/.test(dati.versione ?? '')) err('versione: atteso AAAA/AA (es. 2026/27)');
 if (!/^\d{4}-\d{2}-\d{2}$/.test(dati.verificatoIl ?? '')) err('verificatoIl: atteso AAAA-MM-GG');
-for (const k of ['scuole', 'sedi', 'corsi', 'inEsaurimento', 'dubbi', 'fonti']) {
+for (const k of ['scuole', 'sedi', 'corsi', 'inEsaurimento', 'dubbi', 'fonti'] as const) {
   if (!Array.isArray(dati[k])) err(`${k}: deve essere un array`);
 }
 if (errori.length) { for (const e of errori) console.error('ERRORE', e); process.exit(1); }
 
-const unici = (nome, elenco, chiave = 'id') => {
-  const visti = new Set();
+const unici = (nome: string, elenco: { id: string }[]): Set<string> => {
+  const visti = new Set<string>();
   for (const x of elenco) {
-    if (!nonVuota(x[chiave])) { err(`${nome}: voce senza ${chiave}: ${JSON.stringify(x).slice(0, 80)}`); continue; }
-    if (visti.has(x[chiave])) err(`${nome}: id duplicato «${x[chiave]}»`);
-    visti.add(x[chiave]);
+    if (!nonVuota(x.id)) { err(`${nome}: voce senza id: ${JSON.stringify(x).slice(0, 80)}`); continue; }
+    if (visti.has(x.id)) err(`${nome}: id duplicato «${x.id}»`);
+    visti.add(x.id);
   }
   return visti;
 };
@@ -55,14 +62,14 @@ for (const s of dati.sedi) {
   if (typeof s.nota !== 'string') err(`sede ${s.id}: nota deve essere una stringa (anche vuota)`);
 }
 
-const chiaviViste = new Set();
+const chiaviViste = new Set<string>();
 for (const c of dati.corsi) {
   const ref = `corso ${c.id}`;
   if (!nonVuota(c.nome)) err(`${ref}: nome mancante`);
   if (!idScuole.has(c.scuola)) err(`${ref}: scuola inesistente «${c.scuola}»`);
   if (!idSedi.has(c.sede)) err(`${ref}: sede inesistente «${c.sede}»`);
-  else if (!sedePerId.get(c.sede).attiva) err(`${ref}: sede inattiva «${c.sede}» (un corso attivo non può stare in una sede inattiva)`);
-  if (scuolaPerId.has(c.scuola) && !scuolaPerId.get(c.scuola).sedi.includes(c.sede)) err(`${ref}: la scuola ${c.scuola} non elenca la sede ${c.sede}`);
+  else if (!sedePerId.get(c.sede)!.attiva) err(`${ref}: sede inattiva «${c.sede}» (un corso attivo non può stare in una sede inattiva)`);
+  if (scuolaPerId.has(c.scuola) && !scuolaPerId.get(c.scuola)!.sedi.includes(c.sede)) err(`${ref}: la scuola ${c.scuola} non elenca la sede ${c.sede}`);
   if (!LIVELLI.includes(c.livello)) err(`${ref}: livello non valido «${c.livello}»`);
   if (!Number.isInteger(c.anni) || c.anni < 1 || c.anni > 6) err(`${ref}: anni non valido «${c.anni}»`);
   if (c.livello === 'triennale' && c.anni !== 3) err(`${ref}: una triennale dura 3 anni`);
@@ -95,8 +102,8 @@ for (const s of dati.scuole) {
 if (!dati.fonti.length || !dati.fonti.every(urlUfficiale)) err('fonti: elenco vuoto o con URL non ufficiali');
 
 // ---------- riepilogo ----------
-const conta = (elenco, f) => elenco.reduce((m, x) => m.set(f(x), (m.get(f(x)) ?? 0) + 1), new Map());
-const riga = (m) => [...m].map(([k, v]) => `${k}: ${v}`).join(' · ');
+const conta = (elenco: Corso[], f: (c: Corso) => string) => elenco.reduce((m, x) => m.set(f(x), (m.get(f(x)) ?? 0) + 1), new Map<string, number>());
+const riga = (m: Map<string, number>) => [...m].map(([k, v]) => `${k}: ${v}`).join(' · ');
 console.log(`Corsi Politecnico di Milano ${dati.versione} (verificati il ${dati.verificatoIl})`);
 console.log(`  sedi attive: ${dati.sedi.filter((s) => s.attiva).length} di ${dati.sedi.length}; scuole: ${dati.scuole.length}`);
 console.log(`  voci corso (una per sede): ${dati.corsi.length}; in esaurimento: ${dati.inEsaurimento.length}; dubbi: ${dati.dubbi.length}`);

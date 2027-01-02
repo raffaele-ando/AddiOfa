@@ -1,38 +1,38 @@
-// Controlla contenuti/: esce con codice 1 se ci sono errori. Uso: node contenuti/strumenti/valida.mjs [--finale]
+// Controlla contenuti/: esce con codice 1 se ci sono errori. Uso: node contenuti/strumenti/valida.ts [--finale]
 //   --finale: prima della pubblicazione; anche le domande ancora 'da-riscrivere' e le schede mancanti diventano errori.
 import path from 'node:path';
 import {
-  DIR_DOMANDE, DIR_TEORIA, SOGLIA_SIMILARITA, fileBlocchi, leggiJson, leggiDomande, leggiSpiegazioni, leggiArgomenti,
-  leggiSchedeTeoria, somiglianzaDomande, numeroId, duplicataDi, idCanonico,
-} from './lib.mjs';
+  DIR_DOMANDE, SOGLIA_SIMILARITA, fileBlocchi, leggiJson, leggiSpiegazioni, leggiArgomenti,
+  leggiSchedeTeoria, somiglianzaDomande, numeroId, duplicataDi, idCanonico, messaggio, type Argomento, type Domanda,
+} from './lib.ts';
 
 const finale = process.argv.includes('--finale');
-const errori = [];
-const avvisi = [];
-const err = (m) => errori.push(m);
-const avv = (m) => avvisi.push(m);
+const errori: string[] = [];
+const avvisi: string[] = [];
+const err = (m: string) => errori.push(m);
+const avv = (m: string) => avvisi.push(m);
 
 const REFUSI = ["dcn't", 'raning', 'Saras']; // refusi noti da ricopiatura (stato_app.md §1.4)
 const CATEGORIE = new Set(['Grammatica', 'Traduzione']);
 const LIVELLI = new Set(['A1', 'A2', 'B1']);
-const STATI = new Set(['originale', 'da-riscrivere', 'riscritta', 'rivista']);
+const STATI = new Set<string | undefined>(['originale', 'da-riscrivere', 'riscritta', 'rivista']);
 // Confronto delle opzioni: solo maiuscole e spazi; apostrofi e punteggiatura contano (dogs / dogs' sono opzioni diverse).
-const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
-const nonVuota = (s) => typeof s === 'string' && s.trim().length > 0;
+const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+const nonVuota = (s: unknown): s is string => typeof s === 'string' && s.trim().length > 0;
 
 // ---------- lettura ----------
-let argomenti = [];
-try { argomenti = leggiArgomenti(); } catch (e) { err(`teoria/argomenti.json non leggibile: ${e.message}`); }
+let argomenti: Argomento[] = [];
+try { argomenti = leggiArgomenti(); } catch (e) { err(`teoria/argomenti.json non leggibile: ${messaggio(e)}`); }
 const nomiArgomenti = new Set(argomenti.map((a) => a.grammarTopic));
 
-const domande = [];
+const domande: Domanda[] = [];
 const fileDomande = fileBlocchi(DIR_DOMANDE);
 if (!fileDomande.length) err('contenuti/domande/ non ha blocchi qNNN-qMMM.json');
 for (const f of fileDomande) {
   const nome = path.basename(f);
-  const [, da, a] = nome.match(/^q(\d+)-q(\d+)\.json$/);
-  let blocco;
-  try { blocco = leggiJson(f); } catch (e) { err(`${nome}: JSON non valido (${e.message})`); continue; }
+  const [, da, a] = nome.match(/^q(\d+)-q(\d+)\.json$/)!; // fileBlocchi dà solo nomi di questa forma
+  let blocco: Domanda[];
+  try { blocco = leggiJson<Domanda[]>(f); } catch (e) { err(`${nome}: JSON non valido (${messaggio(e)})`); continue; }
   if (!Array.isArray(blocco)) { err(`${nome}: deve essere un array`); continue; }
   for (const q of blocco) {
     domande.push(q);
@@ -42,35 +42,35 @@ for (const f of fileDomande) {
 }
 
 // ---------- id ----------
-const perId = new Map();
+const perId = new Map<string, Domanda>();
 for (const q of domande) {
   if (typeof q.id !== 'string' || !/^q[1-9]\d*$/.test(q.id)) { err(`id non valido: ${JSON.stringify(q.id)} (atteso q1, q2, ...)`); continue; }
   if (perId.has(q.id)) err(`${q.id}: id duplicato`);
   perId.set(q.id, q);
 }
 const massimo = Math.max(0, ...[...perId.keys()].map(numeroId));
-const buchi = [];
+const buchi: string[] = [];
 for (let i = 1; i <= massimo; i++) if (!perId.has('q' + i)) buchi.push('q' + i);
 if (buchi.length) err(`id mancanti (buchi): ${buchi.slice(0, 20).join(', ')}${buchi.length > 20 ? '...' : ''}`);
 
 // ---------- singole domande ----------
 const spieg = leggiSpiegazioni();
 for (const id of spieg.doppie) err(`${id}: spiegazione presente due volte in spiegazioni/`);
-const spiegazioneFinale = (q) => (spieg.mappa[q.id] ?? '').trim() || (q.explanation ?? '');
+const spiegazioneFinale = (q: Domanda) => (spieg.mappa[q.id] ?? '').trim() || (q.explanation ?? '');
 
 let conRefusi = 0;
 for (const q of domande) {
   const id = q.id;
   const stato = q.stato;
   const sospetta = stato === 'da-riscrivere'; // i difetti di queste sono attesi: si riscrivono
-  const problema = (m) => (sospetta && !finale ? avv(`${id} (da riscrivere): ${m}`) : err(`${id}: ${m}`));
+  const problema = (m: string) => (sospetta && !finale ? avv(`${id} (da riscrivere): ${m}`) : err(`${id}: ${m}`));
 
   if (!nonVuota(q.prompt)) err(`${id}: prompt vuoto`);
   if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some((o) => !nonVuota(o))) {
     err(`${id}: servono 4 opzioni non vuote`);
   } else {
-    const viste = new Set();
-    q.options.forEach((o, i) => {
+    const viste = new Set<string>();
+    q.options.forEach((o) => {
       const k = norm(o);
       if (viste.has(k)) problema(`opzione ripetuta ("${o}")`);
       viste.add(k);
@@ -92,7 +92,7 @@ for (const q of domande) {
   if (dup !== null) {
     if (!perId.has(dup)) err(`${id}: stato "${stato}" punta a una domanda che non esiste`);
     else if (dup === id) err(`${id}: è duplicata di se stessa`);
-    else if (duplicataDi(perId.get(dup).stato) !== null) err(`${id}: duplicata di ${dup}, che a sua volta è duplicata (punta alla domanda tenuta)`);
+    else if (duplicataDi(perId.get(dup)!.stato) !== null) err(`${id}: duplicata di ${dup}, che a sua volta è duplicata (punta alla domanda tenuta)`);
   } else if (!STATI.has(stato)) err(`${id}: stato "${stato}" non valido`);
 
   // refusi
@@ -121,13 +121,13 @@ for (const a of argomenti) {
   if (!coperti.has(a.grammarTopic)) err(`argomento "${a.grammarTopic}" senza domande`);
   const attese = nonDup.filter((q) => q.grammarTopic === a.grammarTopic).map((q) => q.id).sort((x, y) => numeroId(x) - numeroId(y));
   const scritte = [...(a.domande ?? [])].sort((x, y) => numeroId(x) - numeroId(y));
-  if (JSON.stringify(attese) !== JSON.stringify(scritte)) avv(`argomenti.json: l'elenco domande di "${a.id}" non coincide con le domande (rilancia node contenuti/strumenti/crea-argomenti.mjs)`);
+  if (JSON.stringify(attese) !== JSON.stringify(scritte)) avv(`argomenti.json: l'elenco domande di "${a.id}" non coincide con le domande (rilancia node contenuti/strumenti/crea-argomenti.ts)`);
 }
 
 // ---------- duplicati ----------
-let distinte = new Set();
+const distinte = new Set<string>();
 try {
-  for (const c of leggiJson(path.join(DIR_DOMANDE, 'da-rivedere.json'))) if (c.esito === 'distinta') distinte.add(`${c.a.id}/${c.b.id}`);
+  for (const c of leggiJson<{ a: Domanda; b: Domanda; esito: string }[]>(path.join(DIR_DOMANDE, 'da-rivedere.json'))) if (c.esito === 'distinta') distinte.add(`${c.a.id}/${c.b.id}`);
 } catch { avv('da-rivedere.json non trovato: nessuna coppia giudicata'); }
 const attive = nonDup.slice().sort((a, b) => numeroId(a.id) - numeroId(b.id));
 let nonSegnate = 0;
@@ -137,7 +137,7 @@ for (let i = 0; i < attive.length; i++) {
     if (!Array.isArray(a.options) || !Array.isArray(b.options)) continue;
     const s = somiglianzaDomande(a, b);
     if (s >= SOGLIA_SIMILARITA && !distinte.has(`${a.id}/${b.id}`)) {
-      err(`${a.id} e ${b.id} sono quasi doppie (${s.toFixed(2)} >= ${SOGLIA_SIMILARITA}) e non sono segnate: node contenuti/strumenti/trova-duplicati.mjs --applica`);
+      err(`${a.id} e ${b.id} sono quasi doppie (${s.toFixed(2)} >= ${SOGLIA_SIMILARITA}) e non sono segnate: node contenuti/strumenti/trova-duplicati.ts --applica`);
       nonSegnate++;
     }
   }
@@ -145,9 +145,9 @@ for (let i = 0; i < attive.length; i++) {
 
 // ---------- teoria ----------
 const schede = leggiSchedeTeoria();
-const visteSchede = new Set();
+const visteSchede = new Set<string>();
 for (const s of schede) {
-  const e = (m) => err(`teoria "${s.id}": ${m}`);
+  const e = (m: string) => err(`teoria "${s.id}": ${m}`);
   if (!ids31.has(s.id)) { err(`teoria: id "${s.id}" non è in argomenti.json`); continue; }
   if (visteSchede.has(s.id)) e('scheda ripetuta');
   visteSchede.add(s.id);
@@ -170,7 +170,7 @@ const mancanti = argomenti.filter((a) => !visteSchede.has(a.id));
 if (mancanti.length) (finale ? err : avv)(`${mancanti.length} schede di teoria mancanti`);
 
 // ---------- riepilogo ----------
-const per = (f) => nonDup.reduce((m, q) => ((m[f(q)] = (m[f(q)] ?? 0) + 1), m), {});
+const per = (f: (q: Domanda) => string | undefined) => nonDup.reduce<Record<string, number>>((m, q) => { const k = String(f(q)); m[k] = (m[k] ?? 0) + 1; return m; }, {});
 console.log('Riepilogo');
 console.log(`  domande nei file:        ${domande.length} (id fino a q${massimo})`);
 console.log(`  duplicate segnate:       ${domande.length - nonDup.length}`);

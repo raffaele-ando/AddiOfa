@@ -8,7 +8,6 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'rea
 import { Icona } from '../../../brand/icone/Icona';
 import { InfoFoglio } from '../../landing/comune';
 import { ChoiceCard, Segmenti } from '../../../components/ui';
-import { ECOSYSTEM } from '../../../config/ecosystem';
 import { PROVENIENZE } from '../../../lib/progetto/corsi';
 import { INFORMATIVA_BREVE } from '../../../lib/progetto/informativa';
 import { nomeDaEmail } from '../../../lib/progetto/nomeDaEmail';

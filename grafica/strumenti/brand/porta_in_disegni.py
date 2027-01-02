@@ -1,5 +1,5 @@
 """
-Porta in `brand/disegni/` (la cartella da cui l'app sincronizza le illustrazioni, vedi tools/sincronizza-essenziali.sh)
+Porta in `brand/disegni/` (la cartella da cui l'app sincronizza le illustrazioni, vedi tools/sincronizza-essenziali.ts)
 le grafiche già ridisegnate in `brand/concept-svg/` che prima restavano fuori dall'app:
 
 - `kit-blu/illustrazioni/`  cappello di laurea con cronometro, composizione di tre illustrazioni;

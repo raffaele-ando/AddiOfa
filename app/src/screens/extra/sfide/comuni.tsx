@@ -4,8 +4,7 @@ import type { ReactNode } from 'react';
 import { Icona, type NomeIcona } from '../../../brand/icone/Icona';
 import { Illustrazione } from '../../../brand/Illustrazione';
 import type { Tono } from '../ui';
-import { IconaTono, TONI } from '../ui';
-import { playTapSound } from '../../../lib/audio';
+import { TONI } from '../ui';
 import { cn } from '../../../lib/utils';
 import { fraseEsito, tempoBreve, type Esito, type Risultato } from '../../../lib/sfide/risultati';
 

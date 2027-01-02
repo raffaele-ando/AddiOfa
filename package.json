@@ -1,19 +1,24 @@
 {
   "name": "addiofa-repo",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "description": "Script di comodo alla radice: l'app è un sito statico in app/ (nessun workspace).",
   "scripts": {
     "dev": "npm --prefix app run dev",
-    "lint": "npm --prefix app run lint",
+    "lint": "npm --prefix app run lint && npm run lint:strumenti",
+    "lint:strumenti": "app/node_modules/.bin/tsc -p tools/tsconfig.json",
     "test": "npm --prefix app run test",
     "build": "npm --prefix app run build",
     "build:demo": "npm --prefix app run build:demo",
-    "grafica:sync": "bash tools/sincronizza-essenziali.sh",
-    "links": "node tools/check-links.mjs",
-    "contenuti": "node contenuti/strumenti/genera.mjs",
-    "contenuti:valida": "node contenuti/strumenti/valida.mjs",
-    "contenuti:corsi": "node contenuti/strumenti/genera-corsi.mjs",
-    "contenuti:corsi:valida": "node contenuti/strumenti/valida-corsi.mjs",
+    "grafica:sync": "node tools/sincronizza-essenziali.ts",
+    "links": "node tools/check-links.ts",
+    "contenuti": "node contenuti/strumenti/genera.ts",
+    "contenuti:valida": "node contenuti/strumenti/valida.ts",
+    "contenuti:corsi": "node contenuti/strumenti/genera-corsi.ts",
+    "contenuti:corsi:valida": "node contenuti/strumenti/valida-corsi.ts",
     "check": "npm run links && npm run lint && npm run test && npm run build",
     "apk": "npm --prefix app run build && cd app && npx cap sync android && cd android && ./gradlew assembleDebug"
   }

@@ -28,7 +28,7 @@ export const loginDisponibile = (): boolean => !!PROVA || (!isDemoMode() && !inA
 export class LoginError extends Error {}
 
 // Unico punto in cui si carica l'SDK. Nella build a file unico (`demo`) il confronto letterale è sempre vero e Rollup elimina i due import:
-// la pagina singola non porta con sé Firebase né indirizzi di Google (tools/check-artifact.mjs li vieta).
+// la pagina singola non porta con sé Firebase né indirizzi di Google (tools/check-artifact.ts li vieta).
 const sdkApp = async () => { if (import.meta.env.VITE_MODE === 'demo') throw new LoginError('Accesso non disponibile.'); return import('firebase/app'); };
 const sdkAuth = async () => { if (import.meta.env.VITE_MODE === 'demo') throw new LoginError('Accesso non disponibile.'); return import('firebase/auth'); };
 
