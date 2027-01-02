@@ -27,3 +27,6 @@ Il giro 2 è stato interrotto dal cambio di colori (scelta dell'utente: palette 
 
 ## Giro 5
 2 alti e 13 medi, tutti corretti: il risultato di un duello aperto da link andava perso (difetto di funzionamento, già presente sul sito) e l'anello del fuoco tagliato dalle card; poi 6 medi di griglia, 5 di colore, 2 di illustrazioni. Gli stati dei pulsanti ora hanno una regola sola in `brand.css`, controllata da una prova. Bassi lasciati: due grigi nei fogli scuri, triangolo «play» sulla card principale della Home, sigla del livello poco staccata dal fondo in chiaro, due titoli dello stesso corpo in Modifica dati, piede non fisso a 1024×768 nel risultato del test.
+
+## Giro 6 e chiusura
+Revisori fermati dall'utente a metà giro. Trovati 2 alti e 8 medi, tutti corretti: il cambio di corso che andava perso con «Fatto», il fuoco invisibile nelle domande della landing, la domanda ripetuta dopo una ricarica, l'uscita dalla sfida senza conferma, gli stati di alcuni pulsanti. I tre difetti di funzionamento sono stati riprodotti prima e riprovati dopo. `tools/revisione-ux/stati.py` prova mouse, fuoco e cursore su tutti i pulsanti visibili. Non provati: telefoni veri, lettori di schermo veri, app installata, ATLAS e accesso Google collegati.
